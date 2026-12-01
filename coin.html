@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Lonay Coin (LNY) - Official Protocol 2028</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #06030d;
+            --bg-card: #100722;
+            --bg-card-hover: #190c35;
+            --bg-input: #15092c;
+            --purple-main: #7e22ce;
+            --purple-light: #a855f7;
+            --purple-glow: rgba(168, 85, 247, 0.35);
+            --green-main: #059669;
+            --green-light: #10b981;
+            --green-neon: #34d399;
+            --green-gradient: linear-gradient(135deg, #6ee7b7 0%, #10b981 50%, #047857 100%);
+            --purple-green-gradient: linear-gradient(135deg, #a855f7 0%, #10b981 100%);
+            --glass-bg: rgba(16, 7, 34, 0.8);
+            --glass-border: rgba(16, 185, 129, 0.25);
+            --text-main: #f9fafb;
+            --text-muted: #9ca3af;
+            --red-sell: #ef4444;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            max-width: 100%;
+            overflow-x: hidden !important;
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(126, 34, 206, 0.14) 0%, transparent 40%),
+                radial-gradient(circle at 85% 80%, rgba(16, 185, 129, 0.12) 0%, transparent 40%);
+            color: var(--text-main);
+            font-family: 'Cairo', sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        *, *:before, *:after { box-sizing: border-box; }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        .brand-text {
+            background: var(--green-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .dual-text {
+            background: var(--purple-green-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border: none;
+            font-size: 0.88rem;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .btn-primary {
+            background: var(--green-gradient);
+            color: #04130d;
+            box-shadow: 0 4px 18px rgba(16, 185, 129, 0.3);
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(16, 185, 129, 0.45); }
+        .btn-primary:active { transform: scale(0.97); }
+
+        .btn-outline {
+            background: rgba(126, 34, 206, 0.12);
+            border: 1px solid var(--purple-light);
+            color: var(--text-main);
+        }
+        .btn-outline:hover { background: rgba(16, 185, 129, 0.15); border-color: var(--green-light); color: var(--green-neon); }
+
+        /* Header Navigation */
+        header {
+            background: rgba(6, 3, 13, 0.92);
+            backdrop-filter: blur(15px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 999;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 16px;
+        }
+
+        .logo-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-img {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--green-light);
+            background-color: var(--bg-card);
+            box-shadow: 0 0 16px rgba(16, 185, 129, 0.35), 0 0 25px var(--purple-glow);
+        }
+
+        .sidebar-btn {
+            font-size: 1.6rem;
+            color: var(--green-light);
+            cursor: pointer;
+            background: none;
+            border: none;
+            transition: 0.2s;
+        }
+        .sidebar-btn:hover { transform: scale(1.1); color: var(--purple-light); }
+
+        /* Sidebar Navigation Options */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -310px;
+            width: 290px;
+            height: 100%;
+            background: var(--bg-card);
+            z-index: 1000;
+            box-shadow: 8px 0 30px rgba(0,0,0,0.9);
+            transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            padding: 22px 16px;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid var(--glass-border);
+            overflow-y: auto;
+        }
+
+        .sidebar.active { left: 0; }
+
+        .close-sidebar {
+            align-self: flex-end;
+            font-size: 1.4rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            margin-bottom: 15px;
+            transition: 0.2s;
+        }
+        .close-sidebar:hover { color: var(--green-light); }
+
+        .sidebar-links {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .sidebar-links li a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.88rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 14px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid transparent;
+            transition: all 0.25s ease;
+            cursor: pointer;
+        }
+
+        .sidebar-links li a:hover, .sidebar-links li a.active-link {
+            background: linear-gradient(90deg, rgba(16, 185, 129, 0.18) 0%, rgba(126, 34, 206, 0.2) 100%);
+            color: var(--green-neon);
+            border-color: rgba(16, 185, 129, 0.35);
+            border-left: 4px solid var(--green-light);
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.75);
+            backdrop-filter: blur(5px);
+            z-index: 999;
+            display: none;
+        }
+        .overlay.active { display: block; }
+
+        /* Banner Disclaimer */
+        .disclaimer-bar {
+            background: linear-gradient(90deg, rgba(126, 34, 206, 0.28) 0%, rgba(16, 185, 129, 0.2) 100%);
+            border: 1px solid var(--glass-border);
+            color: #ecfdf5;
+            padding: 12px 16px;
+            text-align: center;
+            border-radius: 14px;
+            margin-top: 85px;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Contract Address Box */
+        .contract-box {
+            background: var(--bg-card);
+            border: 1px dashed var(--green-light);
+            border-radius: 14px;
+            padding: 12px 16px;
+            margin: 16px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.08);
+        }
+
+        .contract-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.82rem;
+            overflow: hidden;
+        }
+
+        .contract-code {
+            font-family: monospace;
+            color: var(--green-neon);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 240px;
+            font-weight: 700;
+        }
+
+        /* Section Block Styling */
+        .section-block {
+            background: var(--bg-card);
+            border: 1px solid rgba(168, 85, 247, 0.25);
+            border-radius: 18px;
+            padding: 22px;
+            margin-bottom: 24px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+            display: none;
+        }
+
+        .section-block.active-section {
+            display: block;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            font-size: 1.35rem;
+            margin-top: 0;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding-bottom: 10px;
+        }
+
+        /* Countdown 2028 Box */
+        .countdown-container {
+            background: linear-gradient(180deg, rgba(16, 7, 34, 0.95) 0%, rgba(16, 185, 129, 0.12) 100%);
+            border: 1px solid var(--green-light);
+            border-radius: 18px;
+            padding: 22px;
+            text-align: center;
+            margin: 18px 0;
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.12);
+        }
+
+        .timer {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 14px;
+            flex-wrap: wrap;
+        }
+
+        .time-box {
+            background: rgba(6, 3, 13, 0.85);
+            padding: 12px 10px;
+            border-radius: 12px;
+            min-width: 72px;
+            border: 1px solid rgba(168, 85, 247, 0.4);
+            box-shadow: inset 0 0 12px rgba(16, 185, 129, 0.15);
+        }
+
+        .time-box span {
+            display: block;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--green-neon);
+        }
+
+        .time-box label { font-size: 0.72rem; color: var(--purple-light); font-weight: 700; }
+
+        /* Cards Grid */
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+            margin-top: 14px;
+        }
+
+        .card {
+            background: rgba(21, 9, 44, 0.75);
+            border: 1px solid rgba(168, 85, 247, 0.25);
+            border-radius: 16px;
+            padding: 18px;
+            transition: 0.3s;
+        }
+        .card:hover { border-color: var(--green-light); transform: translateY(-3px); box-shadow: 0 6px 20px rgba(16, 185, 129, 0.15); }
+
+        /* Badges */
+        .badge-nft {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            background: rgba(168, 85, 247, 0.2);
+            color: var(--purple-light);
+            border: 1px solid var(--purple-light);
+            margin-bottom: 8px;
+        }
+
+        .badge-apy {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--green-neon);
+            border: 1px solid var(--green-light);
+            margin-bottom: 8px;
+        }
+
+        /* Chart Canvas Container */
+        .chart-box {
+            position: relative;
+            background: #080412;
+            border: 1px solid var(--glass-border);
+            border-radius: 14px;
+            padding: 15px;
+            height: 280px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        canvas {
+            width: 100% !important;
+            height: 200px !important;
+        }
+
+        /* Order Book UI */
+        .trade-ui-box {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .trade-input-box {
+            background: var(--bg-input);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 10px;
+        }
+        .trade-input-box input, .trade-input-box select {
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 1.1rem;
+            outline: none;
+            margin-top: 4px;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        /* Swap Styles */
+        .swap-card {
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 20px;
+            max-width: 480px;
+            margin: 0 auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .swap-box {
+            background: var(--bg-input);
+            border: 1px solid rgba(168, 85, 247, 0.25);
+            border-radius: 14px;
+            padding: 14px;
+            margin-bottom: 10px;
+        }
+        .swap-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .swap-input {
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 1.4rem;
+            font-weight: 700;
+            width: 50%;
+            outline: none;
+        }
+        .swap-select {
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid var(--green-light);
+            border-radius: 10px;
+            color: white;
+            padding: 6px 10px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            outline: none;
+        }
+        .swap-select option {
+            background: var(--bg-card);
+            color: white;
+        }
+        .swap-switch-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--green-light);
+            color: var(--green-neon);
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: -18px auto -18px auto;
+            cursor: pointer;
+            position: relative;
+            z-index: 5;
+            transition: 0.25s;
+        }
+        .swap-switch-btn:hover {
+            transform: rotate(180deg) scale(1.1);
+            background: var(--purple-main);
+            color: white;
+        }
+        .percentage-btns {
+            display: flex;
+            gap: 6px;
+            margin-top: 8px;
+        }
+        .pct-btn {
+            flex: 1;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(168, 85, 247, 0.35);
+            color: var(--text-muted);
+            border-radius: 8px;
+            padding: 4px 0;
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .pct-btn:hover {
+            background: var(--green-main);
+            color: white;
+            border-color: var(--green-neon);
+        }
+
+        /* Telegram Link Box */
+        .telegram-btn {
+            background: linear-gradient(135deg, #0088cc 0%, #7e22ce 100%);
+            color: white;
+            text-decoration: none;
+            padding: 16px 22px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            font-weight: 800;
+            font-size: 1rem;
+            box-shadow: 0 4px 20px rgba(16, 185, 129, 0.25);
+            border: 1px solid var(--green-light);
+            transition: 0.25s;
+            max-width: 450px;
+            margin: 0 auto;
+        }
+        .telegram-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4); }
+
+        /* Modal Screen */
+        .modal {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 16px;
+        }
+        .modal-content {
+            background: var(--bg-card);
+            border: 1px solid var(--green-light);
+            border-radius: 20px;
+            padding: 24px;
+            width: 100%;
+            max-width: 440px;
+            box-shadow: 0 0 35px rgba(16, 185, 129, 0.3);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        /* Ludo Board Mini UI */
+        .ludo-mini-board {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 5px;
+            width: 210px;
+            height: 210px;
+            margin: 15px auto;
+            background: #06030d;
+            padding: 6px;
+            border-radius: 12px;
+            border: 2px solid var(--green-light);
+        }
+        .ludo-zone {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.75rem;
+            border-radius: 6px;
+        }
+        .zone-red { background: #ef4444; color: white; }
+        .zone-green { background: #10b981; color: #04130d; }
+        .zone-yellow { background: #a855f7; color: white; }
+        .zone-blue { background: #3b82f6; color: white; }
+        .zone-center { background: linear-gradient(135deg, #10b981, #7e22ce); color: white; }
+
+        footer {
+            border-top: 1px solid rgba(16, 185, 129, 0.2);
+            padding: 24px 0;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Overlay & Sidebar -->
+    <div class="overlay" id="overlay"></div>
+    <div class="sidebar" id="sidebar">
+        <i class="fa-solid fa-xmark close-sidebar" id="closeSidebar"></i>
+        <div class="logo-box" style="margin-bottom: 22px;">
+            <img src="uuu.png" alt="Lonay Coin" class="logo-img">
+            <div>
+                <span class="brand-text" style="font-weight: 900; font-size: 1.15rem; display: block;">Lonay Coin</span>
+                <span style="font-size: 0.68rem; color: var(--purple-light); font-weight: 700;">LNY Protocol • Feb 2028</span>
+            </div>
+        </div>
+        <ul class="sidebar-links">
+            <li><a onclick="showSection('sec-main', this)" class="active-link"><i class="fa-solid fa-house"></i> Main Interface & Timer (2028)</a></li>
+            <li><a onclick="showSection('sec-staking', this)"><i class="fa-solid fa-vault"></i> Staking & Yield Vaults</a></li>
+            <li><a onclick="showSection('sec-nft', this)"><i class="fa-solid fa-gem"></i> NFT Marketplace & Passes</a></li>
+            <li><a onclick="showSection('sec-games', this)"><i class="fa-solid fa-gamepad"></i> Play-to-Earn Games Arena</a></li>
+            <li><a onclick="showSection('sec-swap', this)"><i class="fa-solid fa-right-left"></i> Token Swap (LNY Swap)</a></li>
+            <li><a onclick="showSection('sec-burn-ops', this)"><i class="fa-solid fa-fire"></i> Continuous Burn System (30M)</a></li>
+            <li><a onclick="showSection('sec-bridges', this)"><i class="fa-solid fa-link"></i> Cross-Chain Network Bridges</a></li>
+            <li><a onclick="showSection('sec-trading', this)"><i class="fa-solid fa-chart-candlestick"></i> Live Trading & LNY Chart</a></li>
+            <li><a onclick="showSection('sec-prizes', this)"><i class="fa-solid fa-gift"></i> Community Rewards & Airdrop</a></li>
+            <li><a onclick="showSection('sec-social', this)"><i class="fa-brands fa-telegram"></i> Official Telegram Channel</a></li>
+            <li><a onclick="showSection('sec-decentralization', this)"><i class="fa-solid fa-network-wired"></i> Decentralization & Security</a></li>
+            <li><a onclick="showSection('sec-live-chat', this)"><i class="fa-solid fa-comments"></i> Live Trading & User Chat</a></li>
+            <li><a onclick="showSection('sec-whitepaper', this)"><i class="fa-solid fa-file-contract"></i> Official Whitepaper 2028</a></li>
+        </ul>
+    </div>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="container nav-container">
+            <div class="logo-box">
+                <img src="uuu.png" alt="Lonay Coin" class="logo-img">
+                <div>
+                    <span class="brand-text" style="font-weight: 900; font-size: 1.25rem; display: block;">Lonay Coin (LNY)</span>
+                    <span style="font-size: 0.68rem; color: var(--purple-light); display: block; margin-top: -3px; font-weight: 700;">Global Ecosystem • Feb 2028</span>
+                </div>
+            </div>
+            <button class="sidebar-btn" id="openSidebar"><i class="fa-solid fa-bars-staggered"></i></button>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Official Disclaimer Bar -->
+        <div class="disclaimer-bar">
+            <i class="fa-solid fa-shield-halved brand-text"></i>
+            <strong>Official Protocol:</strong> Autonomous Decentralized Ecosystem for <strong>Lonay Coin (LNY)</strong>. 
+            <span class="brand-text" style="font-weight: 800;">Total Max Supply: 30,000,000 LNY with continuous smart burn mechanisms 🔥</span>
+        </div>
+
+        <!-- Contract Address Box -->
+        <div class="contract-box">
+            <div class="contract-info">
+                <img src="uuu.png" style="width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--green-light);">
+                <span style="font-size:0.78rem; color: var(--text-muted);">LNY Smart Contract:</span>
+                <span class="contract-code" id="contractAddressText">0x935b22Cdb7E92dF93776921899F6ac4Bd11B1F83</span>
+            </div>
+            <button class="btn btn-primary" onclick="copyContractAddress()" style="padding: 6px 14px; font-size: 0.78rem;" id="copyBtn">
+                <i class="fa-solid fa-copy"></i> Copy Contract
+            </button>
+        </div>
+
+        <!-- 1. Main Interface & Global Timer (Feb 2028) -->
+        <div id="sec-main" class="section-block active-section">
+            <h2 class="section-title brand-text"><i class="fa-solid fa-house"></i> Lonay Coin (LNY) Ecosystem</h2>
+            <p style="color: var(--text-muted); font-size: 0.88rem; line-height: 1.6;">
+                The <strong>Lonay Coin (LNY)</strong> ecosystem is built on next-generation smart contracts combining high-yield staking, exclusive NFT utilities, Play-to-Earn gaming, and a strict deflationary supply model.
+            </p>
+
+            <div style="background: linear-gradient(90deg, rgba(126, 34, 206, 0.18), rgba(16, 185, 129, 0.15)); border: 1px solid var(--purple-light); border-radius: 14px; padding: 16px; margin: 16px 0; font-size: 0.88rem; color: #ecfdf5; line-height: 1.6;">
+                <i class="fa-solid fa-bolt" style="color: var(--green-neon);"></i> 
+                Join our official community channel and prepare for the grand launch in <strong>February 2028</strong>. Hold LNY early to benefit from continuous token burns reducing total circulation!
+            </div>
+
+            <div class="grid-cards" style="margin-bottom: 15px;">
+                <div class="card" style="text-align: center;">
+                    <span style="font-size: 0.78rem; color: var(--text-muted);">Total Maximum Supply:</span>
+                    <h3 class="brand-text" style="margin: 4px 0 0 0; font-size: 1.35rem;">30,000,000 LNY</h3>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <span style="font-size: 0.78rem; color: var(--text-muted);">Deflationary Protocol:</span>
+                    <h3 style="margin: 4px 0 0 0; color: var(--purple-light); font-size: 1.35rem;">Continuous Auto-Burn 🔥</h3>
+                </div>
+            </div>
+            
+            <!-- Global UTC Countdown -->
+            <div class="countdown-container">
+                <div style="font-size: 0.95rem; color: var(--green-neon); font-weight: 800;">
+                    <i class="fa-solid fa-globe"></i> Global Launch Countdown — February 1, 2028 (00:00 UTC)
+                </div>
+                <div style="font-size: 0.75rem; color: var(--purple-light); margin-top: 4px;">
+                    Synchronized Universal Time (UTC) Across All Regions
+                </div>
+                <div class="timer">
+                    <div class="time-box"><span id="days">00</span><label>DAYS</label></div>
+                    <div class="time-box"><span id="hours">00</span><label>HOURS</label></div>
+                    <div class="time-box"><span id="minutes">00</span><label>MINUTES</label></div>
+                    <div class="time-box"><span id="seconds">00</span><label>SECONDS</label></div>
+                </div>
+            </div>
+
+            <!-- Quick Access Highlights (Staking, NFT, Games, Telegram) -->
+            <div class="grid-cards" style="margin-top: 20px;">
+                <div class="card" style="text-align: center;">
+                    <i class="fa-solid fa-vault brand-text" style="font-size: 2rem; margin-bottom: 8px;"></i>
+                    <h4 style="margin: 4px 0;">LNY Smart Staking</h4>
+                    <p style="font-size: 0.78rem; color: var(--text-muted);">Lock your LNY tokens to earn up to 40% APY passive rewards.</p>
+                    <button class="btn btn-outline" style="width: 100%; margin-top: 8px;" onclick="showSection('sec-staking')">Open Staking</button>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <i class="fa-solid fa-gem" style="font-size: 2rem; margin-bottom: 8px; color: var(--purple-light);"></i>
+                    <h4 style="margin: 4px 0;">Lonay NFT Club</h4>
+                    <p style="font-size: 0.78rem; color: var(--text-muted);">Mint rare Lonay NFTs for boosted staking yields and VIP access.</p>
+                    <button class="btn btn-outline" style="width: 100%; margin-top: 8px;" onclick="showSection('sec-nft')">Explore NFTs</button>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <i class="fa-solid fa-gamepad brand-text" style="font-size: 2rem; margin-bottom: 8px;"></i>
+                    <h4 style="margin: 4px 0;">LNY Gaming Hub</h4>
+                    <p style="font-size: 0.78rem; color: var(--text-muted);">Play Ludo, Dice & Memory challenges to win LNY rewards.</p>
+                    <button class="btn btn-outline" style="width: 100%; margin-top: 8px;" onclick="showSection('sec-games')">Play Games</button>
+                </div>
+            </div>
+
+            <div style="margin-top: 22px; text-align: center;">
+                <a href="https://t.me/Lonaycoin" target="_blank" class="telegram-btn">
+                    <i class="fa-brands fa-telegram" style="font-size: 1.6rem;"></i>
+                    <span>Join Official Channel (@Lonaycoin)</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- 2. Staking & Yield Vaults -->
+        <div id="sec-staking" class="section-block">
+            <h2 class="section-title brand-text"><i class="fa-solid fa-vault"></i> Lonay Coin (LNY) Staking Vaults</h2>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">Stake your <strong>LNY</strong> tokens in audited decentralized pools to generate compounding rewards while reducing circulating supply.</p>
+            
+            <div class="grid-cards">
+                <div class="card">
+                    <span class="badge-apy">18% APY • Flexible</span>
+                    <h4 class="brand-text" style="margin: 4px 0;">Emerald Starter Pool</h4>
+                    <p style="font-size: 0.78rem; color: var(--text-muted);">No lock-up period. Withdraw your LNY tokens anytime with daily reward distribution.</p>
+                    <div style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 10px; margin: 10px 0; font-size: 0.8rem;">
+                        <div style="display:flex; justify-content:space-between;"><span>Min Stake:</span><strong>100 LNY</strong></div>
+                        <div style="display:flex; justify-content:space-between; margin-top:4px;"><span>Burn Contribution:</span><strong style="color:var(--green-neon);">1% Auto-Burn</strong></div>
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%;" onclick="openStakeSimulator('Emerald Starter Pool', 18)">Calculate & Stake LNY</button>
+                </div>
+
+                <div class="card">
+                    <span class="badge-apy">30% APY • 180 Days</span>
+                    <h4 style="color: var(--purple-light); margin: 4px 0;">Amethyst Pro Vault</h4>
+                    <p style="font-size: 0.78rem; color: var(--text-muted);">Medium-term commitment vault offering boosted APY and priority whitelist spots for NFT drops.</p>
+                    <div style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 10px; margin: 10px 0; font-size: 0.8rem;">
+                        <div style="display:flex; justify-content:space-between;"><span>Min Stake:</span><strong>500 LNY</strong></div>
+                        <div style="display:flex; justify-content:space-between; margin-top:4px;"><span>NFT Multiplier:</span><strong style="color:var(--purple-light);">+5% Bonus</strong></div>
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%;" onclick="openStakeSimulator('Amethyst Pro Vault', 30)">Calculate & Stake LNY</button>
+                </div>
+
+                <div class="card">
+                    <span class="badge-apy">45% APY • 2028 Sovereign</span>
+                    <h4 class="brand-text" style="margin: 4px 0;">Lonay Genesis Vault</h4>
+                    <p style="font-size: 0.78rem; color: var(--text-muted);">Exclusive long-term vault for early believers holding until the February 2028 mainnet expansion.</p>
+                    <div style="background: rgba(0,0,0,0.3); padding: 10px; border-radius: 10px; margin: 10px 0; font-size: 0.8rem;">
+                        <div style="display:flex; justify-content:space-between;"><span>Min Stake:</span><strong>1,000 LNY</strong></div>
+                        <div style="display:flex; justify-content:space-between; margin-top:4px;"><span>Governance Power:</span><strong style="color:var(--green-neon);">2x DAO Votes</strong></div>
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%;" onclick="openStakeSimulator('Lonay Genesis Vault', 45)">Calculate & Stake LNY</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. NFT Marketplace & Collectibles -->
+        <div id="sec-nft" class="section-block">
+            <h2 class="section-title brand-text"><i class="fa-solid fa-gem"></i> Lonay NFTs & Genesis Passes</h2>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">Collect limited-edition <strong>Lonay NFTs</strong>. Every NFT mint burns LNY tokens permanently and unlocks real utility across staking and games.</p>
+            
+            <div class="grid-cards">
+                <div class="card" style="text-align: center;">
+                    <span class="badge-nft">COMMON • 1,500 SUPPLY</span>
+                    <div style="font-size: 3rem; margin: 10px 0; color: var(--green-neon);"><i class="fa-solid fa-leaf"></i></div>
+                    <h4 style="margin: 4px 0;">Emerald Sprout NFT</h4>
+                    <p style="font-size: 0.78rem; color: var(--text-muted);">Grants +5% bonus rewards in Play-to-Earn games and zero swap platform fees.</p>
+                    <div style="font-weight: 800; color: var(--green-neon); margin: 10px 0;">Mint Price: 50 LNY (50% Burned)</div>
+                    <button class="btn btn-outline" style="width: 100%;" onclick="showComingSoonModal()">Mint NFT / Coming Soon</button>
+                </div>
+
+                <div class="card" style="text-align: center; border-color: var(--purple-light);">
+                    <span class="badge-nft">RARE • 500 SUPPLY</span>
+                    <div style="font-size: 3rem; margin: 10px 0; color: var(--purple-light);"><i class="fa-solid fa-crown"></i></div>
+                    <h4 style="margin: 4px 0;">Purple Sovereign NFT</h4>
+                    <p style="font-size: 0.78rem; color: var(--text-muted);">Boosts Staking APY by +8% and grants VIP entry into monthly LNY prize tournaments.</p>
+                    <div style="font-weight: 800; color: var(--purple-light); margin: 10px 0;">Mint Price: 200 LNY (50% Burned)</div>
+                    <button class="btn btn-primary" style="width: 100%;" onclick="showComingSoonModal()">Mint NFT / Coming Soon</button>
+                </div>
+
+                <div class="card" style="text-align: center; border-color: var(--green-neon);">
+                    <span class="badge-nft">LEGENDARY • 100 SUPPLY</span>
+                    <div style="font-size: 3rem; margin: 10px 0;" class="dual-text"><i class="fa-solid fa-dragon"></i></div>
+                    <h4 style="margin: 4px 0;">Lonay Genesis Guardian</h4>
+                    <p style="font-size: 0.78rem; color: var(--text-muted);">Ultimate ecosystem pass: +15% Staking APY, revenue share from burn fees, and DAO council seat.</p>
+                    <div style="font-weight: 800; color: var(--green-neon); margin: 10px 0;">Mint Price: 750 LNY (50% Burned)</div>
+                    <button class="btn btn-primary" style="width: 100%;" onclick="showComingSoonModal()">Mint NFT / Coming Soon</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Interactive Games & Challenges -->
+        <div id="sec-games" class="section-block">
+            <h2 class="section-title brand-text"><i class="fa-solid fa-gamepad"></i> Lonay Play-to-Earn Games Arena</h2>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">Compete in decentralized skill & luck games. Leaderboard winners share weekly <strong>LNY</strong> prize pools while a portion of every match fee is burned!</p>
+
+            <div class="grid-cards">
+                <!-- Ludo Game Card -->
+                <div class="card" style="text-align: center;">
+                    <i class="fa-solid fa-chess-board brand-text" style="font-size: 2.5rem; margin-bottom: 8px;"></i>
+                    <h4>Lonay Ludo Arena</h4>
+                    <p style="font-size: 0.78rem; color: var(--text-muted);">Race your tokens to the Lonay Home zone against the AI or community challengers.</p>
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 10px;" onclick="openLudoGame()">
+                        <i class="fa-solid fa-dice"></i> Play Ludo Now
+                    </button>
+                </div>
+
+                <!-- Dice Rolling Challenge -->
+                <div class="card" style="text-align: center;">
+                    <i class="fa-solid fa-dice-five" style="font-size: 2.5rem; margin-bottom: 8px; color: var(--purple-light);"></i>
+                    <h4>Lucky LNY Dice</h4>
+                    <p style="font-size: 0.78rem; color: var(--text-muted);">Roll high numbers to climb the daily leaderboard and unlock bonus LNY points.</p>
+                    <button class="btn btn-outline" style="width: 100%; margin-top: 10px;" onclick="openDiceGame()">
+                        <i class="fa-solid fa-play"></i> Roll Dice
+                    </button>
+                </div>
+
+                <!-- Memory Challenge -->
+                <div class="card" style="text-align: center;">
+                    <i class="fa-solid fa-brain brand-text" style="font-size: 2.5rem; margin-bottom: 8px;"></i>
+                    <h4>Crypto Memory Matrix</h4>
+                    <p style="font-size: 0.78rem; color: var(--text-muted);">Flip and match identical Lonay NFT icons in the fewest moves possible.</p>
+                    <button class="btn btn-outline" style="width: 100%; margin-top: 10px;" onclick="openMemoryGame()">
+                        <i class="fa-solid fa-puzzle-piece"></i> Start Puzzle
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. Token Swap Section -->
+        <div id="sec-swap" class="section-block">
+            <h2 class="section-title brand-text"><i class="fa-solid fa-right-left"></i> Token Swap (LNY Swap)</h2>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 18px;">Instant decentralized exchange allowing you to swap <strong>Lonay Coin (LNY)</strong> seamlessly with built-in automatic supply burn.</p>
+
+            <div class="swap-card">
+                <div class="swap-box">
+                    <div class="swap-row" style="margin-bottom: 6px;">
+                        <span style="font-size: 0.75rem; color: var(--text-muted);" id="swapFromLabel">You Pay (From)</span>
+                        <span style="font-size: 0.75rem; color: var(--green-neon);" id="swapFromBal">Balance: 0.00</span>
+                    </div>
+                    <div class="swap-row">
+                        <input type="number" class="swap-input" id="swapFromAmount" placeholder="0.0" oninput="calculateSwap()">
+                        <select class="swap-select" id="swapFromToken" onchange="switchSwapSelection()">
+                            <option value="USDT">USDT</option>
+                            <option value="USDC">USDC</option>
+                            <option value="BNB">BNB</option>
+                            <option value="ETH">ETH</option>
+                            <option value="LNY">Lonay (LNY)</option>
+                        </select>
+                    </div>
+                    <div class="percentage-btns">
+                        <button class="pct-btn" onclick="setSwapPercentage(25)">25%</button>
+                        <button class="pct-btn" onclick="setSwapPercentage(50)">50%</button>
+                        <button class="pct-btn" onclick="setSwapPercentage(75)">75%</button>
+                        <button class="pct-btn" onclick="setSwapPercentage(100)">100% MAX</button>
+                    </div>
+                </div>
+
+                <button class="swap-switch-btn" onclick="toggleSwapDirection()" title="Reverse Swap Direction">
+                    <i class="fa-solid fa-arrow-down-up-lock"></i>
+                </button>
+
+                <div class="swap-box">
+                    <div class="swap-row" style="margin-bottom: 6px;">
+                        <span style="font-size: 0.75rem; color: var(--text-muted);" id="swapToLabel">You Receive (To)</span>
+                        <span style="font-size: 0.75rem; color: var(--green-neon);" id="swapToBal">Balance: 0.00</span>
+                    </div>
+                    <div class="swap-row">
+                        <input type="number" class="swap-input" id="swapToAmount" placeholder="0.0" readonly>
+                        <select class="swap-select" id="swapToToken" onchange="switchSwapSelection()">
+                            <option value="LNY">Lonay (LNY)</option>
+                            <option value="USDT">USDT</option>
+                            <option value="USDC">USDC</option>
+                            <option value="BNB">BNB</option>
+                            <option value="ETH">ETH</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div style="background: rgba(255,255,255,0.03); border-radius: 12px; padding: 10px 14px; margin: 12px 0; font-size: 0.78rem;">
+                    <div class="swap-row" style="margin-bottom: 4px;">
+                        <span style="color: var(--text-muted);">Estimated Launch Rate:</span>
+                        <span style="color: var(--green-neon);" id="swapRateInfo">1 LNY ≈ 1.00 USDT</span>
+                    </div>
+                    <div class="swap-row">
+                        <span style="color: var(--text-muted);">Continuous Burn Fee:</span>
+                        <span style="color: var(--purple-light); font-weight: 700;">2% Permanent Supply Burn 🔥</span>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" style="width: 100%; padding: 14px; font-size: 1rem;" onclick="executeSwapAction()">
+                    <i class="fa-solid fa-right-left"></i> Swap LNY (Unlocks Feb 2028)
+                </button>
+            </div>
+        </div>
+
+        <!-- 6. Burn Operations -->
+        <div id="sec-burn-ops" class="section-block">
+            <h2 class="section-title brand-text"><i class="fa-solid fa-fire"></i> Continuous Burn Protocol (30M Supply)</h2>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">Starting from a fixed hard cap of <strong>30,000,000 LNY</strong>, Lonay Coin executes continuous automated burns to permanently reduce circulating supply and increase scarcity.</p>
+            <div class="grid-cards">
+                <div class="card">
+                    <h4 class="brand-text"><i class="fa-solid fa-fire-flame-curved"></i> 2% Real-Time Transaction Burn</h4>
+                    <p style="font-size: 0.78rem; color: var(--text-muted);">Every transfer, swap, and marketplace trade automatically sends 2% of LNY directly to the immutable dead wallet (`0x000...dEaD`).</p>
+                </div>
+                <div class="card">
+                    <h4 style="color: var(--purple-light);"><i class="fa-solid fa-trophy"></i> NFT & Game Revenue Burns</h4>
+                    <p style="font-size: 0.78rem; color: var(--text-muted);">50% of all NFT minting fees and 25% of Play-to-Earn tournament pools are permanently burned on-chain.</p>
+                </div>
+                <div class="card">
+                    <h4 class="brand-text"><i class="fa-solid fa-calendar-check"></i> Monthly Mega Burn Events</h4>
+                    <p style="font-size: 0.78rem; color: var(--text-muted);">Scheduled monthly supply reductions announced transparently on our official Telegram channel (@Lonaycoin).</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 7. Cross-Chain Bridges -->
+        <div id="sec-bridges" class="section-block">
+            <h2 class="section-title brand-text"><i class="fa-solid fa-link"></i> Cross-Chain Network Bridges</h2>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">Seamless multi-chain interoperability allowing Lonay Coin (LNY) holders to move assets across leading EVM networks with low fees.</p>
+            <div class="grid-cards">
+                <div class="card" style="text-align: center;">
+                    <div style="display: flex; justify-content: center; align-items: center; gap: 15px; margin-bottom: 10px;">
+                        <i class="fa-brands fa-ethereum brand-text" style="font-size: 2.2rem;"></i>
+                        <i class="fa-solid fa-arrow-right-arrow-left" style="color: var(--purple-light);"></i>
+                        <i class="fa-solid fa-cubes brand-text" style="font-size: 2.2rem;"></i>
+                    </div>
+                    <h4>BSC & Ethereum Bridge</h4>
+                    <p style="font-size: 0.78rem; color: var(--text-muted);">Fast 1:1 wrapped liquidity bridge connecting Binance Smart Chain and Ethereum.</p>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <div style="display: flex; justify-content: center; align-items: center; gap: 15px; margin-bottom: 10px;">
+                        <i class="fa-solid fa-bolt" style="font-size: 2.2rem; color: var(--purple-light);"></i>
+                        <i class="fa-solid fa-arrow-right-arrow-left brand-text"></i>
+                        <i class="fa-solid fa-layer-group" style="font-size: 2.2rem; color: var(--purple-light);"></i>
+                    </div>
+                    <h4>Polygon & Arbitrum Layer-2</h4>
+                    <p style="font-size: 0.78rem; color: var(--text-muted);">Near-instant gaming and NFT micro-transactions with ultra-low gas costs.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 8. Live Trading & Chart -->
+        <div id="sec-trading" class="section-block">
+            <h2 class="section-title brand-text"><i class="fa-solid fa-chart-candlestick"></i> Live Trading Terminal (LNY / USDT)</h2>
+            <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px;">Decentralized order book & live price chart — activates automatically at the February 2028 launch.</p>
+            
+            <div class="chart-box">
+                <div style="font-size: 0.85rem; color: var(--green-neon); margin-bottom: 8px; font-weight: 700;">
+                    <i class="fa-solid fa-chart-line"></i> LNY / USDT - Market Chart
+                </div>
+                <canvas id="liveChartCanvas"></canvas>
+                <div style="position: absolute; background: rgba(6, 3, 13, 0.9); padding: 12px 22px; border-radius: 12px; border: 1px solid var(--green-light); font-size: 0.85rem; text-align: center;" class="brand-text">
+                    <i class="fa-solid fa-lock"></i> Trading Unlocks February 1, 2028 (00:00 UTC)
+                </div>
+            </div>
+
+            <div class="trade-ui-box">
+                <div class="trade-input-box">
+                    <span style="font-size: 0.75rem; color: var(--green-neon); font-weight: 700;">Order Buy (BUY LNY)</span>
+                    <input type="number" placeholder="Amount (USDT)">
+                    <button class="btn btn-primary" style="width: 100%; margin-top: 8px;" onclick="showComingSoonModal()">Buy LNY / Coming Soon</button>
+                </div>
+
+                <div class="trade-input-box">
+                    <span style="font-size: 0.75rem; color: var(--red-sell); font-weight: 700;">Order Sell (SELL LNY)</span>
+                    <input type="number" placeholder="Quantity (LNY)">
+                    <button class="btn" style="background: var(--red-sell); color: white; width: 100%; margin-top: 8px;" onclick="showComingSoonModal()">Sell LNY / Coming Soon</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 9. Win Prizes -->
+        <div id="sec-prizes" class="section-block">
+            <h2 class="section-title brand-text"><i class="fa-solid fa-gift"></i> Community Rewards & Airdrop</h2>
+            <div class="card" style="text-align: center;">
+                <i class="fa-solid fa-sack-dollar brand-text" style="font-size: 2.5rem; margin-bottom: 8px;"></i>
+                <h3>Early Supporter Airdrop Pool</h3>
+                <p style="font-size: 0.82rem; color: var(--text-muted);">Join our official Telegram channel and participate in games & staking to qualify for exclusive LNY token distributions.</p>
+                <a href="https://t.me/Lonaycoin" target="_blank" class="btn btn-primary" style="width: 100%; max-width: 320px; margin-top: 10px;">
+                    <i class="fa-brands fa-telegram"></i> Join @Lonaycoin Now
+                </a>
+            </div>
+        </div>
+
+        <!-- 10. Official Channel (Only @Lonaycoin) -->
+        <div id="sec-social" class="section-block">
+            <h2 class="section-title brand-text"><i class="fa-brands fa-telegram"></i> Official Telegram Channel</h2>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 18px; text-align: center;">
+                Stay updated with official announcements, burn reports, NFT drops, and the February 2028 launch exclusively via our verified Telegram channel:
+            </p>
+            
+            <a href="https://t.me/Lonaycoin" target="_blank" class="telegram-btn">
+                <i class="fa-brands fa-telegram" style="font-size: 1.8rem;"></i>
+                <span>Official Lonay Coin Channel (@Lonaycoin)</span>
+            </a>
+        </div>
+
+        <!-- 11. Decentralization Architecture -->
+        <div id="sec-decentralization" class="section-block">
+            <h2 class="section-title brand-text"><i class="fa-solid fa-network-wired"></i> Decentralization & Smart Security</h2>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">Built on verified smart contract architecture (`0x935b...1F83`) ensuring transparency, immutability, and community ownership.</p>
+            <div class="grid-cards">
+                <div class="card">
+                    <h4><i class="fa-solid fa-user-shield brand-text"></i> DAO Community Governance</h4>
+                    <p style="font-size: 0.78rem; color: var(--text-muted);">LNY holders and Genesis NFT owners vote on ecosystem upgrades, burn rates, and new game additions.</p>
+                </div>
+                <div class="card">
+                    <h4><i class="fa-solid fa-lock" style="color: var(--purple-light);"></i> Locked Liquidity Pools</h4>
+                    <p style="font-size: 0.78rem; color: var(--text-muted);">Initial liquidity pools are time-locked via smart contracts to protect holders and ensure long-term stability.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 12. Live Trading Chat -->
+        <div id="sec-live-chat" class="section-block">
+            <h2 class="section-title brand-text"><i class="fa-solid fa-comments"></i> Live Traders & Gamers Chat</h2>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">Real-time community chat terminal integrated with the Lonay ecosystem.</p>
+            
+            <div style="background: var(--bg-input); border-radius: 14px; padding: 20px; text-align: center; border: 1px dashed var(--green-light);">
+                <i class="fa-solid fa-comments brand-text" style="font-size: 2.4rem; margin-bottom: 10px;"></i>
+                <h4 class="brand-text" style="margin: 0 0 6px 0;">On-Platform Chat Terminal</h4>
+                <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 15px;">In-app chat opens at launch. Meanwhile, connect with the community directly on our official Telegram!</p>
+                <a href="https://t.me/Lonaycoin" target="_blank" class="btn btn-primary"><i class="fa-brands fa-telegram"></i> Open @Lonaycoin</a>
+            </div>
+        </div>
+
+        <!-- 13. Official Whitepaper -->
+        <div id="sec-whitepaper" class="section-block">
+            <h2 class="section-title brand-text"><i class="fa-solid fa-file-contract"></i> Lonay Coin (LNY) Official Whitepaper</h2>
+            
+            <div style="background: rgba(10, 4, 22, 0.85); border: 1px solid var(--glass-border); border-radius: 14px; padding: 20px; line-height: 1.7; font-size: 0.85rem;">
+                <div style="background: rgba(16, 185, 129, 0.12); border-left: 4px solid var(--green-light); padding: 12px 14px; margin-bottom: 16px; border-radius: 6px;">
+                    <strong class="brand-text"><i class="fa-solid fa-circle-info"></i> Token Specifications:</strong> 
+                    Name: <strong>Lonay Coin</strong> | Symbol: <strong>LNY</strong> | Max Supply: <strong>30,000,000 LNY</strong> | Launch: <strong>February 2028</strong>.
+                </div>
+
+                <h3 class="brand-text" style="margin-top: 0;">1. Vision & Deflationary Model</h3>
+                <p style="color: var(--text-muted);">Lonay Coin (LNY) is engineered to combine real Web3 utility—Staking, NFTs, and Play-to-Earn gaming—with a continuous automated burn mechanism that steadily shrinks the 30 million supply over time.</p>
+
+                <h3 style="color: var(--purple-light);">2. Ecosystem Pillars</h3>
+                <ul style="color: var(--text-muted); padding-left: 20px;">
+                    <li><strong>Smart Staking Vaults:</strong> Up to 45% APY rewards for long-term holders.</li>
+                    <li><strong>Utility NFTs:</strong> Genesis passes that boost yields and burn LNY upon minting.</li>
+                    <li><strong>Play-to-Earn Arena:</strong> Casual competitive games rewarding active players in LNY.</li>
+                    <li><strong>Continuous Burn:</strong> Transaction taxes and ecosystem fees permanently reduce total supply.</li>
+                </ul>
+
+                <h3 class="brand-text">3. Roadmap to February 2028</h3>
+                <p style="color: var(--text-muted);">Phase 1: Community growth via @Lonaycoin & smart contract deployment.<br>
+                Phase 2: NFT Genesis minting & beta gaming tournaments.<br>
+                Phase 3: Official Global Launch on February 1, 2028, DEX liquidity activation, and Staking Vaults rollout.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Modal Interactive Window -->
+    <div class="modal" id="gameModal">
+        <div class="modal-content" id="modalContainer"></div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>All Rights Reserved &copy; <strong>Lonay Coin (LNY) Ecosystem</strong> • Official Launch February 2028</p>
+            <p style="margin-top: 4px; color: var(--purple-light); font-size: 0.72rem; word-break: break-all;">Contract: 0x935b22Cdb7E92dF93776921899F6ac4Bd11B1F83</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Engine -->
+    <script>
+        // Tab Navigation System
+        function showSection(sectionId, element) {
+            const sections = document.querySelectorAll('.section-block');
+            sections.forEach(sec => sec.classList.remove('active-section'));
+
+            const target = document.getElementById(sectionId);
+            if (target) {
+                target.classList.add('active-section');
+                if (sectionId === 'sec-trading') {
+                    renderMockChart();
+                }
+            }
+
+            const links = document.querySelectorAll('.sidebar-links a');
+            links.forEach(link => link.classList.remove('active-link'));
+            if (element) {
+                element.classList.add('active-link');
+            }
+
+            hideSidebar();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Sidebar Control Engine
+        const openSidebar = document.getElementById('openSidebar');
+        const closeSidebar = document.getElementById('closeSidebar');
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+
+        openSidebar.addEventListener('click', () => {
+            sidebar.classList.add('active');
+            overlay.classList.add('active');
+        });
+
+        function hideSidebar() {
+            sidebar.classList.remove('active');
+            overlay.classList.remove('active');
+        }
+
+        closeSidebar.addEventListener('click', hideSidebar);
+        overlay.addEventListener('click', hideSidebar);
+
+        // Copy Contract Address
+        function copyContractAddress() {
+            const contractText = document.getElementById('contractAddressText').innerText.trim();
+            
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(contractText).then(() => {
+                    updateCopyButtonState();
+                }).catch(() => {
+                    fallbackCopyTextToClipboard(contractText);
+                });
+            } else {
+                fallbackCopyTextToClipboard(contractText);
+            }
+        }
+
+        function fallbackCopyTextToClipboard(text) {
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            textArea.style.position = "fixed";
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                updateCopyButtonState();
+            } catch (err) {
+                console.error('Failed to copy contract address', err);
+            }
+            document.body.removeChild(textArea);
+        }
+
+        function updateCopyButtonState() {
+            const btn = document.getElementById('copyBtn');
+            btn.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
+            setTimeout(() => {
+                btn.innerHTML = '<i class="fa-solid fa-copy"></i> Copy Contract';
+            }, 2000);
+        }
+
+        // Modal Utility
+        function showModalHTML(htmlContent) {
+            document.getElementById('modalContainer').innerHTML = htmlContent;
+            document.getElementById('gameModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('gameModal').style.display = 'none';
+        }
+
+        function showComingSoonModal() {
+            showModalHTML(`
+                <div style="text-align:center;">
+                    <i class="fa-solid fa-clock-rotate-left brand-text" style="font-size: 3rem; margin-bottom: 12px;"></i>
+                    <h3 style="margin-bottom: 8px;" class="brand-text">Unlocks February 2028</h3>
+                    <p style="font-size:0.88rem; color: var(--text-muted); line-height: 1.5;">This feature is part of the Lonay Coin (LNY) ecosystem and will go live at the official February 2028 launch. Follow @Lonaycoin for updates!</p>
+                    <button class="btn btn-primary" style="width:100%; margin-top:18px;" onclick="closeModal()">Got It</button>
+                </div>
+            `);
+        }
+
+        // --- STAKING CALCULATOR SIMULATOR ---
+        function openStakeSimulator(poolName, apy) {
+            showModalHTML(`
+                <div style="text-align:center;">
+                    <h3 class="brand-text" style="margin-top:0;"><i class="fa-solid fa-vault"></i> ${poolName}</h3>
+                    <p style="font-size:0.8rem; color: var(--text-muted);">Annual Yield: <strong style="color:var(--green-neon);">${apy}% APY</strong></p>
+                    
+                    <div style="background: var(--bg-input); padding: 14px; border-radius: 12px; border: 1px solid var(--purple-light); margin: 14px 0; text-align: left;">
+                        <label style="font-size: 0.78rem; color: var(--text-muted);">Enter LNY Amount to Simulate:</label>
+                        <input type="number" id="simStakeInput" value="1000" min="1" oninput="calcStakeReward(${apy})" style="width:100%; background:transparent; border:none; border-bottom:1px solid var(--green-light); color:white; font-size:1.3rem; font-weight:800; padding:6px 0; outline:none; margin-top:4px;">
+                        
+                        <div style="margin-top: 12px; font-size: 0.85rem;">
+                            <div style="display:flex; justify-content:space-between; margin-bottom:4px;">
+                                <span style="color:var(--text-muted);">Estimated Yearly Profit:</span>
+                                <strong style="color:var(--green-neon);" id="simYearlyOut">+${(1000 * apy / 100).toFixed(2)} LNY</strong>
+                            </div>
+                            <div style="display:flex; justify-content:space-between;">
+                                <span style="color:var(--text-muted);">Total After 1 Year:</span>
+                                <strong style="color:var(--purple-light);" id="simTotalOut">${(1000 + (1000 * apy / 100)).toFixed(2)} LNY</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary" style="width:100%;" onclick="showComingSoonModal()">Confirm Stake (Opens Feb 2028)</button>
+                    <button class="btn btn-outline" style="width:100%; margin-top:8px;" onclick="closeModal()">Close</button>
+                </div>
+            `);
+        }
+
+        function calcStakeReward(apy) {
+            const val = parseFloat(document.getElementById('simStakeInput').value) || 0;
+            const profit = val * (apy / 100);
+            document.getElementById('simYearlyOut').innerText = `+${profit.toFixed(2)} LNY`;
+            document.getElementById('simTotalOut').innerText = `${(val + profit).toFixed(2)} LNY`;
+        }
+
+        // --- SWAP ENGINE ---
+        function switchSwapSelection() {
+            const from = document.getElementById('swapFromToken').value;
+            const to = document.getElementById('swapToToken').value;
+            if (from === to) {
+                document.getElementById('swapToToken').value = (from === 'LNY') ? 'USDT' : 'LNY';
+            }
+            calculateSwap();
+        }
+
+        function toggleSwapDirection() {
+            const fromSelect = document.getElementById('swapFromToken');
+            const toSelect = document.getElementById('swapToToken');
+            const temp = fromSelect.value;
+            fromSelect.value = toSelect.value;
+            toSelect.value = temp;
+            calculateSwap();
+        }
+
+        function calculateSwap() {
+            const amount = parseFloat(document.getElementById('swapFromAmount').value) || 0;
+            const from = document.getElementById('swapFromToken').value;
+            const to = document.getElementById('swapToToken').value;
+            const rateInfo = document.getElementById('swapRateInfo');
+            const toInput = document.getElementById('swapToAmount');
+
+            let lnyPriceUsd = 1.0;
+
+            if (from === 'LNY') {
+                toInput.value = (amount * lnyPriceUsd).toFixed(2);
+                rateInfo.innerText = `1 LNY ≈ ${lnyPriceUsd.toFixed(2)} ${to}`;
+            } else if (to === 'LNY') {
+                toInput.value = (amount / lnyPriceUsd).toFixed(2);
+                rateInfo.innerText = `1 ${from} ≈ ${(1/lnyPriceUsd).toFixed(2)} LNY`;
+            } else {
+                toInput.value = (amount * 1.0).toFixed(2);
+                rateInfo.innerText = `1 ${from} ≈ 1.00 ${to}`;
+            }
+        }
+
+        function setSwapPercentage(pct) {
+            let mockBalance = 1000;
+            let calcVal = (mockBalance * (pct / 100)).toFixed(2);
+            document.getElementById('swapFromAmount').value = calcVal;
+            calculateSwap();
+        }
+
+        function executeSwapAction() {
+            const amt = document.getElementById('swapFromAmount').value;
+            if (!amt || amt <= 0) {
+                showModalHTML(`
+                    <div style="text-align:center;">
+                        <i class="fa-solid fa-triangle-exclamation brand-text" style="font-size: 3rem; margin-bottom: 12px;"></i>
+                        <h3 class="brand-text">Notice</h3>
+                        <p style="font-size:0.88rem; color: var(--text-muted);">Please enter a valid LNY or token amount.</p>
+                        <button class="btn btn-primary" style="width:100%; margin-top:15px;" onclick="closeModal()">Close</button>
+                    </div>
+                `);
+            } else {
+                showComingSoonModal();
+            }
+        }
+
+        // --- Ludo Game Interactive Engine ---
+        let ludoPositions = { player: 0, bot: 0 };
+        function openLudoGame() {
+            ludoPositions = { player: 0, bot: 0 };
+            renderLudoBoard("Click Roll Dice to race to Step 15!");
+        }
+
+        function rollLudoDice() {
+            const diceVal = Math.floor(Math.random() * 6) + 1;
+            ludoPositions.player += diceVal;
+            if (ludoPositions.player >= 15) {
+                renderLudoBoard(`🎉 Victory! You reached Lonay Home first with a roll of (${diceVal})!`);
+                return;
+            }
+
+            const botDice = Math.floor(Math.random() * 6) + 1;
+            ludoPositions.bot += botDice;
+            if (ludoPositions.bot >= 15) {
+                renderLudoBoard(`💔 Opponent reached Home first! Your roll was: ${diceVal}`);
+                return;
+            }
+
+            renderLudoBoard(`You rolled: 🎲 <strong>${diceVal}</strong> | Opponent rolled: 🎲 <strong>${botDice}</strong>`);
+        }
+
+        function renderLudoBoard(statusMessage) {
+            showModalHTML(`
+                <div style="text-align:center;">
+                    <h3 class="brand-text" style="margin-top:0;"><i class="fa-solid fa-chess-board"></i> Lonay Ludo Arena</h3>
+                    <p style="font-size:0.75rem; color: var(--text-muted); margin-bottom: 5px;">
+                        First to reach 15 steps wins the match!
+                    </p>
+                    
+                    <div class="ludo-mini-board">
+                        <div class="ludo-zone zone-red">Red</div>
+                        <div class="ludo-zone zone-yellow">Home</div>
+                        <div class="ludo-zone zone-green">Green</div>
+                        <div class="ludo-zone zone-blue">Track</div>
+                        <div class="ludo-zone zone-center">LNY</div>
+                        <div class="ludo-zone zone-red">Track</div>
+                        <div class="ludo-zone zone-yellow">Purple</div>
+                        <div class="ludo-zone zone-blue">Blue</div>
+                        <div class="ludo-zone zone-green">Finish</div>
+                    </div>
+
+                    <div style="background: rgba(255,255,255,0.04); padding: 10px; border-radius: 10px; font-size: 0.82rem; margin-bottom: 12px;">
+                        <div>Your Position: 📍 <strong style="color:var(--green-neon);">Step ${ludoPositions.player} / 15</strong></div>
+                        <div>Opponent Position: 🤖 <strong style="color:var(--purple-light);">Step ${ludoPositions.bot} / 15</strong></div>
+                    </div>
+
+                    <p style="font-size: 0.85rem; color: var(--green-neon);" id="ludoStatus">${statusMessage}</p>
+
+                    ${ludoPositions.player < 15 && ludoPositions.bot < 15 ? 
+                        `<button class="btn btn-primary" style="width:100%; margin-top:8px;" onclick="rollLudoDice()"><i class="fa-solid fa-dice"></i> Roll Dice</button>` :
+                        `<button class="btn btn-primary" style="width:100%; margin-top:8px;" onclick="openLudoGame()"><i class="fa-solid fa-rotate-right"></i> Play Again</button>`
+                    }
+                    <button class="btn btn-outline" style="width:100%; margin-top:8px;" onclick="closeModal()">Close</button>
+                </div>
+            `);
+        }
+
+        // --- Dice Game Engine ---
+        function openDiceGame() {
+            showModalHTML(`
+                <div style="text-align:center;">
+                    <h3 class="brand-text" style="margin-top:0;"><i class="fa-solid fa-dice-five"></i> Lucky LNY Dice</h3>
+                    <p style="font-size:0.8rem; color: var(--text-muted);">Roll a 6 to score bonus LNY leaderboard points!</p>
+                    <div id="diceBox" style="font-size: 4.5rem; margin: 15px 0; color: var(--green-neon);">🎲</div>
+                    <p id="diceResultText" style="font-size: 0.85rem; color: var(--purple-light); min-height: 20px;"></p>
+                    <button class="btn btn-primary" style="width:100%;" onclick="playDiceRoll()">Roll Now</button>
+                    <button class="btn btn-outline" style="width:100%; margin-top:8px;" onclick="closeModal()">Close</button>
+                </div>
+            `);
+        }
+
+        function playDiceRoll() {
+            const val = Math.floor(Math.random() * 6) + 1;
+            const diceIcons = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
+            document.getElementById('diceBox').innerHTML = diceIcons[val - 1];
+            document.getElementById('diceResultText').innerText = val === 6 ? "🔥 JACKPOT! You rolled a 6 (+100 LNY Pts)!" : `You rolled ${val}. Try again for a 6!`;
+        }
+
+        // --- Memory Game Engine ---
+        function openMemoryGame() {
+            showModalHTML(`
+                <div style="text-align:center;">
+                    <h3 class="brand-text" style="margin-top:0;"><i class="fa-solid fa-brain"></i> Crypto Memory Matrix</h3>
+                    <p style="font-size:0.8rem; color: var(--text-muted);">Reveal and match all Lonay icons!</p>
+                    <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 15px 0;">
+                        <button class="btn btn-outline" style="height:60px; font-size:1.5rem;" onclick="this.innerText='💎'">❓</button>
+                        <button class="btn btn-outline" style="height:60px; font-size:1.5rem;" onclick="this.innerText='🌿'">❓</button>
+                        <button class="btn btn-outline" style="height:60px; font-size:1.5rem;" onclick="this.innerText='💎'">❓</button>
+                        <button class="btn btn-outline" style="height:60px; font-size:1.5rem;" onclick="this.innerText='🔥'">❓</button>
+                        <button class="btn btn-outline" style="height:60px; font-size:1.5rem;" onclick="this.innerText='🌿'">❓</button>
+                        <button class="btn btn-outline" style="height:60px; font-size:1.5rem;" onclick="this.innerText='🔥'">❓</button>
+                    </div>
+                    <button class="btn btn-primary" style="width:100%;" onclick="openMemoryGame()">Reset Cards</button>
+                    <button class="btn btn-outline" style="width:100%; margin-top:8px;" onclick="closeModal()">Close</button>
+                </div>
+            `);
+        }
+
+        // Render Trading Canvas Chart (Green & Purple)
+        function renderMockChart() {
+            const canvas = document.getElementById('liveChartCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            
+            canvas.width = canvas.parentElement.clientWidth;
+            canvas.height = 180;
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            ctx.strokeStyle = 'rgba(168, 85, 247, 0.12)';
+            ctx.lineWidth = 1;
+            for(let i = 0; i < canvas.height; i += 30) {
+                ctx.beginPath();
+                ctx.moveTo(0, i);
+                ctx.lineTo(canvas.width, i);
+                ctx.stroke();
+            }
+
+            const grad = ctx.createLinearGradient(0, 0, canvas.width, 0);
+            grad.addColorStop(0, '#a855f7');
+            grad.addColorStop(1, '#10b981');
+
+            ctx.beginPath();
+            ctx.strokeStyle = grad;
+            ctx.lineWidth = 3;
+            ctx.moveTo(0, 140);
+            ctx.lineTo(60, 115);
+            ctx.lineTo(120, 125);
+            ctx.lineTo(180, 80);
+            ctx.lineTo(240, 88);
+            ctx.lineTo(300, 42);
+            ctx.lineTo(canvas.width, 25);
+            ctx.stroke();
+        }
+
+        // Global UTC Countdown Timer (Target: February 1, 2028 00:00:00 UTC)
+        function initGlobalCountdown2028() {
+            // Month is 0-indexed in JS Date.UTC: 0 = Jan, 1 = Feb
+            const launchTargetUTC = Date.UTC(2028, 1, 1, 0, 0, 0);
+
+            function updateTimer() {
+                const nowUTC = Date.now();
+                const distance = launchTargetUTC - nowUTC;
+
+                if (distance > 0) {
+                    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                    document.getElementById("days").innerText = days < 10 ? "0" + days : days;
+                    document.getElementById("hours").innerText = hours < 10 ? "0" + hours : hours;
+                    document.getElementById("minutes").innerText = minutes < 10 ? "0" + minutes : minutes;
+                    document.getElementById("seconds").innerText = seconds < 10 ? "0" + seconds : seconds;
+                } else {
+                    document.getElementById("days").innerText = "00";
+                    document.getElementById("hours").innerText = "00";
+                    document.getElementById("minutes").innerText = "00";
+                    document.getElementById("seconds").innerText = "00";
+                }
+            }
+
+            updateTimer();
+            setInterval(updateTimer, 1000);
+        }
+
+        // Initialize Everything
+        window.addEventListener('DOMContentLoaded', () => {
+            initGlobalCountdown2028();
+        });
+    </script>
+</body>
+</html>
