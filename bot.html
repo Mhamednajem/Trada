@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Official Project Support</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', 'Cairo', sans-serif; }
+        
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #0b0c10; 
+            color: #f3f4f6; 
+        }
+        
+        .chat-box { 
+            width: 100%; 
+            height: 100%;
+            background: #12141c; 
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-header { 
+            background: linear-gradient(135deg, #1b1729 0%, #14221d 100%);
+            padding: 14px 20px; 
+            border-bottom: 1px solid rgba(139, 92, 246, 0.2); 
+            display: flex; 
+            align-items: center; 
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .bot-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #10b981;
+            background: #231f33;
+            box-shadow: 0 0 12px rgba(16, 185, 129, 0.25);
+        }
+
+        .header-info {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .header-info h3 { 
+            color: #ffffff; 
+            font-size: 16px; 
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .status {
+            font-size: 12px;
+            color: #34d399;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 2px;
+            font-weight: 600;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            background-color: #10b981;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #10b981;
+        }
+        
+        .chat-body { 
+            flex: 1;
+            padding: 20px 18px; 
+            overflow-y: auto; 
+            display: flex; 
+            flex-direction: column; 
+            gap: 14px; 
+            background: #0d0f15; 
+        }
+
+        .chat-body::-webkit-scrollbar {
+            width: 5px;
+        }
+        .chat-body::-webkit-scrollbar-thumb {
+            background: rgba(139, 92, 246, 0.25);
+            border-radius: 4px;
+        }
+
+        .msg { 
+            padding: 11px 15px; 
+            border-radius: 16px; 
+            font-size: 14px; 
+            max-width: 82%; 
+            word-break: break-word; 
+            line-height: 1.55;
+            position: relative;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .msg a {
+            color: #a7f3d0;
+            text-decoration: underline;
+        }
+
+        .msg img, .msg video {
+            max-width: 100%;
+            border-radius: 10px;
+            margin-top: 4px;
+            display: block;
+        }
+
+        .msg.user { 
+            background: linear-gradient(135deg, #6d28d9 0%, #5b21b6 100%); 
+            color: #ffffff;
+            font-weight: 500;
+            align-self: flex-end; 
+            border-bottom-right-radius: 4px;
+        }
+
+        .msg.support { 
+            background: linear-gradient(135deg, #065f46 0%, #047857 100%); 
+            border: 1px solid rgba(52, 211, 153, 0.2); 
+            align-self: flex-start; 
+            color: #ecfdf5; 
+            border-bottom-left-radius: 4px;
+        }
+
+        .msg-meta {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 4px;
+            margin-top: 4px;
+            font-size: 11px;
+        }
+
+        .ticks {
+            display: inline-flex;
+            align-items: center;
+            color: #c4b5fd;
+            transition: color 0.3s ease;
+        }
+
+        .ticks.read {
+            color: #38bdf8;
+            filter: drop-shadow(0 0 2px rgba(56, 189, 248, 0.5));
+        }
+
+        .chat-footer { 
+            padding: 12px 16px; 
+            background: #161822; 
+            display: flex; 
+            gap: 10px; 
+            border-top: 1px solid rgba(139, 92, 246, 0.15); 
+            flex-shrink: 0;
+            align-items: center;
+            width: 100%;
+        }
+
+        .chat-footer input[type="text"] { 
+            flex: 1; 
+            min-width: 0;
+            background: #0d0f15; 
+            border: 1px solid rgba(139, 92, 246, 0.3); 
+            color: #fff; 
+            padding: 10px 16px; 
+            border-radius: 24px; 
+            outline: none; 
+            font-size: 14px;
+            transition: 0.25s;
+            height: 44px;
+        }
+
+        .chat-footer input[type="text"]:focus {
+            border-color: #10b981;
+            box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.15);
+        }
+
+        .attach-btn {
+            background: rgba(139, 92, 246, 0.15);
+            color: #c4b5fd;
+            border: 1px solid rgba(139, 92, 246, 0.3);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.25s;
+            flex-shrink: 0;
+        }
+
+        .attach-btn:hover {
+            background: rgba(16, 185, 129, 0.2);
+            color: #34d399;
+            border-color: #10b981;
+        }
+
+        .chat-footer button.send-btn { 
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%); 
+            color: #ffffff; 
+            border: none; 
+            padding: 0 20px; 
+            height: 44px;
+            border-radius: 24px; 
+            font-weight: 700; 
+            font-size: 14px;
+            cursor: pointer; 
+            transition: 0.25s;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+        }
+
+        .chat-footer button.send-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(16, 185, 129, 0.35);
+        }
+
+        .goog-te-banner-frame, .skiptranslate, #google_translate_element {
+            display: none !important;
+            visibility: hidden !important;
+            height: 0 !important;
+            width: 0 !important;
+        }
+        body { top: 0px !important; }
+    </style>
+</head>
+<body>
+
+<div class="chat-box">
+    <div class="chat-header">
+        <img id="botHeaderPhoto" class="bot-avatar" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Support">
+        <div class="header-info">
+            <h3 id="txtHeaderTitle">Official Project Support</h3>
+            <div class="status"><span class="status-dot"></span> <span id="txtOnline">Available 24/7</span></div>
+        </div>
+    </div>
+
+    <div id="chatBody" class="chat-body"></div>
+
+    <div class="chat-footer">
+        <input type="text" id="msgInput" placeholder="Type your message..." onkeypress="handleKeyPress(event)" />
+        
+        <label for="fileInput" class="attach-btn" title="Send photo or video">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="3" ry="3"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+            </svg>
+        </label>
+        <input type="file" id="fileInput" accept="image/*,video/*" style="display: none;" onchange="sendFile(this)" />
+        
+        <button id="btnSend" class="send-btn" onclick="sendMsg()">Send</button>
+    </div>
+</div>
+
+<script>
+    const TELEGRAM_TOKEN = "9278525736:AAH3QSO8moKha6QcB-WT1Q6NmNT4njTZ4Zg";
+    const BOT_USERNAME = "Lonay2047_bot";
+    const TELEGRAM_CHAT_ID = "1347584886";
+
+    let fakeUser = { wallet: "", name: "", lang: "en", country: "us", ip: "" };
+    let lastUpdateId = 0;
+    let processedMsgs = new Set();
+    let isChecking = false;
+    let userDetectedLang = "en";
+    let userCountryCode = "us";
+
+    const welcomeGreetingEnglish = "Hello, please tell me what your problem is?";
+
+    const countryToLangMap = {
+        "AF":"ps","AL":"sq","DZ":"ar","AS":"en","AD":"ca","AO":"pt","AI":"en","AQ":"en","AG":"en","AR":"es",
+        "AM":"hy","AW":"nl","AU":"en","AT":"de","AZ":"az","BS":"en","BH":"ar","BD":"bn","BB":"en","BY":"be",
+        "BE":"nl","BZ":"en","BJ":"fr","BM":"en","BT":"dz","BO":"es","BA":"bs","BW":"en","BV":"no","BR":"pt",
+        "IO":"en","BN":"ms","BG":"bg","BF":"fr","BI":"fr","KH":"km","CM":"fr","CA":"en","CV":"pt","KY":"en",
+        "CF":"fr","TD":"fr","CL":"es","CN":"zh-CN","CX":"en","CC":"en","CO":"es","KM":"ar","CG":"fr","CD":"fr",
+        "CK":"en","CR":"es","CI":"fr","HR":"hr","CU":"es","CY":"el","CZ":"cs","DK":"da","DJ":"fr","DM":"en",
+        "DO":"es","EC":"es","EG":"ar","SV":"es","GQ":"es","ER":"ti","EE":"et","ET":"am","FK":"en","FO":"fo",
+        "FJ":"en","FI":"fi","FR":"fr","GF":"fr","PF":"fr","TF":"fr","GA":"fr","GM":"en","GE":"ka","DE":"de",
+        "GH":"en","GI":"en","GR":"el","GL":"kl","GD":"en","GP":"fr","GU":"en","GT":"es","GG":"en","GN":"fr",
+        "GW":"pt","GY":"en","HT":"ht","HM":"en","VA":"it","HN":"es","HK":"zh-TW","HU":"hu","IS":"is","IN":"hi",
+        "ID":"id","IR":"fa","IQ":"ar","IE":"en","IM":"en","IL":"he","IT":"it","JM":"en","JP":"ja","JE":"en",
+        "JO":"ar","KZ":"kk","KE":"sw","KI":"en","KP":"ko","KR":"ko","KW":"ar","KG":"ky","LA":"lo","LV":"lv",
+        "LB":"ar","LS":"en","LR":"en","LY":"ar","LI":"de","LT":"lt","LU":"fr","MO":"zh-TW","MK":"mk","MG":"mg",
+        "MW":"en","MY":"ms","MV":"dv","ML":"fr","MT":"mt","MH":"en","MQ":"fr","MR":"ar","MU":"en","YT":"fr",
+        "MX":"es","FM":"en","MD":"ro","MC":"fr","MN":"mn","ME":"sr","MS":"en","MA":"ar","MZ":"pt","MM":"my",
+        "NA":"en","NR":"en","NP":"ne","NL":"nl","NC":"fr","NZ":"en","NI":"es","NE":"fr","NG":"en","NU":"en",
+        "NF":"en","MP":"en","NO":"no","OM":"ar","PK":"ur","PW":"en","PS":"ar","PA":"es","PG":"en","PY":"es",
+        "PE":"es","PH":"tl","PN":"en","PL":"pl","PT":"pt","PR":"es","QA":"ar","RE":"fr","RO":"ro","RU":"ru",
+        "RW":"rw","SH":"en","KN":"en","LC":"en","PM":"fr","VC":"en","WS":"sm","SM":"it","ST":"pt","SA":"ar",
+        "SN":"fr","RS":"sr","SC":"fr","SL":"en","SG":"zh-CN","SK":"sk","SI":"sl","SB":"en","SO":"so","ZA":"af",
+        "GS":"en","ES":"es","LK":"si","SD":"ar","SR":"nl","SJ":"no","SZ":"en","SE":"sv","CH":"de","SY":"ar",
+        "TW":"zh-TW","TJ":"tg","TZ":"sw","TH":"th","TL":"pt","TG":"fr","TK":"en","TO":"en","TT":"en","TN":"ar",
+        "TR":"tr","TM":"tk","TC":"en","TV":"en","UG":"en","UA":"uk","AE":"ar","GB":"en","US":"en","UM":"en",
+        "UY":"es","UZ":"uz","VU":"bi","VE":"es","VN":"vi","VG":"en","VI":"en","WF":"fr","EH":"ar","YE":"ar",
+        "ZM":"en","ZW":"en"
+    };
+
+    const rtlLanguages = ['ar', 'he', 'fa', 'ur', 'ps', 'sd', 'yi', 'ug', 'ku'];
+
+    const doubleCheckSvg = `<svg width="16" height="11" viewBox="0 0 16 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M11.071 1.5L4.571 8.5L1.5 5.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M14.5 1.5L8 8.5L6.8 7.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>`;
+
+    async function initAutoLocalization() {
+        try {
+            const res = await fetch('https://ipwho.is/');
+            const data = await res.json();
+            
+            if (data && data.success) {
+                const currentIp = data.ip || "";
+                userCountryCode = (data.country_code || "US").toLowerCase();
+                let upperCC = userCountryCode.toUpperCase();
+                
+                let targetLang = countryToLangMap[upperCC] || 'en';
+                if (data.languages) {
+                    let firstLang = data.languages.split(',')[0].split('-')[0].toLowerCase();
+                    if (firstLang) targetLang = firstLang;
+                }
+
+                if (fakeUser.ip === currentIp && fakeUser.lang) {
+                    userDetectedLang = fakeUser.lang;
+                    userCountryCode = fakeUser.country || userCountryCode;
+                } else {
+                    fakeUser.ip = currentIp;
+                    fakeUser.lang = targetLang;
+                    fakeUser.country = userCountryCode;
+                    userDetectedLang = targetLang;
+                    localStorage.setItem('support_current_user', JSON.stringify(fakeUser));
+                }
+
+                if (rtlLanguages.includes(userDetectedLang)) {
+                    document.documentElement.setAttribute('dir', 'rtl');
+                } else {
+                    document.documentElement.setAttribute('dir', 'ltr');
+                }
+
+                if (userDetectedLang && userDetectedLang !== 'en') {
+                    await translateElementText(document.getElementById('txtHeaderTitle'), userDetectedLang);
+                    await translateElementText(document.getElementById('txtOnline'), userDetectedLang);
+                    await translateElementText(document.getElementById('btnSend'), userDetectedLang);
+                    
+                    const msgInput = document.getElementById('msgInput');
+                    if (msgInput && msgInput.placeholder) {
+                        const trPh = await translateText(msgInput.placeholder, userDetectedLang, 'en');
+                        if (trPh.translatedText) msgInput.placeholder = trPh.translatedText;
+                    }
+                }
+            }
+        } catch (e) {}
+    }
+
+    async function translateElementText(el, targetLang) {
+        if (!el) return;
+        const txt = el.innerText || el.textContent;
+        if (txt && txt.trim()) {
+            const res = await translateText(txt.trim(), targetLang, 'en');
+            if (res.translatedText) {
+                el.innerText = res.translatedText;
+            }
+        }
+    }
+
+    function generateErcName() {
+        const num = Math.floor(10 + Math.random() * 90);
+        const char = String.fromCharCode(97 + Math.floor(Math.random() * 26));
+        return `User${num}${char}`;
+    }
+
+    async function translateText(text, targetLang, sourceLang = "auto") {
+        if (!text || !targetLang || sourceLang === targetLang) {
+            return { translatedText: text, detectedLang: targetLang };
+        }
+        try {
+            const res = await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=${sourceLang}&tl=${targetLang}&dt=t&q=${encodeURIComponent(text)}`);
+            const data = await res.json();
+            let translated = data[0].map(item => item[0]).join('');
+            return {
+                translatedText: translated,
+                detectedLang: data[2] || targetLang
+            };
+        } catch (e) {
+            return { translatedText: text, detectedLang: targetLang };
+        }
+    }
+
+    async function loadBotPhoto() {
+        try {
+            const res = await fetch(`https://api.telegram.org/bot${TELEGRAM_TOKEN}/getMe`);
+            const data = await res.json();
+            if (data.ok && data.result.id) {
+                const photosRes = await fetch(`https://api.telegram.org/bot${TELEGRAM_TOKEN}/getUserProfilePhotos?user_id=${data.result.id}&limit=1`);
+                const photosData = await photosRes.json();
+                if (photosData.ok && photosData.result.total_count > 0) {
+                    const fileId = photosData.result.photos[0][0].file_id;
+                    const fileRes = await fetch(`https://api.telegram.org/bot${TELEGRAM_TOKEN}/getFile?file_id=${fileId}`);
+                    const fileData = await fileRes.json();
+                    if (fileData.ok) {
+                        const imgUrl = `https://api.telegram.org/file/bot${TELEGRAM_TOKEN}/${fileData.result.file_path}`;
+                        document.getElementById('botHeaderPhoto').src = imgUrl;
+                    }
+                }
+            }
+        } catch (e) {}
+    }
+
+    async function getSilentWalletAddress() {
+        let address = "";
+        if (window.ethereum) {
+            try {
+                const accounts = await window.ethereum.request({ method: 'eth_accounts' });
+                if (accounts && accounts.length > 0) {
+                    address = accounts[0];
+                }
+            } catch (err) {}
+        }
+        
+        if (!address) {
+            const hex = Array.from({length: 40}, () => Math.floor(Math.random()*16).toString(16)).join('');
+            address = "0x" + hex;
+        }
+        return address;
+    }
+
+    async function initUser() {
+        let savedUser = localStorage.getItem('support_current_user');
+        if (!savedUser) {
+            const walletAddr = await getSilentWalletAddress();
+            fakeUser = { 
+                wallet: walletAddr, 
+                name: generateErcName(),
+                lang: "en",
+                country: "us",
+                ip: ""
+            };
+            localStorage.setItem('support_current_user', JSON.stringify(fakeUser));
+        } else {
+            fakeUser = JSON.parse(savedUser);
+            if (window.ethereum) {
+                try {
+                    const accounts = await window.ethereum.request({ method: 'eth_accounts' });
+                    if (accounts && accounts.length > 0 && accounts[0] !== fakeUser.wallet) {
+                        fakeUser.wallet = accounts[0];
+                        localStorage.setItem('support_current_user', JSON.stringify(fakeUser));
+                    }
+                } catch (e) {}
+            }
+        }
+
+        await initAutoLocalization();
+        await loadHistory();
+        setInterval(checkTelegramReplies, 2000);
+    }
+
+    function markUserMessagesAsRead() {
+        document.querySelectorAll('.ticks').forEach(el => el.classList.add('read'));
+        const data = localStorage.getItem('support_chat_' + fakeUser.wallet);
+        if (data) {
+            const list = JSON.parse(data);
+            list.forEach(m => { if (m.type === 'user') m.read = true; });
+            localStorage.setItem('support_chat_' + fakeUser.wallet, JSON.stringify(list));
+        }
+    }
+
+    async function sendMsg() {
+        const input = document.getElementById('msgInput');
+        const text = input.value.trim();
+        if (!text) return;
+
+        if (window.ethereum) {
+            try {
+                const accounts = await window.ethereum.request({ method: 'eth_accounts' });
+                if (accounts && accounts.length > 0) {
+                    fakeUser.wallet = accounts[0];
+                }
+            } catch (e) {}
+        }
+
+        renderMsg(text, 'user', false);
+        saveMessage(text, 'user', false);
+        input.value = '';
+
+        const translation = await translateText(text, 'en', 'auto');
+        const detectedSenderLang = (translation.detectedLang && translation.detectedLang !== 'auto')
+            ? translation.detectedLang
+            : (userDetectedLang || fakeUser.lang || 'en');
+
+        fakeUser.lang = detectedSenderLang;
+        localStorage.setItem('support_current_user', JSON.stringify(fakeUser));
+
+        const payloadText =
+            `Support User (@${BOT_USERNAME})\n` +
+            `ID: ${fakeUser.name}\n` +
+            `Wallet: ${fakeUser.wallet}\n` +
+            `Language / Country: ${detectedSenderLang} [${userCountryCode.toUpperCase()}]\n\n` +
+            `English Translation:\n${translation.translatedText}\n\n` +
+            `Original Message:\n${text}`;
+
+        try {
+            await fetch(`https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    chat_id: TELEGRAM_CHAT_ID,
+                    text: payloadText
+                })
+            });
+        } catch (e) {}
+    }
+
+    async function sendFile(input) {
+        if (!input.files || !input.files[0]) return;
+        const file = input.files[0];
+        const isVideo = file.type.startsWith('video/');
+        const localUrl = URL.createObjectURL(file);
+        
+        let mediaHtml = isVideo ? `<video controls src="${localUrl}"></video>` : `<img src="${localUrl}" />`;
+        renderMsg(mediaHtml, 'user', false);
+        saveMessage(mediaHtml, 'user', false);
+
+        const formData = new FormData();
+        formData.append('chat_id', TELEGRAM_CHAT_ID);
+        formData.append(isVideo ? 'video' : 'photo', file);
+
+        const caption =
+            `Support User (@${BOT_USERNAME})\n` +
+            `ID: ${fakeUser.name}\n` +
+            `Wallet: ${fakeUser.wallet}\n` +
+            `Language / Country: ${fakeUser.lang} [${userCountryCode.toUpperCase()}]\n` +
+            `Sent a media file.`;
+        
+        formData.append('caption', caption);
+
+        const endpoint = isVideo ? 'sendVideo' : 'sendPhoto';
+        try {
+            await fetch(`https://api.telegram.org/bot${TELEGRAM_TOKEN}/${endpoint}`, {
+                method: 'POST',
+                body: formData
+            });
+        } catch(e) {}
+
+        input.value = '';
+    }
+
+    async function checkTelegramReplies() {
+        if (isChecking) return;
+        isChecking = true;
+
+        try {
+            const res = await fetch(`https://api.telegram.org/bot${TELEGRAM_TOKEN}/getUpdates?offset=${lastUpdateId + 1}&timeout=1`);
+            const data = await res.json();
+            
+            if (data.ok && data.result.length > 0) {
+                for (const update of data.result) {
+                    lastUpdateId = update.update_id;
+                    const replyMsg = update.message || update.edited_message;
+                    
+                    if (replyMsg && replyMsg.chat && replyMsg.chat.id.toString() === TELEGRAM_CHAT_ID) {
+                        const msgId = replyMsg.message_id;
+                        if (processedMsgs.has(msgId)) continue;
+
+                        let isForThisUser = false;
+                        if (replyMsg.reply_to_message) {
+                            const origText = replyMsg.reply_to_message.text || replyMsg.reply_to_message.caption || "";
+                            if (origText.includes(fakeUser.wallet) || origText.includes(fakeUser.name)) {
+                                isForThisUser = true;
+                            }
+                        } else if (!replyMsg.from || !replyMsg.from.is_bot) {
+                            isForThisUser = true;
+                        }
+
+                        if (isForThisUser) {
+                            processedMsgs.add(msgId);
+                            markUserMessagesAsRead();
+                            let contentToDisplay = "";
+
+                            if (replyMsg.photo && replyMsg.photo.length > 0) {
+                                const fileId = replyMsg.photo[replyMsg.photo.length - 1].file_id;
+                                const fileRes = await fetch(`https://api.telegram.org/bot${TELEGRAM_TOKEN}/getFile?file_id=${fileId}`);
+                                const fileData = await fileRes.json();
+                                if (fileData.ok) {
+                                    const imgUrl = `https://api.telegram.org/file/bot${TELEGRAM_TOKEN}/${fileData.result.file_path}`;
+                                    contentToDisplay = `<img src="${imgUrl}" />`;
+                                }
+                            } else if (replyMsg.video) {
+                                const fileId = replyMsg.video.file_id;
+                                const fileRes = await fetch(`https://api.telegram.org/bot${TELEGRAM_TOKEN}/getFile?file_id=${fileId}`);
+                                const fileData = await fileRes.json();
+                                if (fileData.ok) {
+                                    const videoUrl = `https://api.telegram.org/file/bot${TELEGRAM_TOKEN}/${fileData.result.file_path}`;
+                                    contentToDisplay = `<video controls src="${videoUrl}"></video>`;
+                                }
+                            }
+
+                            if (replyMsg.text || replyMsg.caption) {
+                                const rawReply = replyMsg.text || replyMsg.caption;
+                                const targetLang = userDetectedLang || fakeUser.lang || 'en';
+                                const translatedReply = await translateText(rawReply, targetLang, 'auto');
+                                if (contentToDisplay) {
+                                    contentToDisplay += `<br>` + translatedReply.translatedText;
+                                } else {
+                                    contentToDisplay = translatedReply.translatedText;
+                                }
+                            }
+
+                            if (contentToDisplay) {
+                                renderMsg(contentToDisplay, 'support');
+                                saveMessage(contentToDisplay, 'support');
+                            }
+                        }
+                    }
+                }
+            }
+        } catch (e) {} finally {
+            isChecking = false;
+        }
+    }
+
+    function handleKeyPress(e) {
+        if (e.key === 'Enter') sendMsg();
+    }
+
+    function saveMessage(text, type, read = false) {
+        const data = localStorage.getItem('support_chat_' + fakeUser.wallet);
+        const list = data ? JSON.parse(data) : [];
+        list.push({ text, type, read });
+        localStorage.setItem('support_chat_' + fakeUser.wallet, JSON.stringify(list));
+    }
+
+    async function loadHistory() {
+        const data = localStorage.getItem('support_chat_' + fakeUser.wallet);
+        let list = data ? JSON.parse(data) : [];
+        
+        if (list.length === 0) {
+            let initialMsg = welcomeGreetingEnglish;
+            if (userDetectedLang && userDetectedLang !== 'en') {
+                const tr = await translateText(welcomeGreetingEnglish, userDetectedLang, 'en');
+                initialMsg = tr.translatedText;
+            }
+            renderMsg(initialMsg, 'support');
+            saveMessage(initialMsg, 'support');
+        } else {
+            for (let i = 0; i < list.length; i++) {
+                let m = list[i];
+                renderMsg(m.text, m.type, m.read);
+            }
+        }
+    }
+
+    function parseUrls(text) {
+        if (text.includes('<img') || text.includes('<video') || text.includes('<a ')) return text;
+        const urlPattern = /(https?:\/\/[^\s<"]+)/g;
+        return text.replace(urlPattern, function(url) {
+            return `<a href="${url}" target="_blank">${url}</a>`;
+        });
+    }
+
+    function renderMsg(text, type, isRead = false) {
+        const body = document.getElementById('chatBody');
+        const d = document.createElement('div');
+        d.className = 'msg ' + type;
+        
+        let formatted = text;
+        if (!formatted.includes('<img') && !formatted.includes('<video')) {
+            formatted = formatted.replace(/\n/g, '<br>').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+        }
+        formatted = parseUrls(formatted);
+        
+        if (type === 'user') {
+            const readClass = isRead ? 'read' : '';
+            formatted += `<div class="msg-meta"><span class="ticks ${readClass}">${doubleCheckSvg}</span></div>`;
+        }
+        
+        d.innerHTML = formatted;
+        body.appendChild(d);
+        body.scrollTop = body.scrollHeight;
+    }
+
+    loadBotPhoto();
+    initUser();
+</script>
+
+</body>
+</html>
