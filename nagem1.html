@@ -1,0 +1,1964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>LONAY COIN (LNY) Web3 Airdrop & Ecosystem Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/5.7.2/ethers.umd.min.js"></script>
+
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(180deg, #130524 0%, #240b42 50%, #0b1914 100%);
+            --purple-card: rgba(38, 14, 68, 0.92);
+            --green-primary: #00e676;
+            --green-gradient: linear-gradient(135deg, #00e676 0%, #00b248 100%);
+            --purple-accent: #9c27b0;
+            --purple-glow: rgba(156, 39, 176, 0.4);
+            --green-glow: rgba(0, 230, 118, 0.35);
+            --text-light: #f8f9fa;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100vw;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background: #0a0314;
+        }
+
+        body {
+            background-image: radial-gradient(circle at 50% 15%, #2e1054 0%, #07140f 85%);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            color: var(--text-light);
+        }
+
+        .app-container {
+            width: 100vw;
+            min-height: 100vh;
+            max-width: 500px;
+            background: var(--bg-gradient);
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.9);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            border: none;
+            padding-bottom: 30px;
+        }
+
+        .header-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 20px 10px 20px;
+        }
+
+        .nav-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(156, 39, 176, 0.15);
+            border: 1px solid rgba(0, 230, 118, 0.4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            color: var(--green-primary);
+            font-size: 1.2rem;
+            transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+            position: relative;
+        }
+
+        .nav-btn:hover {
+            transform: scale(1.06);
+            background: rgba(0, 230, 118, 0.2);
+            border-color: var(--green-primary);
+        }
+
+        .badge-count {
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            background: #9c27b0;
+            color: white;
+            font-size: 0.7rem;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            box-shadow: 0 0 8px #9c27b0;
+        }
+
+        .brand-title {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #00e676 20%, #d500f9 80%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .balance-card {
+            margin: 8px 14px;
+            background: var(--purple-card);
+            border: 1.5px solid rgba(0, 230, 118, 0.45);
+            border-radius: 24px;
+            padding: 14px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow);
+            gap: 8px;
+        }
+
+        .balance-box {
+            flex: 1;
+            text-align: center;
+            min-width: 0;
+        }
+
+        .balance-title {
+            font-size: 0.68rem;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.75);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            white-space: nowrap;
+        }
+
+        .balance-value {
+            font-size: 0.98rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            margin-top: 4px;
+        }
+
+        .pts-val {
+            color: var(--green-primary);
+            text-shadow: 0 0 8px var(--green-glow);
+        }
+
+        .usd-val {
+            color: #e1bee7;
+        }
+
+        .usdt-logo {
+            width: 18px;
+            height: 18px;
+            object-fit: contain;
+            border-radius: 50%;
+            flex-shrink: 0;
+            animation: floatLogo 2.6s ease-in-out infinite;
+        }
+
+        @keyframes floatLogo {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-3px) scale(1.08); }
+        }
+
+        .brand-logo-center {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, #7b1fa2 0%, #00e676 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 15px var(--green-glow);
+            overflow: hidden;
+            flex-shrink: 0;
+            border: 1.5px solid rgba(255, 255, 255, 0.35);
+        }
+
+        .brand-logo-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .airdrop-hub-section {
+            margin: 12px 14px;
+            background: linear-gradient(145deg, rgba(46, 16, 82, 0.95), rgba(13, 38, 28, 0.95));
+            border: 1.5px solid var(--green-primary);
+            border-radius: 24px;
+            padding: 18px;
+            box-shadow: 0 8px 25px rgba(0, 230, 118, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .airdrop-top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .airdrop-tag {
+            background: rgba(0, 230, 118, 0.15);
+            border: 1px solid var(--green-primary);
+            color: var(--green-primary);
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--green-primary);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--green-primary);
+            animation: pulseGreen 1.5s infinite;
+        }
+
+        @keyframes pulseGreen {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.4); opacity: 0.5; }
+        }
+
+        .wallet-pill {
+            background: rgba(156, 39, 176, 0.25);
+            border: 1px solid rgba(213, 0, 249, 0.4);
+            color: #f3e5f5;
+            font-size: 0.72rem;
+            font-family: monospace;
+            padding: 4px 10px;
+            border-radius: 12px;
+        }
+
+        .airdrop-stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .airdrop-stat-box {
+            background: rgba(10, 4, 20, 0.55);
+            border: 1px solid rgba(156, 39, 176, 0.35);
+            border-radius: 16px;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .stat-label {
+            font-size: 0.7rem;
+            color: #ce93d8;
+            margin-bottom: 4px;
+            font-weight: 600;
+        }
+
+        .stat-number {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: #ffffff;
+            font-family: monospace;
+        }
+
+        .stat-number.green {
+            color: var(--green-primary);
+        }
+
+        .distribution-progress-wrap {
+            background: rgba(10, 4, 20, 0.6);
+            border-radius: 14px;
+            padding: 10px 12px;
+            margin-bottom: 14px;
+            border: 1px solid rgba(0, 230, 118, 0.2);
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.74rem;
+            color: #e1bee7;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            width: 68%;
+            height: 100%;
+            background: linear-gradient(90deg, #9c27b0, #00e676);
+            border-radius: 10px;
+        }
+
+        .action-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+
+        .mining-btn {
+            width: 100%;
+            padding: 14px 20px;
+            background: var(--green-gradient);
+            border: none;
+            border-radius: 18px;
+            color: #091a10;
+            font-size: 1rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 6px 20px var(--green-glow);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-left-content {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 0 auto;
+        }
+
+        .mining-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 230, 118, 0.6);
+        }
+
+        .mining-btn:disabled {
+            background: linear-gradient(135deg, #3a1961, #1e0b36);
+            color: #e1bee7;
+            box-shadow: none;
+            cursor: not-allowed;
+            border: 1px solid rgba(156, 39, 176, 0.5);
+        }
+
+        .timer-display {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--green-primary);
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: monospace;
+        }
+
+        .cycle-icon {
+            font-size: 1.2rem;
+            color: var(--green-primary);
+        }
+
+        .mining-btn:not(:disabled) .cycle-icon {
+            color: #091a10;
+        }
+
+        .cycle-icon.active-spin {
+            animation: spinSlow 4s linear infinite;
+        }
+
+        @keyframes spinSlow {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .nft-rights-section {
+            margin: 10px 14px;
+            background: var(--purple-card);
+            border: 1.5px solid rgba(156, 39, 176, 0.6);
+            border-radius: 22px;
+            padding: 16px 18px;
+            box-shadow: var(--shadow);
+            direction: ltr;
+            text-align: left;
+        }
+
+        .nft-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 6px;
+        }
+
+        .nft-title {
+            font-size: 1.02rem;
+            font-weight: 800;
+            color: var(--green-primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nft-desc {
+            font-size: 0.82rem;
+            color: #e1bee7;
+            line-height: 1.45;
+            margin-bottom: 10px;
+        }
+
+        .nft-status-box {
+            display: flex;
+            margin-top: 8px;
+            background: rgba(0, 230, 118, 0.12);
+            border: 1px solid var(--green-primary);
+            border-radius: 12px;
+            padding: 8px 12px;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nft-status-box.not-owned {
+            background: rgba(156, 39, 176, 0.15);
+            border: 1px solid #d500f9;
+        }
+
+        .nft-wallet-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nft-wallet-addr {
+            font-family: monospace;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .nft-secure-status {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--green-primary);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .nft-secure-status.not-owned-text {
+            color: #ea80fc;
+        }
+
+        .contract-card {
+            margin: 10px 14px;
+            background: rgba(28, 10, 50, 0.92);
+            border: 1.5px dashed var(--green-primary);
+            border-radius: 20px;
+            padding: 15px;
+            text-align: left;
+            direction: ltr;
+            box-shadow: var(--shadow);
+        }
+
+        .contract-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .contract-header strong {
+            color: var(--green-primary);
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .bsc-badge {
+            background: linear-gradient(135deg, #9c27b0, #00e676);
+            color: #fff;
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 3px 10px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .contract-address {
+            font-family: monospace;
+            font-size: 0.82rem;
+            color: var(--green-primary);
+            word-break: break-all;
+            background: rgba(0, 0, 0, 0.35);
+            padding: 8px 12px;
+            border-radius: 10px;
+            margin-top: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(156, 39, 176, 0.4);
+        }
+
+        .bscscan-btn-inline {
+            background: var(--green-gradient);
+            color: #091a10;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            cursor: pointer;
+            margin-left: 8px;
+            flex-shrink: 0;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .contract-notice-text {
+            font-size: 0.78rem;
+            color: #e1bee7;
+            font-weight: 500;
+            line-height: 1.45;
+            margin-top: 10px;
+            text-align: left;
+        }
+
+        .guide-section {
+            margin: 12px 14px;
+            background: var(--purple-card);
+            border: 1px solid rgba(0, 230, 118, 0.35);
+            border-radius: 20px;
+            padding: 18px;
+            direction: ltr;
+            text-align: left;
+            box-shadow: var(--shadow);
+        }
+
+        .guide-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 12px;
+            font-size: 0.84rem;
+            color: #f3e5f5;
+            line-height: 1.5;
+        }
+
+        .guide-step i {
+            color: var(--green-primary);
+            margin-top: 3px;
+            font-size: 1rem;
+        }
+
+        .contract-meta-box {
+            background: rgba(0, 0, 0, 0.45);
+            border-radius: 14px;
+            padding: 10px 12px;
+            margin-top: 10px;
+            font-size: 0.82rem;
+            color: var(--green-primary);
+            display: flex;
+            border: 1px solid rgba(156, 39, 176, 0.45);
+        }
+
+        .copy-btn-green {
+            background: var(--green-gradient);
+            color: #091a10;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 10px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            cursor: pointer;
+            margin-left: 8px;
+            flex-shrink: 0;
+            box-shadow: 0 2px 8px var(--green-glow);
+            transition: transform 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+        }
+
+        .copy-btn-green:hover {
+            transform: translateY(-1px);
+        }
+
+        .social-section {
+            margin: 10px 14px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .social-card {
+            flex: 1;
+            background: linear-gradient(135deg, rgba(46, 16, 82, 0.9), rgba(16, 46, 34, 0.9));
+            border: 1px solid rgba(0, 230, 118, 0.45);
+            border-radius: 16px;
+            padding: 14px;
+            text-align: center;
+            direction: ltr;
+            cursor: pointer;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+            box-shadow: var(--shadow);
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .social-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--green-primary);
+        }
+
+        .social-card i {
+            color: var(--green-primary);
+            font-size: 1.4rem;
+        }
+
+        .social-card span {
+            color: #ffffff;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .faq-section {
+            margin: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            direction: ltr;
+            text-align: left;
+        }
+
+        .section-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--green-primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 3px;
+        }
+
+        .faq-card {
+            background: var(--purple-card);
+            border: 1px solid rgba(156, 39, 176, 0.4);
+            border-radius: 18px;
+            padding: 14px 16px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .faq-card i {
+            color: var(--green-primary);
+            font-size: 1.2rem;
+            margin-top: 2px;
+        }
+
+        .faq-card p {
+            font-size: 0.86rem;
+            line-height: 1.5;
+            color: #f3e5f5;
+        }
+
+        .tokenomics-section {
+            margin: 10px 14px;
+            background: linear-gradient(135deg, rgba(46, 16, 82, 0.95), rgba(14, 38, 28, 0.95));
+            border: 1.5px solid var(--green-primary);
+            border-radius: 22px;
+            padding: 18px;
+            box-shadow: var(--shadow);
+            direction: ltr;
+            text-align: left;
+        }
+
+        .tokenomics-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            border-bottom: 1px solid rgba(0, 230, 118, 0.25);
+            padding-bottom: 8px;
+        }
+
+        .token-badge {
+            background: var(--green-gradient);
+            color: #091a10;
+            font-weight: 800;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.82rem;
+        }
+
+        .tokenomics-body p {
+            font-size: 0.86rem;
+            line-height: 1.6;
+            color: #f3e5f5;
+            margin-bottom: 10px;
+        }
+
+        .mining-pool-highlight {
+            background: rgba(0, 230, 118, 0.1);
+            border: 1px solid var(--green-primary);
+            padding: 12px 14px;
+            border-radius: 14px;
+            color: #e8f5e9;
+            font-size: 0.85rem;
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+
+        .burn-highlight {
+            background: rgba(156, 39, 176, 0.18);
+            border: 1px solid #d500f9;
+            padding: 12px 14px;
+            border-radius: 14px;
+            color: #f3e5f5;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .swap-section {
+            margin: 16px 14px;
+            background: var(--purple-card);
+            border: 1.5px solid rgba(0, 230, 118, 0.55);
+            border-radius: 22px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            direction: ltr;
+            text-align: left;
+        }
+
+        .swap-title {
+            font-size: 1.12rem;
+            font-weight: 800;
+            color: var(--green-primary);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .swap-desc {
+            font-size: 0.82rem;
+            color: #e1bee7;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .swap-box-container {
+            background: rgba(12, 4, 24, 0.85);
+            border: 1px solid rgba(156, 39, 176, 0.45);
+            border-radius: 16px;
+            padding: 14px;
+            margin-bottom: 10px;
+        }
+
+        .swap-box-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.78rem;
+            color: rgba(255, 255, 255, 0.75);
+            margin-bottom: 6px;
+        }
+
+        .swap-input-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .swap-amount-input {
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            font-size: 1.3rem;
+            font-weight: 700;
+            outline: none;
+            width: 100%;
+        }
+
+        .swap-select {
+            background: rgba(38, 14, 68, 0.95);
+            border: 1px solid var(--green-primary);
+            color: var(--green-primary);
+            padding: 8px 12px;
+            border-radius: 12px;
+            font-weight: 700;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .swap-switch-btn-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: -4px 0 6px 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .swap-switch-btn {
+            width: 40px;
+            height: 40px;
+            background: var(--green-gradient);
+            border: 2px solid #1f0b38;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #091a10;
+            cursor: pointer;
+            box-shadow: 0 4px 12px var(--green-glow);
+            transition: transform 0.25s ease;
+        }
+
+        .swap-switch-btn:hover {
+            transform: rotate(180deg);
+        }
+
+        .percentage-buttons {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+
+        .pct-btn {
+            flex: 1;
+            background: rgba(156, 39, 176, 0.15);
+            border: 1px solid rgba(0, 230, 118, 0.35);
+            border-radius: 8px;
+            padding: 6px 0;
+            color: #fff;
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .pct-btn:hover {
+            background: rgba(0, 230, 118, 0.2);
+            border-color: var(--green-primary);
+            color: var(--green-primary);
+        }
+
+        .rotating-gear-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(156, 39, 176, 0.35);
+            border-radius: 12px;
+            padding: 10px;
+            margin: 12px 0;
+            font-size: 0.8rem;
+            color: var(--green-primary);
+        }
+
+        .rotating-gear-icon {
+            color: #d500f9;
+            font-size: 1.1rem;
+            animation: spinGear 9s linear infinite;
+        }
+
+        @keyframes spinGear {
+            0% { transform: rotate(360deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        .coming-soon-warning {
+            display: none;
+            background: rgba(156, 39, 176, 0.2);
+            border: 1px solid #d500f9;
+            color: #f3e5f5;
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            margin-top: 10px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .execute-swap-btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--green-gradient);
+            border: none;
+            border-radius: 18px;
+            color: #091a10;
+            font-size: 0.95rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 4px 15px var(--green-glow);
+            margin-top: 8px;
+            transition: transform 0.2s ease;
+        }
+
+        .execute-swap-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .loans-section {
+            margin: 16px 14px;
+            background: var(--purple-card);
+            border: 1.5px solid rgba(156, 39, 176, 0.6);
+            border-radius: 22px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            direction: ltr;
+            text-align: left;
+        }
+
+        .loans-title {
+            font-size: 1.12rem;
+            font-weight: 800;
+            color: var(--green-primary);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .loans-desc {
+            font-size: 0.82rem;
+            color: #e1bee7;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--green-primary);
+            margin-bottom: 5px;
+        }
+
+        .form-control, .form-select {
+            width: 100%;
+            background: rgba(12, 4, 24, 0.85);
+            border: 1px solid rgba(156, 39, 176, 0.45);
+            border-radius: 12px;
+            padding: 10px 14px;
+            color: #ffffff;
+            font-size: 0.88rem;
+            outline: none;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: var(--green-primary);
+        }
+
+        .receive-arrow-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 8px 0;
+            color: var(--green-primary);
+            font-size: 1.2rem;
+        }
+
+        .loan-rules-box {
+            background: rgba(0, 0, 0, 0.35);
+            border-left: 3px solid #d500f9;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            color: #f3e5f5;
+            margin: 12px 0;
+            line-height: 1.5;
+        }
+
+        .request-loan-btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--green-gradient);
+            border: none;
+            border-radius: 18px;
+            color: #091a10;
+            font-size: 0.95rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 4px 15px var(--green-glow);
+            margin-top: 8px;
+            transition: transform 0.2s ease;
+        }
+
+        .request-loan-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .loan-error-box {
+            display: none;
+            background: rgba(156, 39, 176, 0.2);
+            border: 1px solid #d500f9;
+            color: #f3e5f5;
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            margin-top: 10px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .loan-status-badge {
+            margin-top: 10px;
+            background: rgba(0, 230, 118, 0.12);
+            border: 1px dashed var(--green-primary);
+            border-radius: 12px;
+            padding: 10px;
+            text-align: center;
+            display: none;
+        }
+
+        .loan-status-badge strong {
+            color: var(--green-primary);
+            font-size: 0.88rem;
+            display: block;
+        }
+
+        .loan-status-badge span {
+            font-size: 0.78rem;
+            color: #e1bee7;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(10, 3, 20, 0.85);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-box {
+            background: #1d0936;
+            border: 2px solid var(--green-primary);
+            border-radius: 24px;
+            padding: 22px;
+            width: 94%;
+            max-width: 450px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+            color: #fff;
+            position: relative;
+        }
+
+        .modal-box h3 {
+            color: var(--green-primary);
+            margin-bottom: 12px;
+            font-size: 1.25rem;
+        }
+
+        .notification-item {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(156, 39, 176, 0.35);
+            padding: 12px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            text-align: left;
+            direction: ltr;
+            cursor: pointer;
+        }
+
+        .notification-item.unread {
+            border-left: 4px solid var(--green-primary);
+            background: rgba(0, 230, 118, 0.1);
+        }
+
+        .modal-close-btn {
+            background: var(--green-gradient);
+            color: #091a10;
+            border: none;
+            padding: 10px 28px;
+            border-radius: 18px;
+            font-weight: 800;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .support-full-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: #0f051d;
+            z-index: 2000;
+            display: none;
+            flex-direction: column;
+        }
+
+        .support-header {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            background: #18092c;
+            border-bottom: 1px solid rgba(0, 230, 118, 0.35);
+            gap: 15px;
+        }
+
+        .back-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(0, 230, 118, 0.4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--green-primary);
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+
+        .support-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--green-primary);
+        }
+
+        .support-iframe-wrapper {
+            flex: 1;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .support-iframe-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header-nav">
+            <div class="nav-btn" id="supportBtn" title="Bot Support">
+                <i class="fa-solid fa-headset"></i>
+            </div>
+            <div class="brand-title">LONAY COIN</div>
+            <div class="nav-btn" id="notifyBtn" title="Notifications">
+                <i class="fa-solid fa-bell"></i>
+                <span class="badge-count" id="notifyBadge">0</span>
+            </div>
+        </header>
+
+        <!-- Balance Card -->
+        <section class="balance-card">
+            <div class="balance-box">
+                <div class="balance-title">Wallet Balance</div>
+                <div class="balance-value pts-val">
+                    <span id="totalPoints">0.00000</span> <small style="font-size: 0.72rem;" id="tokenSymbolLabel">LNY</small>
+                </div>
+            </div>
+
+            <div class="brand-logo-center">
+                <img src="uuu.png" alt="LNY" class="brand-logo-img" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=&quot;font-weight:800;font-size:0.8rem;color:#fff;&quot;>LNY</span>';">
+            </div>
+
+            <div class="balance-box">
+                <div class="balance-title">USDT Balance</div>
+                <div class="balance-value usd-val">
+                    <img src="usdt.png" alt="USDT" class="usdt-logo" onerror="this.style.display='none'">
+                    $<span id="usdBalance">0.0000</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Airdrop Distribution Hub -->
+        <section class="airdrop-hub-section">
+            <div class="airdrop-top-bar">
+                <div class="airdrop-tag">
+                    <span class="pulse-dot"></span>
+                    <span>24H AIRDROP DISTRIBUTION</span>
+                </div>
+                <div class="wallet-pill" id="headerWalletPill">Connecting...</div>
+            </div>
+
+            <div class="airdrop-stats-grid">
+                <div class="airdrop-stat-box">
+                    <div class="stat-label">Airdrop Balance</div>
+                    <div class="stat-number green" id="hubBalanceText">0.00000 LNY</div>
+                </div>
+                <div class="airdrop-stat-box">
+                    <div class="stat-label">Estimated Value</div>
+                    <div class="stat-number" id="hubUsdText">$0.0000</div>
+                </div>
+            </div>
+
+            <div class="distribution-progress-wrap">
+                <div class="progress-header">
+                    <span><i class="fa-solid fa-parachute-box"></i> Community Airdrop Pool</span>
+                    <span>30,000,000 LNY Max</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill"></div>
+                </div>
+            </div>
+
+            <div class="action-container">
+                <button class="mining-btn" id="startMiningBtn" disabled>
+                    <div class="btn-left-content">
+                        <i class="fa-solid fa-bolt"></i>
+                        <span id="btnText">Connecting Wallet...</span>
+                    </div>
+                    <i class="fa-solid fa-arrows-rotate cycle-icon" id="cycleIcon"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- Smart NFT User Rights & Verification Section -->
+        <section class="nft-rights-section">
+            <div class="nft-header">
+                <div class="nft-title">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>NFT & Holder Verification</span>
+                </div>
+            </div>
+            <div class="nft-desc">
+                Automatically verifies wallet LNY balance via smart contract on BNB Smart Chain. Validates secure ownership rights for airdrops, prizes, and ecosystem privileges.
+            </div>
+
+            <div class="nft-status-box" id="nftStatusBox">
+                <div class="nft-wallet-info">
+                    <span class="nft-wallet-addr" id="nftShortAddr">Checking Wallet...</span>
+                </div>
+                <div class="nft-secure-status" id="nftSecureStatus">
+                    <i class="fa-solid fa-circle-check" id="nftStatusIcon"></i>
+                    <span id="nftStatusText">Verified Holder</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Smart Contract Card -->
+        <div class="contract-card">
+            <div class="contract-header">
+                <strong><i class="fa-solid fa-file-contract"></i> Lonay Coin Smart Contract</strong>
+                <span class="bsc-badge"><i class="fa-solid fa-link"></i> BSC Network</span>
+            </div>
+            <p style="font-size: 0.8rem; color: #e1bee7;">Verify official Lonay Coin (LNY) contract directly on BscScan:</p>
+            <div class="contract-address">
+                <span id="contractAddrText">0x935b...1F83</span>
+                <a href="https://bscscan.com/address/0x935b22Cdb7E92dF93776921899F6ac4Bd11B1F83" target="_blank" class="bscscan-btn-inline"><i class="fa-solid fa-arrow-up-right-from-square"></i> BscScan</a>
+            </div>
+            <div class="contract-notice-text">
+                Activate your 24-hour airdrop cycle to keep receiving continuous LNY rewards directly into your personal wallet. Your wallet balance and equivalent USD cents value update automatically in real time.
+            </div>
+        </div>
+
+        <!-- How to Add LNY Token in Wallet Guide Section -->
+        <section class="guide-section">
+            <div class="section-title" style="margin-bottom: 10px;">
+                <i class="fa-solid fa-circle-info"></i>
+                <span>How to Add Lonay Coin (LNY) to Wallet</span>
+            </div>
+            <div class="guide-step">
+                <i class="fa-solid fa-1"></i>
+                <div>Open your Web3 wallet (Trust Wallet, MetaMask, SafePal, etc.) and select <strong>Import Token</strong> or <strong>Custom Token</strong>.</div>
+            </div>
+            <div class="guide-step">
+                <i class="fa-solid fa-2"></i>
+                <div>Select network <strong>BNB Smart Chain (BEP-20)</strong> and paste the official contract address:</div>
+            </div>
+            <div class="contract-meta-box">
+                <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                    <span style="font-family: monospace; font-size: 0.76rem; word-break: break-all; color: var(--green-primary); line-height: 1.4; flex: 1;" id="guideContractText">0x935b22Cdb7E92dF93776921899F6ac4Bd11B1F83</span>
+                    <button class="copy-btn-green" onclick="copyGuideAddress()"><i class="fa-regular fa-copy"></i> Copy</button>
+                </div>
+            </div>
+            <div class="guide-step" style="margin-top: 10px;">
+                <i class="fa-solid fa-3"></i>
+                <div>Name: <strong>Lonay coin</strong> | Symbol: <strong>LNY</strong> | Decimals: <strong>18</strong> | Total Supply: <strong>30,000,000 LNY</strong>. Save to view your tokens immediately!</div>
+            </div>
+        </section>
+
+        <!-- Social Community Links -->
+        <div class="social-section">
+            <a href="https://t.me/Lonaycoin" target="_blank" class="social-card">
+                <i class="fa-brands fa-telegram"></i>
+                <span>Official Lonay Coin Channel (@Lonaycoin)</span>
+            </a>
+        </div>
+
+        <!-- FAQ Section -->
+        <section class="faq-section">
+            <div class="section-title">
+                <i class="fa-solid fa-circle-question"></i>
+                <span>About Lonay Coin & Airdrop Rules</span>
+            </div>
+
+            <div class="faq-card">
+                <i class="fa-solid fa-parachute-box"></i>
+                <p><strong>Fair Airdrop Distribution:</strong> Lonay Coin (LNY) distributes tokens directly through smart contract cycles to build a strong decentralized community before major exchange listings.</p>
+            </div>
+
+            <div class="faq-card">
+                <i class="fa-solid fa-clock"></i>
+                <p><strong>24-Hour Continuous Activation:</strong> Claim and reactivate your timer every 24 hours so your daily rewards continue uninterrupted.</p>
+            </div>
+        </section>
+
+        <!-- Tokenomics & Burned Stats Section -->
+        <section class="tokenomics-section">
+            <div class="tokenomics-header">
+                <h3 style="font-size: 1.08rem; color: var(--green-primary);">Lonay Coin (LNY) Tokenomics</h3>
+                <span class="token-badge">30M SUPPLY</span>
+            </div>
+
+            <div class="tokenomics-body">
+                <p>
+                    <strong>Lonay Coin (LNY)</strong> is a community-driven Web3 digital asset built on BNB Smart Chain with a strict capped supply of <strong>30,000,000 LNY</strong> and a continuous deflationary burn model.
+                </p>
+
+                <div style="display: flex; gap: 10px; margin: 12px 0;">
+                    <div style="flex: 1; background: rgba(156, 39, 176, 0.18); border: 1px solid #d500f9; padding: 10px; border-radius: 12px; text-align: center;">
+                        <span style="font-size: 0.72rem; color: #ea80fc; display: block; font-weight: 600;">Burn Mechanism</span>
+                        <strong style="color: #ffffff; font-size: 0.98rem;">Active & Continuous</strong>
+                    </div>
+                    <div style="flex: 1; background: rgba(0, 230, 118, 0.12); border: 1px solid var(--green-primary); padding: 10px; border-radius: 12px; text-align: center;">
+                        <span style="font-size: 0.72rem; color: var(--green-primary); display: block; font-weight: 600;">Max Total Supply</span>
+                        <strong style="color: var(--green-primary); font-size: 1.02rem;">30,000,000</strong>
+                    </div>
+                </div>
+
+                <div class="mining-pool-highlight">
+                    <strong><i class="fa-solid fa-vault"></i> Airdrop & Ecosystem Allocation:</strong>
+                    <div style="font-size: 0.92rem; font-weight: 700; color: var(--green-primary); margin-top: 4px;">
+                        Fair 24-hour smart contract distribution for active holders!
+                    </div>
+                </div>
+
+                <div class="burn-highlight">
+                    <i class="fa-solid fa-fire-flame-curved" style="font-size: 1.4rem; color: #00e676;"></i>
+                    <div>
+                        <strong>Continuous Burn Protocol</strong>
+                        <div style="font-size: 0.78rem; margin-top: 3px; color: #e1bee7;">
+                            Tokens are continuously burned via smart contract transactions to permanently reduce circulating supply and strengthen long-term scarcity.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Swap Section -->
+        <section class="swap-section">
+            <div class="swap-title">
+                <i class="fa-solid fa-right-left"></i> LNY Instant Swap
+            </div>
+            <p class="swap-desc">
+                Calculate and swap Lonay Coin (LNY) with BNB, USDT, or USDC on BNB Smart Chain (BSC).
+            </p>
+
+            <div class="swap-box-container">
+                <div class="swap-box-header">
+                    <span>You Pay</span>
+                    <span id="payWalletBalanceLabel">Balance: 0.00</span>
+                </div>
+                <div class="swap-input-row">
+                    <input type="number" id="swapFromAmount" class="swap-amount-input" placeholder="0" value="0">
+                    <select id="swapFromAsset" class="swap-select" onchange="onSwapAssetChange()">
+                        <option value="LNY">LNY</option>
+                        <option value="USDT">USDT</option>
+                        <option value="BNB">BNB</option>
+                        <option value="USDC">USDC</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="percentage-buttons">
+                <button class="pct-btn" onclick="setSwapPercentage(25)">25%</button>
+                <button class="pct-btn" onclick="setSwapPercentage(50)">50%</button>
+                <button class="pct-btn" onclick="setSwapPercentage(75)">75%</button>
+                <button class="pct-btn" onclick="setSwapPercentage(100)">100%</button>
+            </div>
+
+            <div class="swap-switch-btn-container">
+                <div class="swap-switch-btn" onclick="switchSwapAssets()" title="Switch Assets">
+                    <i class="fa-solid fa-arrow-down"></i>
+                </div>
+            </div>
+
+            <div class="swap-box-container">
+                <div class="swap-box-header">
+                    <span>You Receive (Estimated)</span>
+                    <span id="receiveWalletBalanceLabel">Balance: 0.00</span>
+                </div>
+                <div class="swap-input-row">
+                    <input type="number" id="swapToAmount" class="swap-amount-input" placeholder="0" value="0" readonly>
+                    <select id="swapToAsset" class="swap-select" onchange="onSwapAssetChange()">
+                        <option value="USDT">USDT</option>
+                        <option value="USDC">USDC</option>
+                        <option value="BNB">BNB</option>
+                        <option value="LNY">LNY</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="rotating-gear-box">
+                <i class="fa-solid fa-gear rotating-gear-icon"></i>
+                <span>Rate: 1 LNY = $0.05 (5 Cents) • Auto Router</span>
+            </div>
+
+            <div class="coming-soon-warning" id="swapComingSoonWarning">
+                <i class="fa-solid fa-triangle-exclamation"></i> Liquidity Pool Opening Soon
+            </div>
+
+            <button class="execute-swap-btn" id="executeSwapBtn" onclick="executeSwapTransaction()">Swap Now</button>
+        </section>
+
+        <!-- Decentralized Loans Section -->
+        <section class="loans-section">
+            <div class="loans-title">
+                <i class="fa-solid fa-vault"></i> Decentralized Loans & Borrowing
+            </div>
+            <p class="loans-desc">
+                Use your Lonay Coin (LNY) or major crypto assets as collateral on the <strong>BNB Smart Chain (BSC)</strong> network.
+            </p>
+
+            <div class="form-group">
+                <label for="collateralAsset">Select Collateral Asset (From Wallet)</label>
+                <select id="collateralAsset" class="form-select">
+                    <option value="LNY">Lonay Coin (LNY)</option>
+                    <option value="BNB">Binance Coin (BNB)</option>
+                    <option value="ETH">Ethereum (ETH)</option>
+                    <option value="BTC">Bitcoin (BTC)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="loanAmountInput">Loan Amount ($1 to $200,000 max)</label>
+                <input type="number" id="loanAmountInput" class="form-control" placeholder="Enter amount (e.g., 500)" min="1" max="200000">
+            </div>
+
+            <div class="receive-arrow-container">
+                <i class="fa-solid fa-arrow-down-long"></i>
+            </div>
+
+            <div class="form-group">
+                <label for="receiveAsset">Receive Currency</label>
+                <select id="receiveAsset" class="form-select">
+                    <option value="USDT">Tether USD (USDT)</option>
+                    <option value="USDC">USD Coin (USDC)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="installmentPeriod">Repayment Installment Period</label>
+                <select id="installmentPeriod" class="form-select" onchange="updateInterestRate()">
+                    <option value="0.5% Weekly Rate">1 Week</option>
+                    <option value="1.5% Rate (20 Days)">20 Days</option>
+                    <option value="2.0% Monthly Rate">30 Days</option>
+                    <option value="8.0% Rate (6 Months)">6 Months</option>
+                    <option value="14.0% Annual Rate">1 Year</option>
+                    <option value="24.0% Max Rate (2 Years)">2 Years (Max)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Calculated Interest Rate</label>
+                <input type="text" id="interestRateInput" class="form-control" value="0.5% Weekly Rate" readonly style="color: var(--green-primary); font-size: 0.85rem; font-weight: 700;">
+            </div>
+
+            <div class="loan-rules-box">
+                <i class="fa-solid fa-triangle-exclamation"></i> <strong>Liquidation Warning:</strong> In case of delayed repayment, the due amount will be deducted directly from your collateral, and the remaining balance will be transferred back to your wallet automatically.
+            </div>
+
+            <button class="request-loan-btn" id="requestLoanBtn" onclick="submitLoanApplication()">Request Loan</button>
+
+            <div class="loan-error-box" id="loanErrorBox">
+                <i class="fa-solid fa-circle-xmark"></i> Please enter a valid loan amount before proceeding.
+            </div>
+
+            <div class="loan-status-badge" id="loanStatusBadge">
+                <span id="loanStatusText1">Application Queued</span>
+                <strong id="loanStatusText2">Pool Activation Pending</strong>
+            </div>
+        </section>
+
+        <!-- Notification Modal Overlay -->
+        <div class="modal-overlay" id="modalOverlay">
+            <div class="modal-box" id="modalBox">
+                <h3 id="modalTitle">Header</h3>
+                <div id="modalBody">Body Content</div>
+                <button class="modal-close-btn" id="modalCloseBtn">Close</button>
+            </div>
+        </div>
+
+        <!-- Full Screen Support Page Overlay -->
+        <div class="support-full-overlay" id="supportFullOverlay">
+            <div class="support-header">
+                <div class="back-btn" id="supportBackBtn" title="Back to App">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </div>
+                <div class="support-title">Lonay Coin Support</div>
+            </div>
+            <div class="support-iframe-wrapper">
+                <iframe src="bot.html" title="Support Bot"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const contractAddress = "0x935b22Cdb7E92dF93776921899F6ac4Bd11B1F83";
+
+        const contractABI = [
+            {"inputs":[],"stateMutability":"nonpayable","type":"constructor"},
+            {"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"owner","type":"address"},{"indexed":true,"internalType":"address","name":"spender","type":"address"},{"indexed":false,"internalType":"uint256","name":"value","type":"uint256"}],"name":"Approval","type":"event"},
+            {"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"miner","type":"address"},{"indexed":false,"internalType":"uint256","name":"amount","type":"uint256"}],"name":"MiningClaimed","type":"event"},
+            {"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"from","type":"address"},{"indexed":true,"internalType":"address","name":"to","type":"address"},{"indexed":false,"internalType":"uint256","name":"value","type":"uint256"}],"name":"Transfer","type":"event"},
+            {"inputs":[],"name":"CLAIM_INTERVAL","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},
+            {"inputs":[{"internalType":"address","name":"ownerAddr","type":"address"},{"internalType":"address","name":"spender","type":"address"}],"name":"allowance","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},
+            {"inputs":[{"internalType":"address","name":"spender","type":"address"},{"internalType":"uint256","name":"amount","type":"uint256"}],"name":"approve","outputs":[{"internalType":"bool","name":"","type":"bool"}],"stateMutability":"nonpayable","type":"function"},
+            {"inputs":[{"internalType":"address","name":"account","type":"address"}],"name":"balanceOf","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},
+            {"inputs":[{"internalType":"uint256","name":"amount","type":"uint256"}],"name":"burn","outputs":[{"internalType":"bool","name":"","type":"bool"}],"stateMutability":"nonpayable","type":"function"},
+            {"inputs":[],"name":"claimDailyReward","outputs":[{"internalType":"bool","name":"","type":"bool"}],"stateMutability":"nonpayable","type":"function"},
+            {"inputs":[],"name":"decimals","outputs":[{"internalType":"uint8","name":"","type":"uint8"}],"stateMutability":"view","type":"function"},
+            {"inputs":[{"internalType":"address","name":"","type":"address"}],"name":"lastClaimTime","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},
+            {"inputs":[],"name":"name","outputs":[{"internalType":"string","name":"","type":"string"}],"stateMutability":"view","type":"function"},
+            {"inputs":[],"name":"owner","outputs":[{"internalType":"address","name":"","type":"address"}],"stateMutability":"pure","type":"function"},
+            {"inputs":[],"name":"symbol","outputs":[{"internalType":"string","name":"","type":"string"}],"stateMutability":"view","type":"function"},
+            {"inputs":[],"name":"totalSupply","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"},
+            {"inputs":[{"internalType":"address","name":"recipient","type":"address"},{"internalType":"uint256","name":"amount","type":"uint256"}],"name":"transfer","outputs":[{"internalType":"bool","name":"","type":"bool"}],"stateMutability":"nonpayable","type":"function"},
+            {"inputs":[{"internalType":"address","name":"sender","type":"address"},{"internalType":"address","name":"recipient","type":"address"},{"internalType":"uint256","name":"amount","type":"uint256"}],"name":"transferFrom","outputs":[{"internalType":"bool","name":"","type":"bool"}],"stateMutability":"nonpayable","type":"function"}
+        ];
+
+        let provider, signer, contract;
+        let userAccount = "";
+        let activeSymbol = "LNY";
+        let notificationsList = JSON.parse(localStorage.getItem('lny_notifications')) || [];
+
+        const lnyPriceInUsdt = 0.05;
+        let userBnbBalance = 0.0;
+        let userLnyBalance = 0.0;
+        let userUsdtBalance = 0.0;
+        let userUsdcBalance = 0.0;
+
+        const totalPointsEl = document.getElementById('totalPoints');
+        const tokenSymbolLabel = document.getElementById('tokenSymbolLabel');
+        const usdBalanceEl = document.getElementById('usdBalance');
+        const hubBalanceText = document.getElementById('hubBalanceText');
+        const hubUsdText = document.getElementById('hubUsdText');
+        const headerWalletPill = document.getElementById('headerWalletPill');
+        const startMiningBtn = document.getElementById('startMiningBtn');
+        const btnTextEl = document.getElementById('btnText');
+        const notifyBadge = document.getElementById('notifyBadge');
+        const cycleIcon = document.getElementById('cycleIcon');
+        const modalOverlay = document.getElementById('modalOverlay');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalBody = document.getElementById('modalBody');
+        const modalCloseBtn = document.getElementById('modalCloseBtn');
+        const supportFullOverlay = document.getElementById('supportFullOverlay');
+        const supportBackBtn = document.getElementById('supportBackBtn');
+        const nftStatusBox = document.getElementById('nftStatusBox');
+        const nftShortAddr = document.getElementById('nftShortAddr');
+        const nftSecureStatus = document.getElementById('nftSecureStatus');
+        const nftStatusIcon = document.getElementById('nftStatusIcon');
+        const nftStatusText = document.getElementById('nftStatusText');
+
+        let countdownInterval = null;
+
+        function formatShortAddress(address) {
+            if (!address || address.length < 10) return "";
+            return `${address.substring(0, 6)}...${address.substring(address.length - 4)}`;
+        }
+
+        function copyGuideAddress() {
+            const addrText = document.getElementById('guideContractText').innerText;
+            navigator.clipboard.writeText(addrText).then(() => {
+                addSmartNotification("Lonay Coin (LNY) contract address copied!");
+            });
+        }
+
+        function checkNftVerificationState(account) {
+            if (!account) {
+                nftStatusBox.className = "nft-status-box not-owned";
+                nftShortAddr.innerText = "No Wallet Connected";
+                nftSecureStatus.className = "nft-secure-status not-owned-text";
+                nftStatusIcon.className = "fa-solid fa-circle-xmark";
+                nftStatusText.innerText = "Unverified";
+                return;
+            }
+
+            nftShortAddr.innerText = formatShortAddress(account);
+
+            if (userLnyBalance > 0) {
+                nftStatusBox.className = "nft-status-box";
+                nftSecureStatus.className = "nft-secure-status";
+                nftStatusIcon.className = "fa-solid fa-circle-check";
+                nftStatusText.innerText = "Verified LNY Holder";
+            } else {
+                nftStatusBox.className = "nft-status-box not-owned";
+                nftSecureStatus.className = "nft-secure-status not-owned-text";
+                nftStatusIcon.className = "fa-solid fa-circle-exclamation";
+                nftStatusText.innerText = "Claim Airdrop to Verify";
+            }
+        }
+
+        function getEthereumProvider() {
+            if (window.ethereum) return window.ethereum;
+            try { if (window.parent && window.parent.ethereum) return window.parent.ethereum; } catch (e) {}
+            try { if (window.top && window.top.ethereum) return window.top.ethereum; } catch (e) {}
+            return null;
+        }
+
+        async function autoConnectWallet() {
+            const ethProvider = getEthereumProvider();
+
+            if (ethProvider) {
+                try {
+                    provider = new ethers.providers.Web3Provider(ethProvider, "any");
+                    const accounts = await provider.send("eth_requestAccounts", []);
+
+                    if (accounts && accounts.length > 0) {
+                        userAccount = accounts[0];
+                        headerWalletPill.innerText = formatShortAddress(userAccount);
+                        signer = provider.getSigner();
+                        contract = new ethers.Contract(contractAddress, contractABI, signer);
+                        
+                        await loadContractData();
+                        checkNftVerificationState(userAccount);
+                    }
+
+                    ethProvider.on('accountsChanged', async (accounts) => {
+                        if (accounts.length > 0) {
+                            userAccount = accounts[0];
+                            headerWalletPill.innerText = formatShortAddress(userAccount);
+                            signer = provider.getSigner();
+                            contract = new ethers.Contract(contractAddress, contractABI, signer);
+                            await loadContractData();
+                            checkNftVerificationState(userAccount);
+                        } else {
+                            userAccount = "";
+                            headerWalletPill.innerText = "Disconnected";
+                            signer = null;
+                            contract = null;
+                            totalPointsEl.innerText = "0.00000";
+                            hubBalanceText.innerText = `0.00000 ${activeSymbol}`;
+                            usdBalanceEl.innerText = "0.0000";
+                            hubUsdText.innerText = "$0.0000";
+                            btnTextEl.innerText = "Connect Wallet";
+                            startMiningBtn.disabled = false;
+                            startMiningBtn.dataset.action = "connect";
+                            checkNftVerificationState("");
+                        }
+                    });
+
+                } catch (err) {
+                    headerWalletPill.innerText = "Tap to Connect";
+                    btnTextEl.innerText = "Connect Wallet";
+                    startMiningBtn.disabled = false;
+                    startMiningBtn.dataset.action = "connect";
+                }
+            } else {
+                headerWalletPill.innerText = "Web3 Required";
+                btnTextEl.innerText = "Open in Web3 Wallet";
+                startMiningBtn.disabled = true;
+            }
+        }
+
+        async function loadContractData() {
+            if (!contract || !userAccount) return;
+            try {
+                const [bnbRaw, rawBalance] = await Promise.all([
+                    provider.getBalance(userAccount),
+                    contract.balanceOf(userAccount)
+                ]);
+
+                userBnbBalance = parseFloat(ethers.utils.formatEther(bnbRaw));
+
+                try {
+                    const sym = await contract.symbol();
+                    if (sym && sym.trim() !== "") {
+                        activeSymbol = sym.trim();
+                        tokenSymbolLabel.innerText = activeSymbol;
+                    }
+                } catch (e) {}
+
+                let decimals = 18;
+                try { decimals = await contract.decimals(); } catch (e) { decimals = 18; }
+                userLnyBalance = parseFloat(ethers.utils.formatUnits(rawBalance, decimals));
+
+                const formattedStr = userLnyBalance === 0
+                    ? "0.00000"
+                    : (userLnyBalance < 0.0001 ? userLnyBalance.toFixed(6) : userLnyBalance.toFixed(5));
+
+                totalPointsEl.innerText = formattedStr;
+                hubBalanceText.innerText = `${formattedStr} ${activeSymbol}`;
+
+                const usdValue = userLnyBalance * lnyPriceInUsdt;
+                const formattedUsd = usdValue < 0.0001 && usdValue > 0 ? usdValue.toFixed(6) : usdValue.toFixed(4);
+                usdBalanceEl.innerText = formattedUsd;
+                hubUsdText.innerText = `$${formattedUsd}`;
+
+                onSwapAssetChange();
+
+                let lastClaimTimeNum = 0;
+                let intervalNum = 86400;
+
+                try {
+                    const [lastClaim, claimInterval] = await Promise.all([
+                        contract.lastClaimTime(userAccount),
+                        contract.CLAIM_INTERVAL()
+                    ]);
+                    lastClaimTimeNum = parseInt(lastClaim.toString(), 10) || 0;
+                    intervalNum = parseInt(claimInterval.toString(), 10) || 86400;
+                } catch (e) {
+                    lastClaimTimeNum = 0;
+                    intervalNum = 86400;
+                }
+
+                const now = Math.floor(Date.now() / 1000);
+                const nextAvailableTime = lastClaimTimeNum + intervalNum;
+
+                if (lastClaimTimeNum === 0 || now >= nextAvailableTime) {
+                    cycleIcon.classList.remove('active-spin');
+                    startMiningBtn.disabled = false;
+                    btnTextEl.innerHTML = `<span style="color: #091a10; font-weight:800;"><i class="fa-solid fa-gift"></i> Activate 24H Airdrop</span>`;
+                    startMiningBtn.dataset.action = "claim";
+                } else {
+                    cycleIcon.classList.add('active-spin');
+                    startMiningBtn.disabled = true;
+                    runBlockchainCountdown((nextAvailableTime - now) * 1000);
+                }
+            } catch (error) {
+                totalPointsEl.innerText = "0.00000";
+                hubBalanceText.innerText = `0.00000 ${activeSymbol}`;
+                startMiningBtn.disabled = false;
+                btnTextEl.innerHTML = `<span style="color: #091a10; font-weight:800;"><i class="fa-solid fa-gift"></i> Activate 24H Airdrop</span>`;
+                startMiningBtn.dataset.action = "claim";
+            }
+        }
+
+        function runBlockchainCountdown(durationMs) {
+            if (countdownInterval) clearInterval(countdownInterval);
+            let timeLeft = Math.floor(durationMs / 1000);
+
+            countdownInterval = setInterval(() => {
+                if (timeLeft <= 0) {
+                    clearInterval(countdownInterval);
+                    loadContractData();
+                    return;
+                }
+
+                const h = String(Math.floor(timeLeft / 3600)).padStart(2, '0');
+                const m = String(Math.floor((timeLeft % 3600) / 60)).padStart(2, '0');
+                const s = String(timeLeft % 60).padStart(2, '0');
+
+                btnTextEl.innerHTML = `<span class="timer-display"><i class="fa-solid fa-clock"></i> Next Claim: ${h}:${m}:${s}</span>`;
+                timeLeft--;
+            }, 1000);
+        }
+
+        startMiningBtn.addEventListener('click', async () => {
+            if (startMiningBtn.dataset.action === "connect") {
+                await autoConnectWallet();
+                return;
+            }
+
+            if (startMiningBtn.dataset.action !== "claim") return;
+
+            try {
+                startMiningBtn.disabled = true;
+                btnTextEl.innerText = "Confirming in Wallet...";
+
+                const tx = await contract.claimDailyReward();
+                addSmartNotification(`⏳ 24H Airdrop transaction submitted. Waiting for confirmation...`);
+                
+                await tx.wait();
+                
+                addSmartNotification(`🎉 Airdrop claimed! Your LNY balance and 24-hour timer are updated.`);
+                
+                await loadContractData();
+                checkNftVerificationState(userAccount);
+            } catch (err) {
+                addSmartNotification(`❌ Transaction cancelled or failed.`);
+                startMiningBtn.disabled = false;
+                btnTextEl.innerHTML = `<span style="color: #091a10; font-weight:800;"><i class="fa-solid fa-gift"></i> Activate 24H Airdrop</span>`;
+            }
+        });
+
+        function getAssetBalance(asset) {
+            if (asset === 'BNB') return userBnbBalance;
+            if (asset === 'LNY') return userLnyBalance;
+            if (asset === 'USDT') return userUsdtBalance;
+            if (asset === 'USDC') return userUsdcBalance;
+            return 0;
+        }
+
+        function onSwapAssetChange() {
+            const fromAsset = document.getElementById('swapFromAsset').value;
+            const toAsset = document.getElementById('swapToAsset').value;
+            
+            const fromBal = getAssetBalance(fromAsset);
+            const toBal = getAssetBalance(toAsset);
+
+            document.getElementById('payWalletBalanceLabel').innerText = `Balance: ${fromBal < 0.0001 && fromBal > 0 ? fromBal.toFixed(6) : fromBal.toFixed(4)}`;
+            document.getElementById('receiveWalletBalanceLabel').innerText = `Balance: ${toBal < 0.0001 && toBal > 0 ? toBal.toFixed(6) : toBal.toFixed(4)}`;
+
+            calculateReceiveAmount();
+        }
+
+        function setSwapPercentage(pct) {
+            const fromAsset = document.getElementById('swapFromAsset').value;
+            const bal = getAssetBalance(fromAsset);
+            const amt = (bal * pct) / 100;
+            document.getElementById('swapFromAmount').value = amt > 0 ? amt.toFixed(4) : 0;
+            calculateReceiveAmount();
+        }
+
+        function switchSwapAssets() {
+            const fromAssetSelect = document.getElementById('swapFromAsset');
+            const toAssetSelect = document.getElementById('swapToAsset');
+            
+            const temp = fromAssetSelect.value;
+            fromAssetSelect.value = toAssetSelect.value;
+            toAssetSelect.value = temp;
+
+            onSwapAssetChange();
+        }
+
+        function calculateReceiveAmount() {
+            const fromAmt = parseFloat(document.getElementById('swapFromAmount').value) || 0;
+            const fromAsset = document.getElementById('swapFromAsset').value;
+            const toAsset = document.getElementById('swapToAsset').value;
+
+            let rate = 1;
+            if (fromAsset === 'LNY' && (toAsset === 'USDT' || toAsset === 'USDC')) rate = lnyPriceInUsdt;
+            else if ((fromAsset === 'USDT' || fromAsset === 'USDC') && toAsset === 'LNY') rate = 1 / lnyPriceInUsdt;
+            else if (fromAsset === 'LNY' && toAsset === 'BNB') rate = lnyPriceInUsdt / 600;
+            else if (fromAsset === 'BNB' && toAsset === 'LNY') rate = 600 / lnyPriceInUsdt;
+            else if (fromAsset === 'BNB' && (toAsset === 'USDT' || toAsset === 'USDC')) rate = 600;
+            else if ((fromAsset === 'USDT' || fromAsset === 'USDC') && toAsset === 'BNB') rate = 1 / 600;
+
+            const calculated = fromAmt * rate;
+            document.getElementById('swapToAmount').value = calculated < 0.0001 && calculated > 0 ? calculated.toFixed(6) : calculated.toFixed(4);
+        }
+
+        document.getElementById('swapFromAmount').addEventListener('input', calculateReceiveAmount);
+
+        function executeSwapTransaction() {
+            const warningBox = document.getElementById('swapComingSoonWarning');
+            warningBox.style.display = "block";
+            setTimeout(() => {
+                warningBox.style.display = "none";
+            }, 3500);
+        }
+
+        function updateInterestRate() {
+            const selectedValue = document.getElementById('installmentPeriod').value;
+            document.getElementById('interestRateInput').value = selectedValue;
+        }
+
+        function submitLoanApplication() {
+            const amount = document.getElementById('loanAmountInput').value;
+            const errorBox = document.getElementById('loanErrorBox');
+            const statusBadge = document.getElementById('loanStatusBadge');
+
+            if(!amount || amount <= 0) {
+                statusBadge.style.display = "none";
+                errorBox.style.display = "block";
+                return;
+            }
+
+            errorBox.style.display = "none";
+            statusBadge.style.display = "block";
+        }
+
+        function updateNotificationBadge() {
+            const unreadCount = notificationsList.filter(n => !n.read).length;
+            notifyBadge.innerText = unreadCount;
+            notifyBadge.style.display = unreadCount > 0 ? 'flex' : 'none';
+        }
+
+        function addSmartNotification(message) {
+            notificationsList.unshift({
+                id: Date.now(),
+                text: message,
+                time: new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }),
+                read: false
+            });
+            localStorage.setItem('lny_notifications', JSON.stringify(notificationsList));
+            updateNotificationBadge();
+        }
+
+        document.getElementById('supportBtn').addEventListener('click', () => {
+            supportFullOverlay.style.display = "flex";
+        });
+
+        supportBackBtn.addEventListener('click', () => {
+            supportFullOverlay.style.display = "none";
+        });
+
+        document.getElementById('notifyBtn').addEventListener('click', () => {
+            modalTitle.innerText = "Lonay Coin Notifications";
+            
+            if (notificationsList.length === 0) {
+                modalBody.innerHTML = `<p style="font-size:0.9rem; color:#e1bee7; padding:15px;">No new notifications right now.</p>`;
+            } else {
+                const listHtml = notificationsList.map(n => `
+                    <div class="notification-item ${!n.read ? 'unread' : ''}">
+                        <strong style="color: var(--green-primary); font-size:0.85rem;">LNY Update • ${n.time}</strong>
+                        <p style="font-size: 0.85rem; margin-top: 4px;">${n.text}</p>
+                    </div>
+                `).join('');
+                modalBody.innerHTML = `<div style="max-height:280px; overflow-y:auto;">${listHtml}</div>`;
+                
+                notificationsList.forEach(n => n.read = true);
+                localStorage.setItem('lny_notifications', JSON.stringify(notificationsList));
+                updateNotificationBadge();
+            }
+
+            modalOverlay.style.display = "flex";
+        });
+
+        modalCloseBtn.addEventListener('click', () => {
+            modalOverlay.style.display = "none";
+        });
+
+        window.addEventListener('load', autoConnectWallet);
+        updateNotificationBadge();
+    </script>
+</body>
+</html>
