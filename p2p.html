@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lonay P2P - Emerald & Violet Escrow Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-void: #070510;
+            --bg-surface: #110c24;
+            --bg-elevated: #191233;
+            --border-violet: #2e1f5e;
+            --emerald-bright: #10b981;
+            --emerald-glow: #34d399;
+            --violet-bright: #a855f7;
+            --violet-soft: #c084fc;
+        }
+
+        body {
+            background-color: var(--bg-void);
+            background-image:
+                radial-gradient(circle at 12% 8%, rgba(16, 185, 129, 0.14), transparent 36%),
+                radial-gradient(circle at 88% 18%, rgba(168, 85, 247, 0.16), transparent 40%),
+                radial-gradient(circle at 50% 95%, rgba(16, 185, 129, 0.08), transparent 45%);
+            color: #f3f4f6;
+            font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .ev-grad {
+            background: linear-gradient(135deg, #10b981 0%, #059669 45%, #8b5cf6 100%);
+        }
+
+        .ev-txt {
+            background: linear-gradient(135deg, #34d399 0%, #c084fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .glass-panel {
+            background: rgba(17, 12, 36, 0.86);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(139, 92, 246, 0.25);
+        }
+
+        .glass-sub {
+            background: rgba(9, 6, 20, 0.65);
+            border: 1px solid rgba(16, 185, 129, 0.18);
+        }
+
+        /* Distinct token selector styling */
+        .asset-chip {
+            position: relative;
+            background: linear-gradient(180deg, rgba(25, 18, 51, 0.78) 0%, rgba(10, 7, 22, 0.92) 100%);
+            border: 1px solid rgba(168, 85, 247, 0.22);
+            transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+        }
+
+        .asset-chip:hover {
+            transform: translateY(-1px);
+            border-color: rgba(52, 211, 153, 0.45);
+        }
+
+        .asset-chip--active {
+            background: linear-gradient(145deg, rgba(16, 185, 129, 0.18) 0%, rgba(168, 85, 247, 0.2) 100%);
+            border: 1px solid rgba(52, 211, 153, 0.8);
+            box-shadow: 0 8px 20px -8px rgba(16, 185, 129, 0.45);
+        }
+
+        .asset-badge-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 9999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: -0.03em;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col pb-24 selection:bg-emerald-500/30 selection:text-emerald-200">
+
+    <!-- Toast Notification -->
+    <div id="toast-banner" class="fixed top-16 left-1/2 -translate-x-1/2 z-[70] hidden bg-[#16102e] border border-emerald-400/50 text-emerald-300 px-4 py-2 rounded-full text-xs font-bold shadow-2xl flex items-center space-x-2">
+        <i class="fa-solid fa-spinner fa-spin text-emerald-400"></i>
+        <span id="toast-message">In Progress</span>
+    </div>
+
+    <!-- MAIN VIEW -->
+    <div id="main-view" class="flex-1 flex flex-col max-w-2xl w-full mx-auto">
+
+        <!-- Top Header with ppppp.png -->
+        <header class="glass-panel border-b border-purple-900/50 px-4 py-3 flex justify-between items-center sticky top-0 z-50">
+            <div class="flex items-center space-x-3">
+                <div class="relative w-10 h-10 rounded-xl ev-grad p-[1.5px] shadow-lg shadow-emerald-500/15 overflow-hidden">
+                    <img id="top-brand-logo" src="ppppp.png" alt="Lonay Logo" class="w-full h-full object-cover rounded-[10px]" onerror="this.style.display='none'; document.getElementById('top-logo-fallback').classList.remove('hidden');">
+                    <div id="top-logo-fallback" class="hidden w-full h-full bg-[#0d081c] rounded-[10px] flex items-center justify-center">
+                        <i class="fa-solid fa-shield-halved text-emerald-400 text-lg"></i>
+                    </div>
+                </div>
+                <div>
+                    <div class="flex items-center space-x-1.5">
+                        <h1 class="text-base font-extrabold tracking-tight ev-txt">Lonay P2P</h1>
+                        <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-400/30">ESCROW V2</span>
+                    </div>
+                    <span class="text-[10px] text-emerald-400 flex items-center font-medium">
+                        <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full mr-1.5 animate-pulse"></span>
+                        Smart Contract Active
+                    </span>
+                </div>
+            </div>
+
+            <div class="flex items-center space-x-2.5">
+                <button onclick="showNotificationAlert()" class="relative w-9 h-9 rounded-xl bg-purple-950/60 hover:bg-purple-900/60 border border-purple-500/30 flex items-center justify-center text-emerald-300 transition">
+                    <i class="fa-solid fa-bell text-sm"></i>
+                    <span class="w-2 h-2 bg-emerald-400 rounded-full absolute top-2 right-2"></span>
+                </button>
+                <button onclick="switchTab('ads')" class="ev-grad text-gray-950 px-3 py-2 rounded-xl text-xs font-extrabold shadow-md shadow-emerald-500/20 hover:opacity-95 transition flex items-center">
+                    <i class="fa-solid fa-plus mr-1"></i> Post Ad
+                </button>
+            </div>
+        </header>
+
+        <!-- Status Ticker -->
+        <div class="bg-gradient-to-r from-purple-950/70 via-emerald-950/50 to-purple-950/70 border-b border-purple-800/40 px-4 py-2 text-center">
+            <p class="text-[11px] text-emerald-200/90 font-medium">
+                <i class="fa-solid fa-lock text-purple-400 mr-1"></i>
+                Peer-to-peer orders are protected by on-chain escrow &amp; dispute arbitration
+            </p>
+        </div>
+
+        <!-- Visual Showcase Card -->
+        <section class="p-4 pb-2">
+            <div class="relative overflow-hidden rounded-2xl border border-purple-500/30 bg-gradient-to-br from-[#160f30] via-[#101c28] to-[#190e36] p-4 shadow-2xl">
+                <div class="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-emerald-500/15 blur-2xl pointer-events-none"></div>
+                <div class="absolute -left-8 -bottom-8 w-36 h-36 rounded-full bg-purple-500/20 blur-2xl pointer-events-none"></div>
+
+                <div class="flex items-center justify-between gap-3 relative z-10">
+                    <div class="space-y-1.5">
+                        <span id="hero-badge" class="inline-flex items-center text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
+                            <i class="fa-solid fa-bolt mr-1"></i> Zero Platform Commission
+                        </span>
+                        <h2 id="hero-title" class="text-base font-extrabold text-white leading-snug">
+                            Trade Directly With Verified Merchants
+                        </h2>
+                        <p id="hero-desc" class="text-[11px] text-purple-200/75 max-w-xs">
+                            Instant settlement, transparent limits, and multi-currency local &amp; global payment methods.
+                        </p>
+                    </div>
+
+                    <div class="shrink-0 w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-purple-600/25 border border-emerald-400/30 flex flex-col items-center justify-center text-center shadow-inner">
+                        <i id="hero-icon" class="fa-solid fa-arrows-rotate text-2xl text-emerald-400 mb-1"></i>
+                        <span class="text-[9px] font-bold text-purple-200 uppercase tracking-wider">P2P Hub</span>
+                    </div>
+                </div>
+
+                <div class="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between relative z-10">
+                    <div class="flex items-center space-x-1.5">
+                        <button onclick="setHeroSlide(0)" id="slide-btn-0" class="h-1.5 w-6 rounded-full bg-emerald-400 transition-all"></button>
+                        <button onclick="setHeroSlide(1)" id="slide-btn-1" class="h-1.5 w-2 rounded-full bg-purple-400/30 transition-all"></button>
+                        <button onclick="setHeroSlide(2)" id="slide-btn-2" class="h-1.5 w-2 rounded-full bg-purple-400/30 transition-all"></button>
+                    </div>
+                    <span class="text-[10px] text-emerald-300/80 font-mono">24/7 Escrow Shield</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Wallet Balance Card -->
+        <section class="px-4 py-2">
+            <div class="rounded-2xl p-[1px] bg-gradient-to-r from-emerald-500/60 via-purple-500/60 to-emerald-500/60 shadow-xl">
+                <div class="bg-[#110c24] rounded-[15px] p-4 flex justify-between items-center">
+                    <div>
+                        <span class="text-[11px] font-semibold text-purple-200/70 block mb-0.5">Available Escrow Balance</span>
+                        <div class="flex items-baseline space-x-1.5">
+                            <h2 class="text-2xl font-black text-white tracking-tight">0.00</h2>
+                            <span id="balance-token-label" class="text-xs font-extrabold text-emerald-400">USDT</span>
+                        </div>
+                        <span class="text-[10px] text-purple-300/70 mt-1 block">30-Day Trade Volume: <strong class="text-emerald-300">0.00 USD</strong></span>
+                    </div>
+                    <button onclick="triggerInProgress()" class="bg-purple-950/80 hover:bg-purple-900 border border-emerald-400/40 text-emerald-300 text-xs px-3.5 py-2.5 rounded-xl font-bold transition flex items-center">
+                        <i class="fa-solid fa-arrow-up-right-from-square mr-1.5"></i> Withdraw
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Binance-Style Buy / Sell Bar + Currency & Payment Filter -->
+        <section class="px-4 py-2 space-y-2.5">
+            <div class="glass-panel rounded-2xl p-1.5 flex items-center justify-between gap-1.5">
+                <button onclick="setMainTab('buy')" id="btn-buy" class="flex-1 py-2.5 rounded-xl text-xs font-extrabold bg-emerald-500 text-gray-950 shadow-md shadow-emerald-500/20 transition">
+                    <i class="fa-solid fa-cart-shopping mr-1"></i> Buy
+                </button>
+                <button onclick="setMainTab('sell')" id="btn-sell" class="flex-1 py-2.5 rounded-xl text-xs font-bold text-purple-200/70 hover:text-white transition">
+                    <i class="fa-solid fa-coins mr-1"></i> Sell
+                </button>
+            </div>
+
+            <!-- Redesigned Token Selector Strip (English Only, Distinct From Previous Layout) -->
+            <div class="grid grid-cols-4 gap-2">
+                <button onclick="filterByToken('USDT', this)" class="token-pill asset-chip asset-chip--active px-2.5 py-2.5 rounded-2xl flex items-center gap-2 text-left">
+                    <span class="asset-badge-icon bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 shrink-0">₮</span>
+                    <span class="min-w-0">
+                        <span class="text-xs font-black text-white block leading-none tracking-wide">USDT</span>
+                        <span class="text-[9px] font-medium text-emerald-300/80 block mt-1 truncate">Tether USD</span>
+                    </span>
+                </button>
+
+                <button onclick="filterByToken('USDC', this)" class="token-pill asset-chip px-2.5 py-2.5 rounded-2xl flex items-center gap-2 text-left">
+                    <span class="asset-badge-icon bg-sky-500/15 text-sky-300 border border-sky-400/35 shrink-0">$</span>
+                    <span class="min-w-0">
+                        <span class="text-xs font-black text-white block leading-none tracking-wide">USDC</span>
+                        <span class="text-[9px] font-medium text-purple-300/70 block mt-1 truncate">USD Coin</span>
+                    </span>
+                </button>
+
+                <button onclick="filterByToken('ETH', this)" class="token-pill asset-chip px-2.5 py-2.5 rounded-2xl flex items-center gap-2 text-left">
+                    <span class="asset-badge-icon bg-purple-500/20 text-purple-300 border border-purple-400/40 shrink-0">Ξ</span>
+                    <span class="min-w-0">
+                        <span class="text-xs font-black text-white block leading-none tracking-wide">ETH</span>
+                        <span class="text-[9px] font-medium text-purple-300/70 block mt-1 truncate">Ethereum</span>
+                    </span>
+                </button>
+
+                <button onclick="filterByToken('BTC', this)" class="token-pill asset-chip px-2.5 py-2.5 rounded-2xl flex items-center gap-2 text-left">
+                    <span class="asset-badge-icon bg-amber-500/20 text-amber-300 border border-amber-400/40 shrink-0">₿</span>
+                    <span class="min-w-0">
+                        <span class="text-xs font-black text-white block leading-none tracking-wide">BTC</span>
+                        <span class="text-[9px] font-medium text-purple-300/70 block mt-1 truncate">Bitcoin</span>
+                    </span>
+                </button>
+            </div>
+
+            <!-- Region / Payment Method Selector -->
+            <div class="glass-panel rounded-2xl p-3 flex items-center justify-between cursor-pointer hover:border-emerald-400/50 transition" onclick="openCountryModal()">
+                <div class="flex items-center space-x-3">
+                    <span id="selected-flag" class="text-2xl">🇺🇸</span>
+                    <div>
+                        <span class="text-[10px] text-purple-300/70 block">Region &amp; Fiat Market</span>
+                        <h3 id="selected-country-name" class="text-xs font-extrabold text-white">United States</h3>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <span id="selected-method-badge" class="text-[10px] font-bold bg-emerald-500/15 text-emerald-300 px-2.5 py-1 rounded-lg border border-emerald-400/30">Zelle</span>
+                    <i class="fa-solid fa-sliders text-purple-300 text-xs"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- Smart Contract Box -->
+        <section class="px-4 py-2">
+            <div class="glass-panel rounded-2xl p-3.5 space-y-2.5">
+                <div class="flex justify-between items-center">
+                    <span class="text-xs font-extrabold text-emerald-300 flex items-center">
+                        <i class="fa-solid fa-file-contract text-purple-400 mr-1.5"></i>
+                        Active P2P Escrow Contract
+                    </span>
+                    <a href="https://bscscan.com/address/0x249953AA3B622A25CC75146241A2D10BAF3024E5" target="_blank" rel="noopener noreferrer" class="text-[11px] bg-purple-500/15 hover:bg-purple-500/25 text-purple-200 px-2.5 py-1 rounded-lg border border-purple-400/30 transition flex items-center font-bold">
+                        <i class="fa-solid fa-arrow-up-right-from-square mr-1 text-[10px]"></i> BscScan
+                    </a>
+                </div>
+                <p class="text-[11px] text-purple-200/75 leading-relaxed">
+                    Verify payment arrival before releasing locked tokens. Open an escrow dispute immediately if any issue occurs.
+                </p>
+                <div class="flex items-center justify-between glass-sub px-3 py-2 rounded-xl gap-2">
+                    <span id="contract-address-full" class="text-[11px] font-mono text-emerald-300 truncate">0x249953AA3B622A25CC75146241A2D10BAF3024E5</span>
+                    <button onclick="copyContractAddress()" class="shrink-0 ev-grad text-gray-950 text-[11px] font-extrabold px-3 py-1.5 rounded-lg hover:opacity-95 transition flex items-center">
+                        <i class="fa-regular fa-copy mr-1"></i> Copy
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Binance-Style Merchants Feed -->
+        <section class="px-4 py-2 flex-1 space-y-2.5">
+            <div class="flex justify-between items-center px-0.5">
+                <span id="market-merchants-title" class="text-xs font-extrabold text-white">Verified Merchants (United States)</span>
+                <span class="text-[10px] font-bold text-emerald-400 flex items-center">
+                    <i class="fa-solid fa-shield-check mr-1"></i> Escrow Protected
+                </span>
+            </div>
+            <div id="merchants-list-container" class="space-y-2.5"></div>
+        </section>
+
+        <!-- P2P Market / Swap Protocol Switcher -->
+        <section class="px-4 pt-3 pb-4">
+            <div class="flex space-x-2 mb-3">
+                <button onclick="switchAppSection('p2p')" id="sec-btn-p2p" class="flex-1 py-2.5 rounded-xl text-xs font-extrabold ev-grad text-gray-950 shadow transition">
+                    Escrow Guide &amp; Rules
+                </button>
+                <button onclick="switchAppSection('swap')" id="sec-btn-swap" class="flex-1 py-2.5 rounded-xl text-xs font-bold glass-panel text-purple-200/75 hover:text-white transition">
+                    Instant Swap
+                </button>
+            </div>
+
+            <div id="section-p2p-container" class="glass-panel rounded-2xl p-4 space-y-2">
+                <h3 class="text-xs font-extrabold text-emerald-300 flex items-center">
+                    <i class="fa-solid fa-circle-info text-purple-400 mr-1.5"></i> How Lonay P2P Escrow Works
+                </h3>
+                <p class="text-[11px] text-purple-200/80 leading-relaxed">
+                    Select a verified merchant, enter your order amount, and send fiat using the displayed payment method. Assets remain locked inside smart contract <code class="text-emerald-300 font-mono">0x2499...24E5</code> until confirmation or dispute resolution.
+                </p>
+            </div>
+
+            <div id="section-swap-container" class="hidden glass-panel rounded-2xl p-4 space-y-3">
+                <div class="flex justify-between items-center">
+                    <span class="text-xs font-extrabold text-emerald-300">Quick Token Swap</span>
+                    <span class="text-[10px] bg-purple-500/20 text-purple-200 px-2 py-0.5 rounded-full border border-purple-400/30">Live Quote</span>
+                </div>
+
+                <div class="glass-sub p-3 rounded-xl space-y-1.5">
+                    <div class="flex justify-between items-center">
+                        <span class="text-[10px] text-purple-300/70">Pay</span>
+                        <select id="swap-from-token" onchange="calculateSwap()" class="bg-purple-950 border border-purple-500/40 text-emerald-300 text-xs font-bold px-2.5 py-1 rounded-lg focus:outline-none">
+                            <option value="USDT">USDT</option>
+                            <option value="USDC">USDC</option>
+                            <option value="ETH">ETH</option>
+                            <option value="BTC">BTC</option>
+                        </select>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <input type="number" id="swap-from-amount" value="0.00" oninput="calculateSwap()" class="bg-transparent text-white font-extrabold text-base w-36 focus:outline-none" placeholder="0.00">
+                        <span class="text-[11px] text-purple-300/70">Bal: 0.00</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-4 gap-1.5">
+                    <button onclick="setSwapPercentage(25)" class="bg-purple-950/70 hover:bg-purple-900 border border-purple-500/30 py-1.5 rounded-lg text-[11px] font-bold text-emerald-300 transition">25%</button>
+                    <button onclick="setSwapPercentage(50)" class="bg-purple-950/70 hover:bg-purple-900 border border-purple-500/30 py-1.5 rounded-lg text-[11px] font-bold text-emerald-300 transition">50%</button>
+                    <button onclick="setSwapPercentage(75)" class="bg-purple-950/70 hover:bg-purple-900 border border-purple-500/30 py-1.5 rounded-lg text-[11px] font-bold text-emerald-300 transition">75%</button>
+                    <button onclick="setSwapPercentage(100)" class="bg-purple-950/70 hover:bg-purple-900 border border-purple-500/30 py-1.5 rounded-lg text-[11px] font-bold text-emerald-300 transition">MAX</button>
+                </div>
+
+                <div class="glass-sub p-3 rounded-xl space-y-1.5">
+                    <div class="flex justify-between items-center">
+                        <span class="text-[10px] text-purple-300/70">Receive (Est.)</span>
+                        <select id="swap-to-token" onchange="calculateSwap()" class="bg-purple-950 border border-purple-500/40 text-purple-200 text-xs font-bold px-2.5 py-1 rounded-lg focus:outline-none">
+                            <option value="USDC">USDC</option>
+                            <option value="USDT">USDT</option>
+                            <option value="ETH">ETH</option>
+                            <option value="BTC">BTC</option>
+                        </select>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span id="swap-to-amount" class="text-base font-extrabold text-emerald-300">0.00</span>
+                        <span class="text-[11px] text-purple-300/70">0.0% Slippage</span>
+                    </div>
+                </div>
+
+                <button onclick="triggerInProgress()" class="w-full ev-grad text-gray-950 font-extrabold py-3 rounded-xl text-xs shadow-lg hover:opacity-95 transition">
+                    Swap Now
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <!-- CREATE AD VIEW -->
+    <div id="ads-view" class="flex-1 flex flex-col p-4 space-y-4 hidden max-w-2xl w-full mx-auto">
+        <div class="flex items-center justify-between pb-2.5 border-b border-purple-800/40">
+            <h2 class="text-base font-extrabold ev-txt">Publish P2P Ad</h2>
+            <button onclick="switchTab('main')" class="text-xs text-purple-300 hover:text-white flex items-center">
+                <i class="fa-solid fa-xmark mr-1"></i> Back
+            </button>
+        </div>
+        <div class="glass-panel rounded-2xl p-4 space-y-4 shadow-xl">
+            <div>
+                <label class="block text-xs text-purple-200/80 mb-1.5">Escrow Balance</label>
+                <div class="glass-sub rounded-xl p-3 text-emerald-300 font-extrabold text-sm flex justify-between items-center">
+                    <span>0.00 USDT</span>
+                    <span class="text-[10px] bg-emerald-500/15 text-emerald-300 px-2.5 py-1 rounded-lg border border-emerald-400/30">Auto-Lock Enabled</span>
+                </div>
+            </div>
+            <div>
+                <label class="block text-xs text-purple-200/80 mb-1.5">Lock Amount</label>
+                <input type="number" id="ad-amount" value="0.00" class="w-full glass-sub rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400">
+            </div>
+            <div>
+                <label class="block text-xs text-purple-200/80 mb-1.5">Settlement Method</label>
+                <select id="ad-method" class="w-full glass-sub rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-400">
+                    <option value="bank">Bank Transfer / Instant Pay</option>
+                    <option value="ewallet">Mobile Wallet / P2P Transfer</option>
+                    <option value="global">Global Transfer (PayPal / Wise)</option>
+                </select>
+            </div>
+            <button onclick="triggerInProgress()" class="w-full ev-grad text-gray-950 font-extrabold py-3 rounded-xl shadow-lg text-xs hover:opacity-95 transition">
+                Lock &amp; Publish Ad
+            </button>
+        </div>
+    </div>
+
+    <!-- ORDER CHAT VIEW -->
+    <div id="chat-view" class="flex-1 flex flex-col hidden max-w-2xl w-full mx-auto">
+        <header class="glass-panel border-b border-purple-800/40 p-4 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <button onclick="switchTab('main')" class="text-emerald-400"><i class="fa-solid fa-arrow-left"></i></button>
+                <div>
+                    <h2 id="chat-merchant-name" class="text-sm font-extrabold text-white">Escrow Order Room</h2>
+                    <span class="text-[10px] text-purple-300">Funds Held in Escrow Contract</span>
+                </div>
+            </div>
+            <span class="text-[10px] font-bold bg-emerald-500/15 text-emerald-300 px-2.5 py-1 rounded-lg border border-emerald-400/30">Protected</span>
+        </header>
+        <div id="chat-messages" class="flex-1 p-4 overflow-y-auto space-y-3 text-xs">
+            <div class="text-center text-purple-300/60 text-[10px]">Verify payment receipt before releasing crypto.</div>
+            <div class="glass-panel p-3 rounded-2xl max-w-[85%] space-y-1">
+                <span class="text-[10px] text-emerald-400 font-bold block">Merchant:</span>
+                <p class="text-purple-100">Ready for your transfer. Share payment details or upload receipt screenshot here.</p>
+            </div>
+        </div>
+        <div class="glass-panel border-t border-purple-800/40 p-3 flex items-center space-x-2">
+            <label class="bg-purple-950/80 text-emerald-300 border border-purple-500/30 p-3 rounded-xl cursor-pointer hover:bg-purple-900 transition">
+                <input type="file" accept="image/*" class="hidden" onchange="uploadImageReceipt(event)">
+                <i class="fa-solid fa-image text-sm"></i>
+            </label>
+            <input type="text" id="chat-input" placeholder="Message merchant..." class="flex-1 glass-sub rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-emerald-400">
+            <button onclick="sendChatMessage()" class="ev-grad text-gray-950 font-extrabold px-4 py-2.5 rounded-xl text-xs shadow">Send</button>
+        </div>
+    </div>
+
+    <!-- BOTTOM NAVIGATION (Support Removed for Cleaner Layout) -->
+    <nav class="glass-panel border-t border-purple-800/50 fixed bottom-0 left-0 right-0 z-50">
+        <div class="max-w-2xl mx-auto flex justify-around items-center py-2.5 px-2">
+            <button onclick="switchTab('main')" id="nav-home" class="flex flex-col items-center text-emerald-400 space-y-1 transition">
+                <i class="fa-solid fa-layer-group text-base"></i>
+                <span class="text-[10px] font-bold">Market</span>
+            </button>
+            <button onclick="switchTab('ads')" id="nav-ads" class="flex flex-col items-center text-purple-300/70 hover:text-emerald-300 space-y-1 transition">
+                <i class="fa-solid fa-bullhorn text-base"></i>
+                <span class="text-[10px] font-bold">Ads</span>
+            </button>
+            <button onclick="switchTab('chat')" id="nav-chat" class="flex flex-col items-center text-purple-300/70 hover:text-emerald-300 space-y-1 transition">
+                <i class="fa-solid fa-comments-dollar text-base"></i>
+                <span class="text-[10px] font-bold">Orders</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- COUNTRY & PAYMENT MODAL -->
+    <div id="country-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[60] hidden flex items-center justify-center p-4">
+        <div class="glass-panel rounded-2xl w-full max-w-md max-h-[85vh] flex flex-col shadow-2xl">
+            <div class="p-4 border-b border-purple-800/40 flex justify-between items-center">
+                <h3 class="text-sm font-extrabold ev-txt">Select Region &amp; Payment Method</h3>
+                <button onclick="closeCountryModal()" class="text-purple-300 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="p-3 border-b border-purple-800/40">
+                <input type="text" id="country-search" onkeyup="filterCountries()" placeholder="Search country or payment method..." class="w-full glass-sub rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-400">
+            </div>
+            <div id="countries-list" class="flex-1 p-3 overflow-y-auto space-y-2 text-xs no-scrollbar"></div>
+        </div>
+    </div>
+
+    <!-- NOTIFICATION MODAL -->
+    <div id="notification-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[60] hidden flex items-center justify-center p-4">
+        <div class="glass-panel rounded-2xl w-full max-w-sm p-5 flex flex-col shadow-2xl space-y-4 text-center">
+            <div class="w-12 h-12 rounded-2xl ev-grad text-gray-950 mx-auto flex items-center justify-center text-xl shadow-lg">
+                <i class="fa-solid fa-bell"></i>
+            </div>
+            <h3 class="text-sm font-extrabold text-white">Escrow Alerts</h3>
+            <p class="text-xs text-purple-200/80">Contract active: <span class="font-mono text-emerald-300">0x2499...24E5</span>. Live notifications: In Progress.</p>
+            <button onclick="closeNotificationModal()" class="w-full ev-grad text-gray-950 font-extrabold py-2.5 rounded-xl text-xs shadow transition">Close</button>
+        </div>
+    </div>
+
+    <script>
+        const SMART_CONTRACT_ADDRESS = "0x249953AA3B622A25CC75146241A2D10BAF3024E5";
+
+        const heroSlides = [
+            {
+                badge: "Zero Platform Commission",
+                title: "Trade Directly With Verified Merchants",
+                desc: "Instant settlement, transparent limits, and multi-currency local & global payment methods.",
+                icon: "fa-solid fa-arrows-rotate"
+            },
+            {
+                badge: "On-Chain Escrow Lock",
+                title: "Smart Contract Asset Protection",
+                desc: "Funds stay secured under contract 0x2499...24E5 until payment confirmation.",
+                icon: "fa-solid fa-shield-halved"
+            },
+            {
+                badge: "Fast Settlement",
+                title: "Direct Order Room & Receipt Proof",
+                desc: "Upload transfer receipts directly inside the order room with instant verification.",
+                icon: "fa-solid fa-bolt"
+            }
+        ];
+
+        const countriesOrdered = [
+            { name: "United States", flag: "🇺🇸", methods: "Zelle, PayPal, Bank Wire" },
+            { name: "United Kingdom", flag: "🇬🇧", methods: "Revolut, Faster Payments" },
+            { name: "European Union", flag: "🇪🇺", methods: "SEPA Transfer, SEPA Instant" },
+            { name: "Turkey", flag: "🇹🇷", methods: "Papara, IBAN TR, Ziraat" },
+            { name: "Canada", flag: "🇨🇦", methods: "Interac e-Transfer" },
+            { name: "Australia", flag: "🇦🇺", methods: "PayID, Bank Wire" },
+            { name: "Germany", flag: "🇩🇪", methods: "SEPA, PayPal" },
+            { name: "France", flag: "🇫🇷", methods: "SEPA, Lydia" },
+            { name: "Italy", flag: "🇮🇹", methods: "Postepay, SEPA" },
+            { name: "Spain", flag: "🇪🇸", methods: "Bizum, SEPA" },
+            { name: "Brazil", flag: "🇧🇷", methods: "Pix, Boleto" },
+            { name: "India", flag: "🇮🇳", methods: "UPI, Paytm, Google Pay" },
+            { name: "Pakistan", flag: "🇵🇰", methods: "EasyPaisa, JazzCash" },
+            { name: "Indonesia", flag: "🇮🇩", methods: "GoPay, OVO" },
+            { name: "Malaysia", flag: "🇲🇾", methods: "DuitNow, Touch 'n Go" },
+            { name: "Singapore", flag: "🇸🇬", methods: "PayNow, GrabPay" },
+            { name: "Vietnam", flag: "🇻🇳", methods: "Momo, ZaloPay" },
+            { name: "Philippines", flag: "🇵🇭", methods: "GCash, Maya" },
+            { name: "Thailand", flag: "🇹🇭", methods: "PromptPay, TrueMoney" },
+            { name: "South Korea", flag: "🇰🇷", methods: "KakaoPay, Toss" },
+            { name: "Japan", flag: "🇯🇵", methods: "Line Pay, Bank Wire" },
+            { name: "South Africa", flag: "🇿🇦", methods: "EFT, Capitec Pay" },
+            { name: "Nigeria", flag: "🇳🇬", methods: "Opay, Moniepoint" },
+            { name: "Argentina", flag: "🇦🇷", methods: "Mercado Pago, Uala" },
+            { name: "Russia", flag: "🇷🇺", methods: "Sberbank, Tinkoff" },
+            { name: "Ukraine", flag: "🇺🇦", methods: "PrivatBank, Monobank" },
+            { name: "Poland", flag: "🇵🇱", methods: "BLIK, Revolut" },
+            { name: "Netherlands", flag: "🇳🇱", methods: "iDEAL, SEPA" },
+            { name: "Sweden", flag: "🇸🇪", methods: "Swish" },
+            { name: "Norway", flag: "🇳🇴", methods: "Vipps" },
+            { name: "Switzerland", flag: "🇨🇭", methods: "TWINT" },
+            { name: "Global Market", flag: "🌐", methods: "PayPal, Payoneer, SWIFT" },
+            { name: "Iraq", flag: "🇮🇶", methods: "ZainCash, QiCard, Bank Transfer" },
+            { name: "Saudi Arabia", flag: "🇸🇦", methods: "Al Rajhi Bank, STC Pay" },
+            { name: "United Arab Emirates", flag: "🇦🇪", methods: "Local Bank Transfer, FTS" },
+            { name: "Egypt", flag: "🇪🇬", methods: "Vodafone Cash, InstaPay" },
+            { name: "Syria", flag: "🇸🇾", methods: "Syriatel Cash, Bank Transfer" },
+            { name: "Algeria", flag: "🇩🇿", methods: "BaridiMob, CCP" },
+            { name: "Morocco", flag: "🇲🇦", methods: "Wafacash, Bank Transfer" },
+            { name: "Jordan", flag: "🇯🇴", methods: "ZainCash, CliQ" },
+            { name: "Kuwait", flag: "🇰🇼", methods: "K-Net, Local Transfer" },
+            { name: "Qatar", flag: "🇶🇦", methods: "Local Bank Transfer" },
+            { name: "Oman", flag: "🇴🇲", methods: "Bank Muscat, Instant" },
+            { name: "Bahrain", flag: "🇧🇭", methods: "BenefitPay" },
+            { name: "Lebanon", flag: "🇱🇧", methods: "Whish Money, Cash Transfer" },
+            { name: "Tunisia", flag: "🇹🇳", methods: "Poste Tunisienne" },
+            { name: "Palestine", flag: "🇵🇸", methods: "Jawwal Pay" },
+            { name: "Sudan", flag: "🇸🇩", methods: "Bankak" },
+            { name: "Yemen", flag: "🇾🇪", methods: "Al Kuraimi" },
+            { name: "Libya", flag: "🇱🇾", methods: "Commercial Banks" }
+        ];
+
+        const merchantsData = [
+            { name: "EmeraldDesk_P2P", rate: "99.4%", orders: 1420, price: "1.00", avail: "18,450", minLim: "25", maxLim: "5,000", time: "15 min" },
+            { name: "VioletVault_OTC", rate: "98.9%", orders: 985, price: "1.00", avail: "12,900", minLim: "50", maxLim: "4,200", time: "15 min" },
+            { name: "PulseEscrow_Pro", rate: "99.8%", orders: 2310, price: "1.01", avail: "24,100", minLim: "100", maxLim: "10,000", time: "15 min" },
+            { name: "ApexMint_Trade", rate: "97.6%", orders: 640, price: "1.01", avail: "8,320", minLim: "15", maxLim: "2,500", time: "30 min" },
+            { name: "NovaClear_Hub", rate: "99.1%", orders: 1150, price: "1.02", avail: "15,600", minLim: "30", maxLim: "6,000", time: "15 min" }
+        ];
+
+        let currentCountryName = "United States";
+        let currentMethods = "Zelle, PayPal, Bank Wire";
+        let currentTradeAction = "buy";
+        let currentToken = "USDT";
+        let currentSlide = 0;
+
+        function triggerInProgress() {
+            const toast = document.getElementById("toast-banner");
+            document.getElementById("toast-message").innerText = "In Progress";
+            toast.classList.remove("hidden");
+            clearTimeout(window.toastTimer);
+            window.toastTimer = setTimeout(() => toast.classList.add("hidden"), 2200);
+        }
+
+        function setHeroSlide(idx) {
+            currentSlide = idx % heroSlides.length;
+            const slide = heroSlides[currentSlide];
+            document.getElementById("hero-badge").innerHTML = `<i class="fa-solid fa-bolt mr-1"></i> ${slide.badge}`;
+            document.getElementById("hero-title").innerText = slide.title;
+            document.getElementById("hero-desc").innerText = slide.desc;
+            document.getElementById("hero-icon").className = `${slide.icon} text-2xl text-emerald-400 mb-1`;
+
+            for (let i = 0; i < heroSlides.length; i++) {
+                const btn = document.getElementById(`slide-btn-${i}`);
+                if (btn) {
+                    btn.className = i === currentSlide
+                        ? "h-1.5 w-6 rounded-full bg-emerald-400 transition-all"
+                        : "h-1.5 w-2 rounded-full bg-purple-400/30 transition-all";
+                }
+            }
+        }
+
+        setInterval(() => setHeroSlide(currentSlide + 1), 4000);
+
+        function renderMerchants(countryName, methods) {
+            const container = document.getElementById("merchants-list-container");
+            container.innerHTML = "";
+            const isBuy = currentTradeAction === "buy";
+            const actionLabel = isBuy ? `Buy ${currentToken}` : `Sell ${currentToken}`;
+            const actionBtnClass = isBuy
+                ? "bg-emerald-500 hover:bg-emerald-400 text-gray-950 shadow-emerald-500/20"
+                : "bg-purple-500 hover:bg-purple-400 text-white shadow-purple-500/20";
+
+            document.getElementById("market-merchants-title").innerText =
+                isBuy ? `Verified Sellers (${countryName})` : `Verified Buyers (${countryName})`;
+
+            const methodList = methods.split(",").map(m => m.trim());
+
+            merchantsData.forEach((m, idx) => {
+                const primaryMethod = methodList[idx % methodList.length];
+                const secondaryMethod = methodList[(idx + 1) % methodList.length];
+
+                const card = document.createElement("div");
+                card.className = "glass-panel rounded-2xl p-3.5 space-y-3 hover:border-purple-400/45 transition";
+                card.innerHTML = `
+                    <div class="flex justify-between items-start gap-2">
+                        <div class="flex items-center space-x-2.5">
+                            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500/25 to-purple-600/30 border border-emerald-400/30 text-emerald-300 flex items-center justify-center font-extrabold text-xs">
+                                ${m.name.substring(0, 2).toUpperCase()}
+                            </div>
+                            <div>
+                                <div class="flex items-center space-x-1">
+                                    <h4 class="text-xs font-extrabold text-white">${m.name}</h4>
+                                    <i class="fa-solid fa-circle-check text-emerald-400 text-[11px]"></i>
+                                </div>
+                                <span class="text-[10px] text-purple-300/75">
+                                    ${m.orders} orders • <strong class="text-emerald-300">${m.rate}</strong> completion
+                                </span>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-[10px] text-purple-300/70 block">Unit Price</span>
+                            <span class="text-base font-black text-white">${m.price} <span class="text-[11px] font-bold text-emerald-400">USD</span></span>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-center text-[11px] text-purple-200/80 glass-sub px-3 py-2 rounded-xl">
+                        <div class="space-y-0.5">
+                            <div><span class="text-purple-300/65">Available:</span> <strong class="text-white">${m.avail} ${currentToken}</strong></div>
+                            <div><span class="text-purple-300/65">Limits:</span> <strong class="text-emerald-300">$${m.minLim} - $${m.maxLim}</strong></div>
+                        </div>
+                        <div class="text-right space-y-1">
+                            <span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded bg-purple-500/20 text-purple-200 border border-purple-400/25">${primaryMethod}</span>
+                            ${secondaryMethod !== primaryMethod ? `<span class="block text-[9px] text-purple-300/65">+ ${secondaryMethod}</span>` : ""}
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between items-center pt-0.5">
+                        <span class="text-[10px] text-purple-300/70 flex items-center">
+                            <i class="fa-regular fa-clock text-emerald-400 mr-1"></i> Pay within ${m.time}
+                        </span>
+                        <button onclick="startTradeOrder('${m.name}', '${actionLabel}')" class="${actionBtnClass} text-xs font-extrabold px-4 py-2 rounded-xl shadow-md transition">
+                            ${actionLabel}
+                        </button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function renderCountries(list) {
+            const container = document.getElementById("countries-list");
+            container.innerHTML = "";
+            list.forEach(c => {
+                const item = document.createElement("div");
+                item.className = "glass-sub p-3 rounded-xl flex justify-between items-center cursor-pointer hover:border-emerald-400/60 transition";
+                item.innerHTML = `
+                    <div class="flex items-center space-x-3">
+                        <span class="text-xl">${c.flag}</span>
+                        <div>
+                            <h4 class="text-xs font-bold text-white">${c.name}</h4>
+                            <span class="text-[10px] text-emerald-300/90">${c.methods}</span>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-purple-400 text-[10px]"></i>
+                `;
+                item.onclick = () => selectCountry(c);
+                container.appendChild(item);
+            });
+        }
+
+        function filterCountries() {
+            const q = document.getElementById("country-search").value.toLowerCase();
+            const filtered = countriesOrdered.filter(c =>
+                c.name.toLowerCase().includes(q) || c.methods.toLowerCase().includes(q)
+            );
+            renderCountries(filtered);
+        }
+
+        function openCountryModal() {
+            document.getElementById("country-search").value = "";
+            renderCountries(countriesOrdered);
+            document.getElementById("country-modal").classList.remove("hidden");
+        }
+
+        function closeCountryModal() {
+            document.getElementById("country-modal").classList.add("hidden");
+        }
+
+        function selectCountry(country) {
+            currentCountryName = country.name;
+            currentMethods = country.methods;
+            document.getElementById("selected-flag").innerText = country.flag;
+            document.getElementById("selected-country-name").innerText = country.name;
+            document.getElementById("selected-method-badge").innerText = country.methods.split(",")[0];
+            closeCountryModal();
+            renderMerchants(currentCountryName, currentMethods);
+        }
+
+        function filterByToken(token, btnEl) {
+            currentToken = token;
+            document.getElementById("balance-token-label").innerText = token;
+            document.querySelectorAll(".token-pill").forEach(el => {
+                el.classList.remove("asset-chip--active");
+                const sub = el.querySelector("span span:last-child");
+                if (sub) {
+                    sub.classList.remove("text-emerald-300/80");
+                    sub.classList.add("text-purple-300/70");
+                }
+            });
+            if (btnEl) {
+                btnEl.classList.add("asset-chip--active");
+                const activeSub = btnEl.querySelector("span span:last-child");
+                if (activeSub) {
+                    activeSub.classList.remove("text-purple-300/70");
+                    activeSub.classList.add("text-emerald-300/80");
+                }
+            }
+            renderMerchants(currentCountryName, currentMethods);
+        }
+
+        function setMainTab(type) {
+            currentTradeAction = type;
+            const buyBtn = document.getElementById("btn-buy");
+            const sellBtn = document.getElementById("btn-sell");
+            if (type === "buy") {
+                buyBtn.className = "flex-1 py-2.5 rounded-xl text-xs font-extrabold bg-emerald-500 text-gray-950 shadow-md shadow-emerald-500/20 transition";
+                sellBtn.className = "flex-1 py-2.5 rounded-xl text-xs font-bold text-purple-200/70 hover:text-white transition";
+            } else {
+                sellBtn.className = "flex-1 py-2.5 rounded-xl text-xs font-extrabold bg-purple-500 text-white shadow-md shadow-purple-500/20 transition";
+                buyBtn.className = "flex-1 py-2.5 rounded-xl text-xs font-bold text-purple-200/70 hover:text-white transition";
+            }
+            renderMerchants(currentCountryName, currentMethods);
+        }
+
+        function calculateSwap() {
+            const val = parseFloat(document.getElementById("swap-from-amount").value) || 0;
+            document.getElementById("swap-to-amount").innerText = val.toFixed(2);
+        }
+
+        function setSwapPercentage() {
+            document.getElementById("swap-from-amount").value = "0.00";
+            calculateSwap();
+            triggerInProgress();
+        }
+
+        function switchAppSection(sec) {
+            const btnP2P = document.getElementById("sec-btn-p2p");
+            const btnSwap = document.getElementById("sec-btn-swap");
+            const p2pBox = document.getElementById("section-p2p-container");
+            const swapBox = document.getElementById("section-swap-container");
+
+            if (sec === "p2p") {
+                btnP2P.className = "flex-1 py-2.5 rounded-xl text-xs font-extrabold ev-grad text-gray-950 shadow transition";
+                btnSwap.className = "flex-1 py-2.5 rounded-xl text-xs font-bold glass-panel text-purple-200/75 hover:text-white transition";
+                p2pBox.classList.remove("hidden");
+                swapBox.classList.add("hidden");
+            } else {
+                btnSwap.className = "flex-1 py-2.5 rounded-xl text-xs font-extrabold ev-grad text-gray-950 shadow transition";
+                btnP2P.className = "flex-1 py-2.5 rounded-xl text-xs font-bold glass-panel text-purple-200/75 hover:text-white transition";
+                swapBox.classList.remove("hidden");
+                p2pBox.classList.add("hidden");
+            }
+        }
+
+        function switchTab(tabId) {
+            ["main-view", "ads-view", "chat-view"].forEach(id => {
+                document.getElementById(id).classList.add("hidden");
+            });
+            ["nav-home", "nav-ads", "nav-chat"].forEach(id => {
+                const el = document.getElementById(id);
+                el.classList.remove("text-emerald-400");
+                el.classList.add("text-purple-300/70");
+            });
+
+            const map = {
+                main: ["main-view", "nav-home"],
+                ads: ["ads-view", "nav-ads"],
+                chat: ["chat-view", "nav-chat"]
+            };
+            const [viewId, navId] = map[tabId] || map.main;
+            document.getElementById(viewId).classList.remove("hidden");
+            document.getElementById(navId).classList.remove("text-purple-300/70");
+            document.getElementById(navId).classList.add("text-emerald-400");
+        }
+
+        function startTradeOrder(merchantName, actionLabel) {
+            document.getElementById("chat-merchant-name").innerText = `${actionLabel} • ${merchantName}`;
+            switchTab("chat");
+        }
+
+        function sendChatMessage() {
+            const input = document.getElementById("chat-input");
+            const text = input.value.trim();
+            if (!text) {
+                triggerInProgress();
+                return;
+            }
+            const box = document.getElementById("chat-messages");
+            box.innerHTML += `
+                <div class="bg-purple-950/80 border border-purple-500/30 p-3 rounded-2xl max-w-[85%] ml-auto space-y-1">
+                    <span class="text-[10px] text-emerald-300 font-bold block text-right">You</span>
+                    <p class="text-white">${text}</p>
+                </div>`;
+            input.value = "";
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function uploadImageReceipt(event) {
+            const file = event.target.files[0];
+            if (!file) {
+                triggerInProgress();
+                return;
+            }
+            const box = document.getElementById("chat-messages");
+            box.innerHTML += `
+                <div class="bg-emerald-950/60 border border-emerald-400/30 p-3 rounded-2xl max-w-[85%] ml-auto">
+                    <span class="text-[10px] text-emerald-300 font-bold block text-right">Receipt Attached</span>
+                    <span class="text-xs text-emerald-200">${file.name} uploaded to escrow room.</span>
+                </div>`;
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function copyContractAddress() {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(SMART_CONTRACT_ADDRESS).catch(() => {});
+            }
+            triggerInProgress();
+        }
+
+        function showNotificationAlert() {
+            document.getElementById("notification-modal").classList.remove("hidden");
+        }
+
+        function closeNotificationModal() {
+            document.getElementById("notification-modal").classList.add("hidden");
+        }
+
+        window.onload = function() {
+            renderCountries(countriesOrdered);
+            renderMerchants(currentCountryName, currentMethods);
+            calculateSwap();
+        };
+    </script>
+</body>
+</html>
