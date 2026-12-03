@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lonay - Yield Engine</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/5.7.2/ethers.umd.min.js"></script>
+    <style>
+        :root {
+            --bg-color: #07050f;
+            --card-bg: #110c1f;
+            --input-bg: #18122b;
+            --accent-purple: #9d4edf;
+            --accent-purple-bright: #c084fc;
+            --accent-green: #00e676;
+            --accent-green-soft: rgba(0, 230, 118, 0.14);
+            --text-main: #ffffff;
+            --text-sub: #b3a9cc;
+            --border-color: rgba(157, 78, 223, 0.25);
+            --danger-color: #ff5252;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+        html, body {
+            width: 100%;
+            min-height: 100vh;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+        .trada-app {
+            width: 100%;
+            max-width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            padding: 0;
+        }
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 0;
+            padding: 18px 14px;
+            border: none;
+            border-bottom: 1px solid var(--border-color);
+            width: 100%;
+        }
+        .top-bar-stats {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+            width: 100%;
+        }
+        .usdt-balance-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--input-bg);
+            border: 1px solid rgba(0, 230, 118, 0.35);
+            border-radius: 14px;
+            padding: 10px 14px;
+            width: fit-content;
+            max-width: 100%;
+        }
+        .usdt-inline-icon {
+            width: 24px;
+            height: 24px;
+            object-fit: contain;
+            vertical-align: middle;
+            flex-shrink: 0;
+        }
+        .usdt-symbol {
+            color: var(--accent-green);
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .usdt-val {
+            color: var(--text-main);
+            font-weight: 800;
+            font-size: 16px;
+            font-family: monospace;
+        }
+        .investors-box-card {
+            background: linear-gradient(135deg, rgba(157, 78, 223, 0.2), rgba(0, 230, 118, 0.14));
+            border: 1px solid var(--accent-purple-bright);
+            border-radius: 14px;
+            padding: 8px 14px;
+            min-width: 132px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .investors-box-card:hover {
+            border-color: var(--accent-green);
+            box-shadow: 0 0 16px rgba(0, 230, 118, 0.22);
+        }
+        .investors-box-title {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-sub);
+            letter-spacing: 0.3px;
+            margin-bottom: 3px;
+            text-transform: uppercase;
+        }
+        .investors-box-number {
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--accent-green);
+            font-family: monospace;
+            white-space: nowrap;
+        }
+        .input-container {
+            position: relative;
+            margin-bottom: 8px;
+            width: 100%;
+        }
+        .input-container input {
+            width: 100%;
+            padding: 15px 96px 15px 16px;
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            color: var(--text-main);
+            font-size: 16px;
+            font-weight: 600;
+            outline: none;
+            text-align: center;
+        }
+        .input-container input:focus {
+            border-color: var(--accent-green);
+        }
+        .min-badge-transparent {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(157, 78, 223, 0.18);
+            border: 1px solid rgba(157, 78, 223, 0.38);
+            color: var(--text-sub);
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 11px;
+            pointer-events: none;
+            transition: opacity 0.15s ease;
+        }
+        .percentage-buttons-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin-top: 8px;
+            margin-bottom: 10px;
+        }
+        .btn-pct {
+            background: var(--accent-green-soft);
+            color: var(--accent-green);
+            border: 1px solid rgba(0, 230, 118, 0.35);
+            padding: 9px 0;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 12px;
+            text-align: center;
+            transition: all 0.12s ease;
+        }
+        .btn-pct:hover {
+            background: rgba(0, 230, 118, 0.24);
+            border-color: var(--accent-green);
+        }
+        .section-label {
+            font-size: 13px;
+            color: var(--text-sub);
+            margin-bottom: 8px;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+        .plans-grid-five {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 6px;
+            margin-bottom: 16px;
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 6px;
+        }
+        .plan-item-inline {
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--text-main);
+            cursor: pointer;
+            text-align: center;
+            font-size: 12px;
+            transition: all 0.15s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            padding: 9px 4px;
+            border-radius: 9px;
+        }
+        .plan-item-inline.active {
+            background: linear-gradient(135deg, rgba(157, 78, 223, 0.35), rgba(0, 230, 118, 0.22));
+            border-color: var(--accent-green);
+            color: var(--accent-green);
+            font-weight: 700;
+        }
+        .plan-rate {
+            font-size: 11px;
+            color: var(--accent-purple-bright);
+            font-weight: 700;
+        }
+        .plan-item-inline.active .plan-rate {
+            color: var(--accent-green);
+        }
+
+        .yield-calc-panel {
+            background: linear-gradient(160deg, rgba(24, 18, 43, 0.95), rgba(14, 10, 28, 0.98));
+            border: 1px solid rgba(157, 78, 223, 0.35);
+            border-radius: 14px;
+            padding: 12px;
+            margin-bottom: 16px;
+        }
+        .yield-calc-top-strip {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+            border-bottom: 1px dashed rgba(157, 78, 223, 0.3);
+            font-size: 12px;
+        }
+        .yield-calc-tag {
+            color: var(--accent-purple-bright);
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+        }
+        .yield-calc-cycle-pill {
+            background: rgba(0, 230, 118, 0.14);
+            border: 1px solid rgba(0, 230, 118, 0.4);
+            color: var(--accent-green);
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-weight: 800;
+            font-size: 12px;
+        }
+        .yield-calc-metrics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+        .yield-metric-tile {
+            background: rgba(0, 0, 0, 0.32);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 10px;
+            padding: 10px 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 4px;
+        }
+        .yield-metric-tile.highlight-tile {
+            border-color: rgba(0, 230, 118, 0.45);
+            background: linear-gradient(180deg, rgba(0, 230, 118, 0.1), rgba(157, 78, 223, 0.12));
+        }
+        .yield-metric-caption {
+            font-size: 11px;
+            color: var(--text-sub);
+        }
+        .yield-metric-figure {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--text-main);
+            font-family: monospace;
+            word-break: break-word;
+        }
+        .yield-metric-tile.highlight-tile .yield-metric-figure {
+            color: var(--accent-green);
+        }
+
+        .btn-main {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(90deg, var(--accent-green), var(--accent-purple));
+            border: none;
+            border-radius: 14px;
+            color: #07050f;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            box-shadow: 0 0 18px rgba(0, 230, 118, 0.25);
+        }
+        .btn-main:hover {
+            opacity: 0.94;
+            box-shadow: 0 0 24px rgba(157, 78, 223, 0.45);
+        }
+        .orders-header-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+            margin-bottom: 14px;
+        }
+        .orders-title {
+            color: var(--accent-green);
+            font-size: 14px;
+            font-weight: 700;
+        }
+        .order-plain-entry {
+            padding: 14px;
+            background: rgba(24, 18, 43, 0.72);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            margin-bottom: 12px;
+            width: 100%;
+        }
+        .order-plain-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            font-size: 13px;
+            gap: 10px;
+        }
+        .order-plain-label {
+            color: var(--text-sub);
+        }
+        .order-plain-value {
+            color: var(--text-main);
+            font-weight: 700;
+            text-align: right;
+        }
+        .timer-display-plain {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--accent-green);
+            font-family: monospace;
+            direction: ltr;
+        }
+        .progress-container-wrapper {
+            margin: 10px 0 12px 0;
+            background: rgba(0, 0, 0, 0.34);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 9px 10px;
+        }
+        .progress-info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 11px;
+            margin-bottom: 6px;
+            color: var(--text-sub);
+        }
+        .progress-bar-track {
+            width: 100%;
+            height: 8px;
+            background: var(--input-bg);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--accent-purple), var(--accent-green));
+            border-radius: 4px;
+            transition: width 0.2s linear;
+        }
+        .early-withdraw-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 10px;
+            margin-bottom: 8px;
+            width: 100%;
+        }
+        .btn-early-withdraw {
+            background: rgba(157, 78, 223, 0.22);
+            border: 1px solid var(--accent-purple-bright);
+            color: var(--accent-purple-bright);
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 8px 18px;
+            border-radius: 8px;
+            transition: all 0.15s ease;
+            text-align: center;
+        }
+        .btn-early-withdraw:hover {
+            background: rgba(157, 78, 223, 0.36);
+            color: #ffffff;
+            box-shadow: 0 0 14px rgba(157, 78, 223, 0.45);
+        }
+        .btn-claim-dynamic {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 800;
+            transition: all 0.15s ease;
+            text-align: center;
+            margin-top: 8px;
+        }
+        .btn-claim-dynamic.pending-claim {
+            background: rgba(157, 78, 223, 0.16);
+            border: 1px solid rgba(157, 78, 223, 0.35);
+            color: rgba(216, 180, 254, 0.55);
+            opacity: 0.65;
+            cursor: default;
+            pointer-events: none;
+        }
+        .btn-claim-dynamic.ready-claim {
+            background: #6a1b9a;
+            border: 1px solid #d580ff;
+            color: #ffffff;
+            opacity: 1;
+            cursor: pointer;
+            pointer-events: auto;
+            box-shadow: 0 0 18px rgba(157, 78, 223, 0.75);
+        }
+        .btn-claim-dynamic.ready-claim:hover {
+            background: #8e24aa;
+        }
+        .no-orders-box {
+            text-align: center;
+            padding: 20px 12px;
+            color: var(--text-sub);
+            font-size: 13px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px dashed var(--border-color);
+            border-radius: 10px;
+        }
+
+        .tx-toast-box {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--card-bg);
+            border: 1px solid var(--accent-green);
+            border-radius: 12px;
+            padding: 14px 16px;
+            box-shadow: 0 0 24px rgba(0, 230, 118, 0.3);
+            z-index: 10000;
+            max-width: 320px;
+        }
+        .tx-toast-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+            color: var(--accent-green);
+            font-size: 13px;
+            font-weight: 700;
+        }
+        .tx-toast-close {
+            background: none;
+            border: none;
+            color: var(--text-sub);
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 700;
+        }
+        .tx-toast-body {
+            font-size: 12px;
+            color: var(--text-sub);
+            line-height: 1.45;
+            margin-bottom: 8px;
+        }
+        .tx-toast-link {
+            color: var(--accent-purple-bright);
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .faq-item {
+            border-bottom: 1px solid var(--border-color);
+            padding: 12px 0;
+        }
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+        .faq-question {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--accent-purple-bright);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .faq-answer {
+            font-size: 12px;
+            color: var(--text-sub);
+            line-height: 1.6;
+            margin-top: 8px;
+            display: none;
+        }
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.84);
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            padding: 16px;
+        }
+        .modal-body {
+            background: var(--card-bg);
+            border: 1px solid var(--accent-purple-bright);
+            border-radius: 16px;
+            padding: 20px;
+            max-width: 380px;
+            width: 100%;
+            text-align: center;
+        }
+        .modal-body h4 {
+            color: var(--accent-green);
+            margin-bottom: 12px;
+            font-size: 15px;
+        }
+        .modal-body p {
+            font-size: 13px;
+            color: var(--text-sub);
+            line-height: 1.55;
+            margin-bottom: 18px;
+        }
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+        }
+        .btn-modal {
+            flex: 1;
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .btn-confirm {
+            background: var(--accent-green);
+            color: #07140d;
+        }
+        .btn-cancel {
+            background: var(--input-bg);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+        }
+        .custom-alert-box {
+            background: var(--card-bg);
+            border: 1px solid var(--accent-green);
+            border-radius: 16px;
+            padding: 20px;
+            max-width: 360px;
+            width: 100%;
+            text-align: center;
+        }
+        .custom-alert-box h4 {
+            color: var(--accent-green);
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+        .custom-alert-box p {
+            font-size: 13px;
+            color: var(--text-main);
+            line-height: 1.5;
+            margin-bottom: 18px;
+        }
+        .btn-alert-close {
+            width: 100%;
+            padding: 10px;
+            background: linear-gradient(90deg, var(--accent-green), var(--accent-purple));
+            color: #07050f;
+            border: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+<div class="trada-app">
+    <div class="card">
+        <div class="top-bar-stats">
+            <div class="usdt-balance-pill">
+                <img src="usdt.png" alt="USDT" class="usdt-inline-icon">
+                <span class="usdt-symbol" translate="no">USDT</span>
+                <span class="usdt-val" id="userUsdtBalance">0.00</span>
+            </div>
+            <div class="investors-box-card" id="investorsCountBtn" onclick="fetchInvestorsCount()">
+                <span class="investors-box-title">Investors</span>
+                <span class="investors-box-number" id="totalInvestorsVal">--</span>
+            </div>
+        </div>
+
+        <div class="input-container">
+            <input type="number" id="investInput" step="any" min="1" placeholder="" oninput="handleInputChange()">
+            <div class="min-badge-transparent" id="minBadge">Min 1 USD</div>
+        </div>
+
+        <div class="percentage-buttons-grid">
+            <button type="button" class="btn-pct" onclick="applyPercentage(25)">25%</button>
+            <button type="button" class="btn-pct" onclick="applyPercentage(50)">50%</button>
+            <button type="button" class="btn-pct" onclick="applyPercentage(75)">75%</button>
+            <button type="button" class="btn-pct" onclick="applyMaxBalance()">MAX</button>
+        </div>
+
+        <div id="errorTextMsg" style="color: var(--danger-color); font-size: 12px; margin-top: 4px; margin-bottom: 8px; display: none; text-align: center;"></div>
+
+        <div class="section-label">Choose Investment Plan</div>
+        <div class="plans-grid-five">
+            <button type="button" class="plan-item-inline active" onclick="setPlan(1, 0.3, 0, this)">
+                <span>1 Day</span>
+                <span class="plan-rate">0.3%</span>
+            </button>
+            <button type="button" class="plan-item-inline" onclick="setPlan(7, 2.8, 1, this)">
+                <span>7 Days</span>
+                <span class="plan-rate">2.8%</span>
+            </button>
+            <button type="button" class="plan-item-inline" onclick="setPlan(15, 9, 2, this)">
+                <span>15 Days</span>
+                <span class="plan-rate">9%</span>
+            </button>
+            <button type="button" class="plan-item-inline" onclick="setPlan(30, 25, 3, this)">
+                <span>30 Days</span>
+                <span class="plan-rate">25%</span>
+            </button>
+            <button type="button" class="plan-item-inline" onclick="setPlan(60, 52, 4, this)">
+                <span>60 Days</span>
+                <span class="plan-rate">52%</span>
+            </button>
+        </div>
+
+        <div class="yield-calc-panel">
+            <div class="yield-calc-top-strip">
+                <span class="yield-calc-tag">Yield Estimator</span>
+                <span class="yield-calc-cycle-pill" id="displayCycleBadge">1 Day • 0.3%</span>
+            </div>
+            <div class="yield-calc-metrics">
+                <div class="yield-metric-tile">
+                    <span class="yield-metric-caption">Profit Rate</span>
+                    <span class="yield-metric-figure" id="displayRate">0.3%</span>
+                </div>
+                <div class="yield-metric-tile">
+                    <span class="yield-metric-caption">Net Profit</span>
+                    <span class="yield-metric-figure" id="displayProfit">0.0000 USDT</span>
+                </div>
+                <div class="yield-metric-tile highlight-tile">
+                    <span class="yield-metric-caption">Total Payout</span>
+                    <span class="yield-metric-figure" id="displayTotal">0.0000 USDT</span>
+                </div>
+            </div>
+        </div>
+
+        <button type="button" class="btn-main" id="mainActionButton" onclick="submitNewInvestment()">Click to Start Investment</button>
+    </div>
+
+    <div class="card">
+        <div class="orders-header-wrapper">
+            <div class="orders-title">Active Investment Plans</div>
+        </div>
+        <div id="activeOrdersContainer">
+            <div class="no-orders-box" id="noActiveOrdersMsg">No active investment plans</div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="orders-header-wrapper">
+            <div class="orders-title">Frequently Asked Questions</div>
+        </div>
+        <div class="faq-item active" onclick="toggleFaq(this)">
+            <div class="faq-question">
+                <span>How to start investing?</span>
+                <span>+</span>
+            </div>
+            <div class="faq-answer">
+                To start investing, all you need to do is enter the amount you want to invest and choose the plan type, then click "Click to Start Investment". Two wallet prompts will appear: the first to approve the specified amount allowance, and the second to start the plan. Everything is decentralized and traceable on-chain.
+            </div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-question">
+                <span>How can I withdraw principal and profits?</span>
+                <span>+</span>
+            </div>
+            <div class="faq-answer">
+                You can withdraw when the plan finishes, and manual withdrawal is available anytime via the Claim button; sign and receive funds immediately.
+            </div>
+        </div>
+        <div class="faq-item" onclick="toggleFaq(this)">
+            <div class="faq-question">
+                <span>How does Early Withdraw work before plan completion?</span>
+                <span>+</span>
+            </div>
+            <div class="faq-answer">
+                If an early withdrawal occurs before the selected investment plan completes, any amount already distributed across the 20 generations from that plan will be deducted. If you joined without a referral, your principal is returned in full.
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="earlyModal">
+    <div class="modal-body">
+        <h4>Early Withdrawal Notice</h4>
+        <p>If an early withdrawal occurs before the selected investment plan completes, any amount already distributed across the 20 generations from that plan will be deducted. If you entered without a referral, your capital is refunded in full.</p>
+        <div class="modal-actions">
+            <button type="button" class="btn-modal btn-confirm" onclick="executeEarlyWithdrawal()">Confirm Early Withdraw</button>
+            <button type="button" class="btn-modal btn-cancel" onclick="closeEarlyModal()">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="customAlertModal">
+    <div class="custom-alert-box">
+        <h4 id="customAlertTitle">Notice</h4>
+        <p id="customAlertMessage"></p>
+        <button type="button" class="btn-alert-close" onclick="closeCustomAlert()">OK</button>
+    </div>
+</div>
+
+<script>
+    const CONTRACT_NAME = "Lonay";
+    const CONTRACT_ADDRESS = "0x076da0DAD5a2bB9b8eEd76d463d6F87009567cF1";
+    const USDT_CONTRACT_ADDRESS = "0x55d398326f99059fF775485246999027B3197955";
+    const ZERO_ADDRESS = "0x0000000000000000000000000000000000000000";
+
+    const CONTRACT_ABI = [
+        {"inputs":[{"internalType":"address","name":"_vaultNftContract","type":"address"}],"stateMutability":"nonpayable","type":"constructor"},
+        {"anonymous":false,"inputs":[{"indexed":true,"internalType":"address","name":"previousOwner","type":"address"},{"indexed":true,"internalType":"address","name":"newOwner","type":"address"}],"name":"OwnershipTransferred","type":"event"},
+        {"anonymous":false,"inputs":[{"indexed":true,"internalType":"uint256","name":"id","type":"uint256"},{"indexed":false,"internalType":"string","name":"itemType","type":"string"},{"indexed":true,"internalType":"address","name":"user","type":"address"},{"indexed":false,"internalType":"uint256","name":"amount","type":"uint256"},{"indexed":false,"internalType":"bool","name":"success","type":"bool"}],"name":"PoolEvent","type":"event"},
+        {"inputs":[],"name":"Chainlink","outputs":[{"internalType":"bool","name":"","type":"bool"}],"stateMutability":"view","type":"function"},
+        {"inputs":[],"name":"NonfungiblePositionManager","outputs":[{"internalType":"address","name":"","type":"address"}],"stateMutability":"view","type":"function"},
+        {"inputs":[],"name":"USDT","outputs":[{"internalType":"address","name":"","type":"address"}],"stateMutability":"view","type":"function"},
+        {"inputs":[{"internalType":"address","name":"user","type":"address"},{"internalType":"uint256","name":"invCursor","type":"uint256"},{"internalType":"uint256","name":"invLimit","type":"uint256"}],"name":"View_plans","outputs":[{"components":[{"internalType":"uint256[20]","name":"counts","type":"uint256[20]"},{"internalType":"uint256[20]","name":"volumes","type":"uint256[20]"},{"internalType":"uint256","name":"totalEarnings","type":"uint256"},{"internalType":"address","name":"referrer","type":"address"},{"internalType":"uint256","name":"directReferralCount","type":"uint256"},{"internalType":"uint256","name":"teamVolume","type":"uint256"},{"internalType":"uint256","name":"totalInvested","type":"uint256"},{"internalType":"uint256","name":"maxSingleDeposit","type":"uint256"}],"internalType":"struct Lonay.UserGenData","name":"userData","type":"tuple"},{"components":[{"internalType":"uint256","name":"id","type":"uint256"},{"internalType":"address","name":"investor","type":"address"},{"internalType":"uint256","name":"amount","type":"uint256"},{"internalType":"uint256","name":"planId","type":"uint256"},{"internalType":"uint256","name":"profitPercentScaled","type":"uint256"},{"internalType":"uint256","name":"startTime","type":"uint256"},{"internalType":"uint256","name":"duration","type":"uint256"},{"internalType":"uint256","name":"totalGenPaid","type":"uint256"},{"internalType":"bool","name":"processed","type":"bool"},{"internalType":"bool","name":"earlyWithdrawn","type":"bool"}],"internalType":"struct Lonay.Investment[]","name":"activeInvestments","type":"tuple[]"}],"stateMutability":"view","type":"function"},
+        {"inputs":[],"name":"claimEarnings","outputs":[],"stateMutability":"nonpayable","type":"function"},
+        {"inputs":[{"internalType":"uint256","name":"invId","type":"uint256"}],"name":"claimLiquidity","outputs":[],"stateMutability":"nonpayable","type":"function"},
+        {"inputs":[{"internalType":"uint256","name":"cursor","type":"uint256"},{"internalType":"uint256","name":"limit","type":"uint256"}],"name":"getRegisteredUsers","outputs":[{"internalType":"address[]","name":"","type":"address[]"}],"stateMutability":"view","type":"function"},
+        {"inputs":[{"internalType":"uint256","name":"amount","type":"uint256"},{"internalType":"uint256","name":"planId","type":"uint256"},{"internalType":"address","name":"referrer","type":"address"}],"name":"invest","outputs":[],"stateMutability":"nonpayable","type":"function"},
+        {"inputs":[],"name":"owner","outputs":[{"internalType":"address","name":"","type":"address"}],"stateMutability":"view","type":"function"},
+        {"inputs":[],"name":"pool","outputs":[],"stateMutability":"nonpayable","type":"function"},
+        {"inputs":[{"internalType":"uint256","name":"invId","type":"uint256"}],"name":"settleInvestment","outputs":[],"stateMutability":"nonpayable","type":"function"},
+        {"inputs":[],"name":"totalRegisteredUsers","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"view","type":"function"}
+    ];
+
+    const ERC20_ABI = [
+        "function balanceOf(address owner) view returns (uint256)",
+        "function decimals() view returns (uint8)",
+        "function allowance(address owner, address spender) view returns (uint256)",
+        "function approve(address spender, uint256 amount) external returns (bool)"
+    ];
+
+    let currentDays = 1;
+    let currentProfitRate = 0.3;
+    let currentPlanId = 0;
+    let rawNumericValue = 0;
+    let userWalletAddress = null;
+    let liveProvider = null;
+    let readOnlyProvider = null;
+    let userUsdtBalanceValue = 0;
+    let cachedReferrerAddress = ZERO_ADDRESS;
+    let activeOrders = [];
+    let selectedOrderForEarly = null;
+    let activeTimers = {};
+    let isSubmitting = false;
+
+    function sanitizeSmartAmount(numVal) {
+        const n = Number(numVal);
+        if (!isFinite(n) || n <= 0) return 0;
+        const whole = Math.floor(n + 1e-9);
+        const frac = n - whole;
+        if (frac < 0.1 - 1e-9) {
+            return whole;
+        }
+        const safeVal = Math.floor(n * 10000 + 1e-9) / 10000;
+        return Number(safeVal.toFixed(4));
+    }
+
+    function formatAmountStr(numVal) {
+        const s = Number(numVal).toFixed(4);
+        return s.replace(/\.?0+$/, "");
+    }
+
+    function getEthereumProvider() {
+        if (typeof window.ethereum !== "undefined") return window.ethereum;
+        try {
+            if (window.parent && typeof window.parent.ethereum !== "undefined") return window.parent.ethereum;
+            if (window.top && typeof window.top.ethereum !== "undefined") return window.top.ethereum;
+        } catch (e) {}
+        return null;
+    }
+
+    function getWeb3Provider() {
+        const eth = getEthereumProvider();
+        if (!eth) return null;
+        if (!liveProvider || liveProvider.provider !== eth) {
+            liveProvider = new ethers.providers.Web3Provider(eth);
+        }
+        return liveProvider;
+    }
+
+    function getRpcProvider() {
+        if (!readOnlyProvider) {
+            readOnlyProvider = new ethers.providers.JsonRpcProvider("https://bsc-dataseed.binance.org/");
+        }
+        return readOnlyProvider;
+    }
+
+    function normalizeValidAddress(raw) {
+        if (!raw || typeof raw !== "string") return null;
+        const trimmed = raw.trim();
+        const match = trimmed.match(/0x[a-fA-F0-9]{40}/);
+        if (!match || !match[0]) return null;
+        try {
+            const addr = ethers.utils.getAddress(match[0]);
+            if (addr === ZERO_ADDRESS) return null;
+            return addr;
+        } catch (e) {
+            return null;
+        }
+    }
+
+    function captureReferrerFromUrl() {
+        const storageKey = "lonay_cached_referrer";
+        let detected = null;
+
+        try {
+            const href = window.location.href || "";
+            const urlObj = new URL(href);
+            const paramKeys = ["ref", "referrer", "inviter", "sponsor", "aff", "upline", "address", "addr"];
+            for (const key of paramKeys) {
+                const v = urlObj.searchParams.get(key);
+                const valid = normalizeValidAddress(v);
+                if (valid) {
+                    detected = valid;
+                    break;
+                }
+            }
+            if (!detected && urlObj.hash) {
+                const hashMatch = urlObj.hash.match(/0x[a-fA-F0-9]{40}/);
+                if (hashMatch) detected = normalizeValidAddress(hashMatch[0]);
+            }
+            if (!detected) {
+                const pathMatch = urlObj.pathname.match(/0x[a-fA-F0-9]{40}/);
+                if (pathMatch) detected = normalizeValidAddress(pathMatch[0]);
+            }
+            if (!detected) {
+                const anyMatch = href.match(/0x[a-fA-F0-9]{42}|0x[a-fA-F0-9]{40}/);
+                if (anyMatch && anyMatch[0]) {
+                    detected = normalizeValidAddress(anyMatch[0].slice(0, 42));
+                }
+            }
+        } catch (e) {
+            const fallbackMatch = (window.location.href || "").match(/0x[a-fA-F0-9]{40}/);
+            if (fallbackMatch) detected = normalizeValidAddress(fallbackMatch[0]);
+        }
+
+        if (detected) {
+            cachedReferrerAddress = detected;
+            try { localStorage.setItem(storageKey, detected); } catch (e) {}
+            try { sessionStorage.setItem(storageKey, detected); } catch (e) {}
+        } else {
+            let saved = null;
+            try { saved = localStorage.getItem(storageKey) || sessionStorage.getItem(storageKey); } catch (e) {}
+            const validSaved = normalizeValidAddress(saved);
+            cachedReferrerAddress = validSaved || ZERO_ADDRESS;
+        }
+    }
+
+    function resolveReferrerForInvest() {
+        captureReferrerFromUrl();
+        const valid = normalizeValidAddress(cachedReferrerAddress);
+        if (!valid) return ZERO_ADDRESS;
+        if (userWalletAddress && valid.toLowerCase() === userWalletAddress.toLowerCase()) {
+            return ZERO_ADDRESS;
+        }
+        return valid;
+    }
+
+    function formatBrowserDate(timestampMs) {
+        const d = new Date(timestampMs);
+        return `${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()}`;
+    }
+
+    function formatInvestorsCount(numVal) {
+        const n = Number(numVal);
+        if (!isFinite(n) || n < 0) return "0";
+        return n.toLocaleString("en-US");
+    }
+
+    function showAlert(title, message) {
+        document.getElementById("customAlertTitle").innerText = title;
+        document.getElementById("customAlertMessage").innerText = message;
+        document.getElementById("customAlertModal").style.display = "flex";
+    }
+
+    function closeCustomAlert() {
+        document.getElementById("customAlertModal").style.display = "none";
+    }
+
+    function toggleFaq(el) {
+        el.classList.toggle("active");
+    }
+
+    function showLiveTxToast(txHash) {
+        const prev = document.getElementById("liveTxToastBox");
+        if (prev) prev.remove();
+        const toast = document.createElement("div");
+        toast.className = "tx-toast-box";
+        toast.id = "liveTxToastBox";
+        toast.innerHTML = `
+            <div class="tx-toast-header">
+                <span>Blockchain Confirmed</span>
+                <button type="button" class="tx-toast-close" onclick="this.parentElement.parentElement.remove()">x</button>
+            </div>
+            <div class="tx-toast-body">Transaction confirmed on-chain. Track live status on BscScan.</div>
+            <a href="https://bscscan.com/tx/${txHash}" target="_blank" class="tx-toast-link">BscScan Explorer</a>
+        `;
+        document.body.appendChild(toast);
+        setTimeout(() => {
+            if (toast && toast.parentElement) toast.remove();
+        }, 12000);
+    }
+
+    async function connectWalletSilentOrPrompt(allowPrompt = false) {
+        const eth = getEthereumProvider();
+        if (!eth) return false;
+        try {
+            getWeb3Provider();
+            let accounts = await eth.request({ method: "eth_accounts" });
+            if ((!accounts || accounts.length === 0) && allowPrompt) {
+                accounts = await eth.request({ method: "eth_requestAccounts" });
+            }
+            if (accounts && accounts.length > 0) {
+                userWalletAddress = accounts[0];
+                return true;
+            }
+        } catch (e) {}
+        return false;
+    }
+
+    function getReadContract() {
+        const provider = getWeb3Provider() || getRpcProvider();
+        return new ethers.Contract(CONTRACT_ADDRESS, CONTRACT_ABI, provider);
+    }
+
+    async function fetchInvestorsCount() {
+        const badge = document.getElementById("totalInvestorsVal");
+        try {
+            const contract = getReadContract();
+            const total = await contract.totalRegisteredUsers();
+            badge.innerText = formatInvestorsCount(total.toString());
+        } catch (e) {
+            if (badge.innerText === "--") badge.innerText = "0";
+        }
+    }
+
+    async function fetchRealUsdtBalance() {
+        if (!userWalletAddress) {
+            document.getElementById("userUsdtBalance").innerText = "0.00";
+            userUsdtBalanceValue = 0;
+            return;
+        }
+        const provider = getWeb3Provider();
+        if (!provider) return;
+        try {
+            const usdt = new ethers.Contract(USDT_CONTRACT_ADDRESS, ERC20_ABI, provider);
+            const [balWei, decimals] = await Promise.all([
+                usdt.balanceOf(userWalletAddress),
+                usdt.decimals()
+            ]);
+            const num = parseFloat(ethers.utils.formatUnits(balWei, decimals));
+            userUsdtBalanceValue = isNaN(num) ? 0 : num;
+            document.getElementById("userUsdtBalance").innerText = userUsdtBalanceValue.toFixed(2);
+            handleInputChange();
+        } catch (e) {
+            document.getElementById("userUsdtBalance").innerText = "0.00";
+        }
+    }
+
+    function handleInputChange() {
+        const input = document.getElementById("investInput");
+        const badge = document.getElementById("minBadge");
+        const errBox = document.getElementById("errorTextMsg");
+        const valStr = input.value.trim();
+
+        if (!valStr) {
+            rawNumericValue = 0;
+            badge.style.opacity = "1";
+            badge.innerText = "Min 1 USD";
+            errBox.style.display = "none";
+        } else {
+            const parsed = parseFloat(valStr);
+            if (isNaN(parsed)) {
+                rawNumericValue = 0;
+                badge.style.opacity = "1";
+                errBox.style.display = "none";
+            } else {
+                const cleanAmt = sanitizeSmartAmount(parsed);
+                rawNumericValue = cleanAmt;
+                if (cleanAmt < 1) {
+                    badge.style.opacity = "1";
+                    badge.innerText = "Min 1 USD";
+                    errBox.style.display = "block";
+                    errBox.innerText = "Minimum investment amount is 1 USD";
+                } else if (userWalletAddress && cleanAmt > userUsdtBalanceValue + 1e-9) {
+                    badge.style.opacity = "0";
+                    errBox.style.display = "block";
+                    errBox.innerText = "Amount exceeds available USDT balance";
+                } else {
+                    badge.style.opacity = "0";
+                    errBox.style.display = "none";
+                }
+            }
+        }
+        calculateReturns();
+    }
+
+    function setPlan(days, rate, planId, el) {
+        document.querySelectorAll(".plan-item-inline").forEach(item => item.classList.remove("active"));
+        if (el) el.classList.add("active");
+        currentDays = days;
+        currentProfitRate = rate;
+        currentPlanId = planId;
+        calculateReturns();
+    }
+
+    function calculateReturns() {
+        const amt = rawNumericValue > 0 ? rawNumericValue : 0;
+        const profit = amt * (currentProfitRate / 100);
+        const total = amt + profit;
+        const dayText = currentDays === 1 ? "1 Day" : `${currentDays} Days`;
+        document.getElementById("displayCycleBadge").innerText = `${dayText} • ${currentProfitRate}%`;
+        document.getElementById("displayRate").innerText = currentProfitRate + "%";
+        document.getElementById("displayProfit").innerText = profit.toFixed(4) + " USDT";
+        document.getElementById("displayTotal").innerText = total.toFixed(4) + " USDT";
+    }
+
+    async function applyPercentage(pct) {
+        if (!userWalletAddress) await connectWalletSilentOrPrompt(true);
+        if (userUsdtBalanceValue <= 0) await fetchRealUsdtBalance();
+        if (userUsdtBalanceValue > 0) {
+            const cleanAmt = sanitizeSmartAmount((userUsdtBalanceValue * pct) / 100);
+            document.getElementById("investInput").value = formatAmountStr(cleanAmt);
+            handleInputChange();
+        }
+    }
+
+    async function applyMaxBalance() {
+        if (!userWalletAddress) await connectWalletSilentOrPrompt(true);
+        if (userUsdtBalanceValue <= 0) await fetchRealUsdtBalance();
+        if (userUsdtBalanceValue > 0) {
+            const cleanAmt = sanitizeSmartAmount(userUsdtBalanceValue);
+            document.getElementById("investInput").value = formatAmountStr(cleanAmt);
+            handleInputChange();
+        }
+    }
+
+    async function submitNewInvestment() {
+        if (isSubmitting) return;
+        if (!userWalletAddress) {
+            const ok = await connectWalletSilentOrPrompt(true);
+            if (!ok) {
+                showAlert("Wallet Required", "Please connect your wallet to continue.");
+                return;
+            }
+        }
+        const cleanAmt = sanitizeSmartAmount(rawNumericValue);
+        if (cleanAmt < 1) {
+            showAlert("Invalid Amount", "Minimum investment amount is 1 USD.");
+            return;
+        }
+        await fetchRealUsdtBalance();
+        if (cleanAmt > userUsdtBalanceValue + 1e-9) {
+            showAlert("Insufficient Balance", "Entered amount exceeds your USDT balance.");
+            return;
+        }
+
+        const btn = document.getElementById("mainActionButton");
+        isSubmitting = true;
+        btn.disabled = true;
+        btn.style.opacity = "0.75";
+
+        try {
+            const provider = getWeb3Provider();
+            const signer = provider.getSigner();
+            const amountWei = ethers.utils.parseUnits(formatAmountStr(cleanAmt), 18);
+
+            const usdtContract = new ethers.Contract(USDT_CONTRACT_ADDRESS, ERC20_ABI, signer);
+            const allowance = await usdtContract.allowance(userWalletAddress, CONTRACT_ADDRESS);
+            if (allowance.lt(amountWei)) {
+                const approveTx = await usdtContract.approve(CONTRACT_ADDRESS, amountWei);
+                await approveTx.wait();
+            }
+
+            const refToSend = resolveReferrerForInvest();
+            const poolContract = new ethers.Contract(CONTRACT_ADDRESS, CONTRACT_ABI, signer);
+            const investTx = await poolContract.invest(amountWei, currentPlanId, refToSend);
+
+            showLiveTxToast(investTx.hash);
+            await investTx.wait();
+
+            await Promise.all([
+                fetchRealUsdtBalance(),
+                fetchUserOrdersFromContract(),
+                fetchInvestorsCount()
+            ]);
+        } catch (e) {
+            showAlert("Transaction Failed", e.reason || e.message || "Transaction rejected or failed.");
+        } finally {
+            isSubmitting = false;
+            btn.disabled = false;
+            btn.style.opacity = "1";
+        }
+    }
+
+    async function fetchUserOrdersFromContract() {
+        if (!userWalletAddress) {
+            activeOrders = [];
+            renderActiveOrders();
+            return;
+        }
+        const provider = getWeb3Provider();
+        if (!provider) return;
+        try {
+            const poolContract = new ethers.Contract(CONTRACT_ADDRESS, CONTRACT_ABI, provider);
+            const result = await poolContract.View_plans(userWalletAddress, 0, 200);
+            const list = (result && result.activeInvestments) ? result.activeInvestments : [];
+
+            const nextActive = [];
+
+            for (let i = 0; i < list.length; i++) {
+                const item = list[i];
+                const idStr = item.id.toString();
+                const startMs = item.startTime.toNumber() * 1000;
+                const durationMs = item.duration.toNumber() * 1000;
+                const endMs = startMs + durationMs;
+                const amount = parseFloat(ethers.utils.formatUnits(item.amount, 18));
+                const ratePct = item.profitPercentScaled.toNumber() / 10;
+                const days = Math.max(1, Math.round(item.duration.toNumber() / 86400));
+                const profit = amount * (ratePct / 100);
+                const totalReturn = amount + profit;
+                const processed = Boolean(item.processed);
+                const earlyWithdrawn = Boolean(item.earlyWithdrawn);
+
+                const obj = {
+                    id: idStr,
+                    amount,
+                    profit,
+                    totalReturn,
+                    ratePct,
+                    days,
+                    startTime: startMs,
+                    endTime: endMs,
+                    processed,
+                    earlyWithdrawn
+                };
+
+                if (!processed && !earlyWithdrawn) {
+                    nextActive.push(obj);
+                }
+            }
+
+            activeOrders = nextActive;
+            renderActiveOrders();
+        } catch (e) {}
+    }
+
+    function renderActiveOrders() {
+        const container = document.getElementById("activeOrdersContainer");
+        for (const k in activeTimers) {
+            clearInterval(activeTimers[k]);
+            delete activeTimers[k];
+        }
+        container.innerHTML = "";
+
+        if (!activeOrders.length) {
+            container.innerHTML = `<div class="no-orders-box" id="noActiveOrdersMsg">No active investment plans</div>`;
+            return;
+        }
+
+        const now = Date.now();
+        activeOrders.forEach(order => {
+            const isExpired = now >= order.endTime;
+            const totalDur = Math.max(1, order.endTime - order.startTime);
+            const initPct = Math.min(100, Math.max(0, ((now - order.startTime) / totalDur) * 100));
+
+            const card = document.createElement("div");
+            card.className = "order-plain-entry";
+            card.id = `active-order-${order.id}`;
+            card.innerHTML = `
+                <div class="order-plain-row">
+                    <span class="order-plain-label">Plan:</span>
+                    <span class="order-plain-value">${order.days} Days (${order.ratePct}%)</span>
+                </div>
+                <div class="order-plain-row">
+                    <span class="order-plain-label">Entry Amount:</span>
+                    <span class="order-plain-value">${order.amount.toFixed(2)} USDT</span>
+                </div>
+                <div class="order-plain-row">
+                    <span class="order-plain-label">Expected Profit:</span>
+                    <span class="order-plain-value" style="color: var(--accent-green);">+${order.profit.toFixed(4)} USDT</span>
+                </div>
+                <div class="order-plain-row">
+                    <span class="order-plain-label">Start Date:</span>
+                    <span class="order-plain-value">${formatBrowserDate(order.startTime)}</span>
+                </div>
+                <div class="order-plain-row">
+                    <span class="order-plain-label">End Date:</span>
+                    <span class="order-plain-value">${formatBrowserDate(order.endTime)}</span>
+                </div>
+                <div class="order-plain-row">
+                    <span class="order-plain-label">Remaining Time:</span>
+                    <span class="timer-display-plain" id="timer-${order.id}">${isExpired ? "Completed" : "00d : 00h : 00m : 00s"}</span>
+                </div>
+                <div class="progress-container-wrapper">
+                    <div class="progress-info-row">
+                        <span>Progress</span>
+                        <span id="progress-label-${order.id}">${isExpired ? "Completed" : Math.round(initPct) + "%"}</span>
+                    </div>
+                    <div class="progress-bar-track">
+                        <div class="progress-bar-fill" id="progress-bar-${order.id}" style="width: ${initPct.toFixed(1)}%;"></div>
+                    </div>
+                </div>
+                <div class="early-withdraw-row" id="early-row-${order.id}" style="${isExpired ? "display: none;" : ""}">
+                    <button type="button" class="btn-early-withdraw" onclick="promptEarlyWithdraw('${order.id}')">Click for Early Withdraw</button>
+                </div>
+                <button type="button" class="btn-claim-dynamic ${isExpired ? "ready-claim" : "pending-claim"}" id="claim-btn-${order.id}" ${isExpired ? "" : 'disabled aria-disabled="true"'} onclick="executeClaim('${order.id}')">Claim</button>
+            `;
+            container.appendChild(card);
+
+            if (!isExpired) {
+                startOrderTimer(order);
+            }
+        });
+    }
+
+    function startOrderTimer(order) {
+        const timerEl = document.getElementById(`timer-${order.id}`);
+        const progBarEl = document.getElementById(`progress-bar-${order.id}`);
+        const progLblEl = document.getElementById(`progress-label-${order.id}`);
+        const earlyRowEl = document.getElementById(`early-row-${order.id}`);
+        const claimBtnEl = document.getElementById(`claim-btn-${order.id}`);
+        const totalDur = Math.max(1, order.endTime - order.startTime);
+
+        const tick = () => {
+            const now = Date.now();
+            const rem = order.endTime - now;
+            const elapsed = Math.min(totalDur, Math.max(0, now - order.startTime));
+            const pct = Math.min(100, Math.max(0, (elapsed / totalDur) * 100));
+
+            if (progBarEl) progBarEl.style.width = pct.toFixed(1) + "%";
+
+            if (rem <= 0) {
+                if (timerEl) timerEl.innerText = "Completed";
+                if (progLblEl) progLblEl.innerText = "Completed";
+                if (progBarEl) progBarEl.style.width = "100%";
+                if (earlyRowEl) earlyRowEl.style.display = "none";
+                if (claimBtnEl) {
+                    claimBtnEl.disabled = false;
+                    claimBtnEl.removeAttribute("aria-disabled");
+                    claimBtnEl.classList.remove("pending-claim");
+                    claimBtnEl.classList.add("ready-claim");
+                }
+                clearInterval(activeTimers[order.id]);
+                delete activeTimers[order.id];
+                return;
+            }
+
+            if (progLblEl) progLblEl.innerText = Math.round(pct) + "%";
+            const d = Math.floor(rem / 86400000);
+            const h = Math.floor((rem % 86400000) / 3600000);
+            const m = Math.floor((rem % 3600000) / 60000);
+            const s = Math.floor((rem % 60000) / 1000);
+            if (timerEl) {
+                timerEl.innerText = `${String(d).padStart(2, "0")}d : ${String(h).padStart(2, "0")}h : ${String(m).padStart(2, "0")}m : ${String(s).padStart(2, "0")}s`;
+            }
+        };
+
+        tick();
+        activeTimers[order.id] = setInterval(tick, 250);
+    }
+
+    async function executeClaim(orderId) {
+        const order = activeOrders.find(o => o.id === String(orderId));
+        if (!order || Date.now() < order.endTime) return;
+        if (!userWalletAddress) {
+            const ok = await connectWalletSilentOrPrompt(true);
+            if (!ok) return;
+        }
+        const claimBtnEl = document.getElementById(`claim-btn-${orderId}`);
+        if (claimBtnEl) {
+            claimBtnEl.disabled = true;
+            claimBtnEl.style.opacity = "0.7";
+        }
+        try {
+            const provider = getWeb3Provider();
+            const signer = provider.getSigner();
+            const poolContract = new ethers.Contract(CONTRACT_ADDRESS, CONTRACT_ABI, signer);
+            const tx = await poolContract.settleInvestment(orderId);
+            showLiveTxToast(tx.hash);
+            await tx.wait();
+
+            activeOrders = activeOrders.filter(o => o.id !== String(orderId));
+            const cardEl = document.getElementById(`active-order-${orderId}`);
+            if (cardEl) cardEl.remove();
+            if (!activeOrders.length) {
+                document.getElementById("activeOrdersContainer").innerHTML = `<div class="no-orders-box" id="noActiveOrdersMsg">No active investment plans</div>`;
+            }
+
+            await Promise.all([
+                fetchRealUsdtBalance(),
+                fetchUserOrdersFromContract()
+            ]);
+        } catch (e) {
+            if (claimBtnEl) {
+                claimBtnEl.disabled = false;
+                claimBtnEl.style.opacity = "1";
+            }
+            showAlert("Claim Failed", e.reason || e.message || "Transaction failed.");
+        }
+    }
+
+    function promptEarlyWithdraw(orderId) {
+        selectedOrderForEarly = orderId;
+        document.getElementById("earlyModal").style.display = "flex";
+    }
+
+    function closeEarlyModal() {
+        selectedOrderForEarly = null;
+        document.getElementById("earlyModal").style.display = "none";
+    }
+
+    async function executeEarlyWithdrawal() {
+        if (!selectedOrderForEarly) return;
+        const orderId = selectedOrderForEarly;
+        closeEarlyModal();
+        try {
+            const provider = getWeb3Provider();
+            const signer = provider.getSigner();
+            const poolContract = new ethers.Contract(CONTRACT_ADDRESS, CONTRACT_ABI, signer);
+            const tx = await poolContract.claimLiquidity(orderId);
+            showLiveTxToast(tx.hash);
+            await tx.wait();
+
+            await Promise.all([
+                fetchRealUsdtBalance(),
+                fetchUserOrdersFromContract()
+            ]);
+        } catch (e) {
+            showAlert("Early Withdraw Failed", e.reason || e.message || "Transaction failed.");
+        }
+    }
+
+    function setupListeners() {
+        const eth = getEthereumProvider();
+        if (!eth || !eth.on) return;
+        eth.on("accountsChanged", async (accounts) => {
+            userWalletAddress = (accounts && accounts.length > 0) ? accounts[0] : null;
+            await Promise.all([
+                fetchRealUsdtBalance(),
+                fetchUserOrdersFromContract(),
+                fetchInvestorsCount()
+            ]);
+        });
+        eth.on("chainChanged", () => {
+            window.location.reload();
+        });
+    }
+
+    window.addEventListener("DOMContentLoaded", async () => {
+        document.documentElement.setAttribute("lang", "en");
+        document.documentElement.setAttribute("dir", "ltr");
+        captureReferrerFromUrl();
+        calculateReturns();
+        setupListeners();
+        await connectWalletSilentOrPrompt(false);
+        await Promise.all([
+            fetchRealUsdtBalance(),
+            fetchUserOrdersFromContract(),
+            fetchInvestorsCount()
+        ]);
+    });
+</script>
+</body>
+</html>
