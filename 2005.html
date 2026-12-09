@@ -1,0 +1,1966 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Lonay Chat — غرف صوتية للقادة والمستثمرين</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/gun/gun.js"></script>
+  <style>
+    :root {
+      --bg-espresso: #120b0e;
+      --bg-brown-dark: #1d1115;
+      --bg-brown-card: #28171d;
+      --bg-brown-hover: #351e26;
+      --purple-deep: #3b1764;
+      --purple-main: #7e22ce;
+      --purple-bright: #a855f7;
+      --brown-accent: #9a5b3c;
+      --gold-warm: #eab308;
+      --emerald: #10b981;
+      --rose: #f43f5e;
+      --border-line: rgba(216, 180, 254, 0.16);
+      --text-light: #fdf8f6;
+      --text-dim: #cbb7b0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100vw;
+      height: 100dvh;
+      background: linear-gradient(160deg, var(--bg-espresso) 0%, #190d19 52%, #13090c 100%);
+      color: var(--text-light);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(168, 85, 247, 0.35); border-radius: 999px; }
+
+    /* Top Header */
+    .top-bar {
+      height: 60px;
+      min-height: 60px;
+      padding: 0 16px;
+      background: rgba(24, 12, 22, 0.92);
+      border-bottom: 1px solid var(--border-line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 30;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-emblem {
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, var(--purple-bright), #581c87, var(--brown-accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      font-weight: 900;
+      color: #fff;
+      box-shadow: 0 0 18px rgba(168, 85, 247, 0.35);
+    }
+
+    .brand-name {
+      font-size: 18px;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .profile-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-brown-card);
+      border: 1px solid var(--border-line);
+      border-radius: 999px;
+      padding: 3px 12px 3px 4px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .profile-badge:hover {
+      background: var(--bg-brown-hover);
+      border-color: var(--purple-bright);
+    }
+
+    .profile-badge img {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1.5px solid var(--purple-bright);
+    }
+
+    .profile-name-txt {
+      font-size: 12px;
+      font-weight: 800;
+      max-width: 85px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .profile-wallet-txt {
+      font-size: 10px;
+      font-weight: 700;
+      color: #e9d5ff;
+      direction: ltr;
+    }
+
+    /* Main Container */
+    .main-shell {
+      flex: 1;
+      width: 100%;
+      height: calc(100dvh - 60px);
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* LOBBY */
+    #lobbyView {
+      width: 100%;
+      height: 100%;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .leaders-banner {
+      background: linear-gradient(125deg, rgba(126, 34, 206, 0.34), rgba(154, 91, 60, 0.28), rgba(40, 23, 29, 0.9));
+      border: 1px solid var(--border-line);
+      border-radius: 20px;
+      padding: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .leaders-banner h1 {
+      font-size: 19px;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+
+    .leaders-banner p {
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    .btn-purple-brown {
+      background: linear-gradient(135deg, var(--purple-main), #581c87, var(--brown-accent));
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 13px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: 0.15s;
+    }
+
+    .btn-purple-brown:hover { filter: brightness(1.1); }
+
+    .btn-brown-soft {
+      background: var(--bg-brown-card);
+      color: var(--text-light);
+      border: 1px solid var(--border-line);
+      border-radius: 12px;
+      padding: 8px 13px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-brown-soft:hover { background: var(--bg-brown-hover); }
+
+    .lobby-section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .lobby-section-title h2 {
+      font-size: 15px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-bulb {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+    }
+
+    .rooms-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+      padding-bottom: 24px;
+    }
+
+    .room-card {
+      background: linear-gradient(160deg, var(--bg-brown-card), rgba(45, 19, 78, 0.35));
+      border: 1px solid var(--border-line);
+      border-radius: 18px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      transition: 0.16s;
+    }
+
+    .room-card:hover {
+      border-color: var(--purple-bright);
+      background: var(--bg-brown-hover);
+    }
+
+    .room-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .room-card-title {
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.4;
+    }
+
+    .room-badge {
+      background: rgba(168, 85, 247, 0.22);
+      color: #f3e8ff;
+      border: 1px solid rgba(168, 85, 247, 0.4);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .room-card-sub {
+      font-size: 11px;
+      color: var(--text-dim);
+      line-height: 1.4;
+    }
+
+    .room-card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      padding-top: 10px;
+      font-size: 12px;
+    }
+
+    .room-host-box {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--text-dim);
+      font-weight: 700;
+    }
+
+    .room-host-box img {
+      width: 25px;
+      height: 25px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .room-enter-txt {
+      color: #d8b4fe;
+      font-weight: 800;
+    }
+
+    /* =========================================
+       ROOM STAGE (LUDO-STYLE MICS & CHAT)
+       ========================================= */
+    #roomView {
+      display: none;
+      width: 100%;
+      height: 100%;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .room-header {
+      height: 54px;
+      min-height: 54px;
+      padding: 0 14px;
+      background: rgba(34, 15, 46, 0.92);
+      border-bottom: 1px solid var(--border-line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .room-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow: hidden;
+    }
+
+    .room-title-wrap h2 {
+      font-size: 14px;
+      font-weight: 900;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .room-top-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-mini-action {
+      background: var(--bg-brown-card);
+      color: #fff;
+      border: 1px solid var(--border-line);
+      border-radius: 9px;
+      padding: 5px 9px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-mini-action:hover { background: var(--purple-main); }
+
+    .btn-leave-room {
+      background: rgba(244, 63, 94, 0.16);
+      color: #fda4af;
+      border: 1px solid rgba(244, 63, 94, 0.35);
+      border-radius: 9px;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-leave-room:hover { background: var(--rose); color: #fff; }
+
+    /* Welcome Banner inside Room */
+    .welcome-strip {
+      background: linear-gradient(90deg, rgba(126, 34, 206, 0.28), rgba(154, 91, 60, 0.25));
+      border-bottom: 1px solid var(--border-line);
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #f5d0fe;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Screen Share Preview Box */
+    .screen-share-stage {
+      display: none;
+      background: #09050a;
+      border-bottom: 1px solid var(--purple-bright);
+      padding: 8px 14px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .screen-share-stage video {
+      max-height: 165px;
+      width: auto;
+      max-width: 80%;
+      border-radius: 10px;
+      border: 1px solid var(--purple-bright);
+      background: #000;
+    }
+
+    .room-body {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      overflow: hidden;
+    }
+
+    @media (max-width: 860px) {
+      .room-body {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+      }
+    }
+
+    /* Ludo-style 12 Mics + Listeners Panel */
+    .mics-area {
+      background: radial-gradient(circle at top, rgba(126, 34, 206, 0.22), rgba(29, 17, 21, 0.95) 75%);
+      border-left: 1px solid var(--border-line);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+    }
+
+    .mics-12 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
+    }
+
+    .mic-seat {
+      position: relative;
+      background: linear-gradient(180deg, rgba(62, 24, 96, 0.52), rgba(38, 21, 27, 0.92));
+      border: 1px solid var(--border-line);
+      border-radius: 16px;
+      padding: 9px 4px 7px;
+      min-height: 92px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .mic-seat:hover {
+      border-color: var(--purple-bright);
+      transform: translateY(-1px);
+    }
+
+    .mic-seat.active-mic {
+      border-color: #d8b4fe;
+      background: linear-gradient(180deg, rgba(126, 34, 206, 0.55), rgba(53, 28, 22, 0.95));
+    }
+
+    .mic-seat.speaking-now {
+      border-color: var(--emerald);
+      box-shadow: 0 0 15px rgba(16, 185, 129, 0.45);
+    }
+
+    .seat-num {
+      position: absolute;
+      top: 5px;
+      right: 7px;
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--text-dim);
+    }
+
+    .seat-role {
+      position: absolute;
+      top: 5px;
+      left: 6px;
+      font-size: 9px;
+      font-weight: 900;
+      padding: 1px 5px;
+      border-radius: 5px;
+    }
+
+    .role-host { background: var(--gold-warm); color: #120b0e; }
+    .role-mod { background: var(--purple-bright); color: #fff; }
+
+    .seat-avatar-wrap {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      margin-bottom: 5px;
+    }
+
+    .seat-avatar-wrap img {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--purple-bright);
+    }
+
+    .seat-mute-badge {
+      position: absolute;
+      bottom: -2px;
+      left: -2px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--rose);
+      color: #fff;
+      font-size: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid var(--bg-brown-dark);
+    }
+
+    .seat-empty-ring {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(216, 180, 254, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      color: var(--text-dim);
+      margin-bottom: 5px;
+    }
+
+    .seat-label {
+      font-size: 11px;
+      font-weight: 800;
+      max-width: 94%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Listeners / Audience Strip */
+    .listeners-panel {
+      background: rgba(34, 18, 24, 0.85);
+      border: 1px solid var(--border-line);
+      border-radius: 15px;
+      padding: 9px 11px;
+    }
+
+    .listeners-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-dim);
+      margin-bottom: 7px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .listeners-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      max-height: 92px;
+      overflow-y: auto;
+    }
+
+    .listener-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-brown-card);
+      border: 1px solid var(--border-line);
+      border-radius: 999px;
+      padding: 3px 9px 3px 4px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .listener-pill:hover { border-color: var(--purple-bright); }
+
+    .listener-pill img {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    /* Chat & Bottom Dock */
+    .chat-area {
+      display: flex;
+      flex-direction: column;
+      background: rgba(20, 11, 16, 0.94);
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .messages-box {
+      flex: 1;
+      padding: 12px 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .chat-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .chat-item img {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .chat-bubble {
+      background: var(--bg-brown-card);
+      border: 1px solid rgba(168, 85, 247, 0.18);
+      border-radius: 14px;
+      border-top-right-radius: 4px;
+      padding: 7px 11px;
+      max-width: 86%;
+    }
+
+    .chat-sender-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 2px;
+    }
+
+    .chat-sender {
+      font-size: 11px;
+      font-weight: 800;
+      color: #e9d5ff;
+    }
+
+    .chat-addr {
+      font-size: 10px;
+      color: var(--text-dim);
+      direction: ltr;
+    }
+
+    .chat-text {
+      font-size: 13px;
+      line-height: 1.42;
+      word-break: break-word;
+    }
+
+    .join-banner-tag {
+      align-self: center;
+      background: linear-gradient(90deg, rgba(126, 34, 206, 0.25), rgba(154, 91, 60, 0.25));
+      border: 1px solid var(--border-line);
+      color: #f5d0fe;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 12px;
+      border-radius: 999px;
+    }
+
+    .gift-banner-tag {
+      align-self: center;
+      background: linear-gradient(90deg, rgba(234, 179, 8, 0.22), rgba(168, 85, 247, 0.25));
+      border: 1px solid rgba(234, 179, 8, 0.45);
+      color: #fef08a;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 14px;
+      border-radius: 12px;
+    }
+
+    .bottom-dock {
+      padding: 9px 10px;
+      background: #10080b;
+      border-top: 1px solid var(--border-line);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dock-icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border-line);
+      background: var(--bg-brown-card);
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dock-icon-btn:hover { background: var(--purple-main); }
+
+    .dock-mic-on {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #fff;
+    }
+
+    .dock-mic-off {
+      background: var(--bg-brown-card);
+      border-color: rgba(244, 63, 94, 0.45);
+      color: #fda4af;
+    }
+
+    .dock-msg-input {
+      flex: 1;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--bg-brown-card);
+      border: 1px solid var(--border-line);
+      padding: 0 12px;
+      color: #fff;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .dock-send-btn {
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, var(--purple-main), var(--brown-accent));
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Modals */
+    .modal-layer {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 3, 10, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 120;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 410px;
+      background: #1d1018;
+      border: 1px solid var(--border-line);
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .modal-panel h3 {
+      text-align: center;
+      font-size: 17px;
+      font-weight: 900;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-field label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-dim);
+    }
+
+    .form-field input, .form-field select, .form-field textarea {
+      background: var(--bg-brown-card);
+      border: 1px solid var(--border-line);
+      border-radius: 11px;
+      padding: 10px 12px;
+      color: #fff;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .gifts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .gift-choice {
+      background: var(--bg-brown-card);
+      border: 1px solid var(--border-line);
+      border-radius: 13px;
+      padding: 11px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #fff;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .gift-choice:hover {
+      border-color: var(--gold-warm);
+      background: var(--bg-brown-hover);
+    }
+
+    .mod-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .mod-opt {
+      width: 100%;
+      padding: 10px;
+      border-radius: 11px;
+      border: 1px solid var(--border-line);
+      background: var(--bg-brown-card);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .mod-opt:hover { background: var(--purple-main); }
+    .mod-opt.danger { color: #fda4af; border-color: rgba(244, 63, 94, 0.35); }
+    .mod-opt.danger:hover { background: var(--rose); color: #fff; }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <header class="top-bar">
+    <div class="brand-box">
+      <div class="brand-emblem">L</div>
+      <span class="brand-name">Lonay Chat</span>
+    </div>
+
+    <div class="profile-badge" onclick="openProfile()">
+      <img id="topAvatar" src="https://api.dicebear.com/7.x/bottts-neutral/svg?seed=Lonay" alt="Avatar" />
+      <div>
+        <div class="profile-name-txt" id="topName">مستخدم Lonay</div>
+        <div class="profile-wallet-txt" id="topWallet">جاري الربط...</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN SHELL -->
+  <div class="main-shell">
+    <!-- LOBBY -->
+    <section id="lobbyView">
+      <div class="leaders-banner">
+        <div>
+          <h1>إنشاء غرف للقادة والمستثمرين 👑💎</h1>
+          <p>غرفة افتراضية دائمة للدعم والمساعدة + غرف فورية بـ 12 مايك، هدايا، ومشاركة شاشة</p>
+        </div>
+        <button class="btn-purple-brown" onclick="openCreateRoom()">
+          <span>👑</span> إنشاء غرف للقادة والمستثمرين
+        </button>
+      </div>
+
+      <div class="lobby-section-title">
+        <h2><span class="status-bulb"></span> الغرف النشطة (<span id="roomsCount">0</span>)</h2>
+        <button class="btn-brown-soft" onclick="connectWallet(false)">🔗 ربط المحفظة</button>
+      </div>
+
+      <div class="rooms-list" id="roomsList"></div>
+    </section>
+
+    <!-- ROOM -->
+    <section id="roomView">
+      <div class="room-header">
+        <div class="room-title-wrap">
+          <span class="status-bulb"></span>
+          <h2 id="roomTitleText">للدعم والمساعدة</h2>
+          <span class="room-badge" id="roomCategoryText">دعم ومساعدة</span>
+        </div>
+
+        <div class="room-top-btns">
+          <button class="btn-mini-action" id="btnScreenShare" onclick="toggleScreenShare()">🖥️ مشاركة شاشة</button>
+          <button class="btn-mini-action" id="btnStepDown" onclick="stepDownMic()" hidden>⬇️ نزول</button>
+          <button class="btn-leave-room" onclick="leaveCurrentRoom()">خروج</button>
+        </div>
+      </div>
+
+      <div class="welcome-strip" id="roomWelcomeStrip">
+        مرحباً بكم في غرفة الدعم والمساعدة — تواصل صوتي وكتابي مباشر للجميع.
+      </div>
+
+      <!-- Screen Share Preview Bar -->
+      <div class="screen-share-stage" id="screenShareStage">
+        <video id="screenShareVideo" autoplay playsinline controls></video>
+        <button class="btn-leave-room" onclick="stopScreenShare()">إيقاف العرض</button>
+      </div>
+
+      <div class="room-body">
+        <!-- 12 MICS + LISTENERS -->
+        <div class="mics-area">
+          <div class="mics-12" id="mics12Grid"></div>
+
+          <div class="listeners-panel">
+            <div class="listeners-title">
+              <span>👥 المستمعون والمشاهدون (<span id="listenersCount">0</span>)</span>
+              <span>اضغط للإدارة</span>
+            </div>
+            <div class="listeners-wrap" id="listenersWrap"></div>
+          </div>
+        </div>
+
+        <!-- CHAT + DOCK -->
+        <div class="chat-area">
+          <div class="messages-box" id="messagesBox"></div>
+          <form class="bottom-dock" onsubmit="sendRoomText(event)">
+            <button type="button" id="dockMicBtn" class="dock-icon-btn dock-mic-off" onclick="requestAndToggleMic()" title="تفعيل / كتم الميكروفون">🔇</button>
+            <button type="button" class="dock-icon-btn" onclick="openGiftsModal()" title="إرسال هدية">🎁</button>
+            <input type="text" id="chatInput" class="dock-msg-input" placeholder="اكتب رسالة للجميع..." autocomplete="off" />
+            <button type="submit" class="dock-send-btn">إرسال</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAL: PROFILE & WALLET -->
+  <div class="modal-layer" id="profileModal">
+    <div class="modal-panel">
+      <h3>الملف الشخصي والمحفظة</h3>
+      <div style="display:flex; justify-content:space-between; align-items:center; background:var(--bg-brown-card); padding:10px 12px; border-radius:12px; border:1px solid var(--border-line);">
+        <div>
+          <div style="font-size:11px; color:var(--text-dim);">المحفظة:</div>
+          <div id="modalWalletAddr" style="font-size:12px; font-weight:800; color:#e9d5ff; direction:ltr;">—</div>
+        </div>
+        <button type="button" class="btn-purple-brown" style="padding:6px 11px; font-size:11px;" onclick="connectWallet(false)">اتصال</button>
+      </div>
+
+      <div style="display:flex; flex-direction:column; align-items:center; gap:8px;">
+        <img id="modalAvatarImg" src="https://api.dicebear.com/7.x/bottts-neutral/svg?seed=Lonay" onclick="document.getElementById('studioPicker').click()" style="width:78px; height:78px; border-radius:50%; object-fit:cover; border:2px solid var(--purple-bright); cursor:pointer;" />
+        <input type="file" id="studioPicker" accept="image/*" hidden onchange="pickStudioPhoto(event)" />
+        <button type="button" class="btn-brown-soft" style="font-size:11px;" onclick="document.getElementById('studioPicker').click()">🖼️ اختر صورة من الاستوديو</button>
+      </div>
+
+      <div class="form-field">
+        <label>الاسم في الغرفة</label>
+        <input type="text" id="modalNameInput" placeholder="اكتب اسمك..." maxlength="24" />
+      </div>
+
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="btn-purple-brown" style="flex:1; justify-content:center;" onclick="saveProfileData()">حفظ</button>
+        <button type="button" class="btn-brown-soft" onclick="closeModal('profileModal')">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CREATE ROOM FOR LEADERS & INVESTORS -->
+  <div class="modal-layer" id="createRoomModal">
+    <div class="modal-panel">
+      <h3>إنشاء غرف للقادة والمستثمرين 👑</h3>
+      <div class="form-field">
+        <label>اسم الغرفة</label>
+        <input type="text" id="createRoomTitle" placeholder="مثال: مجلس القادة والمستثمرين..." maxlength="45" />
+      </div>
+      <div class="form-field">
+        <label>الفئة</label>
+        <select id="createRoomCat">
+          <option value="قادة ومستثمرون">👑 قادة ومستثمرون</option>
+          <option value="دعم ومساعدة">🛠️ دعم ومساعدة</option>
+          <option value="استثمار و Web3">💎 استثمار و Web3</option>
+          <option value="حوارات مباشرة">🎙️ حوارات مباشرة</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label>رسالة الترحيب للغرفة</label>
+        <textarea id="createRoomWelcome" rows="2" placeholder="اكتب رسالة الترحيب التي تظهر عند دخول الغرفة..." maxlength="140"></textarea>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button type="button" class="btn-purple-brown" style="flex:1; justify-content:center;" onclick="createLeaderRoom()">إنشاء ودخول</button>
+        <button type="button" class="btn-brown-soft" onclick="closeModal('createRoomModal')">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: GIFTS -->
+  <div class="modal-layer" id="giftsModal">
+    <div class="modal-panel">
+      <h3>إرسال هدية داخل الغرفة 🎁</h3>
+      <div class="gifts-grid">
+        <button type="button" class="gift-choice" onclick="sendGiftToRoom('🌹 وردة فاخرة')">🌹 وردة فاخرة</button>
+        <button type="button" class="gift-choice" onclick="sendGiftToRoom('👑 تاج القادة')">👑 تاج القادة</button>
+        <button type="button" class="gift-choice" onclick="sendGiftToRoom('💎 ألماسة استثمار')">💎 ألماسة استثمار</button>
+        <button type="button" class="gift-choice" onclick="sendGiftToRoom('🚀 صاروخ انطلاق')">🚀 صاروخ انطلاق</button>
+      </div>
+      <button type="button" class="btn-brown-soft" onclick="closeModal('giftsModal')">إغلاق</button>
+    </div>
+  </div>
+
+  <!-- MODAL: MODERATION -->
+  <div class="modal-layer" id="modModal">
+    <div class="modal-panel">
+      <h3 id="modTargetTitle">إدارة العضو</h3>
+      <p id="modTargetSub" style="text-align:center; font-size:11px; color:#e9d5ff; direction:ltr;"></p>
+      <div class="mod-list" id="modActionsContainer"></div>
+      <button type="button" class="btn-brown-soft" onclick="closeModal('modModal')">إغلاق</button>
+    </div>
+  </div>
+
+  <div id="remoteAudioWrap" style="display:none;"></div>
+
+  <script>
+    // =========================================================
+    // 1. AUTOMATIC MULTI-RELAY BACKGROUND NETWORK (NO UI SWITCHER)
+    // =========================================================
+    const BACKGROUND_PEERS = [
+      'https://gun-manhattan.herokuapp.com/gun',
+      'https://gun-us.herokuapp.com/gun',
+      'https://peer.wallie.io/gun',
+      'https://gun-eu.herokuapp.com/gun'
+    ];
+
+    const RTC_SERVERS = {
+      iceServers: [
+        { urls: 'stun:stun.l.google.com:19302' },
+        { urls: 'stun:stun1.l.google.com:19302' }
+      ]
+    };
+
+    const gun = Gun({ peers: BACKGROUND_PEERS, localStorage: true });
+    const db = gun.get('lonay_chat_leaders_v3');
+
+    const DEFAULT_SUPPORT_ROOM = {
+      id: 'support_help_room_default',
+      title: 'للدعم والمساعدة',
+      category: 'دعم ومساعدة',
+      welcome: 'أهلاً بك في غرفة الدعم والمساعدة — يمكنك الصعود على المايك أو الكتابة مباشرة.',
+      ownerWallet: '0x0000000000000000000000000000000000000000',
+      ownerName: 'فريق Lonay',
+      ownerAvatar: 'https://api.dicebear.com/7.x/bottts-neutral/svg?seed=LonaySupport',
+      createdAt: 1,
+      isDefaultSupport: true
+    };
+
+    // =========================================================
+    // 2. WALLET & PROFILE PERSISTENCE
+    // =========================================================
+    let me = {
+      wallet: '',
+      short: '',
+      name: '',
+      avatar: 'https://api.dicebear.com/7.x/bottts-neutral/svg?seed=Lonay'
+    };
+
+    function shortAddr(w) {
+      if (!w) return '';
+      if (w.length < 10) return w;
+      return w.slice(0, 6) + '...' + w.slice(-4);
+    }
+
+    function getLocalWalletId() {
+      let id = localStorage.getItem('lonay_wallet_fallback');
+      if (!id) {
+        id = '0x' + Array.from({ length: 8 }, () => Math.floor(Math.random() * 16).toString(16)).join('').toUpperCase();
+        localStorage.setItem('lonay_wallet_fallback', id);
+      }
+      return id;
+    }
+
+    function setWalletIdentity(addr) {
+      const w = addr.toLowerCase();
+      me.wallet = w;
+      me.short = shortAddr(addr);
+
+      const saved = localStorage.getItem('lonay_prof_' + w);
+      if (saved) {
+        const p = JSON.parse(saved);
+        me.name = p.name || ('قائد ' + w.slice(2, 6));
+        me.avatar = p.avatar || `https://api.dicebear.com/7.x/bottts-neutral/svg?seed=${w}`;
+      } else {
+        me.name = 'عضو ' + w.slice(2, 6);
+        me.avatar = `https://api.dicebear.com/7.x/bottts-neutral/svg?seed=${w}`;
+        db.get('users').get(w).once((remote) => {
+          if (remote && remote.name) {
+            me.name = remote.name;
+            if (remote.avatar) me.avatar = remote.avatar;
+            localStorage.setItem('lonay_prof_' + w, JSON.stringify({ name: me.name, avatar: me.avatar }));
+            updateProfileUI();
+          }
+        });
+      }
+      updateProfileUI();
+    }
+
+    function updateProfileUI() {
+      document.getElementById('topName').textContent = me.name;
+      document.getElementById('topWallet').textContent = me.short;
+      document.getElementById('topAvatar').src = me.avatar;
+      document.getElementById('modalAvatarImg').src = me.avatar;
+      document.getElementById('modalNameInput').value = me.name;
+      document.getElementById('modalWalletAddr').textContent = me.wallet;
+    }
+
+    async function connectWallet(silent = false) {
+      if (window.ethereum) {
+        try {
+          const accs = await window.ethereum.request({
+            method: silent ? 'eth_accounts' : 'eth_requestAccounts'
+          });
+          if (accs && accs[0]) {
+            setWalletIdentity(accs[0]);
+            return true;
+          }
+        } catch (_) {
+          if (!silent) alert('تم إلغاء طلب المحفظة.');
+        }
+      } else if (!silent) {
+        alert('تم تفعيل المعرف المحفوظ تلقائياً.');
+      }
+
+      if (!me.wallet) {
+        setWalletIdentity(getLocalWalletId());
+      }
+      return false;
+    }
+
+    if (window.ethereum) {
+      window.ethereum.on('accountsChanged', (accs) => {
+        if (accs && accs[0]) {
+          setWalletIdentity(accs[0]);
+          if (currentRoomId) pushPresence();
+        }
+      });
+    }
+
+    function pickStudioPhoto(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const max = 132;
+          let w = img.width, h = img.height;
+          if (w > h) { if (w > max) { h *= max / w; w = max; } }
+          else { if (h > max) { w *= max / h; h = max; } }
+          canvas.width = w;
+          canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.72);
+          me.avatar = dataUrl;
+          document.getElementById('modalAvatarImg').src = dataUrl;
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveProfileData() {
+      const val = document.getElementById('modalNameInput').value.trim();
+      if (val) me.name = val;
+      localStorage.setItem('lonay_prof_' + me.wallet, JSON.stringify({
+        name: me.name,
+        avatar: me.avatar
+      }));
+      db.get('users').get(me.wallet).put({
+        name: me.name,
+        avatar: me.avatar,
+        updatedAt: Date.now()
+      });
+      updateProfileUI();
+      closeModal('profileModal');
+      if (currentRoomId) pushPresence();
+    }
+
+    // =========================================================
+    // 3. LOBBY + DEFAULT "للدعم والمساعدة" ROOM + LEADER ROOMS
+    // =========================================================
+    let roomsDict = {
+      [DEFAULT_SUPPORT_ROOM.id]: { ...DEFAULT_SUPPORT_ROOM }
+    };
+
+    function ensureDefaultSupportRoom() {
+      db.get('rooms').get(DEFAULT_SUPPORT_ROOM.id).once((existing) => {
+        if (!existing || !existing.title) {
+          db.get('rooms').get(DEFAULT_SUPPORT_ROOM.id).put(DEFAULT_SUPPORT_ROOM);
+        }
+      });
+    }
+
+    function watchAllRooms() {
+      ensureDefaultSupportRoom();
+      db.get('rooms').map().on((data, id) => {
+        if (id === DEFAULT_SUPPORT_ROOM.id) {
+          roomsDict[id] = { ...DEFAULT_SUPPORT_ROOM, ...(data || {}), id };
+        } else if (!data || data.deleted || !data.title) {
+          delete roomsDict[id];
+        } else {
+          roomsDict[id] = { id, ...data };
+        }
+        renderRoomsLobby();
+      });
+      renderRoomsLobby();
+    }
+
+    function renderRoomsLobby() {
+      const listEl = document.getElementById('roomsList');
+      const all = Object.values(roomsDict).sort((a, b) => {
+        if (a.id === DEFAULT_SUPPORT_ROOM.id) return -1;
+        if (b.id === DEFAULT_SUPPORT_ROOM.id) return 1;
+        return (b.createdAt || 0) - (a.createdAt || 0);
+      });
+
+      document.getElementById('roomsCount').textContent = all.length;
+
+      listEl.innerHTML = all.map(r => `
+        <div class="room-card" onclick="enterRoom('${r.id}')">
+          <div>
+            <div class="room-card-top">
+              <div class="room-card-title">${esc(r.title)}</div>
+              <span class="room-badge">${esc(r.category || 'عام')}</span>
+            </div>
+            <div class="room-card-sub" style="margin-top:6px;">${esc(r.welcome || 'مرحباً بالجميع في الغرفة')}</div>
+          </div>
+          <div class="room-card-foot">
+            <div class="room-host-box">
+              <img src="${r.ownerAvatar || 'https://api.dicebear.com/7.x/bottts-neutral/svg?seed=' + r.id}" />
+              <span>${esc(r.ownerName || shortAddr(r.ownerWallet))}</span>
+            </div>
+            <span class="room-enter-txt">دخول 🎙️</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function createLeaderRoom() {
+      const titleEl = document.getElementById('createRoomTitle');
+      const title = titleEl.value.trim();
+      if (!title) return alert('يرجى كتابة اسم الغرفة.');
+
+      const category = document.getElementById('createRoomCat').value;
+      const welcome = document.getElementById('createRoomWelcome').value.trim() || `أهلاً بكم في غرفة ${title}`;
+      const roomId = 'leader_room_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+
+      db.get('rooms').get(roomId).put({
+        title,
+        category,
+        welcome,
+        ownerWallet: me.wallet,
+        ownerName: me.name,
+        ownerAvatar: me.avatar,
+        createdAt: Date.now()
+      });
+
+      db.get('room_state').get(roomId).get('mics').get('1').put({
+        wallet: me.wallet,
+        short: me.short,
+        name: me.name,
+        avatar: me.avatar,
+        muted: true,
+        speaking: false
+      });
+
+      titleEl.value = '';
+      document.getElementById('createRoomWelcome').value = '';
+      closeModal('createRoomModal');
+      enterRoom(roomId);
+    }
+
+    // =========================================================
+    // 4. INSTANT ROOM SWITCHING + 12 MICS + LISTENERS + CHAT
+    // =========================================================
+    let currentRoomId = null;
+    let currentRoomInfo = null;
+    let micsMap = {};
+    let listenersMap = {};
+    let adminsMap = {};
+    let shownMsgIds = new Set();
+    let presenceTicker = null;
+
+    function enterRoom(roomId) {
+      // Instant clean switch without freezing other users
+      resetRoomAudioAndPeers();
+      currentRoomId = roomId;
+      micsMap = {};
+      listenersMap = {};
+      adminsMap = {};
+      shownMsgIds.clear();
+      document.getElementById('messagesBox').innerHTML = '';
+      document.getElementById('remoteAudioWrap').innerHTML = '';
+
+      const fallbackMeta = roomsDict[roomId] || DEFAULT_SUPPORT_ROOM;
+      currentRoomInfo = fallbackMeta;
+      document.getElementById('roomTitleText').textContent = fallbackMeta.title;
+      document.getElementById('roomCategoryText').textContent = fallbackMeta.category || 'عام';
+      document.getElementById('roomWelcomeStrip').textContent = '📢 ' + (fallbackMeta.welcome || 'أهلاً بكم في الغرفة');
+
+      document.getElementById('lobbyView').style.display = 'none';
+      document.getElementById('roomView').style.display = 'flex';
+
+      const stateNode = db.get('room_state').get(roomId);
+
+      db.get('rooms').get(roomId).on((meta) => {
+        if (!meta || !meta.title || currentRoomId !== roomId) return;
+        currentRoomInfo = { ...currentRoomInfo, ...meta };
+        document.getElementById('roomTitleText').textContent = meta.title;
+        document.getElementById('roomCategoryText').textContent = meta.category || 'عام';
+        if (meta.welcome) {
+          document.getElementById('roomWelcomeStrip').textContent = '📢 ' + meta.welcome;
+        }
+        render12Mics();
+        renderListenersList();
+      });
+
+      stateNode.get('admins').map().on((isAdm, w) => {
+        if (currentRoomId !== roomId) return;
+        if (isAdm) adminsMap[w] = true;
+        else delete adminsMap[w];
+        render12Mics();
+        renderListenersList();
+      });
+
+      for (let i = 1; i <= 12; i++) {
+        const slot = String(i);
+        stateNode.get('mics').get(slot).on((mData) => {
+          if (currentRoomId !== roomId) return;
+          if (!mData || !mData.wallet) {
+            delete micsMap[slot];
+          } else {
+            micsMap[slot] = mData;
+            if (mData.wallet === me.wallet && mData.muted && micIsLive) {
+              setMicLiveState(false);
+            }
+          }
+          render12Mics();
+          renderListenersList();
+          syncPeersWithSpeakers();
+        });
+      }
+
+      stateNode.get('listeners').map().on((uData, w) => {
+        if (currentRoomId !== roomId) return;
+        if (!uData || !uData.wallet) delete listenersMap[w];
+        else listenersMap[w] = uData;
+        renderListenersList();
+      });
+
+      stateNode.get('messages').map().on((msg, msgId) => {
+        if (currentRoomId !== roomId || !msg || shownMsgIds.has(msgId)) return;
+        shownMsgIds.add(msgId);
+        appendMessageRow(msg);
+      });
+
+      setupVoiceSignaling(stateNode);
+
+      pushPresence();
+      if (presenceTicker) clearInterval(presenceTicker);
+      presenceTicker = setInterval(pushPresence, 10000);
+
+      // Join badge banner
+      const joinId = 'join_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+      stateNode.get('messages').get(joinId).put({
+        kind: 'join',
+        text: `✨ انضم ${me.name} إلى الغرفة`,
+        ts: Date.now()
+      });
+    }
+
+    function pushPresence() {
+      if (!currentRoomId) return;
+      db.get('room_state').get(currentRoomId).get('listeners').get(me.wallet).put({
+        wallet: me.wallet,
+        short: me.short,
+        name: me.name,
+        avatar: me.avatar,
+        lastSeen: Date.now()
+      });
+    }
+
+    function leaveCurrentRoom() {
+      if (!currentRoomId) return;
+      const mySlot = getMyMicSlot();
+      if (mySlot) {
+        db.get('room_state').get(currentRoomId).get('mics').get(mySlot).put(null);
+      }
+      db.get('room_state').get(currentRoomId).get('listeners').get(me.wallet).put(null);
+      resetRoomAudioAndPeers();
+      if (presenceTicker) clearInterval(presenceTicker);
+      currentRoomId = null;
+      document.getElementById('roomView').style.display = 'none';
+      document.getElementById('lobbyView').style.display = 'flex';
+    }
+
+    function getMyMicSlot() {
+      for (let i = 1; i <= 12; i++) {
+        const s = String(i);
+        if (micsMap[s] && micsMap[s].wallet === me.wallet) return s;
+      }
+      return null;
+    }
+
+    function hasHostRights(w) {
+      return currentRoomInfo && currentRoomInfo.ownerWallet === (w || '').toLowerCase();
+    }
+
+    function hasModRights(w) {
+      const lw = (w || '').toLowerCase();
+      return hasHostRights(lw) || Boolean(adminsMap[lw]);
+    }
+
+    function render12Mics() {
+      const grid = document.getElementById('mics12Grid');
+      const mine = getMyMicSlot();
+      document.getElementById('btnStepDown').hidden = !mine;
+
+      let html = '';
+      for (let i = 1; i <= 12; i++) {
+        const s = String(i);
+        const occ = micsMap[s];
+
+        if (occ && occ.wallet) {
+          const isHost = hasHostRights(occ.wallet);
+          const isMod = !isHost && hasModRights(occ.wallet);
+          const roleBadge = isHost
+            ? `<span class="seat-role role-host">مالك</span>`
+            : isMod
+              ? `<span class="seat-role role-mod">أدمن</span>`
+              : '';
+          const talkCls = (!occ.muted && occ.speaking) ? 'speaking-now' : '';
+
+          html += `
+            <div class="mic-seat active-mic ${talkCls}" onclick="onMicSeatClick('${s}')">
+              <span class="seat-num">#${i}</span>
+              ${roleBadge}
+              <div class="seat-avatar-wrap">
+                <img src="${occ.avatar}" alt="${esc(occ.name)}" />
+                ${occ.muted ? `<div class="seat-mute-badge">🔇</div>` : ''}
+              </div>
+              <div class="seat-label">${esc(occ.name)}</div>
+            </div>
+          `;
+        } else {
+          html += `
+            <div class="mic-seat" onclick="takeSeat('${s}')">
+              <span class="seat-num">#${i}</span>
+              <div class="seat-empty-ring">🎙️</div>
+              <div class="seat-label" style="color:var(--text-dim);">مايك ${i}</div>
+            </div>
+          `;
+        }
+      }
+      grid.innerHTML = html;
+    }
+
+    function renderListenersList() {
+      const wrap = document.getElementById('listenersWrap');
+      const onMicWallets = new Set(Object.values(micsMap).map(m => m.wallet));
+      const now = Date.now();
+
+      const audience = Object.values(listenersMap).filter(u =>
+        u && u.wallet && !onMicWallets.has(u.wallet) && (now - (u.lastSeen || now) < 65000)
+      );
+
+      document.getElementById('listenersCount').textContent = audience.length;
+
+      if (!audience.length) {
+        wrap.innerHTML = `<span style="font-size:11px; color:var(--text-dim);">لا يوجد مستمعون في الأسفل حالياً</span>`;
+        return;
+      }
+
+      wrap.innerHTML = audience.map(u => `
+        <div class="listener-pill" onclick="openModerationFor('${u.wallet}')">
+          <img src="${u.avatar}" />
+          <span>${esc(u.name)}</span>
+          ${hasModRights(u.wallet) ? `<small style="color:#d8b4fe;">★</small>` : ''}
+        </div>
+      `).join('');
+    }
+
+    async function takeSeat(slot) {
+      if (!currentRoomId) return;
+      const prev = getMyMicSlot();
+      if (prev) {
+        db.get('room_state').get(currentRoomId).get('mics').get(prev).put(null);
+      }
+
+      db.get('room_state').get(currentRoomId).get('mics').get(slot).put({
+        wallet: me.wallet,
+        short: me.short,
+        name: me.name,
+        avatar: me.avatar,
+        muted: !micIsLive,
+        speaking: false
+      });
+
+      // Trigger browser microphone prompt immediately upon taking a mic seat
+      await requestAndEnableMic();
+    }
+
+    function stepDownMic() {
+      const s = getMyMicSlot();
+      if (s && currentRoomId) {
+        db.get('room_state').get(currentRoomId).get('mics').get(s).put(null);
+        setMicLiveState(false);
+      }
+    }
+
+    function onMicSeatClick(slot) {
+      const occ = micsMap[slot];
+      if (!occ) return;
+      if (occ.wallet === me.wallet) {
+        requestAndToggleMic();
+      } else {
+        openModerationFor(occ.wallet, slot);
+      }
+    }
+
+    // =========================================================
+    // 5. DIRECT BROWSER MICROPHONE PROMPT + WEBRTC AUDIO + SCREEN SHARE
+    // =========================================================
+    let micStream = null;
+    let micIsLive = false;
+    let micAudioCtx = null;
+    let micLevelTimer = null;
+    let rtcPeers = {};
+    let seenSignalIds = new Set();
+    let localScreenStream = null;
+
+    async function requestAndEnableMic() {
+      await setMicLiveState(true);
+    }
+
+    async function requestAndToggleMic() {
+      if (!getMyMicSlot()) {
+        alert('اضغط على أي مايك فارغ للصعود أولاً.');
+        return;
+      }
+      await setMicLiveState(!micIsLive);
+    }
+
+    async function setMicLiveState(wantLive) {
+      const btn = document.getElementById('dockMicBtn');
+      const slot = getMyMicSlot();
+
+      if (wantLive) {
+        try {
+          if (!micStream) {
+            // Directly triggers browser permission popup for microphone
+            micStream = await navigator.mediaDevices.getUserMedia({
+              audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+            });
+            attachAudioTracksToPeers();
+            startMicLevelCheck();
+          } else {
+            micStream.getAudioTracks().forEach(tr => tr.enabled = true);
+          }
+
+          micIsLive = true;
+          btn.className = 'dock-icon-btn dock-mic-on';
+          btn.textContent = '🎙️';
+          if (slot && currentRoomId) {
+            db.get('room_state').get(currentRoomId).get('mics').get(slot).get('muted').put(false);
+          }
+          syncPeersWithSpeakers();
+        } catch (_) {
+          alert('يرجى السماح بالوصول إلى الميكروفون من نافذة السماح لتشغيل الصوت.');
+        }
+      } else {
+        micIsLive = false;
+        if (micStream) {
+          micStream.getAudioTracks().forEach(tr => tr.enabled = false);
+        }
+        btn.className = 'dock-icon-btn dock-mic-off';
+        btn.textContent = '🔇';
+        if (slot && currentRoomId) {
+          db.get('room_state').get(currentRoomId).get('mics').get(slot).put({
+            ...micsMap[slot],
+            muted: true,
+            speaking: false
+          });
+        }
+      }
+    }
+
+    function startMicLevelCheck() {
+      if (micLevelTimer) clearInterval(micLevelTimer);
+      try {
+        micAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const src = micAudioCtx.createMediaStreamSource(micStream);
+        const analyser = micAudioCtx.createAnalyser();
+        analyser.fftSize = 256;
+        src.connect(analyser);
+        const arr = new Uint8Array(analyser.frequencyBinCount);
+
+        micLevelTimer = setInterval(() => {
+          if (!micIsLive || !currentRoomId) return;
+          const s = getMyMicSlot();
+          if (!s) return;
+          analyser.getByteFrequencyData(arr);
+          const avg = arr.reduce((a, b) => a + b, 0) / arr.length;
+          const talking = avg > 16;
+          if (micsMap[s] && micsMap[s].speaking !== talking) {
+            db.get('room_state').get(currentRoomId).get('mics').get(s).get('speaking').put(talking);
+          }
+        }, 250);
+      } catch (_) {}
+    }
+
+    function attachAudioTracksToPeers() {
+      if (!micStream) return;
+      Object.values(rtcPeers).forEach(pc => {
+        micStream.getAudioTracks().forEach(track => {
+          const exists = pc.getSenders().some(snd => snd.track === track);
+          if (!exists) pc.addTrack(track, micStream);
+        });
+      });
+    }
+
+    function syncPeersWithSpeakers() {
+      if (!currentRoomId || !me.wallet) return;
+      const speakers = new Set(Object.values(micsMap).map(m => m.wallet));
+      const amSpeaker = speakers.has(me.wallet);
+
+      speakers.forEach(peerWallet => {
+        if (!peerWallet || peerWallet === me.wallet) return;
+        if (amSpeaker || !rtcPeers[peerWallet]) {
+          getOrCreatePeer(peerWallet, me.wallet < peerWallet);
+        }
+      });
+    }
+
+    function getOrCreatePeer(peerWallet, isInitiator) {
+      if (rtcPeers[peerWallet]) return rtcPeers[peerWallet];
+      const pc = new RTCPeerConnection(RTC_SERVERS);
+      rtcPeers[peerWallet] = pc;
+
+      if (micStream) {
+        micStream.getAudioTracks().forEach(track => pc.addTrack(track, micStream));
+      }
+
+      pc.ontrack = (ev) => {
+        const audioId = 'aud_' + peerWallet.replace(/[^a-zA-Z0-9]/g, '');
+        let el = document.getElementById(audioId);
+        if (!el) {
+          el = document.createElement('audio');
+          el.id = audioId;
+          el.autoplay = true;
+          el.playsInline = true;
+          document.getElementById('remoteAudioWrap').appendChild(el);
+        }
+        el.srcObject = ev.streams[0];
+        el.play().catch(() => {});
+      };
+
+      pc.onicecandidate = (ev) => {
+        if (ev.candidate) {
+          emitVoiceSignal(peerWallet, { candidate: ev.candidate });
+        }
+      };
+
+      if (isInitiator) {
+        pc.createOffer()
+          .then(d => pc.setLocalDescription(d))
+          .then(() => emitVoiceSignal(peerWallet, { sdp: pc.localDescription }))
+          .catch(() => {});
+      }
+
+      return pc;
+    }
+
+    function emitVoiceSignal(targetWallet, payload) {
+      if (!currentRoomId) return;
+      const sigId = 'vs_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+      db.get('room_state').get(currentRoomId).get('rtc_box').get(targetWallet).get(sigId).put({
+        from: me.wallet,
+        payload: JSON.stringify(payload),
+        ts: Date.now()
+      });
+    }
+
+    function setupVoiceSignaling(stateNode) {
+      stateNode.get('rtc_box').get(me.wallet).map().on((pkt, sigId) => {
+        if (!pkt || !pkt.from || !pkt.payload || seenSignalIds.has(sigId)) return;
+        seenSignalIds.add(sigId);
+        if (Date.now() - (pkt.ts || 0) > 60000) return;
+
+        let obj;
+        try { obj = JSON.parse(pkt.payload); } catch (_) { return; }
+
+        const pc = getOrCreatePeer(pkt.from, false);
+        if (obj.sdp) {
+          const desc = new RTCSessionDescription(obj.sdp);
+          pc.setRemoteDescription(desc)
+            .then(() => {
+              if (desc.type === 'offer') {
+                return pc.createAnswer()
+                  .then(ans => pc.setLocalDescription(ans))
+                  .then(() => emitVoiceSignal(pkt.from, { sdp: pc.localDescription }));
+              }
+            })
+            .catch(() => {});
+        } else if (obj.candidate) {
+          pc.addIceCandidate(new RTCIceCandidate(obj.candidate)).catch(() => {});
+        }
+      });
+    }
+
+    async function toggleScreenShare() {
+      if (localScreenStream) {
+        stopScreenShare();
+        return;
+      }
+      try {
+        localScreenStream = await navigator.mediaDevices.getDisplayMedia({ video: true, audio: true });
+        const vid = document.getElementById('screenShareVideo');
+        vid.srcObject = localScreenStream;
+        document.getElementById('screenShareStage').style.display = 'flex';
+        localScreenStream.getVideoTracks()[0].onended = () => stopScreenShare();
+
+        if (currentRoomId) {
+          const id = 'scr_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+          db.get('room_state').get(currentRoomId).get('messages').get(id).put({
+            kind: 'join',
+            text: `🖥️ بدأ ${me.name} مشاركة الشاشة في الغرفة`,
+            ts: Date.now()
+          });
+        }
+      } catch (_) {}
+    }
+
+    function stopScreenShare() {
+      if (localScreenStream) {
+        localScreenStream.getTracks().forEach(t => t.stop());
+        localScreenStream = null;
+      }
+      document.getElementById('screenShareVideo').srcObject = null;
+      document.getElementById('screenShareStage').style.display = 'none';
+    }
+
+    function resetRoomAudioAndPeers() {
+      stopScreenShare();
+      micIsLive = false;
+      const btn = document.getElementById('dockMicBtn');
+      btn.className = 'dock-icon-btn dock-mic-off';
+      btn.textContent = '🔇';
+      if (micLevelTimer) clearInterval(micLevelTimer);
+      if (micStream) {
+        micStream.getTracks().forEach(t => t.stop());
+        micStream = null;
+      }
+      if (micAudioCtx) {
+        micAudioCtx.close().catch(() => {});
+        micAudioCtx = null;
+      }
+      Object.values(rtcPeers).forEach(pc => pc.close());
+      rtcPeers = {};
+      seenSignalIds.clear();
+    }
+
+    // =========================================================
+    // 6. MODERATION + GIFTS + CHAT
+    // =========================================================
+    function openModerationFor(targetWallet, slot = null) {
+      const tw = (targetWallet || '').toLowerCase();
+      if (!tw || tw === me.wallet) return;
+
+      const member = (slot && micsMap[slot]) ? micsMap[slot] : listenersMap[tw];
+      if (!member) return;
+
+      document.getElementById('modTargetTitle').textContent = member.name;
+      document.getElementById('modTargetSub').textContent = shortAddr(tw);
+
+      const iHost = hasHostRights(me.wallet);
+      const iMod = hasModRights(me.wallet);
+      const targetHost = hasHostRights(tw);
+      const targetMod = hasModRights(tw);
+
+      const box = document.getElementById('modActionsContainer');
+      let html = '';
+
+      if (iMod && !targetHost) {
+        if (slot) {
+          const isMuted = Boolean(micsMap[slot]?.muted);
+          html += `
+            <button class="mod-opt" onclick="doMuteMic('${slot}', ${!isMuted})">${isMuted ? '🔊 فتح المايك' : '🔇 كتم المايك'}</button>
+            <button class="mod-opt" onclick="doDropMic('${slot}')">⬇️ إنزال من المايك</button>
+          `;
+        } else {
+          html += `<button class="mod-opt" onclick="doLiftToMic('${tw}')">⬆️ إصعاد إلى مايك فارغ</button>`;
+        }
+
+        if (iHost) {
+          html += targetMod
+            ? `<button class="mod-opt" onclick="doSetAdmin('${tw}', false)">🛡️ سحب الأدمن</button>`
+            : `<button class="mod-opt" onclick="doSetAdmin('${tw}', true)">⭐ ترقية إلى أدمن</button>`;
+        }
+
+        html += `<button class="mod-opt danger" onclick="doKickFromMic('${tw}', '${slot || ''}')">⛔ إخراج من المايك / الغرفة</button>`;
+      } else {
+        html = `<div style="text-align:center; font-size:12px; color:var(--text-dim); padding:6px;">الإدارة متاحة للمالك والأدمن.</div>`;
+      }
+
+      box.innerHTML = html;
+      document.getElementById('modModal').style.display = 'flex';
+    }
+
+    function doMuteMic(slot, val) {
+      if (!currentRoomId || !micsMap[slot]) return;
+      db.get('room_state').get(currentRoomId).get('mics').get(slot).get('muted').put(val);
+      if (val) db.get('room_state').get(currentRoomId).get('mics').get(slot).get('speaking').put(false);
+      closeModal('modModal');
+    }
+
+    function doDropMic(slot) {
+      if (!currentRoomId) return;
+      db.get('room_state').get(currentRoomId).get('mics').get(slot).put(null);
+      closeModal('modModal');
+    }
+
+    function doLiftToMic(wallet) {
+      if (!currentRoomId) return;
+      const u = listenersMap[wallet];
+      if (!u) return;
+      for (let i = 1; i <= 12; i++) {
+        const s = String(i);
+        if (!micsMap[s] || !micsMap[s].wallet) {
+          db.get('room_state').get(currentRoomId).get('mics').get(s).put({
+            wallet: u.wallet,
+            short: u.short || shortAddr(u.wallet),
+            name: u.name,
+            avatar: u.avatar,
+            muted: true,
+            speaking: false
+          });
+          closeModal('modModal');
+          return;
+        }
+      }
+      alert('جميع المايكات الـ 12 ممتلئة.');
+    }
+
+    function doSetAdmin(wallet, flag) {
+      if (!currentRoomId) return;
+      db.get('room_state').get(currentRoomId).get('admins').get(wallet).put(flag);
+      closeModal('modModal');
+    }
+
+    function doKickFromMic(wallet, slot) {
+      if (!currentRoomId) return;
+      if (slot) db.get('room_state').get(currentRoomId).get('mics').get(slot).put(null);
+      db.get('room_state').get(currentRoomId).get('listeners').get(wallet).put(null);
+      closeModal('modModal');
+    }
+
+    function openGiftsModal() {
+      document.getElementById('giftsModal').style.display = 'flex';
+    }
+
+    function sendGiftToRoom(giftLabel) {
+      if (!currentRoomId) return;
+      const id = 'gift_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+      db.get('room_state').get(currentRoomId).get('messages').get(id).put({
+        kind: 'gift',
+        text: `🎁 أرسل ${me.name} هدية: ${giftLabel}`,
+        ts: Date.now()
+      });
+      closeModal('giftsModal');
+    }
+
+    function sendRoomText(e) {
+      e.preventDefault();
+      if (!currentRoomId) return;
+      const input = document.getElementById('chatInput');
+      const txt = input.value.trim();
+      if (!txt) return;
+
+      const id = 'txt_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+      db.get('room_state').get(currentRoomId).get('messages').get(id).put({
+        kind: 'chat',
+        wallet: me.wallet,
+        short: me.short,
+        name: me.name,
+        avatar: me.avatar,
+        text: txt,
+        ts: Date.now()
+      });
+      input.value = '';
+    }
+
+    function appendMessageRow(msg) {
+      const box = document.getElementById('messagesBox');
+      if (msg.kind === 'join') {
+        const el = document.createElement('div');
+        el.className = 'join-banner-tag';
+        el.textContent = msg.text;
+        box.appendChild(el);
+      } else if (msg.kind === 'gift') {
+        const el = document.createElement('div');
+        el.className = 'gift-banner-tag';
+        el.textContent = msg.text;
+        box.appendChild(el);
+      } else {
+        const el = document.createElement('div');
+        el.className = 'chat-item';
+        el.innerHTML = `
+          <img src="${msg.avatar || 'https://api.dicebear.com/7.x/bottts-neutral/svg?seed=Lonay'}" />
+          <div class="chat-bubble">
+            <div class="chat-sender-row">
+              <span class="chat-sender">${esc(msg.name || 'عضو')}</span>
+              <span class="chat-addr">${esc(msg.short || '')}</span>
+            </div>
+            <div class="chat-text">${esc(msg.text)}</div>
+          </div>
+        `;
+        box.appendChild(el);
+      }
+      box.scrollTop = box.scrollHeight;
+    }
+
+    // =========================================================
+    // 7. MODALS & STARTUP
+    // =========================================================
+    function openProfile() {
+      updateProfileUI();
+      document.getElementById('profileModal').style.display = 'flex';
+    }
+
+    function openCreateRoom() {
+      document.getElementById('createRoomModal').style.display = 'flex';
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).style.display = 'none';
+    }
+
+    function esc(s) {
+      if (!s) return '';
+      return String(s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      await connectWallet(true);
+      watchAllRooms();
+    });
+  </script>
+</body>
+</html>
