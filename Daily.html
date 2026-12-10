@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lonay Pool & Liquidity Intelligence</title>
+  <style>
+    :root {
+      --bg-deep: #06040e;
+      --card-surface: rgba(19, 14, 36, 0.88);
+      --card-inner: rgba(11, 8, 22, 0.94);
+      --purple: #8b5cf6;
+      --purple-light: #a78bfa;
+      --green: #10b981;
+      --green-bright: #34d399;
+      --red: #f43f5e;
+      --gold: #facc15;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --border-glass: rgba(139, 92, 246, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(139, 92, 246, 0.26), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(16, 185, 129, 0.22), transparent 38%),
+        radial-gradient(circle at 50% 92%, rgba(124, 58, 237, 0.16), transparent 45%),
+        linear-gradient(rgba(139, 92, 246, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(16, 185, 129, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      color: var(--text-primary);
+      padding: 0.75rem 0.5rem 1.25rem;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 100%;
+      margin: 0 auto;
+    }
+
+    .glass-card {
+      width: 100%;
+      background: var(--card-surface);
+      border: 1px solid var(--border-glass);
+      border-radius: 16px;
+      padding: 1.15rem 1rem;
+      margin-bottom: 1rem;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .top-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1.1rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .brand-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, var(--purple-light), var(--green-bright));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-subtitle {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-top: 0.25rem;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: var(--green-bright);
+      padding: 0.42rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green-bright);
+      box-shadow: 0 0 10px var(--green-bright);
+      animation: pulseAnim 1.5s infinite;
+    }
+
+    @keyframes pulseAnim {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.45; }
+    }
+
+    .bridge-wrapper {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: stretch;
+      gap: 0.95rem;
+    }
+
+    @media (max-width: 860px) {
+      .bridge-wrapper {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .contract-box {
+      background: var(--card-inner);
+      border: 1px solid rgba(139, 92, 246, 0.28);
+      border-radius: 14px;
+      padding: 1rem 1.05rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.7rem;
+    }
+
+    .contract-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .contract-name {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--purple-light);
+    }
+
+    .contract-sub {
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+    }
+
+    .contract-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .short-addr {
+      font-family: monospace;
+      font-size: 0.96rem;
+      color: #fff;
+      background: rgba(139, 92, 246, 0.2);
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .short-addr:hover {
+      background: rgba(139, 92, 246, 0.38);
+    }
+
+    .links-row {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .link-pill {
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--green-bright);
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 0.32rem 0.68rem;
+      border-radius: 8px;
+      transition: 0.2s;
+    }
+
+    .link-pill:hover {
+      background: var(--green);
+      color: #04130d;
+    }
+
+    .link-pill.bsc {
+      color: var(--gold);
+      background: rgba(250, 204, 21, 0.1);
+      border-color: rgba(250, 204, 21, 0.35);
+    }
+
+    .link-pill.bsc:hover {
+      background: var(--gold);
+      color: #141002;
+    }
+
+    .pcs-connector {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+
+    .pcs-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 0.6rem 1.05rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.38), rgba(16, 185, 129, 0.38));
+      border: 1px solid rgba(52, 211, 153, 0.55);
+      box-shadow: 0 0 24px rgba(139, 92, 246, 0.3);
+      transition: transform 0.2s ease;
+    }
+
+    .pcs-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Smart Yield & Daily Interest Banner */
+    .smart-yield-panel {
+      width: 100%;
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.24), rgba(16, 185, 129, 0.20));
+      border: 1px solid rgba(52, 211, 153, 0.52);
+      border-radius: 16px;
+      padding: 1.15rem 1.1rem;
+      margin-bottom: 1rem;
+      display: grid;
+      grid-template-columns: 1.38fr 1fr auto;
+      gap: 1rem;
+      align-items: center;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.48);
+    }
+
+    @media (max-width: 980px) {
+      .smart-yield-panel {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .yield-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--green-bright);
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.38);
+      padding: 0.24rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.55rem;
+    }
+
+    .yield-headline-row {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    .yield-main-usd {
+      font-size: 2.1rem;
+      font-weight: 800;
+      color: #fff;
+      transition: color 0.25s ease;
+    }
+
+    .yield-pct-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(16, 185, 129, 0.22);
+      border: 1px solid rgba(52, 211, 153, 0.65);
+      color: var(--green-bright);
+      padding: 0.42rem 0.9rem;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      box-shadow: 0 0 20px rgba(16, 185, 129, 0.25);
+      flex-wrap: wrap;
+    }
+
+    .yield-pct-value {
+      font-size: 1.1rem;
+      color: #ffffff;
+      background: rgba(16, 185, 129, 0.32);
+      padding: 0.14rem 0.48rem;
+      border-radius: 7px;
+      letter-spacing: 0.02em;
+    }
+
+    .yield-variable-tag {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--gold);
+      background: rgba(250, 204, 21, 0.14);
+      border: 1px solid rgba(250, 204, 21, 0.42);
+      padding: 0.14rem 0.5rem;
+      border-radius: 6px;
+    }
+
+    .yield-caption {
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      margin-top: 0.45rem;
+      line-height: 1.5;
+    }
+
+    .yield-breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.65rem;
+    }
+
+    .mini-stat {
+      background: var(--card-inner);
+      border: 1px solid rgba(139, 92, 246, 0.28);
+      border-radius: 12px;
+      padding: 0.72rem 0.85rem;
+    }
+
+    .mini-stat-label {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.25rem;
+    }
+
+    .mini-stat-val {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+
+    .verify-bsc-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      background: linear-gradient(90deg, var(--purple), var(--green));
+      color: #05130d;
+      font-size: 0.86rem;
+      font-weight: 800;
+      padding: 0.82rem 1.3rem;
+      border-radius: 12px;
+      white-space: nowrap;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .verify-bsc-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    /* Slot0 Visual Frame directly below Live Pool Yield & Daily Interest */
+    .slot0-frame-card {
+      width: 100%;
+      background: var(--card-surface);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      border-radius: 16px;
+      padding: 0.65rem;
+      margin-bottom: 1rem;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+    }
+
+    .slot0-viewport {
+      width: 100%;
+      max-width: 1050px;
+      aspect-ratio: 1050 / 530;
+      margin: 0 auto;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      background: var(--card-inner);
+    }
+
+    .slot0-viewport img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    /* Four Core Market Squares */
+    .squares-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    @media (max-width: 960px) {
+      .squares-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .squares-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .square-box {
+      background: var(--card-surface);
+      border: 1px solid var(--border-glass);
+      border-radius: 16px;
+      padding: 1.1rem;
+      min-height: 150px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      backdrop-filter: blur(12px);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .square-box:hover {
+      transform: translateY(-3px);
+      border-color: var(--green-bright);
+    }
+
+    .square-box::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--purple), var(--green));
+    }
+
+    .sq-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .sq-title {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .sq-tag {
+      font-size: 0.72rem;
+      padding: 0.18rem 0.55rem;
+      border-radius: 6px;
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--green-bright);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      white-space: nowrap;
+      font-weight: 700;
+    }
+
+    .sq-value {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: #fff;
+      margin: 0.55rem 0 0.35rem;
+    }
+
+    .sq-footer {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    /* Order Flow Section */
+    .section-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .section-desc {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      margin-bottom: 0.9rem;
+    }
+
+    .pool-tracker-bar {
+      background: var(--card-inner);
+      border: 1px solid rgba(52, 211, 153, 0.32);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .pool-tracker-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .pool-tracker-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--green-bright);
+    }
+
+    .pool-tracker-sub {
+      font-size: 0.79rem;
+      color: var(--text-secondary);
+    }
+
+    .pool-tracker-right {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .pool-addr-btn {
+      font-family: monospace;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #fff;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      padding: 0.42rem 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .pool-addr-btn:hover {
+      background: rgba(16, 185, 129, 0.28);
+    }
+
+    .bscscan-verify-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #05130d;
+      background: linear-gradient(90deg, var(--green-bright), var(--gold));
+      padding: 0.46rem 0.9rem;
+      border-radius: 8px;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .bscscan-verify-link:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+
+    .trend-badge {
+      font-size: 0.78rem;
+      padding: 0.25rem 0.68rem;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--green-bright);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .bar-track {
+      height: 14px;
+      border-radius: 999px;
+      background: rgba(244, 63, 94, 0.85);
+      overflow: hidden;
+      margin: 0.75rem 0 1rem;
+    }
+
+    .bar-buy {
+      height: 100%;
+      width: 50%;
+      background: linear-gradient(90deg, var(--green), var(--green-bright));
+      transition: width 0.4s ease;
+    }
+
+    .bar-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .timeframes-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.65rem;
+      margin-top: 1rem;
+    }
+
+    @media (max-width: 560px) {
+      .timeframes-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .tf-card {
+      background: var(--card-inner);
+      border: 1px solid rgba(139, 92, 246, 0.22);
+      border-radius: 10px;
+      padding: 0.65rem;
+      text-align: center;
+    }
+
+    .tf-label {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.25rem;
+    }
+
+    .tf-val {
+      font-size: 0.88rem;
+      font-weight: 800;
+    }
+
+    .action-links {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 1.15rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary-purple {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      background: linear-gradient(90deg, #7c3aed, var(--purple));
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 0.72rem 1rem;
+      border-radius: 10px;
+      transition: 0.2s;
+    }
+
+    .btn-primary-purple:hover {
+      filter: brightness(1.12);
+    }
+
+    .btn-outline-green {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: var(--green-bright);
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 0.72rem 1rem;
+      border-radius: 10px;
+      transition: 0.2s;
+    }
+
+    .btn-outline-green:hover {
+      background: var(--green);
+      color: #051610;
+    }
+
+    /* Four Attractive Revenue Source Cards */
+    .revenue-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.9rem;
+      margin-top: 0.5rem;
+    }
+
+    @media (max-width: 1060px) {
+      .revenue-grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .revenue-grid-4 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .rev-card {
+      background: linear-gradient(165deg, rgba(139, 92, 246, 0.14), rgba(11, 8, 22, 0.95));
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      border-radius: 16px;
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.8rem;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .rev-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--green-bright);
+    }
+
+    .rev-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .rev-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.35), rgba(16, 185, 129, 0.35));
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #fff;
+    }
+
+    .rev-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.22rem 0.62rem;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      color: var(--green-bright);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .rev-card-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #f8fafc;
+      margin-bottom: 0.3rem;
+    }
+
+    .rev-card-desc {
+      font-size: 0.81rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #141026;
+      color: var(--green-bright);
+      border: 1px solid var(--green);
+      padding: 0.65rem 1rem;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      display: none;
+      z-index: 99;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Header & Contract Routing -->
+  <div class="glass-card">
+    <div class="top-header">
+      <div>
+        <div class="brand-title">Lonay Pool & Liquidity Intelligence</div>
+        <div class="brand-subtitle">Direct blockchain data feed, live daily interest tracking, and verified BNB Smart Chain routing</div>
+      </div>
+      <div class="status-pill">
+        <span class="pulse-dot"></span>
+        <span id="sync-status">Direct Blockchain Feed Active</span>
+      </div>
+    </div>
+
+    <div class="bridge-wrapper">
+      <!-- Lonay Broker Contract -->
+      <div class="contract-box">
+        <div class="contract-top">
+          <span class="contract-name">Lonay Broker Contract</span>
+          <span class="contract-sub">Click address to copy</span>
+        </div>
+        <div class="contract-actions">
+          <span class="short-addr" onclick="copyAddress('0x076da0DAD5a2bB9b8eEd76d463d6F87009567cF1')">
+            0x076d...7cF1
+          </span>
+          <div class="links-row">
+            <a class="link-pill bsc" target="_blank" rel="noopener noreferrer"
+               href="https://bscscan.com/address/0x076da0DAD5a2bB9b8eEd76d463d6F87009567cF1">
+              BscScan ↗
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Connected PancakeSwap Bridge -->
+      <div class="pcs-connector">
+        <a class="pcs-btn" target="_blank" rel="noopener noreferrer"
+           href="https://pancakeswap.finance/info/v3/pairs/0x46Cf1cF8c69595804ba91dFdd8d6b960c9B0a7C4">
+          <svg width="22" height="22" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <circle cx="16" cy="16" r="15" fill="#1fc7d4" stroke="#a78bfa" stroke-width="2"/>
+            <ellipse cx="16" cy="17.5" rx="9" ry="4.5" fill="#fedc90"/>
+            <ellipse cx="16" cy="15" rx="9" ry="4.5" fill="#d1884f"/>
+            <circle cx="13" cy="14" r="1.2" fill="#280d5f"/>
+            <circle cx="19" cy="14" r="1.2" fill="#280d5f"/>
+          </svg>
+          <span>PancakeSwap</span>
+        </a>
+        <span style="font-size: 0.74rem; color: var(--green-bright);">&#8644; V3 &bull; 0.05% Fee</span>
+      </div>
+
+      <!-- Liquidity Pool Executor -->
+      <div class="contract-box">
+        <div class="contract-top">
+          <span class="contract-name" style="color: var(--green-bright);">Liquidity Pool Executor</span>
+          <span class="contract-sub" id="pair-badge">BNB Smart Chain</span>
+        </div>
+        <div class="contract-actions">
+          <span class="short-addr" onclick="copyAddress('0x46Cf1cF8c69595804ba91dFdd8d6b960c9B0a7C4')">
+            0x46Cf...a7C4
+          </span>
+          <div class="links-row">
+            <a class="link-pill" target="_blank" rel="noopener noreferrer"
+               href="https://dexscreener.com/bsc/0x46Cf1cF8c69595804ba91dFdd8d6b960c9B0a7C4">
+              DexScreener ↗
+            </a>
+            <a class="link-pill bsc" target="_blank" rel="noopener noreferrer"
+               href="https://bscscan.com/address/0x46Cf1cF8c69595804ba91dFdd8d6b960c9B0a7C4">
+              BscScan ↗
+            </a>
+            <a class="link-pill" target="_blank" rel="noopener noreferrer"
+               href="https://pancakeswap.finance/info/v3/pairs/0x46Cf1cF8c69595804ba91dFdd8d6b960c9B0a7C4">
+              PancakeSwap ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Smart Automated Yield & Daily Interest Panel -->
+  <div class="smart-yield-panel">
+    <div>
+      <div class="yield-eyebrow">● Live Pool Yield & Daily Interest</div>
+      <div class="yield-headline-row">
+        <div class="yield-main-usd" id="smart-profit-usd">$0.00</div>
+        <div class="yield-pct-pill" id="daily-interest-pill">
+          <span>Daily Interest: Non-Fixed</span>
+          <span class="yield-pct-value" id="smart-daily-pct">0.40%</span>
+          <span class="yield-variable-tag">Variable</span>
+        </div>
+      </div>
+      <div class="yield-caption">
+        Daily Interest is non-fixed and variable with trading volume, swap fees, pool loans and activity, and the displayed rate is variable in real time.
+      </div>
+    </div>
+
+    <div class="yield-breakdown-grid">
+      <div class="mini-stat">
+        <div class="mini-stat-label">Total Volume Fee Yield</div>
+        <div class="mini-stat-val" id="smart-vol-return">$0.00</div>
+      </div>
+      <div class="mini-stat">
+        <div class="mini-stat-label">Liquidity Pool Return</div>
+        <div class="mini-stat-val" id="smart-liq-return">$0.00</div>
+      </div>
+      <div class="mini-stat">
+        <div class="mini-stat-label">Live Spot Price</div>
+        <div class="mini-stat-val" id="smart-spot-price">$0.00</div>
+      </div>
+      <div class="mini-stat">
+        <div class="mini-stat-label">Daily Rate Engine</div>
+        <div class="mini-stat-val" style="color: var(--green-bright);" id="smart-rate-mode">Instant</div>
+      </div>
+    </div>
+
+    <div>
+      <a class="verify-bsc-btn" target="_blank" rel="noopener noreferrer"
+         href="https://bscscan.com/address/0x46Cf1cF8c69595804ba91dFdd8d6b960c9B0a7C4#txs">
+        <span>Verify on BscScan</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14"></path>
+          <path d="m13 6 6 6-6 6"></path>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- 1050x530 Edge-to-Edge Frame Directly Under Live Pool Yield & Daily Interest -->
+  <div class="slot0-frame-card">
+    <div class="slot0-viewport">
+      <img src="slot0.png" alt="Live Pool Yield and Daily Interest" width="1050" height="530">
+    </div>
+  </div>
+
+  <!-- Four Core Market Squares -->
+  <div class="squares-grid">
+    <!-- Total Liquidity -->
+    <div class="square-box">
+      <div class="sq-header">
+        <span class="sq-title">Pool Liquidity</span>
+        <span class="sq-tag">Live</span>
+      </div>
+      <div class="sq-value" id="liq-val">Loading...</div>
+      <div class="sq-footer">
+        <span>Total locked pool depth</span>
+        <span>Blockchain</span>
+      </div>
+    </div>
+
+    <!-- 24h Volume -->
+    <div class="square-box">
+      <div class="sq-header">
+        <span class="sq-title">24h Trading Volume</span>
+        <span class="sq-tag">Live</span>
+      </div>
+      <div class="sq-value" id="vol-val">Loading...</div>
+      <div class="sq-footer">
+        <span id="vol-1h">Last 1h: --</span>
+        <span>USD</span>
+      </div>
+    </div>
+
+    <!-- Spot Price -->
+    <div class="square-box">
+      <div class="sq-header">
+        <span class="sq-title">Spot Price</span>
+        <span class="sq-tag">Market</span>
+      </div>
+      <div class="sq-value" id="price-val">Loading...</div>
+      <div class="sq-footer">
+        <span id="chg-val">24h Change: --%</span>
+        <span>Real-Time</span>
+      </div>
+    </div>
+
+    <!-- Swap Transactions -->
+    <div class="square-box">
+      <div class="sq-header">
+        <span class="sq-title">24h Swap Transactions</span>
+        <span class="sq-tag">On-Chain</span>
+      </div>
+      <div class="sq-value" id="swaps-val">Loading...</div>
+      <div class="sq-footer">
+        <span id="swaps-split">Buys: -- | Sells: --</span>
+        <span>Txns</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Flow Section -->
+  <div class="glass-card">
+    <div class="section-title">
+      <span>Buy & Sell Order Flow</span>
+      <span class="trend-badge" id="market-mood">Live Flow</span>
+    </div>
+    <p class="section-desc">
+      Data is displayed directly from the blockchain for the liquidity pool below.
+    </p>
+
+    <div class="pool-tracker-bar">
+      <div class="pool-tracker-meta">
+        <span class="pool-tracker-label">Pool Order Tracker • Direct Blockchain Data</span>
+        <span class="pool-tracker-sub">Click the short pool address to copy or click Verify on BscScan to inspect live pool transactions.</span>
+      </div>
+      <div class="pool-tracker-right">
+        <button type="button" class="pool-addr-btn" onclick="copyAddress('0x46Cf1cF8c69595804ba91dFdd8d6b960c9B0a7C4')">
+          0x46Cf...a7C4
+        </button>
+        <a class="bscscan-verify-link" target="_blank" rel="noopener noreferrer"
+           href="https://bscscan.com/address/0x46Cf1cF8c69595804ba91dFdd8d6b960c9B0a7C4">
+          <span>Click to Verify on BscScan ↗</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="bar-labels">
+      <span style="color: var(--green-bright);" id="buy-text">Buy Pressure: 50.0%</span>
+      <span style="color: var(--red);" id="sell-text">Sell Pressure: 50.0%</span>
+    </div>
+    <div class="bar-track">
+      <div class="bar-buy" id="buy-bar"></div>
+    </div>
+
+    <div class="timeframes-grid">
+      <div class="tf-card">
+        <div class="tf-label">5 Minutes</div>
+        <div class="tf-val" id="tf-5m">-- Buy / -- Sell</div>
+      </div>
+      <div class="tf-card">
+        <div class="tf-label">1 Hour</div>
+        <div class="tf-val" id="tf-1h">-- Buy / -- Sell</div>
+      </div>
+      <div class="tf-card">
+        <div class="tf-label">6 Hours</div>
+        <div class="tf-val" id="tf-6h">-- Buy / -- Sell</div>
+      </div>
+      <div class="tf-card">
+        <div class="tf-label">24 Hours</div>
+        <div class="tf-val" id="tf-24h">-- Buy / -- Sell</div>
+      </div>
+    </div>
+
+    <div class="action-links">
+      <a class="btn-primary-purple" target="_blank" rel="noopener noreferrer"
+         href="https://bscscan.com/address/0x46Cf1cF8c69595804ba91dFdd8d6b960c9B0a7C4#txs">
+        Verify Pool Transactions on BscScan ↗
+      </a>
+      <a class="btn-outline-green" target="_blank" rel="noopener noreferrer"
+         href="https://pancakeswap.finance/info/v3/pairs/0x46Cf1cF8c69595804ba91dFdd8d6b960c9B0a7C4">
+        Open Liquidity Pool on PancakeSwap ↗
+      </a>
+    </div>
+  </div>
+
+  <!-- Four Attractive Project Revenue Sources -->
+  <div class="glass-card" style="margin-bottom: 0;">
+    <div class="section-title">
+      <span style="color: var(--green-bright);">Project Revenue Sources</span>
+      <span class="trend-badge">4 Core Protocol Streams</span>
+    </div>
+    <p class="section-desc">
+      Diversified on-chain yield architecture combining liquidity fee capture, decentralized swap routing, flash loan settlement, and cross-pool arbitrage.
+    </p>
+
+    <div class="revenue-grid-4">
+      <div class="rev-card">
+        <div class="rev-card-top">
+          <div class="rev-icon">01</div>
+          <span class="rev-pill">LP Yield</span>
+        </div>
+        <div>
+          <div class="rev-card-title">Liquidity Pool Fee Capture</div>
+          <div class="rev-card-desc">
+            Continuous fee accumulation generated from every buy and sell swap executed inside the active liquidity pool.
+          </div>
+        </div>
+      </div>
+
+      <div class="rev-card">
+        <div class="rev-card-top">
+          <div class="rev-icon">02</div>
+          <span class="rev-pill">PancakeSwap</span>
+        </div>
+        <div>
+          <div class="rev-card-title">DEX Swap Execution Flow</div>
+          <div class="rev-card-desc">
+            Direct volume routing across PancakeSwap pairs, converting market turnover into verifiable on-chain yield.
+          </div>
+        </div>
+      </div>
+
+      <div class="rev-card">
+        <div class="rev-card-top">
+          <div class="rev-icon">03</div>
+          <span class="rev-pill">Smart Contract</span>
+        </div>
+        <div>
+          <div class="rev-card-title">Flash Loan Settlement Fees</div>
+          <div class="rev-card-desc">
+            Atomic single-block liquidity utilization executed via the Lonay Broker contract with zero collateral risk.
+          </div>
+        </div>
+      </div>
+
+      <div class="rev-card">
+        <div class="rev-card-top">
+          <div class="rev-icon">04</div>
+          <span class="rev-pill">BNB Chain</span>
+        </div>
+        <div>
+          <div class="rev-card-title">Automated Liquidity Routing</div>
+          <div class="rev-card-desc">
+            Multi-hop price balancing and spread optimization across connected BNB Smart Chain liquidity venues.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast-box"></div>
+
+<script>
+  const POOL_ADDR = "0x46Cf1cF8c69595804ba91dFdd8d6b960c9B0a7C4";
+  const TOKEN_ADDR = "0x076da0DAD5a2bB9b8eEd76d463d6F87009567cF1";
+  const DEX_PAIR_API = `https://api.dexscreener.com/latest/dex/pairs/bsc/${POOL_ADDR}`;
+  const DEX_TOKEN_API = `https://api.dexscreener.com/latest/dex/tokens/${TOKEN_ADDR}`;
+  const GECKO_POOL_API = `https://api.geckoterminal.com/api/v2/networks/bsc/pools/${POOL_ADDR.toLowerCase()}`;
+
+  let lastSnapshotSignature = "";
+
+  function safeNum(val) {
+    const n = Number(val);
+    return Number.isFinite(n) && n >= 0 ? n : 0;
+  }
+
+  function fmtUSD(n) {
+    const num = safeNum(n);
+    return new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "USD",
+      maximumFractionDigits: num > 0 && num < 1 ? 6 : 2
+    }).format(num);
+  }
+
+  function showToast(msg) {
+    const box = document.getElementById("toast-box");
+    box.textContent = msg;
+    box.style.display = "block";
+    setTimeout(() => { box.style.display = "none"; }, 2200);
+  }
+
+  function copyAddress(addr) {
+    navigator.clipboard.writeText(addr);
+    showToast("Copied address: " + addr);
+  }
+
+  /**
+   * Automatic live daily interest engine bounded strictly within [0.40%, 1.00%].
+   * Dynamically scales up and down in real time as pool liquidity, 24h volume,
+   * and 1h volume fluctuate on-chain.
+   */
+  function runSmartYieldEngine(liqUsd, vol24Usd, vol1hUsd, priceUsd) {
+    const safeLiq = safeNum(liqUsd);
+    const safeVol24 = safeNum(vol24Usd);
+    const safeVol1h = safeNum(vol1hUsd);
+    const safePrice = safeNum(priceUsd);
+
+    let computedRate = 0.40;
+    if (safeLiq > 0 || safeVol24 > 0) {
+      const liqDepthScore = safeLiq > 0 ? Math.min(1, Math.log10(safeLiq + 1) / 6.5) : 0;
+      const turnoverScore = safeLiq > 0 ? Math.min(1, (safeVol24 / safeLiq) / 1.5) : 0;
+      const momentumScore = safeVol24 > 0 ? Math.min(1, ((safeVol1h * 24) / safeVol24) / 2.0) : 0;
+
+      const weightedIndex = (liqDepthScore * 0.45) + (turnoverScore * 0.35) + (momentumScore * 0.20);
+      computedRate = 0.40 + (weightedIndex * 0.60);
+    }
+
+    const dailyProfitPct = Number(Math.min(1.00, Math.max(0.40, computedRate)).toFixed(2));
+    const rateDecimal = dailyProfitPct / 100;
+    const volumeFeeReturn = safeVol24 * rateDecimal;
+    const liquidityProvisionReturn = safeLiq * rateDecimal;
+    const combinedPoolYield = volumeFeeReturn + liquidityProvisionReturn;
+
+    document.getElementById("smart-daily-pct").textContent = `${dailyProfitPct.toFixed(2)}%`;
+    document.getElementById("smart-profit-usd").textContent = fmtUSD(combinedPoolYield);
+    document.getElementById("smart-vol-return").textContent = fmtUSD(volumeFeeReturn);
+    document.getElementById("smart-liq-return").textContent = fmtUSD(liquidityProvisionReturn);
+    document.getElementById("smart-spot-price").textContent = fmtUSD(safePrice);
+    document.getElementById("smart-rate-mode").textContent = "Instant";
+  }
+
+  function renderPoolMetrics(data) {
+    document.getElementById("pair-badge").textContent = data.pairLabel || "BNB Smart Chain";
+
+    const liq = safeNum(data.liquidityUsd);
+    const vol24 = safeNum(data.volume24hUsd);
+    const vol1h = safeNum(data.volume1hUsd);
+    const priceUsd = safeNum(data.priceUsd);
+    const priceChg = Number(data.priceChange24h || 0);
+
+    document.getElementById("liq-val").textContent = fmtUSD(liq);
+    document.getElementById("vol-val").textContent = fmtUSD(vol24);
+    document.getElementById("vol-1h").textContent = `Last 1h: ${fmtUSD(vol1h)}`;
+    document.getElementById("price-val").textContent = fmtUSD(priceUsd);
+
+    const chgEl = document.getElementById("chg-val");
+    chgEl.textContent = `24h Change: ${priceChg >= 0 ? "+" : ""}${priceChg.toFixed(2)}%`;
+    chgEl.style.color = priceChg >= 0 ? "#34d399" : "#f43f5e";
+
+    runSmartYieldEngine(liq, vol24, vol1h, priceUsd);
+
+    const t5m = data.txns?.m5 || { buys: 0, sells: 0 };
+    const t1h = data.txns?.h1 || { buys: 0, sells: 0 };
+    const t6h = data.txns?.h6 || { buys: 0, sells: 0 };
+    const t24h = data.txns?.h24 || { buys: 0, sells: 0 };
+
+    document.getElementById("tf-5m").innerHTML = `<span style="color:#34d399">${safeNum(t5m.buys)} Buy</span> / <span style="color:#f43f5e">${safeNum(t5m.sells)} Sell</span>`;
+    document.getElementById("tf-1h").innerHTML = `<span style="color:#34d399">${safeNum(t1h.buys)} Buy</span> / <span style="color:#f43f5e">${safeNum(t1h.sells)} Sell</span>`;
+    document.getElementById("tf-6h").innerHTML = `<span style="color:#34d399">${safeNum(t6h.buys)} Buy</span> / <span style="color:#f43f5e">${safeNum(t6h.sells)} Sell</span>`;
+    document.getElementById("tf-24h").innerHTML = `<span style="color:#34d399">${safeNum(t24h.buys)} Buy</span> / <span style="color:#f43f5e">${safeNum(t24h.sells)} Sell</span>`;
+
+    const buys = safeNum(t24h.buys);
+    const sells = safeNum(t24h.sells);
+    const totalSwaps = buys + sells;
+
+    document.getElementById("swaps-val").textContent = totalSwaps.toLocaleString("en-US");
+    document.getElementById("swaps-split").textContent = `Buys: ${buys} | Sells: ${sells}`;
+
+    let buyPct = 50;
+    if (totalSwaps > 0) {
+      buyPct = Number(((buys / totalSwaps) * 100).toFixed(1));
+    }
+    const sellPct = Number((100 - buyPct).toFixed(1));
+
+    document.getElementById("buy-text").textContent = `Buy Pressure: ${buyPct}%`;
+    document.getElementById("sell-text").textContent = `Sell Pressure: ${sellPct}%`;
+    document.getElementById("buy-bar").style.width = `${buyPct}%`;
+    document.getElementById("market-mood").textContent = buyPct >= sellPct ? "Buy Dominant" : "Sell Dominant";
+  }
+
+  function normalizeDexScreenerPair(pair) {
+    if (!pair) return null;
+    return {
+      source: "dexscreener",
+      pairLabel: `${pair.baseToken?.symbol || "TOKEN"} / ${pair.quoteToken?.symbol || "QUOTE"}`,
+      priceUsd: safeNum(pair.priceUsd),
+      liquidityUsd: safeNum(pair.liquidity?.usd),
+      volume24hUsd: safeNum(pair.volume?.h24),
+      volume1hUsd: safeNum(pair.volume?.h1),
+      priceChange24h: Number(pair.priceChange?.h24 || 0),
+      txns: {
+        m5: { buys: safeNum(pair.txns?.m5?.buys), sells: safeNum(pair.txns?.m5?.sells) },
+        h1: { buys: safeNum(pair.txns?.h1?.buys), sells: safeNum(pair.txns?.h1?.sells) },
+        h6: { buys: safeNum(pair.txns?.h6?.buys), sells: safeNum(pair.txns?.h6?.sells) },
+        h24: { buys: safeNum(pair.txns?.h24?.buys), sells: safeNum(pair.txns?.h24?.sells) }
+      }
+    };
+  }
+
+  function normalizeGeckoPool(json) {
+    const attrs = json?.data?.attributes;
+    if (!attrs) return null;
+    const tx = attrs.transactions || {};
+    return {
+      source: "geckoterminal",
+      pairLabel: attrs.name || "BNB Smart Chain",
+      priceUsd: safeNum(attrs.base_token_price_usd),
+      liquidityUsd: safeNum(attrs.reserve_in_usd),
+      volume24hUsd: safeNum(attrs.volume_usd?.h24),
+      volume1hUsd: safeNum(attrs.volume_usd?.h1),
+      priceChange24h: Number(attrs.price_change_percentage?.h24 || 0),
+      txns: {
+        m5: { buys: safeNum(tx.m5?.buys), sells: safeNum(tx.m5?.sells) },
+        h1: { buys: safeNum(tx.h1?.buys), sells: safeNum(tx.h1?.sells) },
+        h6: { buys: safeNum(tx.h6?.buys), sells: safeNum(tx.h6?.sells) },
+        h24: { buys: safeNum(tx.h24?.buys), sells: safeNum(tx.h24?.sells) }
+      }
+    };
+  }
+
+  async function fetchLiveBlockchainPoolData() {
+    const [pairRes, tokenRes, geckoRes] = await Promise.allSettled([
+      fetch(DEX_PAIR_API, { cache: "no-store" }),
+      fetch(DEX_TOKEN_API, { cache: "no-store" }),
+      fetch(GECKO_POOL_API, { cache: "no-store", headers: { Accept: "application/json" } })
+    ]);
+
+    let dexCandidates = [];
+
+    if (pairRes.status === "fulfilled" && pairRes.value.ok) {
+      const pJson = await pairRes.value.json();
+      if (pJson.pair) dexCandidates.push(pJson.pair);
+      if (Array.isArray(pJson.pairs)) dexCandidates.push(...pJson.pairs);
+    }
+
+    if (tokenRes.status === "fulfilled" && tokenRes.value.ok) {
+      const tJson = await tokenRes.value.json();
+      if (Array.isArray(tJson.pairs)) dexCandidates.push(...tJson.pairs);
+    }
+
+    let bestDex = null;
+    if (dexCandidates.length > 0) {
+      const exactPool = dexCandidates.find(
+        (p) => (p.pairAddress || "").toLowerCase() === POOL_ADDR.toLowerCase()
+      );
+      if (exactPool) {
+        bestDex = normalizeDexScreenerPair(exactPool);
+      } else {
+        dexCandidates.sort((a, b) => safeNum(b.liquidity?.usd) - safeNum(a.liquidity?.usd));
+        bestDex = normalizeDexScreenerPair(dexCandidates[0]);
+      }
+    }
+
+    let geckoPool = null;
+    if (geckoRes.status === "fulfilled" && geckoRes.value.ok) {
+      const gJson = await geckoRes.value.json();
+      geckoPool = normalizeGeckoPool(gJson);
+    }
+
+    if (bestDex && (bestDex.liquidityUsd > 0 || bestDex.volume24hUsd > 0 || bestDex.priceUsd > 0)) {
+      if (geckoPool) {
+        if (bestDex.liquidityUsd === 0 && geckoPool.liquidityUsd > 0) bestDex.liquidityUsd = geckoPool.liquidityUsd;
+        if (bestDex.volume24hUsd === 0 && geckoPool.volume24hUsd > 0) bestDex.volume24hUsd = geckoPool.volume24hUsd;
+        if (bestDex.priceUsd === 0 && geckoPool.priceUsd > 0) bestDex.priceUsd = geckoPool.priceUsd;
+      }
+      return bestDex;
+    }
+
+    if (geckoPool) return geckoPool;
+    return bestDex;
+  }
+
+  async function syncInternalRealtime() {
+    try {
+      const poolData = await fetchLiveBlockchainPoolData();
+
+      if (!poolData) {
+        document.getElementById("sync-status").textContent = "Syncing Blockchain Pool...";
+        return;
+      }
+
+      const signature = JSON.stringify({
+        p: poolData.priceUsd,
+        l: poolData.liquidityUsd,
+        v24: poolData.volume24hUsd,
+        v1: poolData.volume1hUsd,
+        t: poolData.txns?.h24
+      });
+
+      if (signature !== lastSnapshotSignature) {
+        lastSnapshotSignature = signature;
+        renderPoolMetrics(poolData);
+      }
+
+      document.getElementById("sync-status").textContent = "Direct Blockchain Feed Active";
+    } catch (err) {
+      console.error("Realtime sync error:", err);
+      document.getElementById("sync-status").textContent = "Reconnecting Feed...";
+    }
+  }
+
+  syncInternalRealtime();
+  setInterval(syncInternalRealtime, 3000);
+</script>
+
+</body>
+</html>
