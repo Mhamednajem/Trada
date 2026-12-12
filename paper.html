@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lonay | Autonomous Real-Yield Protocol and Self-Custody Global Exchange Whitepaper</title>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --purple-night: #120224;
+            --purple-deep: #220642;
+            --purple-royal: #3b0764;
+            --purple-primary: #5b21b6;
+            --purple-vibrant: #7c3aed;
+            --green-forest: #043927;
+            --green-deep: #064e3b;
+            --green-primary: #047857;
+            --green-vibrant: #059669;
+            --green-mint: #6ee7b7;
+            --white: #ffffff;
+            --text-light: #f8fafc;
+            --text-muted-light: #e2e8f0;
+            --border-glass: rgba(255, 255, 255, 0.16);
+            --border-green-glass: rgba(110, 231, 183, 0.36);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            width: 100%;
+            max-width: 100%;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            background: linear-gradient(180deg, #120224 0%, #1e053a 32%, #17032e 68%, #072d23 100%);
+            color: var(--white);
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.9;
+            font-size: 15.5px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            color: var(--white);
+            line-height: 1.25;
+            letter-spacing: -0.015em;
+        }
+
+        .hand-num {
+            font-family: 'Caveat', cursive;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .full-width-shell {
+            width: 100%;
+            max-width: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Hero Banner */
+        .hero-banner {
+            width: 100%;
+            background: linear-gradient(135deg, #140229 0%, #3b0764 52%, #064e3b 100%);
+            border-bottom: 1px solid var(--border-green-glass);
+            padding: 36px 14px;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-banner::before {
+            content: '';
+            position: absolute;
+            top: -110px;
+            right: -110px;
+            width: 380px;
+            height: 380px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.28), transparent 72%);
+            pointer-events: none;
+        }
+
+        .hero-banner h1 {
+            color: var(--white);
+            font-size: clamp(1.9rem, 3.9vw, 3.2rem);
+            font-weight: 800;
+            margin-bottom: 16px;
+            width: 100%;
+        }
+
+        .hero-banner h1 span {
+            background: linear-gradient(90deg, #6ee7b7, #ddd6fe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-banner p {
+            color: var(--text-muted-light);
+            font-size: 1rem;
+            line-height: 1.9;
+            margin-bottom: 14px;
+            width: 100%;
+        }
+
+        /* Visual Architecture Diagram Strip */
+        .visual-flow-box {
+            width: 100%;
+            background: rgba(6, 78, 59, 0.36);
+            border: 1px solid var(--border-green-glass);
+            border-radius: 14px;
+            padding: 16px 12px;
+            margin: 18px 0;
+        }
+
+        .visual-flow-title {
+            font-family: 'Caveat', cursive;
+            font-size: 1.65rem;
+            font-weight: 700;
+            color: #6ee7b7;
+            margin-bottom: 12px;
+        }
+
+        .flow-nodes {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .flow-node {
+            background: rgba(18, 2, 36, 0.75);
+            border: 1px solid var(--border-glass);
+            border-radius: 12px;
+            padding: 13px 12px;
+        }
+
+        .flow-node-top {
+            font-family: 'Caveat', cursive;
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: #6ee7b7;
+            line-height: 1.1;
+        }
+
+        .flow-node-head {
+            font-weight: 800;
+            font-size: 0.94rem;
+            color: var(--white);
+            margin: 4px 0;
+        }
+
+        .flow-node-text {
+            font-size: 0.84rem;
+            color: var(--text-muted-light);
+            line-height: 1.62;
+        }
+
+        .kpi-strip {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .kpi-box {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid var(--border-green-glass);
+            border-radius: 12px;
+            padding: 14px 12px;
+        }
+
+        .kpi-num {
+            font-family: 'Caveat', cursive;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #6ee7b7;
+            line-height: 1.05;
+            margin-bottom: 4px;
+        }
+
+        .kpi-label {
+            font-size: 0.84rem;
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        /* Full-Bleed Section Blocks */
+        .doc-card {
+            width: 100%;
+            max-width: 100%;
+            background: linear-gradient(145deg, #220642 0%, #31095c 62%, #1f073b 100%);
+            border-bottom: 1px solid var(--border-glass);
+            padding: 28px 14px;
+            color: var(--white);
+        }
+
+        .doc-card.emerald-theme {
+            background: linear-gradient(145deg, #05382a 0%, #064e3b 55%, #1e063b 100%);
+            border-bottom: 1px solid var(--border-green-glass);
+        }
+
+        .section-badge-title {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.76rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: #ffffff;
+            background: rgba(124, 58, 237, 0.35);
+            border: 1px solid rgba(221, 214, 254, 0.35);
+            padding: 5px 12px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+
+        .section-badge-title.green {
+            color: #a7f3d0;
+            background: rgba(5, 150, 105, 0.35);
+            border-color: var(--border-green-glass);
+        }
+
+        .doc-card h2 {
+            font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 12px;
+        }
+
+        .doc-card h3 {
+            font-size: 1.24rem;
+            font-weight: 700;
+            color: #6ee7b7;
+            margin: 24px 0 10px;
+        }
+
+        .doc-card p {
+            margin-bottom: 13px;
+            color: var(--text-muted-light);
+            font-size: 0.96rem;
+            line-height: 1.88;
+        }
+
+        .highlight-callout {
+            background: linear-gradient(135deg, rgba(6, 78, 59, 0.68), rgba(59, 7, 100, 0.68));
+            border-left: 4px solid #6ee7b7;
+            border-radius: 12px;
+            padding: 16px;
+            margin: 16px 0;
+            color: var(--white);
+        }
+
+        .highlight-callout strong {
+            color: #6ee7b7;
+            display: block;
+            margin-bottom: 6px;
+            font-size: 1.04rem;
+        }
+
+        .audit-note {
+            background: rgba(4, 120, 87, 0.34);
+            border: 1px solid var(--border-green-glass);
+            border-radius: 12px;
+            padding: 16px;
+            margin: 16px 0;
+            color: var(--white);
+        }
+
+        .audit-note strong {
+            color: #6ee7b7;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        /* Feature Cards With Embedded Diagrams */
+        .spec-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            margin: 14px 0;
+        }
+
+        .spec-item {
+            background: rgba(18, 2, 36, 0.62);
+            border: 1px solid var(--border-glass);
+            border-radius: 12px;
+            padding: 15px 14px;
+            font-size: 0.93rem;
+            line-height: 1.78;
+            color: var(--text-muted-light);
+        }
+
+        .spec-item strong {
+            color: #6ee7b7;
+            display: block;
+            margin-bottom: 6px;
+            font-size: 1rem;
+        }
+
+        .mini-visual-bar {
+            margin-top: 10px;
+            padding: 9px 11px;
+            border-radius: 8px;
+            background: rgba(6, 78, 59, 0.48);
+            border: 1px solid var(--border-green-glass);
+            font-size: 0.8rem;
+            color: #a7f3d0;
+            font-weight: 700;
+            line-height: 1.5;
+        }
+
+        /* Revenue Sources & Yield Mechanics Grid */
+        .engines-grid {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            margin-top: 14px;
+        }
+
+        .engine-card {
+            background: rgba(18, 2, 36, 0.65);
+            border: 1px solid var(--border-glass);
+            border-radius: 14px;
+            padding: 18px 14px;
+        }
+
+        .engine-card.span-two {
+            grid-column: span 2;
+            background: linear-gradient(135deg, rgba(6, 78, 59, 0.72), rgba(59, 7, 100, 0.72));
+            border-color: var(--border-green-glass);
+        }
+
+        .engine-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .engine-index {
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
+            background: linear-gradient(135deg, #059669, #7c3aed);
+            color: #ffffff;
+            font-family: 'Caveat', cursive;
+            font-size: 1.55rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .engine-tag {
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: #a7f3d0;
+            background: rgba(4, 120, 87, 0.45);
+            border: 1px solid var(--border-green-glass);
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+
+        .engine-card h4 {
+            font-size: 1.16rem;
+            color: var(--white);
+            margin-bottom: 8px;
+        }
+
+        .engine-card p {
+            margin-bottom: 9px;
+            font-size: 0.93rem;
+            color: var(--text-muted-light);
+            line-height: 1.82;
+        }
+
+        .engine-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .engine-math {
+            margin-top: 9px;
+            padding: 9px 12px;
+            background: rgba(4, 57, 39, 0.72);
+            border-radius: 9px;
+            border: 1px dashed var(--border-green-glass);
+            font-size: 0.84rem;
+            color: #6ee7b7;
+            font-weight: 700;
+        }
+
+        /* Yield Scaling Visual Ladder */
+        .yield-ladder {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+            margin: 16px 0;
+        }
+
+        .yield-step {
+            background: rgba(18, 2, 36, 0.7);
+            border: 1px solid var(--border-green-glass);
+            border-radius: 12px;
+            padding: 14px;
+        }
+
+        .yield-step-rate {
+            font-family: 'Caveat', cursive;
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: #6ee7b7;
+            line-height: 1.05;
+            margin-bottom: 4px;
+        }
+
+        .yield-step-title {
+            font-weight: 800;
+            font-size: 0.92rem;
+            color: var(--white);
+            margin-bottom: 5px;
+        }
+
+        .yield-step-desc {
+            font-size: 0.84rem;
+            color: var(--text-muted-light);
+            line-height: 1.65;
+        }
+
+        /* Two-Column Cards */
+        .two-col-grid {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            margin-top: 14px;
+        }
+
+        .info-panel {
+            background: rgba(18, 2, 36, 0.62);
+            border: 1px solid var(--border-glass);
+            border-radius: 14px;
+            padding: 18px 14px;
+        }
+
+        .info-panel.featured {
+            background: linear-gradient(145deg, rgba(6, 78, 59, 0.68), rgba(59, 7, 100, 0.68));
+            border-color: var(--border-green-glass);
+        }
+
+        .info-panel h4 {
+            font-size: 1.14rem;
+            color: #6ee7b7;
+            margin-bottom: 8px;
+        }
+
+        .info-panel p {
+            margin-bottom: 9px;
+            font-size: 0.93rem;
+            color: var(--text-muted-light);
+            line-height: 1.82;
+        }
+
+        .info-panel p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Muted "Soon" Store Chips */
+        .chips-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .muted-soon-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: rgba(255, 255, 255, 0.05);
+            color: rgba(226, 232, 240, 0.58);
+            border: 1px dashed rgba(255, 255, 255, 0.16);
+            padding: 8px 13px;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .muted-soon-chip i {
+            color: rgba(110, 231, 183, 0.45);
+        }
+
+        .soon-tag {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            background: rgba(255, 255, 255, 0.07);
+            color: rgba(226, 232, 240, 0.62);
+            padding: 2px 7px;
+            border-radius: 6px;
+        }
+
+        /* Single Invest & Yield Contract Card With BscScan Button */
+        .single-contract-box {
+            width: 100%;
+            background: rgba(18, 2, 36, 0.72);
+            border: 1.5px solid var(--border-green-glass);
+            border-radius: 14px;
+            padding: 18px 14px;
+            margin-top: 14px;
+        }
+
+        .contract-label {
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: #6ee7b7;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        .contract-desc {
+            font-size: 0.92rem;
+            color: var(--text-muted-light);
+            margin-bottom: 12px;
+            line-height: 1.75;
+        }
+
+        .contract-addr-row {
+            background: rgba(6, 78, 59, 0.44);
+            border: 1px solid var(--border-green-glass);
+            border-radius: 11px;
+            padding: 11px 12px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            color: var(--white);
+            word-break: break-all;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .bscscan-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: linear-gradient(135deg, #059669, #047857);
+            color: var(--white);
+            text-decoration: none;
+            border: 1px solid #6ee7b7;
+            border-radius: 8px;
+            padding: 8px 14px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 800;
+            flex-shrink: 0;
+            transition: transform 0.15s ease, background 0.15s ease;
+        }
+
+        .bscscan-btn:hover {
+            background: #7c3aed;
+            transform: translateY(-1px);
+        }
+
+        @media (max-width: 1020px) {
+            .flow-nodes {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .yield-ladder {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 820px) {
+            .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .engines-grid { grid-template-columns: 1fr; }
+            .engine-card.span-two { grid-column: span 1; }
+            .spec-grid { grid-template-columns: 1fr; }
+            .two-col-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 600px) {
+            .hero-banner { padding: 28px 10px; }
+            .doc-card { padding: 22px 10px; }
+            .flow-nodes { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="full-width-shell">
+
+        <!-- HERO SECTION -->
+        <header class="hero-banner">
+            <h1>
+                Autonomous Real-Yield Architecture and <span>Self-Custody Global Exchange Protocol</span>
+            </h1>
+            <p>
+                Lonay is a decentralized, ownerless Web3 financial protocol and exchange system engineered on BNB Smart Chain. Designed for long-term sustainability rather than short-lived hype, speculative token inflation, or high-risk directional trading, Lonay routes liquidity into verifiable on-chain revenue sources—pool lending, single-transaction flash liquidity, decentralized swap fee capture, internal swap execution, and automated financial sharing—starting from a minimum entry of <span class="hand-num" style="font-size:1.55rem;color:#6ee7b7;">$1.00</span> USDT.
+            </p>
+            <p>
+                Every participant interacts directly from a non-custodial Web3 wallet with immutable smart contracts deployed on BNB Smart Chain. Users retain full ownership of their private keys and funds at every step, with zero administrative backdoors, zero custodial account freezes, and full public verifiability on-chain.
+            </p>
+
+            <!-- Visual On-Chain Flow Diagram -->
+            <div class="visual-flow-box">
+                <div class="visual-flow-title">Protocol Value and Liquidity Flow Diagram</div>
+                <div class="flow-nodes">
+                    <div class="flow-node">
+                        <div class="flow-node-top">Stage 01</div>
+                        <div class="flow-node-head">Non-Custodial Entry</div>
+                        <div class="flow-node-text">Connect your own Web3 wallet on BNB Smart Chain starting from <span class="hand-num" style="font-size:1.2rem;color:#6ee7b7;">$1.00</span> USDT while retaining complete private key ownership.</div>
+                    </div>
+                    <div class="flow-node">
+                        <div class="flow-node-top">Stage 02</div>
+                        <div class="flow-node-head">Multi-Engine Pool Activity</div>
+                        <div class="flow-node-text">Liquidity supports atomic pool loans, single-transaction flash liquidity, DEX swaps, and USDT/BTC pools yielding <span class="hand-num" style="font-size:1.2rem;color:#6ee7b7;">0.05%</span> up to <span class="hand-num" style="font-size:1.2rem;color:#6ee7b7;">1%</span> daily on principal when swap and loan activity are strong daily.</div>
+                    </div>
+                    <div class="flow-node">
+                        <div class="flow-node-top">Stage 03</div>
+                        <div class="flow-node-head">Immutable Contract Rules</div>
+                        <div class="flow-node-text">Ownerless Solidity <span class="hand-num" style="font-size:1.2rem;color:#6ee7b7;">v0.8.20</span> code governs fee routing, atomic repayment checks, and automated on-chain distribution.</div>
+                    </div>
+                    <div class="flow-node">
+                        <div class="flow-node-top">Stage 04</div>
+                        <div class="flow-node-head">Direct Wallet Settlement</div>
+                        <div class="flow-node-text">On-chain proceeds and liquidity flows execute transparently without custodial intermediaries or manual gatekeeping.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="kpi-strip">
+                <div class="kpi-box">
+                    <div class="kpi-num">$1.00 USDT</div>
+                    <div class="kpi-label">Minimum Entry Amount</div>
+                </div>
+                <div class="kpi-box">
+                    <div class="kpi-num">0.05% – 1%</div>
+                    <div class="kpi-label">Variable Daily Principal Rate</div>
+                </div>
+                <div class="kpi-box">
+                    <div class="kpi-num">0% Admin</div>
+                    <div class="kpi-label">Ownerless and Immutable Code</div>
+                </div>
+                <div class="kpi-box">
+                    <div class="kpi-num">100% Custody</div>
+                    <div class="kpi-label">Your Keys and Your Funds</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- SECTION 1: MARKET THESIS AND PERPETUAL PROTOCOL PHILOSOPHY -->
+        <section class="doc-card">
+            <div class="section-badge-title"><i class="fa-solid fa-compass"></i> Market Thesis and Perpetual Design</div>
+            <h2>Why Lonay Is Built for Volatile Markets Without Heavy Capital or Trading Risk</h2>
+            <p>
+                Cryptocurrency markets are defined by intense price swings, sudden liquidity shifts, slippage across order books, and rapid liquidations in leveraged trading. Retail participants who attempt to extract consistent income from manual spot trades or high-leverage positions often face steep drawdowns, emotional pressure, and timing mistakes—even when dedicating hours every day to market charts.
+            </p>
+            <p>
+                At the same time, high-yield liquidity venues and flash capital strategies have historically required large starting balances and specialized technical infrastructure, locking out everyday participants. Worse still, centralized platforms require users to surrender custody of their assets to an intermediary, exposing balances to account freezes, withdrawal halts, or opaque balance-sheet management.
+            </p>
+            <p>
+                Lonay addresses these structural flaws by building an autonomous, perpetual Web3 financial system on BNB Smart Chain. Rather than depending on speculative price predictions or centralized custody, Lonay channels liquidity into real on-chain pool activity, atomic liquidity operations, swap execution, and transparent smart contract settlement starting from just <span class="hand-num" style="font-size:1.45rem;color:#6ee7b7;">$1.00</span> USDT.
+            </p>
+
+            <div class="highlight-callout">
+                <strong>Perpetual Sustainability Through Real On-Chain Utility</strong>
+                Systems that depend solely on new user inflows or artificial token emissions eventually stall. Lonay is designed for continuous, long-term operation because value flows are tied to real liquidity demand—pool lending, single-transaction flash liquidity, decentralized swaps, USDT/BTC liquidity pools, and automated financial sharing—starting from a minimum entry of <span class="hand-num" style="font-size:1.45rem;color:#6ee7b7;">$1.00</span> USDT.
+            </div>
+
+            <h3>System Pillars and Visual Flow</h3>
+            <div class="spec-grid">
+                <div class="spec-item">
+                    <strong>Perpetual Multi-Source Revenue Model</strong>
+                    By combining five distinct revenue channels on BNB Smart Chain, Lonay avoids reliance on a single market behavior. Swap turnover, pool loans, flash liquidity, and liquidity pool fees operate around the clock as on-chain activity continues.
+                    <div class="mini-visual-bar">Diagram: [Pool Loans] + [Flash Liquidity] + [DEX Swaps] + [LP Pools] + [Sharing] &rarr; Perpetual System</div>
+                </div>
+                <div class="spec-item">
+                    <strong>Zero Price-Prediction Dependency</strong>
+                    Participants do not need to forecast short-term market candles or execute high-risk leveraged trades. Protocol mechanics focus on liquidity depth, atomic settlement, and real transactional fee generation.
+                    <div class="mini-visual-bar">Diagram: [Liquidity Depth &amp; Volume] &rarr; [Real Fee Generation] &rarr; [On-Chain Settlement]</div>
+                </div>
+                <div class="spec-item">
+                    <strong>Low-Cost BNB Smart Chain Execution</strong>
+                    BNB Smart Chain delivers fast block finality and low transaction fees, making small entries from <span class="hand-num" style="font-size:1.25rem;color:#6ee7b7;">$1.00</span> USDT, frequent pool interactions, and continuous on-chain accounting practical for every user.
+                    <div class="mini-visual-bar">Diagram: [BNB Smart Chain] &rarr; [Fast Blocks] &rarr; [Low Gas Cost] &rarr; [Accessible Scale]</div>
+                </div>
+                <div class="spec-item">
+                    <strong>Non-Custodial Wallet Sovereignty</strong>
+                    Users sign transactions directly from their own self-custody wallets. No central custodian holds user private keys or exercises discretionary control over user funds.
+                    <div class="mini-visual-bar">Diagram: [User Wallet &amp; Private Keys] &rarr; [Direct Signature] &rarr; [Immutable Contract]</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: FIVE INDEPENDENT REVENUE ENGINES AND VARIABLE DAILY YIELD -->
+        <section class="doc-card emerald-theme">
+            <div class="section-badge-title green"><i class="fa-solid fa-gears"></i> Revenue Sources and Yield Mechanics</div>
+            <h2>Five Independent Revenue Engines and Variable Daily Return on Principal</h2>
+            <p>
+                Lonay operates as a multi-engine on-chain protocol backed by five distinct revenue sources. Each engine contributes to protocol activity in a different way—ranging from instant atomic liquidity loans and flash liquidity to continuous decentralized swap fees, USDT and BTC pool liquidity, and automated financial sharing.
+            </p>
+            <p>
+                On your principal, the daily return rate is variable: it starts at <span class="hand-num" style="font-size:1.4rem;color:#6ee7b7;">0.05%</span> and can reach a maximum of <span class="hand-num" style="font-size:1.4rem;color:#6ee7b7;">1%</span> daily on your principal when swap activity and pool loan demand are strong daily. Because actual market turnover and lending demand vary from day to day, the rate adjusts dynamically with real daily activity rather than pretending markets never change.
+            </p>
+
+            <div class="yield-ladder">
+                <div class="yield-step">
+                    <div class="yield-step-rate">0.05% Daily</div>
+                    <div class="yield-step-title">Baseline Daily Starting Rate</div>
+                    <div class="yield-step-desc">Variable daily return on principal begins at <span class="hand-num" style="font-size:1.15rem;color:#6ee7b7;">0.05%</span> as foundational liquidity and pool activity operate on-chain.</div>
+                </div>
+                <div class="yield-step">
+                    <div class="yield-step-rate">Activity-Driven</div>
+                    <div class="yield-step-title">Dynamic Swap &amp; Loan Scaling</div>
+                    <div class="yield-step-desc">Daily returns scale variably on your principal in response to real swap volume, pool loan usage, and flash liquidity demand across the protocol.</div>
+                </div>
+                <div class="yield-step">
+                    <div class="yield-step-rate">Up to 1% Daily</div>
+                    <div class="yield-step-title">Maximum Daily Ceiling on Principal</div>
+                    <div class="yield-step-desc">Reaches up to a maximum of <span class="hand-num" style="font-size:1.15rem;color:#6ee7b7;">1%</span> daily on your principal when swap and loan activity are strong daily.</div>
+                </div>
+            </div>
+
+            <div class="engines-grid">
+                <div class="engine-card">
+                    <div class="engine-top">
+                        <span class="engine-index">01</span>
+                        <span class="engine-tag">Core Foundation &bull; Atomic Loans</span>
+                    </div>
+                    <h4>Pool Loans and Single-Transaction Flash Liquidity</h4>
+                    <p>
+                        The primary foundation of Lonay executes pool loans and single-transaction flash liquidity directly through liquidity pools. Liquidity is borrowed from the pool, deployed along an execution path, and repaid together with its fee inside the exact same blockchain transaction.
+                    </p>
+                    <p>
+                        Because blockchain transactions execute atomically, if principal repayment plus the required fee is not satisfied before the transaction finishes, the network automatically reverts the transaction—eliminating uncollateralized credit default risk within atomic settlement.
+                    </p>
+                    <div class="engine-math">
+                        Flow: [Borrow From Pool] &rarr; [Execute Strategy] &rarr; [Repay Principal + Fee in 1 Tx]
+                    </div>
+                </div>
+
+                <div class="engine-card">
+                    <div class="engine-top">
+                        <span class="engine-index">02</span>
+                        <span class="engine-tag">DEX Flow &bull; Market Turnover</span>
+                    </div>
+                    <h4>Decentralized Swap Execution</h4>
+                    <p>
+                        Every decentralized swap routed through connected liquidity pools generates continuous transactional fee flow. As market participants swap tokens, rebalance positions, and respond to volatility on BNB Smart Chain, real trading turnover feeds ongoing on-chain revenue.
+                    </p>
+                    <p>
+                        Because traders swap assets in both upward and downward market phases, swap fee generation remains active across changing market cycles.
+                    </p>
+                    <div class="engine-math">
+                        Flow: [Market Swaps] &rarr; [Pool Execution] &rarr; [Continuous On-Chain Fee Flow]
+                    </div>
+                </div>
+
+                <div class="engine-card">
+                    <div class="engine-top">
+                        <span class="engine-index">03</span>
+                        <span class="engine-tag">USDT &amp; BTC Pools &bull; 0.05% – 1%</span>
+                    </div>
+                    <h4>Liquidity Provision for USDT and BTC Pools</h4>
+                    <p>
+                        Providing liquidity to core USDT and BTC pools deepens market liquidity while supporting variable daily returns on your principal starting at <span class="hand-num" style="font-size:1.35rem;color:#6ee7b7;">0.05%</span> up to a maximum of <span class="hand-num" style="font-size:1.35rem;color:#6ee7b7;">1%</span> daily when swap and loan activity are strong daily.
+                    </p>
+                    <p>
+                        Deep liquidity in USDT and BTC pools improves execution quality for swaps and loans while tying yield directly to real market utilization.
+                    </p>
+                    <div class="engine-math">
+                        Flow: [USDT &amp; BTC Pool Depth] &rarr; [Swap &amp; Loan Demand] &rarr; [0.05% to 1% Daily Variable Rate]
+                    </div>
+                </div>
+
+                <div class="engine-card">
+                    <div class="engine-top">
+                        <span class="engine-index">04</span>
+                        <span class="engine-tag">Direct DEX &bull; Zero Middlemen</span>
+                    </div>
+                    <h4>Internal Swap Exchange</h4>
+                    <p>
+                        Lonay incorporates an internal Swap Exchange enabling users to swap tokens directly from their non-custodial Web3 wallets without relying on centralized intermediaries or custodial order books.
+                    </p>
+                    <p>
+                        Direct wallet-to-pool swaps preserve user asset control while increasing internal liquidity utility across the Lonay ecosystem.
+                    </p>
+                    <div class="engine-math">
+                        Flow: [User Wallet] &rarr; [Internal Swap Exchange] &rarr; [Direct Non-Custodial Swap]
+                    </div>
+                </div>
+
+                <div class="engine-card span-two">
+                    <div class="engine-top">
+                        <span class="engine-index">05</span>
+                        <span class="engine-tag">On-Chain Distribution &bull; Automated Rules</span>
+                    </div>
+                    <h4>Automated Financial Sharing</h4>
+                    <p>
+                        Lonay's fifth engine automates financial sharing programmatically through smart contract code. Rather than relying on manual calculations, off-chain ledgers, or discretionary operator payouts, on-chain sharing rules distribute allocated rewards transparently according to deterministic contract logic tied to real protocol activity.
+                    </p>
+                    <div class="engine-math">
+                        Flow: [On-Chain Protocol Yield] &rarr; [Smart Contract Rule Engine] &rarr; [Automated Transparent Sharing]
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: ZERO-OWNER AUTHORITY, SECURITY AND SMART CONTRACT VERIFICATION -->
+        <section class="doc-card">
+            <div class="section-badge-title"><i class="fa-solid fa-shield-halved"></i> Zero-Owner Authority and Security</div>
+            <h2>Immutable Solidity v0.8.20 Architecture With Zero Owner Control</h2>
+            <p>
+                A major weakness in many blockchain projects is hidden administrative control—such as an owner key capable of pausing withdrawals, arbitrarily changing profit rules, freezing user balances, or altering contract logic after launch. Lonay eliminates centralized owner control by design.
+            </p>
+            <p>
+                Built on Solidity <span class="hand-num" style="font-size:1.4rem;color:#6ee7b7;">v0.8.20</span> with native arithmetic overflow and underflow protection, Lonay is deployed on BNB Smart Chain with zero active owner control and zero administrative privileges. Once deployed, no administrator can manipulate contract logic, override protocol rules, or take unilateral control over user funds.
+            </p>
+
+            <div class="spec-grid">
+                <div class="spec-item">
+                    <strong>Solidity <span class="hand-num" style="font-size:1.25rem;color:#6ee7b7;">v0.8.20</span> Arithmetic Safety</strong>
+                    Built-in overflow and underflow checks protect numerical precision across pool accounting, fee calculations, and loan settlement logic.
+                    <div class="mini-visual-bar">Diagram: [Solidity v0.8.20 Compiler] &rarr; [Safe Math Guard] &rarr; [Protected State]</div>
+                </div>
+                <div class="spec-item">
+                    <strong>Zero Active Owner Control</strong>
+                    Contract ownership is renounced with no privileged admin backdoor to halt operations, modify rules after deployment, or seize balances.
+                    <div class="mini-visual-bar">Diagram: [Renounced Authority] &rarr; [No Admin Override] &rarr; [Immutable Rules]</div>
+                </div>
+            </div>
+
+            <div class="audit-note">
+                <strong>Direct On-Chain Verification on BscScan</strong>
+                Every contract interaction, liquidity pool operation, and transaction on BNB Smart Chain is permanently recorded on the public ledger. Click below to inspect the primary protocol contract directly on BscScan.
+            </div>
+
+            <div class="single-contract-box">
+                <div class="contract-label"><i class="fa-solid fa-file-contract"></i> Primary Protocol Smart Contract (BNB Smart Chain)</div>
+                <div class="contract-desc">
+                    Immutable smart contract deployed on BNB Smart Chain with zero owner privileges, open to direct inspection and transaction verification on BscScan.
+                </div>
+                <div class="contract-addr-row">
+                    <span>0x076da0DAD5a2bB9b8eEd76d463d6F87009567cF1</span>
+                    <a class="bscscan-btn" href="https://bscscan.com/address/0x076da0DAD5a2bB9b8eEd76d463d6F87009567cF1" target="_blank" rel="noopener noreferrer">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> View on BscScan
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: LEADERS CONTEST AND GLOBAL EXCHANGE ROADMAP -->
+        <section class="doc-card emerald-theme">
+            <div class="section-badge-title green"><i class="fa-solid fa-trophy"></i> Leaders Contest and Global Exchange Roadmap</div>
+            <h2>Leaders Contest Evolution and Global Self-Custody Exchange Rollout</h2>
+            <p>
+                Lonay combines structured community leadership incentives with a long-term roadmap to scale into a global decentralized exchange competing with major centralized exchanges like Binance and OKX—while ensuring your private keys and funds remain strictly under your own control.
+            </p>
+
+            <div class="two-col-grid">
+                <div class="info-panel featured">
+                    <h4>Leaders Contest and Quarterly Single-Winner Edition</h4>
+                    <p>
+                        The large five-rank Leaders Contest runs once as a special milestone competition, while in the future it transitions into a recurring quarterly edition held once every <span class="hand-num" style="font-size:1.3rem;color:#6ee7b7;">3</span> months featuring one single winner position with a maximum prize of <span class="hand-num" style="font-size:1.35rem;color:#6ee7b7;">$5,000</span>.
+                    </p>
+                    <div class="mini-visual-bar">Milestone: 1x Five-Rank Event &rarr; Future: Every 3 Months &bull; 1 Winner &bull; Up to $5,000 Prize</div>
+                </div>
+
+                <div class="info-panel">
+                    <h4>Global Exchange and Mobile App Stores</h4>
+                    <p>
+                        Lonay is expanding into a full global decentralized exchange rivaling Binance and OKX, with future official mobile apps planned on Google Play Store and Apple App Store where your funds and private keys remain strictly under your own control.
+                    </p>
+                    <div class="chips-row">
+                        <span class="muted-soon-chip"><i class="fa-brands fa-google-play"></i> Google Play Store <span class="soon-tag">Soon</span></span>
+                        <span class="muted-soon-chip"><i class="fa-brands fa-apple"></i> Apple App Store <span class="soon-tag">Soon</span></span>
+                        <span class="muted-soon-chip"><i class="fa-solid fa-key"></i> Self-Custody Keys <span class="soon-tag">Soon</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Multi-Phase Expansion Roadmap</h3>
+            <div class="two-col-grid">
+                <div class="info-panel">
+                    <h4>Phase <span class="hand-num" style="font-size:1.35rem;color:#6ee7b7;">01</span>: Core Protocol and Live Pools</h4>
+                    <p>
+                        Deployment of immutable smart contracts on BNB Smart Chain, USDT and BTC liquidity pool activity with a variable daily principal rate starting at <span class="hand-num" style="font-size:1.25rem;color:#6ee7b7;">0.05%</span> up to <span class="hand-num" style="font-size:1.25rem;color:#6ee7b7;">1%</span> daily when swap and loan activity are strong daily, pool loans and single-transaction flash liquidity, automated financial sharing, and internal swap access from <span class="hand-num" style="font-size:1.25rem;color:#6ee7b7;">$1</span> USDT.
+                    </p>
+                </div>
+                <div class="info-panel">
+                    <h4>Phase <span class="hand-num" style="font-size:1.35rem;color:#6ee7b7;">02</span>: Real-Time Analytics and Leaders Milestones</h4>
+                    <p>
+                        Live blockchain pool intelligence, real-time on-chain transaction feeds, verification across BscScan, CertiK, and OKLink, and execution of the one-time five-rank Leaders Contest.
+                    </p>
+                </div>
+                <div class="info-panel">
+                    <h4>Phase <span class="hand-num" style="font-size:1.35rem;color:#6ee7b7;">03</span>: Quarterly Single-Winner Contest</h4>
+                    <p>
+                        Transition from the initial five-rank Leaders Contest to a recurring quarterly competition every <span class="hand-num" style="font-size:1.25rem;color:#6ee7b7;">3</span> months featuring one single winner position with a maximum prize of <span class="hand-num" style="font-size:1.35rem;color:#6ee7b7;">$5,000</span>.
+                    </p>
+                </div>
+                <div class="info-panel featured">
+                    <h4>Phase <span class="hand-num" style="font-size:1.35rem;color:#6ee7b7;">04</span>: Global Exchange and Mobile Store Rollout</h4>
+                    <p>
+                        Full expansion into a high-speed global decentralized exchange rivaling Binance and OKX with official mobile applications on Google Play Store and Apple App Store, keeping private keys and funds in the user's hands.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+</body>
+</html>
