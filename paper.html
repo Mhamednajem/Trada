@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Whitepaper for Project Lonay | Autonomous Real-Yield Protocol &amp; Self-Custody Exchange</title>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --purple-deep: #220642;
+            --purple-royal: #3b0764;
+            --purple-primary: #5b21b6;
+            --purple-vibrant: #7c3aed;
+            --green-forest: #043927;
+            --green-deep: #064e3b;
+            --green-primary: #047857;
+            --green-vibrant: #059669;
+            --paper-white: #ffffff;
+            --paper-tint: #f8fafc;
+            --ink-dark: #140229;
+            --ink-body: #2d1b46;
+            --ink-muted: #475569;
+            --border-paper: rgba(59, 7, 100, 0.16);
+            --border-emerald: rgba(4, 120, 87, 0.28);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            width: 100%;
+            max-width: 100%;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            background: #e9ecf2;
+            color: var(--ink-body);
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.85;
+            font-size: 15px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            color: var(--purple-royal);
+            line-height: 1.25;
+            letter-spacing: -0.015em;
+        }
+
+        .hand-num {
+            font-family: 'Caveat', cursive;
+            font-weight: 700;
+            color: var(--green-primary);
+            letter-spacing: 0.3px;
+        }
+
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .pdf-stream {
+            width: 100%;
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 18px 12px 42px;
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        /* Individual PDF White Sheet */
+        .pdf-page {
+            width: 100%;
+            min-height: 920px;
+            background: var(--paper-white);
+            border: 1px solid rgba(59, 7, 100, 0.18);
+            border-top: 5px solid var(--purple-royal);
+            border-radius: 10px;
+            box-shadow: 0 12px 30px rgba(18, 2, 36, 0.08);
+            padding: 28px 32px 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            page-break-after: always;
+            break-after: page;
+        }
+
+        .pdf-page.emerald-accent {
+            border-top-color: var(--green-primary);
+        }
+
+        .page-top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 12px;
+            margin-bottom: 18px;
+            border-bottom: 1.5px solid rgba(59, 7, 100, 0.12);
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .page-num-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: linear-gradient(135deg, var(--purple-royal), var(--green-deep));
+            color: #ffffff;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 5px 14px;
+            border-radius: 999px;
+            letter-spacing: 0.4px;
+        }
+
+        .page-chapter-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.74rem;
+            font-weight: 600;
+            color: var(--green-primary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .page-body {
+            flex: 1;
+            width: 100%;
+            max-width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        .page-footer-bar {
+            margin-top: 20px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(59, 7, 100, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.74rem;
+            color: var(--ink-muted);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .section-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--purple-primary);
+            background: rgba(124, 58, 237, 0.09);
+            border: 1px solid rgba(124, 58, 237, 0.25);
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+            width: fit-content;
+        }
+
+        .section-pill.green {
+            color: var(--green-primary);
+            background: rgba(5, 150, 105, 0.09);
+            border-color: rgba(5, 150, 105, 0.28);
+        }
+
+        .pdf-page h1 {
+            font-size: clamp(1.85rem, 3.5vw, 2.65rem);
+            font-weight: 800;
+            color: var(--ink-dark);
+            margin-bottom: 14px;
+        }
+
+        .pdf-page h1 span {
+            background: linear-gradient(90deg, var(--purple-primary), var(--green-primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .pdf-page h2 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--ink-dark);
+            margin-bottom: 12px;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+        }
+
+        .pdf-page h3 {
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: var(--green-primary);
+            margin: 14px 0 8px;
+        }
+
+        .pdf-page p {
+            color: var(--ink-body);
+            font-size: 0.95rem;
+            line-height: 1.85;
+            margin-bottom: 12px;
+            overflow-wrap: break-word;
+            word-wrap: break-word;
+        }
+
+        .callout-box {
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.06), rgba(5, 150, 105, 0.08));
+            border-left: 4px solid var(--green-primary);
+            border-radius: 10px;
+            padding: 14px 16px;
+            margin: 14px 0;
+        }
+
+        .callout-box strong {
+            color: var(--purple-royal);
+            display: block;
+            margin-bottom: 5px;
+            font-size: 1rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            margin: 12px 0;
+            width: 100%;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            margin: 12px 0;
+            width: 100%;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 10px;
+            margin: 12px 0;
+            width: 100%;
+        }
+
+        .card-tile {
+            background: var(--paper-tint);
+            border: 1px solid var(--border-paper);
+            border-radius: 10px;
+            padding: 14px;
+            min-width: 0;
+        }
+
+        .card-tile.green-border {
+            border-color: var(--border-emerald);
+            background: linear-gradient(180deg, #ffffff 0%, #f0fdf9 100%);
+        }
+
+        .card-tile h4 {
+            font-size: 1.02rem;
+            color: var(--purple-royal);
+            margin-bottom: 6px;
+        }
+
+        .card-tile p {
+            font-size: 0.88rem;
+            line-height: 1.72;
+            margin-bottom: 8px;
+            color: var(--ink-body);
+        }
+
+        .card-tile p:last-child {
+            margin-bottom: 0;
+        }
+
+        .flow-strip {
+            margin-top: 8px;
+            padding: 8px 11px;
+            border-radius: 7px;
+            background: rgba(4, 120, 87, 0.09);
+            border: 1px dashed rgba(4, 120, 87, 0.35);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--green-deep);
+            word-break: break-word;
+        }
+
+        .kpi-tile {
+            background: linear-gradient(145deg, #faf5ff, #ecfdf5);
+            border: 1px solid var(--border-emerald);
+            border-radius: 10px;
+            padding: 14px 10px;
+            text-align: center;
+            min-width: 0;
+        }
+
+        .kpi-big {
+            font-family: 'Caveat', cursive;
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: var(--green-primary);
+            line-height: 1.1;
+            margin-bottom: 4px;
+        }
+
+        .kpi-sub {
+            font-size: 0.79rem;
+            font-weight: 700;
+            color: var(--purple-royal);
+        }
+
+        .diagram-frame {
+            width: 100%;
+            max-width: 100%;
+            background: #faf9ff;
+            border: 1px solid var(--border-emerald);
+            border-radius: 12px;
+            padding: 14px;
+            margin: 14px 0;
+        }
+
+        .diagram-title {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: var(--purple-primary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+        }
+
+        /* Responsive Full-Fit Comparison Matrix */
+        .table-responsive-wrap {
+            width: 100%;
+            max-width: 100%;
+            overflow: hidden;
+            border-radius: 10px;
+            border: 1px solid var(--border-paper);
+            margin: 10px 0;
+        }
+
+        .clean-table {
+            width: 100%;
+            max-width: 100%;
+            table-layout: fixed;
+            border-collapse: collapse;
+            font-size: 0.79rem;
+        }
+
+        .clean-table th {
+            background: linear-gradient(135deg, var(--purple-royal), var(--green-deep));
+            color: #ffffff;
+            text-align: left;
+            padding: 8px 9px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.78rem;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .clean-table td {
+            padding: 8px 9px;
+            border-bottom: 1px solid rgba(59, 7, 100, 0.1);
+            color: var(--ink-body);
+            vertical-align: top;
+            line-height: 1.48;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .clean-table tr:nth-child(even) td {
+            background: #f8fafc;
+        }
+
+        .clean-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .contract-card {
+            background: linear-gradient(135deg, #faf5ff, #ecfdf5);
+            border: 1.5px solid var(--green-primary);
+            border-radius: 12px;
+            padding: 16px;
+            margin: 12px 0;
+        }
+
+        .audit-badge-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            background: #ecfdf5;
+            border: 1px solid var(--green-primary);
+            border-radius: 8px;
+            padding: 9px 12px;
+            margin-top: 10px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--green-deep);
+        }
+
+        .contract-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            background: #ffffff;
+            border: 1px solid var(--border-emerald);
+            border-radius: 8px;
+            padding: 10px 12px;
+            margin-top: 10px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            color: var(--ink-dark);
+            word-break: break-all;
+        }
+
+        .inline-contract-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: #f8fafc;
+            border: 1px solid var(--border-emerald);
+            border-radius: 7px;
+            padding: 2px 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--purple-royal);
+            vertical-align: middle;
+        }
+
+        .copy-icon-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--purple-primary), var(--green-primary));
+            color: #ffffff;
+            border: none;
+            border-radius: 5px;
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            font-size: 0.74rem;
+            transition: transform 0.15s ease, opacity 0.15s ease;
+        }
+
+        .copy-icon-btn:active {
+            transform: scale(0.92);
+        }
+
+        .btn-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .verify-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: linear-gradient(135deg, var(--green-primary), var(--purple-primary));
+            color: #ffffff;
+            text-decoration: none;
+            padding: 7px 13px;
+            border-radius: 7px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.76rem;
+            font-weight: 700;
+        }
+
+        .verify-btn.certik {
+            background: linear-gradient(135deg, #043927, #047857);
+            border: 1px solid rgba(5, 150, 105, 0.4);
+        }
+
+        .soon-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #f1f5f9;
+            color: #64748b;
+            border: 1px dashed #cbd5e1;
+            padding: 6px 11px;
+            border-radius: 8px;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+
+        .faq-card {
+            background: var(--paper-tint);
+            border: 1px solid var(--border-paper);
+            border-left: 4px solid var(--purple-primary);
+            border-radius: 10px;
+            padding: 12px 14px;
+            margin-bottom: 10px;
+        }
+
+        .faq-card h4 {
+            font-size: 0.99rem;
+            color: var(--ink-dark);
+            margin-bottom: 4px;
+        }
+
+        .faq-card p {
+            font-size: 0.88rem;
+            line-height: 1.7;
+            margin-bottom: 0;
+            color: var(--ink-body);
+        }
+
+        @media print {
+            body {
+                background: #ffffff;
+            }
+            .pdf-stream {
+                padding: 0;
+                gap: 0;
+                max-width: 100%;
+            }
+            .pdf-page {
+                box-shadow: none;
+                border: none;
+                border-radius: 0;
+                min-height: 100vh;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .pdf-page {
+                padding: 18px 14px 16px;
+                min-height: auto;
+            }
+            .grid-2, .grid-3, .grid-4 {
+                grid-template-columns: 1fr;
+            }
+            .clean-table {
+                font-size: 0.71rem;
+            }
+            .clean-table th, .clean-table td {
+                padding: 6px 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="pdf-stream" id="whitepaper-container">
+
+        <!-- PAGE 1 -->
+        <article class="pdf-page">
+            <div class="page-top-bar">
+                <span class="page-num-pill"><i class="fa-solid fa-file-pdf"></i> Page 1</span>
+                <span class="page-chapter-tag">Whitepaper for Project Lonay &bull; Cover &amp; Executive Charter</span>
+            </div>
+            <div class="page-body">
+                <div class="section-pill"><i class="fa-solid fa-book-open"></i> Whitepaper for Project Lonay</div>
+                <h1>Whitepaper for Project Lonay: <span>Autonomous Real-Yield Protocol &amp; Self-Custody Global Exchange</span></h1>
+                <p>
+                    Welcome to the official technical specification of <strong>Project Lonay</strong>—a decentralized, non-custodial Web3 financial infrastructure and self-custody exchange protocol deployed on BNB Smart Chain. Engineered for enduring operational sustainability rather than speculative token inflation or high-risk directional leverage, Lonay routes liquidity directly into verifiable on-chain revenue channels starting from a minimum entry of <span class="hand-num" style="font-size:1.45rem;">$1.00</span> USDT.
+                </p>
+                <p>
+                    Every participant connects directly from an independent non-custodial Web3 wallet to immutable smart contracts compiled in Solidity <span class="hand-num" style="font-size:1.35rem;">v0.8.20</span>, verified with a perfect <span class="hand-num" style="font-size:1.35rem;">23/23</span> CertiK Skynet security scan score with zero vulnerabilities, zero active owner authority, and 100% decentralized on-chain transparency.
+                </p>
+
+                <div class="diagram-frame">
+                    <div class="diagram-title">Figure 1.1 — End-to-End Self-Custody Protocol Architecture</div>
+                    <div class="grid-4">
+                        <div class="card-tile green-border">
+                            <h4>01. Self-Custody Wallet</h4>
+                            <p>Users interact directly via personal Web3 wallets from <span class="hand-num" style="font-size:1.2rem;">$1.00</span> USDT while keeping private keys strictly offline and under personal control.</p>
+                        </div>
+                        <div class="card-tile">
+                            <h4>02. Liquidity Engines</h4>
+                            <p>Capital supports atomic flash loans, continuous DEX swaps, BTC/USDT pairs, and internal decentralized BNB bridge routing.</p>
+                        </div>
+                        <div class="card-tile green-border">
+                            <h4>03. CertiK 23/23 Verified</h4>
+                            <p>Ownerless Solidity <span class="hand-num" style="font-size:1.2rem;">v0.8.20</span> smart contracts verified with 23/23 on CertiK Skynet and zero administrative backdoors.</p>
+                        </div>
+                        <div class="card-tile">
+                            <h4>04. Direct Settlement</h4>
+                            <p>Variable daily returns from <span class="hand-num" style="font-size:1.2rem;">0.05%</span> up to <span class="hand-num" style="font-size:1.2rem;">1%</span> on principal settle transparently on-chain.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid-4">
+                    <div class="kpi-tile">
+                        <div class="kpi-big">$1.00 USDT</div>
+                        <div class="kpi-sub">Minimum Entry Threshold</div>
+                    </div>
+                    <div class="kpi-tile">
+                        <div class="kpi-big">0.05% – 1%</div>
+                        <div class="kpi-sub">Variable Daily Principal Rate</div>
+                    </div>
+                    <div class="kpi-tile">
+                        <div class="kpi-big">23 / 23 Pass</div>
+                        <div class="kpi-sub">CertiK Skynet Zero-Flaw Code</div>
+                    </div>
+                    <div class="kpi-tile">
+                        <div class="kpi-big">100% Keys</div>
+                        <div class="kpi-sub">Pure Self-Custody Control</div>
+                    </div>
+                </div>
+            </div>
+            <div class="page-footer-bar">
+                <span>Whitepaper for Project Lonay</span>
+                <span>Page 1 of 81</span>
+            </div>
+        </article>
+
+        <!-- PAGE 2 -->
+        <article class="pdf-page emerald-accent">
+            <div class="page-top-bar">
+                <span class="page-num-pill"><i class="fa-solid fa-file-pdf"></i> Page 2</span>
+                <span class="page-chapter-tag">Chapter I &bull; Market Thesis &amp; Structural Problem Statement</span>
+            </div>
+            <div class="page-body">
+                <div class="section-pill green"><i class="fa-solid fa-compass"></i> Structural Market Analysis</div>
+                <h2>Solving Retail Vulnerability in Volatile Digital Asset Markets</h2>
+                <p>
+                    Cryptocurrency markets operate 24 hours a day across fragmented liquidity pools, characterized by rapid volatility spikes, order-book slippage, and forced liquidations in leveraged derivatives. Retail participants who attempt to generate daily income through manual directional trading frequently suffer emotional burnout and capital erosion.
+                </p>
+                <p>
+                    At the same time, high-efficiency liquidity strategies—such as atomic flash loans, automated market-making pairs, and cross-pool bridge balancing—have historically required substantial capital barriers and specialized smart contract execution nodes. Meanwhile, centralized exchanges require users to surrender private key custody, exposing balances to account freezes, withdrawal suspensions, and opaque balance-sheet risks.
+                </p>
+                <div class="callout-box">
+                    <strong>The Lonay Structural Solution</strong>
+                    Project Lonay bridges institutional-grade on-chain liquidity mechanics with accessible retail participation starting from <span class="hand-num" style="font-size:1.35rem;">$1.00</span> USDT, eliminating centralized custody while tying yield strictly to verifiable transactional demand.
+                </div>
+                <div class="grid-2">
+                    <div class="card-tile">
+                        <h4>Eliminating Custodial Counterparty Risk</h4>
+                        <p>Users never deposit funds into a centralized corporate account. All interactions occur directly between the user's self-custody wallet and verified smart contracts on BNB Smart Chain.</p>
+                        <div class="flow-strip">[User Wallet] &harr; [Immutable Contract] (Zero Intermediaries)</div>
+                    </div>
+                    <div class="card-tile green-border">
+                        <h4>Eliminating Directional Price Gambling</h4>
+                        <p>Instead of betting on short-term candle movements, Lonay captures transactional fees generated whenever market participants execute swaps, borrow flash liquidity, or rebalance pairs.</p>
+                        <div class="flow-strip">[Market Turnover] &rarr; [Pool Fees] &rarr; [Real-Yield Capture]</div>
+                    </div>
+                </div>
+            </div>
+            <div class="page-footer-bar">
+                <span>Whitepaper for Project Lonay</span>
+                <span>Page 2 of 81</span>
+            </div>
+        </article>
+
+        <!-- PAGE 3 -->
+        <article class="pdf-page">
+            <div class="page-top-bar">
+                <span class="page-num-pill"><i class="fa-solid fa-file-pdf"></i> Page 3</span>
+                <span class="page-chapter-tag">Chapter II &bull; Bitcoin Pool Foundations &amp; Price-Agnostic Economics</span>
+            </div>
+            <div class="page-body">
+                <div class="section-pill"><i class="fa-brands fa-bitcoin"></i> Core Pool Economics</div>
+                <h2>Why Bitcoin Anchors Pool Fees Independently of Spot Price Fluctuations</h2>
+                <p>
+                    The foundational asset backing Lonay's liquidity pool fee architecture is <strong>Bitcoin</strong>—the world's premier global, decentralized monetary network with uninterrupted worldwide demand and daily global trading volumes consistently exceeding <strong>one billion dollars</strong> across spot and decentralized liquidity venues.
+                </p>
+                <p>
+                    Crucially, Lonay's fee generation does not depend on Bitcoin's spot market valuation. Protocol revenue is driven by continuous transactional velocity: atomic <strong>flash loans</strong>, round-the-clock <strong>DEX swap execution</strong>, <strong>liquidity provisioning for trading pairs</strong>, and <strong>internal liquidity transfers across decentralized bridges belonging to the BNB Smart Chain network</strong>.
+                </p>
+
+                <div class="diagram-frame">
+                    <div class="diagram-title">Figure 3.1 — Price-Independent Bitcoin Liquidity &amp; Internal BNB Bridge Routing</div>
+                    <svg viewBox="0 0 900 205" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="10" y="18" width="210" height="168" rx="10" fill="#faf5ff" stroke="#5b21b6" stroke-width="1.5"/>
+                        <text x="115" y="45" fill="#3b0764" font-family="Space Grotesk, sans-serif" font-size="12.5" font-weight="800" text-anchor="middle">GLOBAL BITCOIN DEMAND</text>
+                        <text x="115" y="70" fill="#047857" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">$1B+ Daily Global Volume</text>
+                        <text x="115" y="94" fill="#2d1b46" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" text-anchor="middle">Decentralized Global Asset</text>
+                        <text x="115" y="116" fill="#5b21b6" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" text-anchor="middle">Price-Agnostic Revenue</text>
+                        <text x="115" y="140" fill="#2d1b46" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" text-anchor="middle">Driven by Volume &amp; Loans</text>
+                        <text x="115" y="163" fill="#047857" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700" text-anchor="middle">24/7 Continuous Turnover</text>
+
+                        <line x1="224" y1="102" x2="262" y2="102" stroke="#047857" stroke-width="2.5"/>
+                        <polygon points="262,97 272,102 262,107" fill="#047857"/>
+
+                        <rect x="276" y="14" width="350" height="176" rx="10" fill="#ecfdf5" stroke="#047857" stroke-width="1.8"/>
+                        <text x="451" y="40" fill="#064e3b" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="800" text-anchor="middle">LONAY EXECUTION &amp; ROUTING CORE</text>
+                        <rect x="292" y="54" width="152" height="54" rx="7" fill="#ffffff" stroke="#cbd5e1"/>
+                        <text x="368" y="76" fill="#3b0764" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Atomic Flash Loans</text>
+                        <text x="368" y="94" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" text-anchor="middle">Single-Tx Borrow + Fee</text>
+
+                        <rect x="458" y="54" width="152" height="54" rx="7" fill="#ffffff" stroke="#cbd5e1"/>
+                        <text x="534" y="76" fill="#3b0764" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Continuous DEX Swaps</text>
+                        <text x="534" y="94" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" text-anchor="middle">24/7 Order Execution</text>
+
+                        <rect x="292" y="120" width="152" height="56" rx="7" fill="#ffffff" stroke="#cbd5e1"/>
+                        <text x="368" y="142" fill="#3b0764" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Pair Liquidity</text>
+                        <text x="368" y="160" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" text-anchor="middle">BTC/USDT Reserve Depth</text>
+
+                        <rect x="458" y="120" width="152" height="56" rx="7" fill="#ffffff" stroke="#cbd5e1"/>
+                        <text x="534" y="142" fill="#3b0764" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Internal BNB Bridges</text>
+                        <text x="534" y="160" fill="#475569" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" text-anchor="middle">Decentralized BSC Routing</text>
+
+                        <line x1="630" y1="102" x2="668" y2="102" stroke="#047857" stroke-width="2.5"/>
+                        <polygon points="668,97 678,102 668,107" fill="#047857"/>
+
+                        <rect x="682" y="18" width="208" height="168" rx="10" fill="#faf5ff" stroke="#5b21b6" stroke-width="1.5"/>
+                        <text x="786" y="45" fill="#3b0764" font-family="Space Grotesk, sans-serif" font-size="12.5" font-weight="800" text-anchor="middle">REAL-YIELD OUTPUT</text>
+                        <text x="786" y="73" fill="#047857" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700" text-anchor="middle">0.05% – 1.00% / DAY</text>
+                        <text x="786" y="98" fill="#2d1b46" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" text-anchor="middle">Variable Daily Principal Rate</text>
+                        <text x="786" y="120" fill="#2d1b46" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" text-anchor="middle">Driven by Daily Activity</text>
+                        <text x="786" y="142" fill="#5b21b6" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700" text-anchor="middle">CertiK 23/23 Verified Code</text>
+                        <text x="786" y="164" fill="#047857" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="700" text-anchor="middle">Self-Custody Settlement</text>
+                    </svg>
+                </div>
+            </div>
+            <div class="page-footer-bar">
+                <span>Whitepaper for Project Lonay</span>
+                <span>Page 3 of 81</span>
+            </div>
+        </article>
+
+        <!-- PAGE 4 -->
+        <article class="pdf-page emerald-accent">
+            <div class="page-top-bar">
+                <span class="page-num-pill"><i class="fa-solid fa-file-pdf"></i> Page 4</span>
+                <span class="page-chapter-tag">Chapter III &bull; Variable Daily Yield &amp; Five Revenue Engines</span>
+            </div>
+            <div class="page-body">
+                <div class="section-pill green"><i class="fa-solid fa-gears"></i> Multi-Engine Yield Architecture</div>
+                <h2>Five Independent Revenue Engines and Variable Daily Return on Principal</h2>
+                <p>
+                    Lonay distributes protocol activity across five independent revenue engines on BNB Smart Chain. On your principal, the daily return rate is strictly variable: it starts at <span class="hand-num" style="font-size:1.35rem;">0.05%</span> and can reach up to a maximum of <span class="hand-num" style="font-size:1.35rem;">1%</span> daily on your principal when swap activity and pool loan demand are strong daily.
+                </p>
+
+                <div class="grid-3">
+                    <div class="card-tile green-border">
+                        <h4>Baseline Rate: <span class="hand-num" style="font-size:1.4rem;">0.05%</span></h4>
+                        <p>Starting daily variable return on principal supported by foundational liquidity pools and ongoing swap fees.</p>
+                    </div>
+                    <div class="card-tile">
+                        <h4>Dynamic Scaling</h4>
+                        <p>Daily yield scales variably in real time based on actual DEX swap turnover, flash loan demand, and bridge volume.</p>
+                    </div>
+                    <div class="card-tile green-border">
+                        <h4>Maximum Ceiling: <span class="hand-num" style="font-size:1.4rem;">1%</span></h4>
+                        <p>Reaches up to <span class="hand-num" style="font-size:1.2rem;">1%</span> daily on principal during high daily swap and pool loan utilization.</p>
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="card-tile">
+                        <h4>Engine 01: Pool Loans &amp; Single-Transaction Flash Liquidity</h4>
+                        <p>Liquidity is borrowed from the pool, deployed along an atomic execution path, and repaid together with its fee inside the exact same transaction. If repayment fails, BNB Smart Chain automatically reverts the transaction, eliminating credit default risk.</p>
+                    </div>
+                    <div class="card-tile green-border">
+                        <h4>Engine 02: Continuous Decentralized Swap Execution</h4>
+                        <p>Every token swap routed through connected liquidity pools generates continuous fee capture across both upward and downward market cycles.</p>
+                    </div>
+                    <div class="card-tile green-border">
+                        <h4>Engine 03: BTC/USDT Pair Liquidity &amp; Internal BNB Bridges</h4>
+                        <p>Deep liquidity for trading pairs paired with internal decentralized bridge routing within BNB Smart Chain ensures continuous multi-pool turnover and fee capture.</p>
+                    </div>
+                    <div class="card-tile">
+                        <h4>Engines 04 &amp; 05: Internal Swap Exchange &amp; Automated Sharing</h4>
+                        <p>Users swap directly from non-custodial wallets via the internal Swap Exchange, while smart contract code automates financial sharing without manual intervention.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="page-footer-bar">
+                <span>Whitepaper for Project Lonay</span>
+                <span>Page 4 of 81</span>
+            </div>
+        </article>
+
+        <!-- PAGE 5: CONTRACT + CERTIK 23/23 VERIFICATION -->
+        <article class="pdf-page">
+            <div class="page-top-bar">
+                <span class="page-num-pill"><i class="fa-solid fa-file-pdf"></i> Page 5</span>
+                <span class="page-chapter-tag">Chapter IV &bull; CertiK 23/23 Audit, Zero-Owner Code &amp; Roadmap</span>
+            </div>
+            <div class="page-body">
+                <div class="section-pill"><i class="fa-solid fa-shield-halved"></i> CertiK 23/23 Security &amp; Global Expansion</div>
+                <h2>CertiK 23/23 Audited Solidity v0.8.20 Architecture &amp; Roadmap</h2>
+                <p>
+                    Lonay is compiled in Solidity <span class="hand-num" style="font-size:1.35rem;">v0.8.20</span> and independently verified on <strong>CertiK Skynet</strong> with a perfect score of <span class="hand-num" style="font-size:1.35rem;">23 out of 23</span> security checks passed—confirming <strong>zero vulnerabilities</strong>, <strong>100% decentralized contract security</strong>, and <strong>zero active owner control</strong>. Combined with five verifiable on-chain revenue sources, Lonay guarantees permanent, sustainable operation.
+                </p>
+
+                <div class="contract-card">
+                    <strong style="color:var(--purple-royal);font-size:0.95rem;"><i class="fa-solid fa-file-contract"></i> Verified BNB Smart Chain Protocol Contract &amp; CertiK DeFi Scan</strong>
+                    <div class="audit-badge-bar">
+                        <span><i class="fa-solid fa-circle-check" style="color:var(--green-primary);"></i> CertiK Audit Score: 23 / 23 Passed &bull; Zero Flaws &bull; 100% Decentralized &amp; Secure Code</span>
+                        <span class="mono" style="font-size:0.75rem;">Solidity v0.8.20 &bull; Zero Owner</span>
+                    </div>
+                    <div class="contract-row">
+                        <span>0x076da0DAD5a2bB9b8eEd76d463d6F87009567cF1</span>
+                        <div class="btn-group">
+                            <a class="verify-btn" href="https://bscscan.com/address/0x076da0DAD5a2bB9b8eEd76d463d6F87009567cF1" target="_blank" rel="noopener noreferrer">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i> Inspect on BscScan
+                            </a>
+                            <a class="verify-btn certik" href="https://skynet.certik.com/tools/token-scan/bsc/0x076da0DAD5a2bB9b8eEd76d463d6F87009567cF1" target="_blank" rel="noopener noreferrer">
+                                <i class="fa-solid fa-shield-check"></i> Click to View CertiK DeFi Scan
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="card-tile green-border">
+                        <h4>Leaders Contest &amp; Quarterly Edition</h4>
+                        <p>The flagship five-rank Leaders Contest runs once as an inaugural milestone, transitioning permanently into a recurring quarterly competition every <span class="hand-num" style="font-size:1.25rem;">3</span> months featuring one single winner position with a maximum prize of <span class="hand-num" style="font-size:1.25rem;">$5,000</span>.</p>
+                    </div>
+                    <div class="card-tile">
+                        <h4>Global Exchange &amp; Mobile App Stores</h4>
+                        <p>Lonay is expanding into a global decentralized exchange competing with Binance and OKX, with upcoming native mobile apps on Google Play Store and Apple App Store where private keys and funds remain strictly in your hands.</p>
+                        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+                            <span class="soon-chip"><i class="fa-brands fa-google-play"></i> Google Play (Soon)</span>
+                            <span class="soon-chip"><i class="fa-brands fa-apple"></i> App Store (Soon)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="page-footer-bar">
+                <span>Whitepaper for Project Lonay</span>
+                <span>Page 5 of 81</span>
+            </div>
+        </article>
+
+        <!-- PAGE 6: FULL-WIDTH RESPONSIVE COMPARISON MATRIX -->
+        <article class="pdf-page emerald-accent">
+            <div class="page-top-bar">
+                <span class="page-num-pill"><i class="fa-solid fa-file-pdf"></i> Page 6</span>
+                <span class="page-chapter-tag">Chapter V &bull; Architectural Comparison Matrix</span>
+            </div>
+            <div class="page-body">
+                <div class="section-pill green"><i class="fa-solid fa-table-columns"></i> Comparative Benchmark</div>
+                <h2>Protocol Architecture Comparison Matrix</h2>
+                <p>
+                    A direct structural comparison between Project Lonay's CertiK 23/23 audited non-custodial protocol, conventional centralized exchanges, and unsustainable token farming schemes highlights the engineering safeguards built into every layer of Lonay.
+                </p>
+                <div class="table-responsive-wrap">
+                    <table class="clean-table">
+                        <colgroup>
+                            <col style="width:20%;">
+                            <col style="width:32%;">
+                            <col style="width:24%;">
+                            <col style="width:24%;">
+                        </colgroup>
+                        <thead>
+                            <tr>
+                                <th>Parameter</th>
+                                <th>Project Lonay Protocol</th>
+                                <th>Centralized Exchanges</th>
+                                <th>Speculative / Ponzi Farms</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Custody &amp; Keys</strong></td>
+                                <td>100% Non-Custodial; user retains full private key control</td>
+                                <td>Custodial; platform holds keys and can freeze accounts</td>
+                                <td>Often proxy-upgradable with admin custody</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Yield Source</strong></td>
+                                <td>5 verifiable engines: Flash loans, DEX swaps, BTC/USDT pairs, internal BSC bridges &amp; Swap Exchange</td>
+                                <td>Opaque internal lending &amp; proprietary trading desks</td>
+                                <td>No real product; collapses when new user inflow slows</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Daily Return</strong></td>
+                                <td>Mathematically calibrated variable 0.05% up to 1% daily on principal</td>
+                                <td>Low fixed savings APR or high liquidation margin risk</td>
+                                <td>Unrealistic fixed payouts leading to inevitable shutdown</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Security &amp; Audit</strong></td>
+                                <td>CertiK Skynet 23/23 Passed (Zero Flaws) &bull; Zero Active Owner</td>
+                                <td>Centralized corporate rule changes</td>
+                                <td>Admin keys or unverified economic collapse</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Minimum Entry</strong></td>
+                                <td>Accessible starting from $1.00 USDT on BNB Smart Chain</td>
+                                <td>Higher withdrawal minimums and KYC gatekeeping</td>
+                                <td>High gas overhead on congested networks</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="callout-box">
+                    <strong>Minimum Accessibility Standard</strong>
+                    All core liquidity features and internal non-custodial swap operations are accessible starting from <span class="hand-num" style="font-size:1.3rem;">$1.00</span> USDT on BNB Smart Chain, ensuring inclusive global participation without minimum wealth barriers.
+                </div>
+            </div>
+            <div class="page-footer-bar">
+                <span>Whitepaper for Project Lonay</span>
+                <span>Page 6 of 81</span>
+            </div>
+        </article>
+
+        <!-- PAGES 7 TO 78 GENERATED WITH UNIQUE ARCHITECTURAL SPECIFICATIONS + PAGES 79-80 Q&A + PAGE 81 CLOSING CHARTER -->
+        <script>
+            function copyContractAddress(btn) {
+                const fullContract = "0x076da0DAD5a2bB9b8eEd76d463d6F87009567cF1";
+                const icon = btn.querySelector("i");
+                const showCopied = () => {
+                    if (icon) {
+                        icon.className = "fa-solid fa-check";
+                        setTimeout(() => { icon.className = "fa-regular fa-copy"; }, 1400);
+                    }
+                };
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(fullContract).then(showCopied).catch(() => {
+                        const ta = document.createElement("textarea");
+                        ta.value = fullContract;
+                        document.body.appendChild(ta);
+                        ta.select();
+                        document.execCommand("copy");
+                        document.body.removeChild(ta);
+                        showCopied();
+                    });
+                } else {
+                    const ta = document.createElement("textarea");
+                    ta.value = fullContract;
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand("copy");
+                    document.body.removeChild(ta);
+                    showCopied();
+                }
+            }
+
+            (function() {
+                const container = document.getElementById('whitepaper-container');
+                const compactContractBadge = `<span class="inline-contract-pill"><span>0x076da0...567cF1</span><button type="button" class="copy-icon-btn" onclick="copyContractAddress(this)" aria-label="Copy Contract"><i class="fa-regular fa-copy"></i></button></span>`;
+
+                const chapters = [
+                    // Chapter 1: Infrastructure & Non-Custodial Foundations (Pages 7 - 16)
+                    { num: 7, tag: "Section 1.1 • BNB Smart Chain Execution Layer", pill: "Network Layer", title: "High-Throughput Settlement on BNB Smart Chain", p1: "BNB Smart Chain combines sub-three-second block finality with low gas overhead, enabling micro-entries from $1.00 USDT and high-frequency pool transactions to settle efficiently without eroding user returns.", p2: "Full EVM compatibility allows CertiK 23/23 audited Solidity v0.8.20 contracts to interact seamlessly with decentralized liquidity routers and public block explorers.", flow: "[User Wallet] -> [BNB Smart Chain BEP-20] -> [Sub-3s Block Finality]", leftTitle: "Low Gas Economics", leftBody: "Minimal transaction fees preserve net yield across both small daily interactions and institutional-scale liquidity operations.", rightTitle: "Deterministic EVM", rightBody: "Every contract execution follows exact mathematical rules verified across globally distributed BSC validators." },
+                    { num: 8, tag: "Section 1.2 • Cryptographic Self-Custody", pill: "Key Sovereignty", title: "Absolute User Control Over Private Keys and Digital Assets", p1: "Centralized platforms require users to deposit assets into corporate omnibus wallets, creating counterparty exposure. Lonay eliminates deposit custody entirely by executing every action directly from the participant's personal Web3 wallet.", p2: "Your private keys never leave your device, guaranteeing that no external administrator can freeze balances or restrict wallet access.", flow: "[Local Private Key] -> [EIP-712 / Web3 Signature] -> [Direct Pool Execution]", leftTitle: "Zero Account Freezes", leftBody: "Without centralized account databases, there is no administrative button capable of locking or confiscating participant funds.", rightTitle: "Direct Ownership", rightBody: "Funds move strictly according to smart contract logic authorized by your own cryptographic signature." },
+                    { num: 9, tag: "Section 1.3 • Anti-Inflationary Protocol Economics", pill: "Real-Yield Design", title: "Why Lonay Rejects Speculative Token Printing", p1: "Unsustainable DeFi projects mint endless reward tokens that dilute market value and collapse once new inflows slow down. Lonay anchors protocol returns exclusively in real transactional fees generated on-chain.", p2: "By deriving yield from swap turnover, flash loans, and liquidity pair spreads, Lonay sustains economic balance across multi-year cycles.", flow: "[Real Market Swaps & Loans] -> [On-Chain Fee Capture] -> [Sustainable Yield]", leftTitle: "Zero Token Dilution", leftBody: "Rewards are backed by genuine transactional fee flow rather than artificial inflationary emissions.", rightTitle: "Perpetual Equilibrium", rightBody: "Revenue scales organically with real blockchain trading activity rather than speculative hype." },
+                    { num: 10, tag: "Section 1.4 • Global Bitcoin Liquidity Anchor", pill: "Bitcoin Foundation", title: "Anchoring Liquidity Pools in Global Bitcoin Demand", p1: "Bitcoin represents the world's premier decentralized digital asset, supported by uninterrupted worldwide demand and daily global trading volumes consistently exceeding one billion dollars across spot and decentralized venues.", p2: "Integrating Bitcoin liquidity pairs connects Lonay's pool infrastructure to the deepest, most resilient transactional flow in digital finance.", flow: "[Global Bitcoin Liquidity] -> [$1B+ Daily Turnover] -> [Continuous Pool Utility]", leftTitle: "Borderless Demand", leftBody: "Bitcoin liquidity operates 24/7 across every global timezone without central bank holidays or closing bells.", rightTitle: "Deep Market Velocity", rightBody: "Constant global arbitrage and pair rebalancing drive steady transactional fee generation." },
+                    { num: 11, tag: "Section 1.5 • Price-Agnostic Revenue Engineering", pill: "Market Neutrality", title: "Generating Pool Fees Independently of Market Direction", p1: "Lonay's revenue model does not rely on predicting whether digital asset prices rise or fall. Protocol fees are earned whenever traders swap tokens, routers balance pairs, or borrowers utilize flash liquidity.", p2: "Whether markets experience upward expansion, sideways consolidation, or sharp corrections, transactional turnover continuously feeds the fee engine.", flow: "[Any Market Trend] -> [Continuous Swap & Loan Activity] -> [Fee Generation]", leftTitle: "No Leverage Liquidation", leftBody: "Participants avoid the forced margin liquidations that wipe out leveraged futures traders during volatility spikes.", rightTitle: "Volatility Advantage", rightBody: "Higher market volatility often increases swap frequency and arbitrage volume, strengthening daily fee capture." },
+                    { num: 12, tag: "Section 1.6 • Trading Pair Liquidity Reserves", pill: "Pair Depth", title: "Provisioning Deep Liquidity Across Core Trading Pairs", p1: "Automated market makers depend on balanced token pair reserves to execute instant swaps without relying on centralized order books.", p2: "Lonay allocates liquidity across core USDT and Bitcoin pairs so traders experience tight pricing while liquidity providers capture programmatic swap fees.", flow: "[USDT + BTC Pair Reserves] -> [Instant Automated Swaps] -> [Spread & Fee Capture]", leftTitle: "Tight Execution Spreads", leftBody: "Deep reserves minimize price slippage, attracting consistent order flow from decentralized aggregators.", rightTitle: "Programmatic Fee Split", rightBody: "Every swap automatically allocates a fractional fee directly into the pool's on-chain accounting." },
+                    { num: 13, tag: "Section 1.7 • Internal Decentralized BNB Bridges", pill: "Internal BSC Bridges", title: "Cross-Pool Liquidity Routing Within BNB Smart Chain", p1: "To maximize capital efficiency, Lonay routes liquidity internally across decentralized bridges belonging natively to the BNB Smart Chain ecosystem.", p2: "Keeping bridge routing internal to BNB Smart Chain avoids the security vulnerabilities of external third-party cross-chain wrappers while balancing liquidity across interconnected BSC pools.", flow: "[Lonay Core Pool] <-> [Internal Decentralized BSC Bridges] -> [Optimal Depth]", leftTitle: "Native BSC Security", leftBody: "All bridge transfers remain within BNB Smart Chain's unified consensus and atomic execution environment.", rightTitle: "Dynamic Rebalancing", rightBody: "Liquidity automatically flows toward pools experiencing the highest swap and flash-loan utilization." },
+                    { num: 14, tag: "Section 1.8 • Micro-Capital Democratization", pill: "Inclusive Entry", title: "Universal Participation Starting From $1.00 USDT", p1: "Institutional liquidity provisioning and flash-loan arbitrage were historically locked behind six-figure capital requirements. Lonay opens access starting from just $1.00 USDT.", p2: "Any participant globally can begin with a minimal amount, verify real-time on-chain performance on BscScan, and scale gradually at their own discretion.", flow: "[$1.00 USDT Minimum] -> [Web3 Wallet Connect] -> [Full Protocol Access]", leftTitle: "Zero Wealth Barriers", leftBody: "Equal smart contract rules apply identically to a $1.00 USDT participant and a large liquidity contributor.", rightTitle: "Transparent Verification", rightBody: "Users can independently audit every transaction on-chain before committing additional capital." },
+                    { num: 15, tag: "Section 1.9 • Continuous 24/7/365 Availability", pill: "Unstoppable Uptime", title: "Decentralized Infrastructure Without Maintenance Downtime", p1: "Traditional banks and centralized exchanges frequently halt withdrawals during server upgrades or extreme market turbulence. Lonay's smart contracts operate autonomously 24 hours a day, 365 days a year.", p2: "As long as BNB Smart Chain produces blocks, protocol functions remain continuously accessible worldwide.", flow: "[Global Validator Nodes] -> [Zero Central Servers] -> [100% Uptime]", leftTitle: "Censorship Resistance", leftBody: "No central server can be switched off or throttled during peak trading hours.", rightTitle: "Instant Execution", rightBody: "Smart contract calls execute immediately upon block confirmation without human approval queues." },
+                    { num: 16, tag: "Section 1.10 • Transparent Accounting Architecture", pill: "On-Chain Ledger", title: "Verifiable Real-Time Accounting on Public Blockchain", p1: "Centralized platforms ask users to trust private internal databases that cannot be audited externally. Lonay records every reserve balance, swap fee, and loan settlement directly on BNB Smart Chain.", p2: "Complete ledger transparency eliminates hidden leverage and unbacked liabilities.", flow: "[Smart Contract State] -> [Public BSC Ledger] -> [Real-Time Auditability]", leftTitle: "Zero Hidden Debt", leftBody: "All pool reserves are 100% verifiable on-chain at any block height.", rightTitle: "Event-Driven Logs", rightBody: "Standardized EVM event logs allow instant tracking via BscScan and independent analytics tools." },
+
+                    // Chapter 2: Five Revenue Engines Deep Technical Dive (Pages 17 - 30)
+                    { num: 17, tag: "Section 2.1 • Revenue Engine 01", pill: "Atomic Flash Loans", title: "Single-Transaction Flash Liquidity Architecture", p1: "Engine 01 deploys pool liquidity into single-transaction flash loans—uncollateralized loans that are borrowed, utilized across an atomic arbitrage or liquidation path, and repaid with interest within the exact same blockchain transaction.", p2: "If the borrower's execution path fails to return full principal plus the protocol fee before transaction completion, the EVM reverts the entire operation automatically.", flow: "[Pool Loan] -> [Atomic Execution] -> [Principal + Fee Repaid in 1 Tx]", leftTitle: "Zero Default Exposure", leftBody: "Blockchain atomicity makes it mathematically impossible for a flash borrower to abscond with pool principal.", rightTitle: "High Capital Velocity", rightBody: "The same pool liquidity can be lent and repaid multiple times within a single block." },
+                    { num: 18, tag: "Section 2.2 • Flash Loan Arbitrage Mechanics", pill: "Arbitrage Routing", title: "How Flash Borrowers Capture Cross-DEX Price Spreads", p1: "Decentralized exchanges across BNB Smart Chain occasionally exhibit slight price differences for identical token pairs. Automated arbitrage bots borrow flash liquidity from Lonay to equalize prices across venues.", p2: "Each arbitrage cycle pays a deterministic flash-loan fee directly into Lonay's liquidity pool.", flow: "[DEX Price Spread] -> [Lonay Flash Loan] -> [Market Sync + Protocol Fee]", leftTitle: "Market Efficiency", leftBody: "Arbitrage routing keeps decentralized token prices aligned across the broader ecosystem.", rightTitle: "Passive Fee Capture", rightBody: "Lonay earns guaranteed atomic fees without taking directional market inventory risk." },
+                    { num: 19, tag: "Section 2.3 • Revenue Engine 02", pill: "DEX Swap Flow", title: "Continuous Decentralized Swap Turnover and Fee Accrual", p1: "Engine 02 captures transactional fees from continuous decentralized swaps executed across connected liquidity pools on BNB Smart Chain.", p2: "As retail traders, wallets, and DEX aggregators route orders through Lonay's liquidity pairs, fractional swap fees accumulate steadily around the clock.", flow: "[DEX Aggregator Orders] -> [Lonay Pair Execution] -> [Continuous Fee Stream]", leftTitle: "24/7 Order Flow", leftBody: "Global decentralized trading generates continuous swap volume across all timezones.", rightTitle: "Compounding Depth", rightBody: "Accumulated swap fees strengthen pool reserves and support daily yield distribution." },
+                    { num: 20, tag: "Section 2.4 • Revenue Engine 03", pill: "BTC & USDT Pools", title: "Bitcoin and USDT Pair Liquidity Provisioning", p1: "Engine 03 anchors deep liquidity across Bitcoin and USDT trading pairs, pairing the stability of dollar-denominated settlement with Bitcoin's multi-billion-dollar global daily volume.", p2: "This dual-asset structure attracts consistent swap volume from traders moving between stablecoins and Bitcoin on BNB Smart Chain.", flow: "[USDT Reserve + Bitcoin Reserve] -> [High-Volume Pair Swaps] -> [Yield Capture]", leftTitle: "Stablecoin Anchor", leftBody: "USDT provides clear accounting precision for entries starting at $1.00 USDT.", rightTitle: "Bitcoin Volume Engine", rightBody: "Bitcoin's global liquidity ensures perpetual demand for pair swaps and arbitrage." },
+                    { num: 21, tag: "Section 2.5 • Internal BSC Bridge Mechanics", pill: "Bridge Liquidity", title: "Decentralized Bridge Transfers Within BNB Smart Chain", p1: "Within the BNB Smart Chain ecosystem, liquidity frequently moves between decentralized protocols, side-pools, and settlement bridges.", p2: "Lonay provides internal bridge liquidity routing that earns transfer and rebalancing fees while keeping all assets secured within BNB Smart Chain.", flow: "[Pool A] -> [Internal Decentralized BSC Bridge] -> [Pool B + Bridge Fee]", leftTitle: "Zero External Bridge Risk", leftBody: "By operating strictly within BNB Smart Chain, Lonay avoids third-party cross-chain validator exploits.", rightTitle: "Automated Liquidity Sync", rightBody: "Internal routing ensures capital is always positioned where transactional demand is highest." },
+                    { num: 22, tag: "Section 2.6 • Revenue Engine 04", pill: "Internal Swap Exchange", title: "Native Self-Custody Swap Exchange Infrastructure", p1: "Engine 04 equips Lonay with a built-in decentralized Swap Exchange where users exchange tokens directly from their non-custodial wallets.", p2: "Every swap performed on Lonay's internal exchange contributes directly to ecosystem fee volume without requiring users to deposit funds into an external platform.", flow: "[User Web3 Wallet] -> [Lonay Swap Interface] -> [Direct On-Chain Settlement]", leftTitle: "One-Click Wallet Swaps", leftBody: "Participants retain full private key control throughout the entire token exchange process.", rightTitle: "Ecosystem Synergy", rightBody: "Internal exchange volume reinforces daily yield across the broader Lonay liquidity pool." },
+                    { num: 23, tag: "Section 2.7 • Revenue Engine 05", pill: "Automated Sharing", title: "Smart Contract Automated Financial Sharing", p1: "Engine 05 executes automated financial sharing through immutable smart contract rules, eliminating manual accounting or delayed human payouts.", p2: "Whenever verified protocol fee events occur, smart contract distribution logic allocates rewards transparently on-chain.", flow: "[Verified Fee Revenue] -> [Immutable Sharing Formula] -> [Instant On-Chain Credit]", leftTitle: "Zero Manual Intervention", leftBody: "Smart contract math replaces discretionary spreadsheets and off-chain payment delays.", rightTitle: "Verifiable Fairness", rightBody: "Every participant can inspect the exact distribution rules directly in the verified contract code." },
+                    { num: 24, tag: "Section 2.8 • Variable Daily Return Calibration", pill: "Dynamic Yield", title: "How Daily Principal Returns Scale From 0.05% to 1%", p1: "On your principal, Lonay's daily return rate is strictly variable: it starts at 0.05% and scales dynamically up to a maximum ceiling of 1% daily when swap activity and pool loan demand are strong daily.", p2: "This variable calibration prevents over-promising during quiet market periods while allowing participants to benefit directly when on-chain volume surges.", flow: "[0.05% Baseline] + [Strong Daily Swap & Loan Activity] -> [Up to 1% Daily]", leftTitle: "Sustainable Floor (0.05%)", leftBody: "Foundational pair spreads and baseline pool operations sustain the 0.05% starting daily rate.", rightTitle: "Activity Ceiling (1%)", rightBody: "High daily DEX turnover and flash-loan utilization push variable returns up toward 1% daily." },
+                    { num: 25, tag: "Section 2.9 • Multi-Engine Diversification", pill: "Risk Resilience", title: "Why Five Independent Engines Outperform Single-Strategy Protocols", p1: "Protocols reliant on a single revenue source experience sharp yield drops whenever that specific market niche slows down. Lonay diversifies across five distinct engines.", p2: "When flash-loan arbitrage is moderate, continuous DEX swaps, BTC/USDT pair fees, internal bridge routing, and internal exchange activity maintain steady fee generation.", flow: "[Engine 1] + [Engine 2] + [Engine 3] + [Engine 4] + [Engine 5] -> [Resilient Yield]", leftTitle: "Uncorrelated Demand", leftBody: "Different market conditions stimulate different engines—volatility boosts arbitrage, while trends boost swaps.", rightTitle: "Balanced Cash Flow", rightBody: "Combined fee streams smooth out daily fluctuations across the protocol." },
+                    { num: 26, tag: "Section 2.10 • Automated Market Maker Formulas", pill: "Pricing Math", title: "Constant-Product and Hybrid Reserve Pricing Mechanics", p1: "Lonay's liquidity pools utilize deterministic mathematical invariant formulas to quote instantaneous exchange rates between paired assets.", p2: "Automated reserve adjustments ensure continuous liquidity availability regardless of trade frequency.", flow: "[Reserve Ratio X * Y = K] -> [Deterministic Quote] -> [Instant Pool Execution]", leftTitle: "Algorithmic Liquidity", leftBody: "No centralized market makers are needed to maintain continuous bid and ask availability.", rightTitle: "Transparent Pricing", rightBody: "All exchange rates are computed openly by smart contract math prior to wallet confirmation." },
+                    { num: 27, tag: "Section 2.11 • Slippage Protection & Order Routing", pill: "Execution Precision", title: "Protecting Traders Against Adverse Price Impact", p1: "Smart order routing splits and directs swaps across optimal reserve paths to minimize slippage during execution.", p2: "Tight execution tolerances ensure traders receive predictable output amounts on BNB Smart Chain.", flow: "[Swap Input] -> [Optimal Path Router] -> [Minimum Slippage Output]", leftTitle: "MEV & Slippage Guards", leftBody: "User-defined slippage limits protect transactions from unexpected price shifts during block confirmation.", rightTitle: "Higher Trader Retention", rightBody: "Efficient execution encourages repeat swap volume across Lonay pools." },
+                    { num: 28, tag: "Section 2.12 • Liquidity Utilization Efficiency", pill: "Capital Velocity", title: "Maximizing Yield Per Dollar of Pooled Liquidity", p1: "Idle capital generates zero fees. Lonay maximizes capital utilization by allowing pooled reserves to simultaneously back DEX swaps, internal bridge routing, and atomic flash loans.", p2: "Multi-purpose liquidity deployment multiplies fee generation without increasing principal risk.", flow: "[Single Liquidity Pool] -> [Swaps + Flash Loans + Bridges] -> [Multiplied Velocity]", leftTitle: "Zero Idle Reserves", leftBody: "Every dollar of liquidity actively supports multiple on-chain revenue channels.", rightTitle: "Atomic Safety", rightBody: "Flash utilization never compromises reserve solvency because repayment is enforced in the same block." },
+                    { num: 29, tag: "Section 2.13 • Real-Time Fee Accounting", pill: "Precision Ledger", title: "Block-by-Block Fee Capture and Settlement Logic", p1: "Smart contract state variables track accumulated protocol fees on a block-by-block basis with full 18-decimal precision.", p2: "Eliminating rounding errors ensures exact fairness across all micro and macro participants.", flow: "[Block Confirmation] -> [18-Decimal Fee Update] -> [Exact Balance Accounting]", leftTitle: "Wei-Level Accuracy", leftBody: "Solidity fixed-point arithmetic prevents dust loss or calculation drift over time.", rightTitle: "Instant Verifiability", rightBody: "Contract state getters allow real-time inspection of pool metrics." },
+                    { num: 30, tag: "Section 2.14 • Economic Equilibrium Summary", pill: "Economic Model", title: "Closed-Loop Sustainability Without External Subsidies", p1: "Lonay operates as a self-sustaining closed-loop economy where user-supplied liquidity enables real decentralized financial services, and the fees paid by market users fund participant returns.", p2: "Whether 1 user or 1,000,000 users participate, every transaction operates deterministically without relying on new user deposits to pay existing participants.", flow: "[Liquidity Supply] -> [Real DeFi Utility] -> [Market Fees] -> [Participant Yield]", leftTitle: "True DeFi Utility", leftBody: "Traders and arbitrageurs gladly pay fees for instant liquidity and low-slippage swaps.", rightTitle: "1 to 1,000,000 Scalability", rightBody: "Sound unit economics sustain continuous multi-year protocol operation regardless of user count." },
+
+                    // Chapter 3: Smart Contract Security, CertiK 23/23 Audit & Zero-Owner Architecture (Pages 31 - 44)
+                    { num: 31, tag: "Section 3.1 • Zero-Owner Smart Contract Design", pill: "Ownerless Code", title: "Why Zero Active Owner Control Protects Every Participant", p1: "The greatest risk in centralized or semi-centralized DeFi platforms is administrative privilege—where an owner address can pause withdrawals, drain pools, or rewrite fee rules.", p2: "Lonay is deployed with zero active owner control, permanently removing administrative backdoors from the smart contract.", flow: "[Renounced Admin Authority] -> [Zero Override Functions] -> [100% Immutable Rules]", leftTitle: "No Pause Switch", leftBody: "No individual or entity can halt user withdrawals or freeze smart contract execution.", rightTitle: "No Rule Tampering", rightBody: "Fee formulas and settlement logic remain permanently fixed as deployed." },
+                    { num: 32, tag: "Section 3.2 • Solidity v0.8.20 Compiler Architecture", pill: "Compiler Security", title: "Built-In Overflow and Underflow Protection in Solidity v0.8.20", p1: "Lonay's smart contracts are compiled with Solidity v0.8.20, which enforces automatic arithmetic overflow and underflow checks at the bytecode level.", p2: "Any calculation that exceeds integer bounds immediately reverts, eliminating classic integer manipulation exploits.", flow: "[Solidity v0.8.20 Bytecode] -> [Checked Arithmetic] -> [Zero Integer Exploits]", leftTitle: "Modern EVM Standards", leftBody: "Leverages mature compiler optimizations and strict type safety.", rightTitle: "Deterministic Math", rightBody: "Every addition, subtraction, and multiplication is verified automatically during execution." },
+                    { num: 33, tag: "Section 3.3 • Reentrancy & State-Lock Protections", pill: "Execution Safety", title: "Checks-Effects-Interactions Pattern and Reentrancy Guards", p1: "To prevent recursive call exploits during token transfers, Lonay strictly implements the Checks-Effects-Interactions architectural pattern alongside non-reentrant execution locks.", p2: "Internal accounting balances are always updated before any external contract call or token transfer occurs.", flow: "[1. Validate Checks] -> [2. Update State Effects] -> [3. Execute Token Transfer]", leftTitle: "Atomic State Integrity", leftBody: "External contracts cannot re-enter sensitive functions mid-execution.", rightTitle: "Clean Modularity", rightBody: "Isolated functional modules simplify independent security auditing." },
+                    { num: 34, tag: "Section 3.4 • Public BscScan Contract Verification", pill: "Open Source Proof", title: "Inspecting Smart Contract Source Code and Live Ledger", p1: `Transparency requires verifiable proof rather than marketing promises. Lonay's smart contract is deployed publicly on BNB Smart Chain at ${compactContractBadge}.`, p2: "Participants and independent security researchers can inspect live transactions, token flows, and contract state directly on BscScan.", flow: "[Contract Address] -> [BscScan Explorer] -> [100% Public Transaction History]", leftTitle: "Real-Time Ledger", leftBody: "Every incoming and outgoing BEP-20 transfer is timestamped and publicly searchable.", rightTitle: "Zero Hidden Wallets", rightBody: "All pool liquidity resides transparently within verifiable on-chain contract addresses." },
+                    { num: 35, tag: "Section 3.5 • CertiK Skynet 23/23 Perfect Security Verification", pill: "CertiK 23/23 Audit", title: "Zero-Vulnerability Verification on CertiK Skynet DeFi Scan", p1: "Independent security verification on CertiK Skynet for Lonay's deployed protocol contract confirms a flawless 23 out of 23 security score with zero detected vulnerabilities.", p2: "Combined with verifiable on-chain revenue sources and multi-explorer visibility across BscScan and OKLink, Lonay guarantees 100% decentralized code security and permanent operation.", flow: "[CertiK Skynet Scan: 23/23 Passed] + [Zero Flaws] -> [100% Decentralized Security]", leftTitle: "23 / 23 Checks Passed", leftBody: "Zero critical, major, medium, or minor smart contract flaws detected in automated and structural security checks.", rightTitle: "Permanent Verifiability", rightBody: "Anyone can click the official CertiK DeFi Scan link at any time to verify live contract integrity." },
+                    { num: 36, tag: "Section 3.6 • BEP-20 Token Standard Compliance", pill: "Token Standards", title: "Strict Adherence to BNB Smart Chain BEP-20 Specifications", p1: "All token approvals, transfers, and balance queries follow the canonical BEP-20 interface specification on BNB Smart Chain.", p2: "Standardized compliance guarantees smooth interoperability with all major Web3 wallets, hardware signers, and decentralized routers.", flow: "[BEP-20 Interface] -> [Universal Wallet Support] -> [Zero Compatibility Friction]", leftTitle: "Standard Approvals", leftBody: "Users maintain granular control over token spending allowances directly inside their wallet.", rightTitle: "Reliable Transfers", rightBody: "Deterministic transfer return checks prevent silent failure bugs." },
+                    { num: 37, tag: "Section 3.7 • Defending Against Phishing & Spoofed Domains", pill: "Wallet Hygiene", title: "Essential Security Practices for Self-Custody Users", p1: "Because Lonay is a purely decentralized protocol with zero central administrators, wallet security rests directly with each user. Always bookmark official Lonay links and verify domain spelling before connecting.", p2: "Never enter your 12-word or 24-word recovery seed phrase into any website, pop-up form, or support chat.", flow: "[Verify Official URL] -> [Review Wallet Signature] -> [Protect Seed Phrase Offline]", leftTitle: "Zero Support Seed Requests", leftBody: "No legitimate protocol, developer, or moderator will ever ask for your private keys or seed phrase.", rightTitle: "Signature Verification", rightBody: "Always inspect the contract address and approval amount on your wallet confirmation prompt." },
+                    { num: 38, tag: "Section 3.8 • Irreversibility of Blockchain Transactions", pill: "Finality Notice", title: "Understanding Cryptographic Finality on BNB Smart Chain", p1: "Every transaction broadcast and confirmed on BNB Smart Chain is cryptographically final and irreversible. Unlike centralized banks that can reverse wire transfers, decentralized blockchains have no undo button.", p2: "If funds are sent to an incorrect address or a wallet is compromised through a fake phishing site, nobody in the world can reverse the transaction or recover lost funds.", flow: "[Signed Transaction] -> [Block Confirmation] -> [Permanent & Irreversible State]", leftTitle: "Double-Check Addresses", leftBody: "Always verify the first and last characters of destination addresses before confirming.", rightTitle: "Personal Sovereignty", rightBody: "True financial freedom comes with full personal responsibility for operational security." },
+                    { num: 39, tag: "Section 3.9 • Hardware Wallet Integration Guide", pill: "Cold Storage Security", title: "Securing Larger Allocations With Hardware Signing Devices", p1: "Participants managing larger liquidity allocations can connect hardware wallets (such as Ledger or Trezor via Web3 interfaces) to Lonay on BNB Smart Chain.", p2: "Hardware wallets isolate private keys inside a secure element chip, requiring physical button confirmation for every on-chain transaction.", flow: "[Lonay Web3 UI] -> [Hardware Secure Element] -> [Physical Button Approval]", leftTitle: "Air-Gapped Key Storage", leftBody: "Private keys remain isolated from internet-connected browsers even during active protocol usage.", rightTitle: "Tamper-Proof Display", rightBody: "Verify transaction parameters directly on the hardware device's physical screen." },
+                    { num: 40, tag: "Section 3.10 • Gas Fee & Network Congestion Management", pill: "Network Resilience", title: "Maintaining Smooth Execution During Peak Market Volatility", p1: "During sudden global market swings, blockchain networks experience surges in transaction volume. Lonay's streamlined smart contract functions require minimal gas units, ensuring rapid inclusion in blocks.", p2: "Maintaining a small BNB balance in your wallet ensures uninterrupted gas coverage for approvals, swaps, and settlements.", flow: "[Small BNB Gas Reserve] + [Optimized Contract] -> [Fast Block Inclusion]", leftTitle: "Predictable Gas Costs", leftBody: "Compact contract storage layouts keep execution gas stable even during busy periods.", rightTitle: "Seamless UX", rightBody: "Users never experience stuck transactions due to bloated smart contract loops." },
+                    { num: 41, tag: "Section 3.11 • Elimination of Custodial Counterparty Failure", pill: "Structural Safety", title: "Lessons From Centralized Exchange Collapses", p1: "History has repeatedly shown that centralized custodial platforms can freeze customer withdrawals overnight due to hidden leverage, mismanagement, or insolvency.", p2: "Lonay's non-custodial architecture makes custodial insolvency impossible because user assets are never held on a corporate balance sheet.", flow: "[Zero Corporate Custody] -> [Zero Rehypothecation] -> [100% On-Chain Solvency]", leftTitle: "No Balance-Sheet Gambling", leftBody: "Protocol contracts cannot lend user funds off-chain to opaque third parties.", rightTitle: "Direct Self-Custody", rightBody: "Your wallet remains your personal vault at all times." },
+                    { num: 42, tag: "Section 3.12 • Modular Protocol Upgrade Philosophy", pill: "Immutability", title: "Why Immutable Core Contracts Build Institutional Trust", p1: "Upgradeable proxy contracts allow developers to swap out smart contract code behind the scenes, introducing hidden governance risk. Lonay commits to immutable core logic.", p2: "Future ecosystem expansions—such as the global decentralized exchange and mobile apps—integrate cleanly alongside the immutable core without altering existing pool guarantees.", flow: "[Immutable Core Contract] + [Modular Exchange Layer] -> [Zero Breaking Changes]", leftTitle: "Predictable Rules", leftBody: "Participants know the exact rules today will remain identical tomorrow.", rightTitle: "Safe Expansion", rightBody: "New exchange features expand utility without compromising core contract immutability." },
+                    { num: 43, tag: "Section 3.13 • Decentralized Oracle & Price Integrity", pill: "Price Accuracy", title: "Ensuring Fair Exchange Rates Without Oracle Manipulation", p1: "Flash-loan attacks on poorly designed DeFi protocols often exploit single-block spot price oracles. Lonay protects pool reserves by anchoring pricing to deep, arbitrage-balanced liquidity pairs.", p2: "Atomic repayment checks prevent attackers from extracting value through artificial single-block price distortion.", flow: "[Deep Pair Reserves] + [Arbitrage Sync] -> [Manipulation-Resistant Pricing]", leftTitle: "Flash-Loan Hardened", leftBody: "Designed specifically to utilize flash loans safely while preventing oracle manipulation.", rightTitle: "Market-Aligned Quotes", rightBody: "Continuous external arbitrage keeps internal pair prices aligned with global markets." },
+                    { num: 44, tag: "Section 3.14 • Comprehensive Security Architecture Recap", pill: "Security Summary", title: "Six Layers of Defense Protecting Project Lonay", p1: "Lonay combines (1) CertiK Skynet 23/23 zero-flaw verification, (2) zero-owner immutability, (3) Solidity v0.8.20 overflow protection, (4) reentrancy locks, (5) atomic flash-loan repayment enforcement, and (6) pure non-custodial wallet sovereignty.", p2: "Together, these six layers establish an institutional-grade security posture on BNB Smart Chain.", flow: "[CertiK 23/23 + 6 Security Layers] -> [Auditable & Ownerless] -> [Self-Custody Confidence]", leftTitle: "Code Is Law", leftBody: "Autonomous smart contract execution removes human error and discretionary interference.", rightTitle: "User Empowerment", rightBody: "Participants enjoy full transparency and complete cryptographic control." },
+
+                    // Chapter 4: Leaders Contest, Global Exchange Roadmap & Mobile Apps (Pages 45 - 60)
+                    { num: 45, tag: "Section 4.1 • Inaugural Leaders Contest Milestone", pill: "Launch Competition", title: "The One-Time Five-Rank Leaders Contest", p1: "To celebrate protocol launch and reward early ecosystem pioneers, Lonay hosts a flagship one-time five-rank Leaders Contest.", p2: "All leaderboard metrics are derived transparently from verifiable on-chain participation, recognizing top community contributors during the inaugural phase.", flow: "[Protocol Launch] -> [One-Time 5-Rank Leaders Contest] -> [On-Chain Rewards]", leftTitle: "Inaugural Milestone", leftBody: "Executes once as a special launch celebration for early ecosystem builders.", rightTitle: "Transparent Scoring", rightBody: "Every qualifying metric is verifiable directly through public blockchain records." },
+                    { num: 46, tag: "Section 4.2 • Quarterly Single-Winner Leaders Edition", pill: "Recurring Contest", title: "Transition to the Every-3-Months Single-Winner Edition", p1: "Following the completion of the initial five-rank event, the Leaders Contest transitions permanently into a recurring quarterly edition held once every 3 months.", p2: "Each quarterly edition features one single winner position with a maximum prize of $5,000, creating a focused, sustainable long-term milestone.", flow: "[Every 3 Months] -> [1 Single Winner Position] -> [Up to $5,000 Prize]", leftTitle: "Quarterly Cadence", leftBody: "A predictable 3-month cycle keeps community momentum active year-round.", rightTitle: "Focused Grand Prize", rightBody: "Concentrating rewards into one single winner position up to $5,000 maximizes competitive prestige." },
+                    { num: 47, tag: "Section 4.3 • Global Decentralized Exchange Vision", pill: "Global Exchange", title: "Competing With Binance and OKX Through Pure Self-Custody", p1: "Lonay's overarching engineering vision is to scale into a full-featured global decentralized exchange capable of rivaling tier-one centralized exchanges such as Binance and OKX.", p2: "While centralized giants require users to surrender private keys and trust corporate custody, Lonay delivers high-speed global trading where your keys and funds remain strictly in your own hands.", flow: "[Tier-1 Exchange Speed] + [100% Self-Custody] -> [Global Lonay Exchange]", leftTitle: "Exchange-Grade Liquidity", leftBody: "Deep multi-asset liquidity pools deliver fast execution and competitive spreads.", rightTitle: "Zero Custodial Risk", rightBody: "Trade globally without ever depositing funds into a centralized exchange wallet." },
+                    { num: 48, tag: "Section 4.4 • Native Mobile Applications Roadmap", pill: "Mobile Apps (Soon)", title: "Upcoming Official Apps on Google Play Store and Apple App Store", p1: "To bring self-custody trading and real-yield liquidity to hundreds of millions of mobile users worldwide, Lonay is developing native applications for Google Play Store (Android) and Apple App Store (iOS).", p2: "Both upcoming mobile applications are built around non-custodial Web3 architecture, becoming the first global mobile exchange uniting modern real yield with pure decentralized self-custody.", flow: "[Google Play Store (Android)] + [Apple App Store (iOS)] -> [Mobile Self-Custody DEX]", leftTitle: "Seamless Mobile UX", leftBody: "Intuitive mobile interfaces simplify wallet management, swaps, and pool monitoring.", rightTitle: "Local Key Encryption", rightBody: "Private keys are encrypted locally on the user's smartphone rather than stored on cloud servers." },
+                    { num: 49, tag: "Section 4.5 • Roadmap Phase 01 Architecture", pill: "Phase 01", title: "Core Smart Contract Deployment and Live Liquidity Pools", p1: "Phase 01 establishes the foundational immutable smart contracts on BNB Smart Chain, activating USDT and Bitcoin liquidity pools, single-transaction flash loans, internal decentralized bridge routing, and automated financial sharing.", p2: "Universal participation opens from $1.00 USDT with variable daily returns starting at 0.05% up to 1% daily on principal.", flow: "[Phase 01: Core Contracts + Live Pools + $1.00 Entry + 0.05%–1% Variable Yield]", leftTitle: "Live On-Chain Core", leftBody: "All primary yield engines operate autonomously on BNB Smart Chain.", rightTitle: "Inclusive Access", rightBody: "Low $1.00 USDT entry enables immediate global onboarding." },
+                    { num: 50, tag: "Section 4.6 • Roadmap Phase 02 Architecture", pill: "Phase 02", title: "CertiK 23/23 Verification, Analytics & Inaugural Contest", p1: "Phase 02 delivers public contract verification on BscScan, a perfect 23/23 security audit score on CertiK Skynet, live on-chain analytics, and the inaugural five-rank Leaders Contest.", p2: "Participants gain transparent, block-by-block visibility into swap turnover and pool liquidity depth.", flow: "[Phase 02: CertiK 23/23 Audit + BscScan Verification + Inaugural 5-Rank Contest]", leftTitle: "Verified Security", leftBody: "CertiK Skynet 23/23 scan provides public cryptographic proof of zero-flaw contract code.", rightTitle: "Ecosystem Recognition", rightBody: "Multi-platform explorer listings strengthen global visibility." },
+                    { num: 51, tag: "Section 4.7 • Roadmap Phase 03 Architecture", pill: "Phase 03", title: "Quarterly Single-Winner Leaders Competition Rollout", p1: "Phase 03 formalizes the transition from the one-time launch contest into the recurring quarterly edition held every 3 months with one single winner position and a maximum prize of $5,000.", p2: "Alongside the quarterly competition, cross-pool routing capacity expands to support higher daily swap volumes.", flow: "[Phase 03: Quarterly 3-Month Contest • 1 Winner • Up to $5,000 Prize]", leftTitle: "Sustainable Incentives", leftBody: "Quarterly scheduling aligns community growth with long-term protocol health.", rightTitle: "Expanded Pool Depth", rightBody: "Deeper reserves prepare the protocol for global exchange scaling." },
+                    { num: 52, tag: "Section 4.8 • Roadmap Phase 04 Architecture", pill: "Phase 04", title: "Global Decentralized Exchange & Mobile Store Launch", p1: "Phase 04 unveils the full global decentralized exchange competing alongside Binance and OKX, paired with official mobile app releases on Google Play Store (Android) and Apple App Store (iOS).", p2: "Throughout every milestone, Lonay preserves its foundational commitment: zero owner control and 100% user custody of private keys and funds.", flow: "[Phase 04: Global DEX + Google Play & Apple App Store Launch]", leftTitle: "Global Scale", leftBody: "High-throughput decentralized trading accessible from desktop and mobile worldwide.", rightTitle: "Unbroken Custody", rightBody: "Even at global exchange scale, users remain sole owners of their private keys." },
+                    { num: 53, tag: "Section 4.9 • Multi-Asset Pair Expansion Strategy", pill: "Pair Expansion", title: "Scaling Beyond Core Pairs Into High-Volume Global Markets", p1: "As Lonay transitions into a global decentralized exchange, liquidity pools expand to support additional high-volume digital asset pairs alongside foundational Bitcoin and USDT reserves.", p2: "Every new trading pair adheres to the same non-custodial settlement and real-fee capture principles.", flow: "[Core BTC/USDT Pairs] -> [Expanded Global BEP-20 Pairs] -> [Higher Swap Volume]", leftTitle: "Volume-Driven Listing", leftBody: "New pairs are prioritized based on genuine global trading demand and liquidity depth.", rightTitle: "Unified Fee Engine", rightBody: "Expanded pair turnover feeds directly into the protocol's real-yield architecture." },
+                    { num: 54, tag: "Section 4.10 • Institutional & Retail Liquidity Synergy", pill: "Ecosystem Growth", title: "How Retail Micro-Entries and Large Liquidity Providers Reinforce Each Other", p1: "Lonay's architecture welcomes both $1.00 USDT retail participants and large liquidity providers within the same transparent smart contract pool.", p2: "Larger liquidity contributions deepen pool reserves and reduce slippage, while broad retail participation drives continuous daily swap frequency.", flow: "[Retail Swap Frequency] + [Deep Liquidity Reserves] -> [Mutual Yield Growth]", leftTitle: "Aligned Incentives", leftBody: "Every participant benefits from deeper liquidity and higher transactional turnover.", rightTitle: "Equal Mathematical Rules", rightBody: "Smart contract logic treats every unit of liquidity with identical precision." },
+                    { num: 55, tag: "Section 4.11 • Cross-Border Financial Accessibility", pill: "Global Reach", title: "Serving Emerging and Developed Markets Without Gatekeepers", p1: "Millions of individuals worldwide face banking restrictions, high remittance fees, or limited access to global financial markets. Lonay requires only a standard Web3 wallet and internet access.", p2: "Starting from $1.00 USDT, participants anywhere in the world can interact with global Bitcoin and stablecoin liquidity pools directly.", flow: "[Global Internet Access] + [Self-Custody Wallet] -> [Borderless DeFi]", leftTitle: "24/7 Borderless Settlement", leftBody: "No geographic banking hours or cross-border wire delays.", rightTitle: "Financial Autonomy", rightBody: "Individuals maintain direct control over their digital wealth." },
+                    { num: 56, tag: "Section 4.12 • User Experience & Interface Simplicity", pill: "Intuitive Design", title: "Making Institutional DeFi Effortless for Everyday Users", p1: "Complex blockchain mechanics—such as atomic flash loans, internal bridge routing, and liquidity reserve balancing—run automatically behind a clean, intuitive user interface.", p2: "Participants can connect their wallet, execute swaps, and monitor real-time on-chain performance without writing a single line of code.", flow: "[Complex Smart Contract Engines] -> [Clean One-Click UI] -> [Effortless UX]", leftTitle: "Zero Coding Required", leftBody: "Automated smart contracts handle routing, fee capture, and settlement behind the scenes.", rightTitle: "Clear Metrics", rightBody: "Transparent dashboards display real-time pool activity and variable daily performance." },
+                    { num: 57, tag: "Section 4.13 • Decentralized Community Growth", pill: "Organic Network", title: "Transparent On-Chain Sharing and Community Expansion", p1: "Lonay's automated financial sharing engine rewards organic ecosystem growth transparently through verifiable smart contract rules rather than opaque off-chain promises.", p2: "Every sharing allocation is backed by actual transactional fee revenue generated within the protocol.", flow: "[Ecosystem Growth] -> [Higher Swap & Loan Volume] -> [Smart Contract Sharing]", leftTitle: "Sustainable Growth Loop", leftBody: "Community expansion directly increases internal exchange and pool utilization.", rightTitle: "On-Chain Accountability", rightBody: "All sharing logic executes deterministically inside immutable Solidity code." },
+                    { num: 58, tag: "Section 4.14 • Decentralized Regulatory Classification", pill: "Legal & Compliance", title: "Why Lonay Does Not Require MSB Licensing", p1: "Project Lonay operates strictly as a decentralized, non-custodial smart contract protocol deployed on BNB Smart Chain—not as a centralized bank, custodial broker, or corporate money transmitter holding client funds.", p2: "Because Lonay never takes custody of user assets or private keys and operates autonomously via ownerless code, it does not require Money Services Business (MSB) licensing.", flow: "[Non-Custodial Smart Contract] -> [Zero Asset Custody] -> [No MSB License Required]", leftTitle: "Pure Software Protocol", leftBody: "Lonay provides decentralized smart contract infrastructure rather than custodial financial intermediation.", rightTitle: "User Jurisdictional Duty", rightBody: "Each participant must personally observe local laws and digital-asset regulations in their own country." },
+                    { num: 59, tag: "Section 4.15 • Mandatory User Responsibility & Anti-Fraud Notice", pill: "User Safety Charter", title: "Personal Vigilance Against Fake Websites and Phishing Links", p1: "In a decentralized ecosystem with zero central administrators, absolute financial sovereignty carries absolute personal responsibility. Users must verify official links and protect their wallets against fraudulent domains and malicious extensions.", p2: "Because blockchain transactions are irreversible, if any mistake occurs or a wallet is compromised via a fake link, nobody in the world can reverse the transaction or recover lost funds.", flow: "[Verify Official Domain] -> [Protect Seed Phrase] -> [Prevent Irreversible Loss]", leftTitle: "Zero Transaction Reversal", leftBody: "Neither developers nor validators can undo a confirmed transaction on BNB Smart Chain.", rightTitle: "Strict Vigilance", rightBody: "Always double-check contract addresses and wallet approval prompts before signing." },
+                    { num: 60, tag: "Section 4.16 • Long-Term Institutional Vision", pill: "Decade Horizon", title: "Building Durable Web3 Financial Infrastructure for the Next Decade", p1: "By uniting real transactional yield, CertiK 23/23 zero-owner Solidity v0.8.20 security, $1.00 USDT accessibility, and a clear trajectory toward a global self-custody exchange, Lonay is built to endure across market cycles.", p2: "Every architectural decision prioritizes mathematical integrity, public verifiability, and individual cryptographic freedom.", flow: "[Real Yield] + [CertiK 23/23] + [Global Self-Custody DEX] -> [Enduring Legacy]", leftTitle: "Built to Last", leftBody: "Grounded in real on-chain utility rather than temporary market hype.", rightTitle: "Your Keys, Always", rightBody: "Empowering individuals worldwide with true self-custody financial infrastructure." },
+
+                    // Chapter 5: Technical Appendix, Mathematical Specifications & Operational Protocols (Pages 61 - 78)
+                    { num: 61, tag: "Appendix A.1 • Variable Yield Mathematical Model", pill: "Yield Specification", title: "Mathematical Formulation of Variable Daily Principal Returns", p1: "Lonay calculates variable daily returns on principal dynamically within a bounded range starting at 0.05% and scaling up to a maximum of 1% daily based on verified daily pool fee throughput.", p2: "Let R_daily represent the daily rate: 0.05% <= R_daily <= 1.00%, calibrated directly by daily swap volume, flash-loan utilization, and pair fee capture.", flow: "[R_daily = f(Swap_Vol, Flash_Fees, Bridge_Vol) | Bounded: 0.05% to 1.00%]", leftTitle: "Bounded Sustainability", leftBody: "Capping the daily ceiling at 1% prevents unsustainable over-distribution during brief spikes.", rightTitle: "Activity Sensitivity", rightBody: "Strong daily swap and loan activity drives the rate upward toward the 1% daily ceiling." },
+                    { num: 62, tag: "Appendix A.2 • Atomic Flash Loan Execution Lifecycle", pill: "Protocol Sequence", title: "Step-by-Step EVM Lifecycle of a Single-Transaction Flash Loan", p1: "Step 1: Borrower contract invokes the flash-loan function specifying requested liquidity. Step 2: Pool transfers liquidity and invokes the borrower's callback logic. Step 3: Borrower executes arbitrage or rebalancing.", p2: "Step 4: Pool verifies that post-execution balance equals or exceeds initial balance plus protocol fee; otherwise, the entire transaction reverts.", flow: "[1. Request] -> [2. Optimistic Transfer] -> [3. Callback] -> [4. Atomic Balance Assert]", leftTitle: "Single-Block Guarantee", leftBody: "All four steps execute inside one atomic EVM transaction frame.", rightTitle: "Invariant Enforcement", rightBody: "Strict post-balance assertions protect pool principal against any shortfall." },
+                    { num: 63, tag: "Appendix A.3 • Liquidity Pair Fee Distribution Flow", pill: "Fee Routing", title: "How DEX Swap Fees Flow From Traders to Pool Reserves", p1: "When a trader swaps Token A for Token B through a Lonay-connected liquidity pair, a fractional protocol fee is deducted automatically from the input amount prior to output calculation.", p2: "This fee remains inside the pool reserve, increasing the underlying value backing liquidity positions.", flow: "[Trader Input] -> [Fractional Fee Deduction] -> [Reserve Growth & Yield Pool]", leftTitle: "Automatic Collection", leftBody: "Zero manual fee harvesting is required; collection occurs inline with every swap.", rightTitle: "Continuous Compounding", rightBody: "Retained fees strengthen pair liquidity depth for subsequent trades." },
+                    { num: 64, tag: "Appendix A.4 • Internal BNB Bridge Routing Protocol", pill: "Bridge Mechanics", title: "Deterministic Liquidity Balancing Across Internal BSC Bridges", p1: "Internal decentralized bridges within BNB Smart Chain monitor reserve utilization across connected liquidity pools and route liquidity dynamically where swap demand is concentrated.", p2: "All transfers settle natively on BNB Smart Chain using verified BEP-20 smart contract calls.", flow: "[Pool Utilization Check] -> [Internal BSC Bridge Transfer] -> [Balanced Reserves]", leftTitle: "Native Consensus", leftBody: "No external off-chain relayers or third-party validator multisigs are required.", rightTitle: "Optimized Fee Yield", rightBody: "Balanced pools capture maximum swap volume across the BSC network." },
+                    { num: 65, tag: "Appendix A.5 • Non-Custodial Wallet Connection Standard", pill: "Web3 Integration", title: "Standardized RPC and Wallet Signing Architecture", p1: "Lonay communicates with user wallets exclusively through standard JSON-RPC Web3 providers on BNB Smart Chain (Chain ID: 56).", p2: "Users sign explicit transaction payloads locally on their devices, maintaining full visibility into target contract addresses and gas limits.", flow: "[Lonay DApp] -> [JSON-RPC Request] -> [Local User Wallet Signature] -> [BSC Chain 56]", leftTitle: "Chain ID 56 Verification", leftBody: "Wallets automatically verify BNB Smart Chain network parameters before broadcasting.", rightTitle: "Zero Server Key Storage", rightBody: "Lonay servers never receive, transmit, or store user private keys." },
+                    { num: 66, tag: "Appendix A.6 • Smart Contract Event Schema", pill: "Event Logging", title: "Structured On-Chain Events for Real-Time Indexing", p1: "Every core state transition in Lonay emits indexed Solidity events, enabling block explorers and analytics dashboards to reconstruct complete protocol history instantaneously.", p2: "Indexed parameters allow rapid filtering by participant wallet address, transaction type, and block timestamp.", flow: "[Contract Execution] -> [Indexed EVM Event Log] -> [BscScan & Analytics Feed]", leftTitle: "Full Auditability", leftBody: "Anyone can verify historical deposits, swaps, and settlements from block zero.", rightTitle: "Real-Time Dashboards", rightBody: "Event streams power live liquidity metrics without centralized databases." },
+                    { num: 67, tag: "Appendix A.7 • Gas Efficiency Benchmarks", pill: "Performance Metrics", title: "Computational Optimization Across Core Contract Functions", p1: "Lonay minimizes EVM gas consumption by packing storage slots efficiently, utilizing calldata over memory where appropriate, and avoiding unbounded storage loops.", p2: "Compact execution profiles keep transaction costs negligible on BNB Smart Chain.", flow: "[Packed Storage Slots] + [Calldata Optimization] -> [Minimal Gas Cost]", leftTitle: "O(1) Complexity", leftBody: "Core accounting operations execute in constant time regardless of total user count.", rightTitle: "Scalable Throughput", rightBody: "Supports thousands of concurrent daily interactions smoothly." },
+                    { num: 68, tag: "Appendix A.8 • Stablecoin Settlement Integrity (USDT)", pill: "Settlement Currency", title: "Why BEP-20 USDT Anchors Accessible Entry and Accounting", p1: "Using USDT on BNB Smart Chain allows participants to enter the protocol starting from $1.00 USDT with clear, globally understood unit-of-account stability.", p2: "Combining USDT settlement clarity with Bitcoin liquidity pair turnover bridges everyday usability with deep global market volume.", flow: "[$1.00 USDT Entry] -> [Stable Unit Accounting] + [Bitcoin Liquidity Volume]", leftTitle: "Clear Valuation", leftBody: "Participants easily track their principal and variable daily returns in USDT terms.", rightTitle: "Deep BSC Liquidity", rightBody: "BEP-20 USDT is among the most liquid assets on BNB Smart Chain." },
+                    { num: 69, tag: "Appendix A.9 • Bitcoin Liquidity Depth Analysis", pill: "Global Market Data", title: "Resilience of Bitcoin's Multi-Billion Dollar Daily Market", p1: "Across global spot and decentralized venues, Bitcoin consistently generates over $1,000,000,000 in daily trading volume, making it the deepest liquidity anchor in the digital asset industry.", p2: "Lonay taps into this continuous turnover through BTC/USDT pair provisioning and atomic arbitrage routing.", flow: "[$1B+ Daily Global BTC Volume] -> [Continuous Arbitrage & Swaps] -> [Pool Fees]", leftTitle: "Unmatched Liquidity", leftBody: "Global participation ensures continuous order flow regardless of regional market hours.", rightTitle: "Volume Over Price", rightBody: "Transactional turnover drives pool fees independently of spot price levels." },
+                    { num: 70, tag: "Appendix A.10 • Self-Custody Exchange Order Execution", pill: "DEX Mechanics", title: "How Lonay's Internal Swap Exchange Settles Trades Without Custody", p1: "Unlike centralized exchanges where user orders sit on a private server database, Lonay's internal Swap Exchange settles every trade atomically on-chain.", p2: "Tokens move directly from the user's wallet into the liquidity pool and the swapped tokens return to the user's wallet within the same transaction.", flow: "[Wallet Token A] -> [Atomic Pool Swap] -> [Wallet Token B in 1 Tx]", leftTitle: "Zero Exchange Deposit", leftBody: "Users never leave idle balances sitting inside an exchange custody wallet.", rightTitle: "Instant Settlement", rightBody: "Swapped assets are immediately available in your wallet upon block confirmation." },
+                    { num: 71, tag: "Appendix A.11 • Quarterly Leaders Edition Governance", pill: "Contest Rules", title: "Operational Framework for the Every-3-Months $5,000 Contest", p1: "After the inaugural one-time five-rank Leaders Contest concludes, the recurring quarterly edition operates on a strict 3-month calendar cycle.", p2: "Each quarterly cycle recognizes one single winner position with a maximum prize of $5,000, calculated transparently from verifiable on-chain activity.", flow: "[3-Month Quarter] -> [Transparent On-Chain Tracking] -> [1 Winner • Up to $5,000]", leftTitle: "Clear Qualification", leftBody: "Objective on-chain criteria eliminate subjective judging or favoritism.", rightTitle: "Recurring Motivation", rightBody: "Every 3 months offers a fresh opportunity for community leaders." },
+                    { num: 72, tag: "Appendix A.12 • Mobile Self-Custody Security Architecture", pill: "Mobile Security", title: "Key Isolation Standards for Upcoming iOS and Android Apps", p1: "Lonay's upcoming mobile applications for Google Play Store and Apple App Store are architected using hardware-backed keystore encryption (Secure Enclave on iOS and Android Keystore).", p2: "Private keys are generated and stored locally on the user's mobile device and are never transmitted to external servers.", flow: "[Mobile Secure Enclave] -> [Biometric Local Signing] -> [100% User Key Control]", leftTitle: "Biometric Protection", leftBody: "FaceID, TouchID, and device passcodes protect local wallet authorization.", rightTitle: "Full Backup Portability", rightBody: "Standard recovery phrases allow users to restore their self-custody wallet on any compatible device." },
+                    { num: 73, tag: "Appendix A.13 • Decentralized Compliance & Jurisdictional Framework", pill: "Regulatory Clarity", title: "Non-Custodial Software Status and User Self-Compliance", p1: "Because Lonay is a decentralized, ownerless smart contract protocol that never holds customer funds or private keys, it does not act as a custodial financial institution or require MSB licensing.", p2: "Participants interact voluntarily with public blockchain software and bear sole responsibility for complying with applicable laws, tax reporting, and regulations in their local jurisdiction.", flow: "[Autonomous Protocol] -> [No Custodial Intermediary] -> [User Local Law Compliance]", leftTitle: "Clear Legal Distinction", leftBody: "Non-custodial code execution differs fundamentally from centralized custodial money transmission.", rightTitle: "Personal Duty", rightBody: "Users should consult local legal or tax advisors regarding digital asset rules in their country." },
+                    { num: 74, tag: "Appendix A.14 • Anti-Phishing & Operational Checklist", pill: "Security Checklist", title: "Mandatory Pre-Transaction Verification Protocol for Users", p1: `Before signing any transaction on BNB Smart Chain, users should verify: (1) Official URL authenticity, (2) Contract address ${compactContractBadge}, (3) Token approval amount, and (4) Sufficient BNB for gas.`, p2: "Strict adherence to this checklist prevents phishing losses and irreversible user errors.", flow: "[1. Check URL] -> [2. Verify Contract] -> [3. Confirm Amount] -> [4. Sign Safely]", leftTitle: "Zero Recovery Guarantee", leftBody: "Because no central authority controls the blockchain, irreversible mistakes cannot be undone.", rightTitle: "Empowered Vigilance", rightBody: "A few seconds of verification protects your self-custody wallet permanently." },
+                    { num: 75, tag: "Appendix A.15 • Ecosystem Glossary (Part I)", pill: "Technical Glossary", title: "Key Definitions in Self-Custody & Real-Yield Architecture", p1: "Atomic Transaction: A blockchain operation that either executes completely or reverts entirely within a single block. Non-Custodial Wallet: A wallet where only the user possesses the private keys.", p2: "Flash Loan: An uncollateralized loan borrowed and repaid with fee inside a single transaction. Immutable Contract: Smart contract bytecode that cannot be altered or paused after deployment.", flow: "[Atomic Execution] + [Non-Custodial Keys] + [Immutable Code] = [DeFi Integrity]", leftTitle: "Precise Terminology", leftBody: "Clear technical definitions ensure shared understanding across global participants.", rightTitle: "Verifiable Concepts", rightBody: "Every term corresponds directly to observable on-chain mechanics." },
+                    { num: 76, tag: "Appendix A.16 • Ecosystem Glossary (Part II)", pill: "Technical Glossary", title: "Liquidity Pools, Internal Bridges, and Variable Yield Definitions", p1: "Liquidity Pool: A smart contract reserve holding paired tokens (such as USDT and Bitcoin) to facilitate decentralized swaps and loans. Internal BSC Bridge: Decentralized liquidity routing operating natively within BNB Smart Chain.", p2: "Variable Daily Rate: Dynamic return on principal starting at 0.05% up to 1% daily based on actual daily swap and loan activity.", flow: "[Liquidity Pool] + [Internal BSC Bridge] + [Variable 0.05%–1% Rate]", leftTitle: "Real-Yield Vocabulary", leftBody: "Distinguishes genuine fee-backed yield from inflationary token rewards.", rightTitle: "Transparent Metrics", rightBody: "All pool parameters are openly observable on BNB Smart Chain." },
+                    { num: 77, tag: "Appendix A.17 • Institutional & Developer Verification Guide", pill: "Audit Guide", title: "How Independent Researchers Verify Lonay on BNB Smart Chain", p1: `Independent auditors and technically proficient users can verify Lonay's contract deployment directly on BscScan and CertiK Skynet using address ${compactContractBadge}.`, p2: "Inspecting the contract's CertiK 23/23 scan report, storage slots, zero owner status, and transaction logs confirms deterministic Solidity v0.8.20 execution.", flow: "[BscScan & CertiK Skynet Lookup] -> [Verify 23/23 & Zero Owner] -> [Audit Logs]", leftTitle: "Don't Trust, Verify", leftBody: "Public blockchain infrastructure allows anyone to verify protocol claims independently.", rightTitle: "Open Transparency", rightBody: "Complete historical data remains permanently accessible on-chain." },
+                    { num: 78, tag: "Appendix A.18 • Executive Synthesis & Architectural Seal", pill: "Protocol Summary", title: "Complete Architectural Synthesis of Project Lonay", p1: "Project Lonay establishes a transparent, non-custodial, ownerless financial ecosystem on BNB Smart Chain—uniting five independent revenue engines, variable daily returns from 0.05% up to 1% on principal, CertiK 23/23 zero-flaw verification, $1.00 USDT accessibility, and a roadmap toward a global self-custody exchange.", p2: "With zero active owner control, immutable Solidity v0.8.20 security, and complete user key sovereignty, Lonay empowers participants worldwide to engage in real-yield decentralized finance.", flow: "[5 Revenue Engines] + [CertiK 23/23] + [100% Self-Custody] = [Project Lonay]", leftTitle: "Complete Self-Custody", leftBody: "Your private keys and digital assets remain exclusively in your control at every stage.", rightTitle: "Enduring Architecture", rightBody: "Built on real transactional utility for sustainable multi-year performance." }
+                ];
+
+                chapters.forEach((p, idx) => {
+                    const isGreen = idx % 2 === 1;
+                    const article = document.createElement('article');
+                    article.className = 'pdf-page' + (isGreen ? ' emerald-accent' : '');
+                    article.innerHTML = `
+                        <div class="page-top-bar">
+                            <span class="page-num-pill"><i class="fa-solid fa-file-pdf"></i> Page ${p.num}</span>
+                            <span class="page-chapter-tag">${p.tag}</span>
+                        </div>
+                        <div class="page-body">
+                            <div class="section-pill ${isGreen ? 'green' : ''}"><i class="fa-solid fa-layer-group"></i> ${p.pill}</div>
+                            <h2>${p.title}</h2>
+                            <p>${p.p1}</p>
+                            <p>${p.p2}</p>
+                            <div class="diagram-frame">
+                                <div class="diagram-title">Architectural Flow Schematic — Page ${p.num}</div>
+                                <div class="flow-strip">${p.flow}</div>
+                            </div>
+                            <div class="grid-2">
+                                <div class="card-tile ${isGreen ? 'green-border' : ''}">
+                                    <h4>${p.leftTitle}</h4>
+                                    <p>${p.leftBody}</p>
+                                </div>
+                                <div class="card-tile ${isGreen ? '' : 'green-border'}">
+                                    <h4>${p.rightTitle}</h4>
+                                    <p>${p.rightBody}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="page-footer-bar">
+                            <span>Whitepaper for Project Lonay</span>
+                            <span>Page ${p.num} of 81</span>
+                        </div>
+                    `;
+                    container.appendChild(article);
+                });
+
+                // PAGE 79: QUESTIONS & ANSWERS (PART I)
+                const page79 = document.createElement('article');
+                page79.className = 'pdf-page';
+                page79.innerHTML = `
+                    <div class="page-top-bar">
+                        <span class="page-num-pill"><i class="fa-solid fa-file-pdf"></i> Page 79</span>
+                        <span class="page-chapter-tag">Appendix B &bull; Frequently Asked Questions &amp; Answers (Part I)</span>
+                    </div>
+                    <div class="page-body">
+                        <div class="section-pill"><i class="fa-solid fa-circle-question"></i> Questions &amp; Answers — Part I</div>
+                        <h2>Technical, Yield, and Liquidity Pool Questions &amp; Answers</h2>
+                        <div class="faq-card">
+                            <h4>Q1. Why do pool fees remain sustainable regardless of Bitcoin's market price?</h4>
+                            <p>Because the underlying pool asset is Bitcoin—a global decentralized asset with over <span class="hand-num" style="font-size:1.2rem;">$1B+</span> in daily global trading volume—and Lonay's revenue does not rely on Bitcoin's spot price rising. Instead, fees are generated continuously from atomic flash loans, round-the-clock swaps, trading pair liquidity provisioning, and internal liquidity transfers across decentralized bridges within the BNB Smart Chain network.</p>
+                        </div>
+                        <div class="faq-card">
+                            <h4>Q2. How is the variable daily return rate of 0.05% to 1% on principal determined?</h4>
+                            <p>On your principal, the daily return rate is strictly variable: it starts at <span class="hand-num" style="font-size:1.2rem;">0.05%</span> and can reach up to a maximum of <span class="hand-num" style="font-size:1.2rem;">1%</span> daily when swap activity and pool loan demand are strong daily. It adjusts dynamically with genuine daily on-chain transactional volume.</p>
+                        </div>
+                        <div class="faq-card">
+                            <h4>Q3. How do single-transaction flash loans eliminate borrower default risk?</h4>
+                            <p>Flash loans execute atomically within a single blockchain transaction on BNB Smart Chain. If the borrowed liquidity plus the required protocol fee is not repaid before that exact transaction completes, the blockchain automatically reverts the entire execution.</p>
+                        </div>
+                        <div class="faq-card">
+                            <h4>Q4. What is the minimum amount required to participate in Project Lonay?</h4>
+                            <p>You can start interacting with Lonay's on-chain liquidity pools and internal non-custodial swap exchange starting from a minimum entry of <span class="hand-num" style="font-size:1.2rem;">$1.00</span> USDT on BNB Smart Chain.</p>
+                        </div>
+                        <div class="faq-card">
+                            <h4>Q5. What are the five independent revenue engines powering Lonay?</h4>
+                            <p>Lonay generates real on-chain revenue through: (1) pool loans and single-transaction flash liquidity, (2) continuous decentralized swap execution, (3) Bitcoin &amp; USDT pair liquidity plus internal decentralized BNB Smart Chain bridges, (4) the internal non-custodial Swap Exchange, and (5) automated smart contract financial sharing.</p>
+                        </div>
+                    </div>
+                    <div class="page-footer-bar">
+                        <span>Whitepaper for Project Lonay</span>
+                        <span>Page 79 of 81</span>
+                    </div>
+                `;
+                container.appendChild(page79);
+
+                // PAGE 80: QUESTIONS & ANSWERS (PART II) & SECURITY / LICENSING NOTICE
+                const page80 = document.createElement('article');
+                page80.className = 'pdf-page emerald-accent';
+                page80.innerHTML = `
+                    <div class="page-top-bar">
+                        <span class="page-num-pill"><i class="fa-solid fa-file-pdf"></i> Page 80</span>
+                        <span class="page-chapter-tag">Appendix C &bull; Frequently Asked Questions &amp; Answers (Part II)</span>
+                    </div>
+                    <div class="page-body">
+                        <div class="section-pill green"><i class="fa-solid fa-shield-halved"></i> Questions &amp; Answers — Part II</div>
+                        <h2>Governance, CertiK 23/23 Audit, Exchange Roadmap &amp; Safety Q&amp;A</h2>
+                        <div class="faq-card">
+                            <h4>Q6. Can any owner, developer, or company freeze my funds or change smart contract rules?</h4>
+                            <p>No. Lonay is deployed on BNB Smart Chain using Solidity <span class="hand-num" style="font-size:1.2rem;">v0.8.20</span>, verified on CertiK Skynet with a perfect <span class="hand-num" style="font-size:1.2rem;">23/23</span> score and zero flaws, zero active owner control, and zero administrative override privileges. Your private keys and funds remain strictly in your own custody.</p>
+                        </div>
+                        <div class="faq-card">
+                            <h4>Q7. How does the Leaders Contest work now and in the future?</h4>
+                            <p>The large five-rank Leaders Contest runs once as a special launch milestone, and in the future it transitions permanently into a recurring quarterly contest held every <span class="hand-num" style="font-size:1.2rem;">3</span> months featuring one single winner position with a maximum prize of <span class="hand-num" style="font-size:1.2rem;">$5,000</span>.</p>
+                        </div>
+                        <div class="faq-card">
+                            <h4>Q8. What is Lonay's vision for its global exchange and mobile apps?</h4>
+                            <p>Lonay is scaling into a global decentralized exchange competing with Binance and OKX, accompanied by upcoming official mobile apps on Google Play Store (Android) and Apple App Store (iOS) where your private keys and funds remain strictly under your own control.</p>
+                        </div>
+                        <div class="faq-card">
+                            <h4>Q9. Why does Project Lonay not require Money Services Business (MSB) licensing?</h4>
+                            <p>Because Lonay is a purely decentralized, non-custodial smart contract protocol—not a centralized company or custodian holding user funds or private keys—it does not require MSB licensing. However, every participant must personally observe their own country's legal restrictions and local regulations.</p>
+                        </div>
+                        <div class="faq-card" style="border-left-color:var(--green-primary);background:#f0fdf9;">
+                            <h4>Q10. What happens if a user makes a transaction mistake or clicks a fake phishing link?</h4>
+                            <p>Because all transactions on the Lonay decentralized exchange and BNB Smart Chain execute autonomously without central administrators, <strong>if any mistake occurs or a wallet is compromised via fake sites or phishing links, nobody in the world can reverse the transaction or assist in recovering funds</strong>. Always protect your wallet security and verify official links before signing.</p>
+                        </div>
+                    </div>
+                    <div class="page-footer-bar">
+                        <span>Whitepaper for Project Lonay</span>
+                        <span>Page 80 of 81</span>
+                    </div>
+                `;
+                container.appendChild(page80);
+
+                // PAGE 81: ENDING SPECULATIVE SCHEMES & PERMANENT GLOBAL EXCHANGE CHARTER
+                const page81 = document.createElement('article');
+                page81.className = 'pdf-page';
+                page81.innerHTML = `
+                    <div class="page-top-bar">
+                        <span class="page-num-pill"><i class="fa-solid fa-file-pdf"></i> Page 81</span>
+                        <span class="page-chapter-tag">Chapter VI &bull; Replacing Fraudulent Models With Permanent Global Infrastructure</span>
+                    </div>
+                    <div class="page-body">
+                        <div class="section-pill"><i class="fa-solid fa-crown"></i> Concluding Charter &amp; Market Transformation</div>
+                        <h2>Ending Unsustainable Schemes Through Mathematically Calibrated Real-Yield Infrastructure</h2>
+                        <p>
+                            <strong>Project Lonay</strong> was engineered to permanently replace fraudulent and structurally flawed crypto schemes that—even when their smart contract code contains no technical bugs—are mathematically doomed to collapse because they lack any genuine product, real market utility, or verifiable external revenue engine to sustain long-term operations.
+                        </p>
+                        <p>
+                            Historically, projects relying on static payout promises, unbacked investment tiers, or multi-generation referral structures inevitably fail: the moment new user recruitment slows down, liquidity dries up and the entire platform shuts down. <strong>Lonay Exchange</strong> eliminates that structural failure forever by uniting realistic, mathematically calibrated returns with <strong>five independent on-chain revenue engines</strong> that operate continuously whether the ecosystem serves <span class="hand-num" style="font-size:1.3rem;">1</span> participant or <span class="hand-num" style="font-size:1.3rem;">1,000,000</span> participants.
+                        </p>
+
+                        <div class="grid-2">
+                            <div class="card-tile">
+                                <h4>Why Legacy Schemes Always Collapse</h4>
+                                <p>Without real on-chain fee generation from swaps, flash loans, and liquidity pairs, static-base platforms depend entirely on continuous new deposits—making eventual illiquidity and shutdown a mathematical certainty.</p>
+                                <div class="flow-strip">[No Real Product] &rarr; [Inflow Slowdown] &rarr; [Liquidity Collapse]</div>
+                            </div>
+                            <div class="card-tile green-border">
+                                <h4>Why Lonay Operates Permanently</h4>
+                                <p>Backed by CertiK 23/23 audited ownerless code and 5 verifiable revenue sources, Lonay's variable daily yield (<span class="hand-num" style="font-size:1.2rem;">0.05% – 1%</span>) runs smoothly and uninterruptedly at any scale from 1 to 1,000,000+ users.</p>
+                                <div class="flow-strip">[5 Real Revenue Engines] &rarr; [Mathematical Equilibrium] &rarr; [Perpetual Uptime]</div>
+                            </div>
+                        </div>
+
+                        <div class="callout-box">
+                            <strong>The World's First Mobile Web3 Real-Yield &amp; Self-Custody Global Exchange</strong>
+                            In the near future, Lonay will launch its dedicated native mobile exchange applications on <strong>Google Play Store (Android)</strong> and <strong>Apple App Store (iOS)</strong>—becoming the first global exchange to unite modern, verifiable real-yield mechanics (surpassing legacy low-yield models) with pure Web3 decentralization and 100% user self-custody, in direct contrast to centralized custodial exchanges.
+                        </div>
+                    </div>
+                `;
+                container.appendChild(page81);
+            })();
+        </script>
+
+    </div>
+
+</body>
+</html>
