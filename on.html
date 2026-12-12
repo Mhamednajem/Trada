@@ -1,0 +1,1971 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lonay — Enterprise Blockchain &amp; Security Documentation</title>
+    <style>
+        :root {
+            --bg-page: #FFFFFF;
+            --bg-surface: #FAFAFE;
+            --bg-card: #FFFFFF;
+            --bg-purple-tint: #F5F0FF;
+            --bg-purple-deep: #3B0764;
+            --purple-primary: #6D28D9;
+            --purple-mid: #7C3AED;
+            --purple-light: #A78BFA;
+            --purple-border: #DDD6FE;
+            --purple-border-strong: #C4B5FD;
+            --text-dark: #1E1B4B;
+            --text-body: #334155;
+            --text-muted: #64748B;
+            --drawer-w: 345px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100vh;
+            background-color: var(--bg-page);
+            color: var(--text-dark);
+            line-height: 1.9;
+            overflow-x: hidden;
+        }
+
+        /* Top Enterprise Navigation Header */
+        .topbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 68px;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            border-bottom: 1.5px solid var(--purple-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+            z-index: 1200;
+        }
+
+        .topbar-brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text-dark);
+        }
+
+        .topbar-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            object-fit: cover;
+            border: 1.5px solid var(--purple-primary);
+            background: var(--bg-purple-tint);
+        }
+
+        .topbar-title {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--purple-primary);
+            letter-spacing: -0.2px;
+            white-space: nowrap;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .network-badge {
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: var(--bg-purple-tint);
+            color: var(--purple-primary);
+            border: 1px solid var(--purple-border-strong);
+            white-space: nowrap;
+        }
+
+        /* Left Purple Drawer Toggle Button */
+        .left-arrow-toggle {
+            position: fixed;
+            top: 84px;
+            left: 16px;
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--purple-mid), var(--purple-primary));
+            color: #FFFFFF;
+            border: 1.5px solid #5B21B6;
+            font-size: 1.2rem;
+            font-weight: 900;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 1300;
+            box-shadow: 0 8px 22px rgba(109, 40, 217, 0.28);
+            transition: transform 0.2s ease, left 0.28s ease;
+        }
+
+        .left-arrow-toggle:hover {
+            transform: scale(1.05);
+        }
+
+        .left-arrow-toggle.drawer-open {
+            left: calc(var(--drawer-w) + 14px);
+        }
+
+        /* Slide-Out Left Purple Sidebar */
+        .left-drawer {
+            position: fixed;
+            top: 68px;
+            left: 0;
+            width: var(--drawer-w);
+            height: calc(100vh - 68px);
+            background: #FFFFFF;
+            border-right: 1.5px solid var(--purple-border);
+            overflow-y: auto;
+            padding: 18px 14px 64px;
+            z-index: 1150;
+            transform: translateX(-100%);
+            transition: transform 0.28s ease;
+            box-shadow: 12px 0 32px rgba(30, 27, 75, 0.06);
+        }
+
+        .left-drawer.open {
+            transform: translateX(0);
+        }
+
+        .left-drawer::-webkit-scrollbar {
+            width: 5px;
+        }
+        .left-drawer::-webkit-scrollbar-thumb {
+            background: var(--purple-border-strong);
+            border-radius: 999px;
+        }
+
+        .drawer-group-title {
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.85px;
+            color: var(--purple-primary);
+            padding: 14px 10px 6px;
+        }
+
+        .drawer-nav-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 10px 11px;
+            margin-bottom: 4px;
+            border-radius: 10px;
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--text-dark);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .drawer-nav-btn:hover {
+            background: var(--bg-purple-tint);
+            color: var(--purple-primary);
+        }
+
+        .drawer-nav-btn.active {
+            background: var(--purple-primary);
+            color: #FFFFFF;
+            border-color: var(--purple-primary);
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(109, 40, 217, 0.22);
+        }
+
+        .drawer-nav-btn.active .drawer-mini-svg {
+            background: rgba(255, 255, 255, 0.18);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .drawer-nav-btn.active .drawer-mini-svg svg {
+            stroke: #FFFFFF;
+        }
+
+        .drawer-nav-left {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            min-width: 0;
+        }
+
+        .drawer-mini-svg {
+            width: 28px;
+            height: 28px;
+            flex: 0 0 28px;
+            border-radius: 8px;
+            background: var(--bg-purple-tint);
+            border: 1px solid var(--purple-border-strong);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .drawer-nav-label {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        /* Country Language Dropdown Box */
+        .country-box {
+            display: none;
+            background: var(--bg-surface);
+            border: 1.5px solid var(--purple-border-strong);
+            border-radius: 12px;
+            padding: 10px;
+            margin: 6px 0 14px;
+        }
+
+        .country-box.open {
+            display: block;
+        }
+
+        .country-group-hdr {
+            font-size: 0.7rem;
+            font-weight: 800;
+            color: var(--purple-primary);
+            padding: 6px 6px 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+
+        .country-video-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 7px 9px;
+            border-radius: 8px;
+            color: var(--text-dark);
+            text-decoration: none;
+            font-size: 0.81rem;
+            font-weight: 600;
+            transition: background 0.18s ease, color 0.18s ease;
+        }
+
+        .country-video-link:hover {
+            background: var(--bg-purple-tint);
+            color: var(--purple-primary);
+        }
+
+        /* Main Workspace (Clean White Enterprise Canvas) */
+        .main-stage {
+            position: relative;
+            z-index: 1;
+            padding: 94px 36px 88px 76px;
+            max-width: 1140px;
+            margin: 0 auto;
+            transition: margin-left 0.28s ease;
+        }
+
+        .main-stage.shifted {
+            margin-left: var(--drawer-w);
+        }
+
+        .section-view {
+            display: none;
+            animation: fadeView 0.25s ease;
+        }
+
+        .section-view.active {
+            display: block;
+        }
+
+        @keyframes fadeView {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Enterprise Section Headers */
+        .section-header-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+            padding-bottom: 18px;
+            border-bottom: 2px solid var(--purple-border);
+            flex-wrap: wrap;
+        }
+
+        .section-icon-badge {
+            width: 58px;
+            height: 58px;
+            border-radius: 15px;
+            background: var(--bg-purple-tint);
+            border: 1.5px solid var(--purple-border-strong);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 0 58px;
+            box-shadow: 0 4px 14px rgba(109, 40, 217, 0.08);
+        }
+
+        .section-title {
+            font-size: 2.18rem;
+            font-weight: 900;
+            color: var(--text-dark);
+            line-height: 1.22;
+            letter-spacing: -0.4px;
+        }
+
+        .section-kicker {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--purple-primary);
+            margin-bottom: 4px;
+        }
+
+        /* Centered Global Animated Blockchain Mesh Network Panel */
+        .animated-blockchain-visual {
+            width: 100%;
+            max-width: 960px;
+            margin: 0 auto 30px auto;
+            border-radius: 20px;
+            background: radial-gradient(circle at 50% 50%, #F5F0FF 0%, #EDE9FE 55%, #FFFFFF 100%);
+            border: 1.5px solid var(--purple-border-strong);
+            padding: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: 0 12px 32px rgba(109, 40, 217, 0.09);
+        }
+
+        @keyframes pulseLink {
+            0% { stroke-dashoffset: 36; opacity: 0.55; }
+            50% { opacity: 1; }
+            100% { stroke-dashoffset: 0; opacity: 0.55; }
+        }
+
+        @keyframes orbitSlow {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes orbitReverse {
+            0% { transform: rotate(360deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        @keyframes nodePulse {
+            0%, 100% { transform: scale(1); opacity: 0.92; }
+            50% { transform: scale(1.14); opacity: 1; }
+        }
+
+        .mesh-link-flow {
+            stroke-dasharray: 6 6;
+            animation: pulseLink 2.4s linear infinite;
+        }
+
+        .mesh-ring-cw {
+            transform-origin: 460px 130px;
+            animation: orbitSlow 38s linear infinite;
+        }
+
+        .mesh-ring-ccw {
+            transform-origin: 460px 130px;
+            animation: orbitReverse 28s linear infinite;
+        }
+
+        .mesh-node-pulse {
+            animation: nodePulse 3s ease-in-out infinite;
+        }
+
+        /* Long-Form Enterprise White & Purple Documentation Cards */
+        .prose-card {
+            background: var(--bg-card);
+            border: 1.5px solid var(--purple-border);
+            border-left: 5px solid var(--purple-primary);
+            border-radius: 14px;
+            padding: 28px 32px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 18px rgba(30, 27, 75, 0.035);
+        }
+
+        .prose-card h3 {
+            font-size: 1.26rem;
+            font-weight: 800;
+            color: var(--purple-primary);
+            margin-bottom: 14px;
+            letter-spacing: -0.15px;
+        }
+
+        .prose-card p {
+            color: var(--text-body);
+            font-size: 1.01rem;
+            margin-bottom: 16px;
+        }
+
+        .prose-card p:last-child {
+            margin-bottom: 0;
+        }
+
+        .cards-two {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 18px;
+            margin: 24px 0;
+        }
+
+        .highlight-box {
+            background: var(--bg-purple-tint);
+            border: 1.5px solid var(--purple-border-strong);
+            border-radius: 14px;
+            padding: 22px 24px;
+        }
+
+        .highlight-box h4 {
+            font-size: 1.06rem;
+            font-weight: 800;
+            color: var(--purple-primary);
+            margin-bottom: 8px;
+        }
+
+        .highlight-box p {
+            font-size: 0.95rem;
+            color: var(--text-body);
+            margin-bottom: 0;
+        }
+
+        /* Section Architectural Illustration Frame */
+        .diagram-panel {
+            background: var(--bg-surface);
+            border: 1.5px solid var(--purple-border-strong);
+            border-radius: 16px;
+            padding: 22px;
+            margin: 26px 0;
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .ext-link-card {
+            display: block;
+            text-decoration: none;
+            background: #FFFFFF;
+            border: 1.5px solid var(--purple-border-strong);
+            border-radius: 14px;
+            padding: 20px 22px;
+            transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .ext-link-card:hover {
+            border-color: var(--purple-primary);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(109, 40, 217, 0.1);
+        }
+
+        .ext-link-card h4 {
+            color: var(--purple-primary);
+            font-size: 1.02rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .ext-link-card p {
+            color: var(--text-body);
+            font-size: 0.92rem;
+            margin-bottom: 0;
+        }
+
+        .domain-box {
+            background: var(--bg-purple-tint);
+            border: 2px solid var(--purple-primary);
+            border-radius: 18px;
+            padding: 40px 28px;
+            text-align: center;
+            margin-top: 16px;
+        }
+
+        .domain-pill {
+            display: inline-block;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--purple-primary);
+            background: #FFFFFF;
+            border: 2px solid var(--purple-primary);
+            padding: 12px 30px;
+            border-radius: 12px;
+            margin: 18px 0;
+        }
+
+        @media (max-width: 820px) {
+            .network-badge {
+                display: none;
+            }
+            .main-stage {
+                padding: 86px 18px 72px 18px;
+            }
+            .main-stage.shifted {
+                margin-left: 0;
+            }
+            .left-arrow-toggle {
+                top: auto;
+                bottom: 20px;
+                left: 16px;
+            }
+            .left-arrow-toggle.drawer-open {
+                left: 16px;
+            }
+            .section-title {
+                font-size: 1.65rem;
+            }
+            .prose-card {
+                padding: 20px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Enterprise Header -->
+    <header class="topbar">
+        <a href="#sec-1" class="topbar-brand" onclick="openSection('sec-1'); return false;">
+            <img src="uuu.png" alt="Lonay Icon" class="topbar-icon" onerror="this.style.display='none';">
+            <span class="topbar-title">Lonay Blockchain &amp; Security</span>
+        </a>
+        <div class="topbar-right">
+            <span class="network-badge">BNB Chain • USDT</span>
+        </div>
+    </header>
+
+    <!-- Left Purple Slide-Out Menu Toggle -->
+    <button type="button" class="left-arrow-toggle" id="leftArrowBtn" onclick="toggleLeftDrawer()" aria-label="Toggle Navigation Drawer">
+        ➜
+    </button>
+
+    <!-- Slide-Out Left Purple Sidebar Drawer -->
+    <aside class="left-drawer" id="leftDrawer">
+        <div class="drawer-group-title">Country Guides</div>
+        <button type="button" class="drawer-nav-btn" id="countryAccordionBtn" onclick="toggleCountryBox()">
+            <span class="drawer-nav-left">
+                <span class="drawer-mini-svg">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                </span>
+                <span class="drawer-nav-label">Countries (12 Languages)</span>
+            </span>
+            <span id="countryArrow">▼</span>
+        </button>
+
+        <div class="country-box" id="countryBox">
+            <div class="country-group-hdr">Global Countries</div>
+            <a class="country-video-link" href="https://www.youtube.com/watch?v=SSo_EIwHSd4" target="_blank" rel="noopener noreferrer">
+                <span>🇺🇸 United States (English)</span><span>YouTube ↗</span>
+            </a>
+            <a class="country-video-link" href="https://www.youtube.com/watch?v=3rL0OIXbMio" target="_blank" rel="noopener noreferrer">
+                <span>🇬🇧 United Kingdom (English)</span><span>YouTube ↗</span>
+            </a>
+            <a class="country-video-link" href="https://www.youtube.com/watch?v=ptD-JjcWNt4" target="_blank" rel="noopener noreferrer">
+                <span>🇩🇪 Germany (German)</span><span>YouTube ↗</span>
+            </a>
+            <a class="country-video-link" href="https://www.youtube.com/watch?v=4FU3tc-foaI" target="_blank" rel="noopener noreferrer">
+                <span>🇨🇭 Switzerland (German)</span><span>YouTube ↗</span>
+            </a>
+            <a class="country-video-link" href="https://youtu.be/bKtFYnrDXFk?si=X909GKOfbbZu9nSs" target="_blank" rel="noopener noreferrer">
+                <span>🇫🇷 France (French)</span><span>YouTube ↗</span>
+            </a>
+            <a class="country-video-link" href="https://youtu.be/knR1MnVHD_A?si=-Sxy6PyVxPiycQlV" target="_blank" rel="noopener noreferrer">
+                <span>🇯🇵 Japan (Japanese)</span><span>YouTube ↗</span>
+            </a>
+            <a class="country-video-link" href="https://youtu.be/9gOOZgo9YDU?si=kNZWgQ4QBI27lhzU" target="_blank" rel="noopener noreferrer">
+                <span>🇰🇷 South Korea (Korean)</span><span>YouTube ↗</span>
+            </a>
+            <a class="country-video-link" href="https://youtu.be/SeXq73dOP-o?si=HN2mrzWnH-kckG1y" target="_blank" rel="noopener noreferrer">
+                <span>🇹🇷 Turkey (Turkish)</span><span>YouTube ↗</span>
+            </a>
+            <a class="country-video-link" href="https://youtu.be/RaQKTgGyyyo?si=aSXHPpechgC3tcbu" target="_blank" rel="noopener noreferrer">
+                <span>🇮🇳 India (Hindi / English)</span><span>YouTube ↗</span>
+            </a>
+            <a class="country-video-link" href="https://youtu.be/dZid_N5i6Tg?si=zkR8w6ZkVatwZSvG" target="_blank" rel="noopener noreferrer">
+                <span>🇧🇷 Brazil (Portuguese)</span><span>YouTube ↗</span>
+            </a>
+            <a class="country-video-link" href="https://youtu.be/ksZ6YhrErOk?si=7M28-qOGJe7dRyJ5" target="_blank" rel="noopener noreferrer">
+                <span>🇷🇺 Russia (Russian)</span><span>YouTube ↗</span>
+            </a>
+
+            <div class="country-group-hdr">Arab Country</div>
+            <a class="country-video-link" href="https://www.youtube.com/watch?v=J4JB6etn5Bw" target="_blank" rel="noopener noreferrer">
+                <span>🇸🇦 Saudi Arabia (Arabic)</span><span>YouTube ↗</span>
+            </a>
+        </div>
+
+        <div class="drawer-group-title">Documentation Sections</div>
+        <div id="drawerSectionsContainer"></div>
+    </aside>
+
+    <!-- Single-View Independent Section Workspace -->
+    <main class="main-stage" id="mainStage"></main>
+
+    <script>
+        const SECTIONS = [
+            {
+                id: "sec-1",
+                kicker: "Core Protocol Architecture",
+                title: "What Is Blockchain & Its Core Advantages?",
+                showAnimatedBlockchainGraphic: true,
+                svgIcon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>`,
+                blocks: [
+                    {
+                        heading: "1. Distributed Ledger Architecture & Cryptographic Block Linking",
+                        paragraphs: [
+                            "A blockchain is an append-only, distributed digital ledger maintained across a decentralized network of independent computer nodes operating across global jurisdictions. Unlike legacy institutional databases where a single central server holds exclusive write privileges and can silently alter historical rows, a blockchain partitions validated transactions into sequential cryptographic blocks that are replicated simultaneously across thousands of geographically dispersed nodes.",
+                            "Each newly produced block contains a batch of digitally signed transactions, a precise block timestamp, a state commitment root, and the cryptographic hash digest of the immediately preceding block header. Because every block mathematically anchors itself to its parent block, the entire ledger forms an unbroken, verifiable chain stretching all the way back to the genesis block.",
+                            "If any single participant attempts to modify even a single digit inside a previously confirmed block, the cryptographic hash of that block changes instantaneously. That altered hash immediately breaks linkage with every subsequent block in the chain, allowing honest nodes across the network to detect and reject the tampered copy automatically."
+                        ]
+                    },
+                    {
+                        heading: "2. Core Advantages: Immutability, Transparency & Continuous Availability",
+                        paragraphs: [
+                            "The primary operational advantage of blockchain infrastructure is cryptographic immutability paired with transparent public auditability. Every confirmed transfer, smart contract deployment, and state update produces an auditable on-chain record that anyone can verify independently without relying on private spreadsheets or intermediary attestations.",
+                            "Second, decentralized blockchains eliminate single points of failure. Because consensus and state storage are distributed across independent validators and full nodes rather than hosted inside a single corporate data center, the ledger continues processing transactions 24 hours a day, 365 days a year without scheduled banking downtime or central shutdown switches.",
+                            "Third, programmable smart contracts enable deterministic rule enforcement. Once deployed and renounced on-chain, contract rules execute strictly according to published bytecode rather than discretionary human intervention, giving global participants predictable settlement and verifiable trust."
+                        ]
+                    },
+                    {
+                        heading: "3. Real-World Settlement Efficiency & Self-Sovereign Ownership",
+                        paragraphs: [
+                            "In traditional cross-border settlement workflows, moving value between parties frequently passes through multiple clearing houses, correspondent intermediaries, and manual reconciliation cycles that add delays and opaque fees. On a modern high-throughput network such as BNB Chain, peer-to-peer transfers of BEP-20 USDT settle directly between cryptographic addresses in seconds.",
+                            "Participants retain direct self-custody over their digital assets through public-private key pairs. Assets are authorized strictly by cryptographic signatures generated locally by the key holder, ensuring that no third-party custodian can freeze or redirect funds held inside a self-custodied wallet."
+                        ]
+                    },
+                    {
+                        heading: "4. Enterprise Verification & Deterministic Audit Trail",
+                        paragraphs: [
+                            "Every transaction submitted to the network generates an immutable receipt containing the exact block height, gas consumed, event logs, and status code. Auditors, engineers, and everyday users can query the canonical ledger directly without needing institutional gatekeepers or bilateral reconciliation meetings.",
+                            "This transparent settlement architecture enables global interoperability across wallets, block explorers, and decentralized applications while preserving strict cryptographic integrity at every block height."
+                        ]
+                    }
+                ],
+                highlights: [
+                    { title: "Cryptographic Immutability", text: "Hash-linked block headers make historical transaction tampering immediately detectable across every synchronized node." },
+                    { title: "Zero Single Point of Failure", text: "Distributed validation and multi-node replication sustain continuous global uptime without central server bottlenecks." },
+                    { title: "Deterministic Smart Execution", text: "Auditable on-chain bytecode enforces transparent rules automatically without manual intermediary approvals." }
+                ],
+                diagramSvg: `<svg width="100%" height="190" viewBox="0 0 900 190" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#6D28D9"/>
+                            <stop offset="100%" stop-color="#4C1D95"/>
+                        </linearGradient>
+                    </defs>
+                    <rect x="20" y="25" width="240" height="140" rx="14" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2.5"/>
+                    <rect x="20" y="25" width="240" height="36" rx="14" fill="url(#g1)"/>
+                    <text x="140" y="48" fill="#FFFFFF" font-size="13" font-weight="800" text-anchor="middle">BLOCK N-1 (VERIFIED)</text>
+                    <text x="140" y="88" fill="#1E1B4B" font-size="12" font-weight="700" text-anchor="middle">Transactions + Merkle Root</text>
+                    <text x="140" y="114" fill="#6D28D9" font-size="11" font-weight="700" text-anchor="middle">Header Hash: 0x7A4F...91C</text>
+                    <text x="140" y="140" fill="#64748B" font-size="11" text-anchor="middle">Consensus Finalized</text>
+
+                    <line x1="260" y1="95" x2="330" y2="95" stroke="#6D28D9" stroke-width="3"/>
+                    <polygon points="330,95 320,89 320,101" fill="#6D28D9"/>
+
+                    <rect x="330" y="25" width="240" height="140" rx="14" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.5"/>
+                    <rect x="330" y="25" width="240" height="36" rx="14" fill="url(#g1)"/>
+                    <text x="450" y="48" fill="#FFFFFF" font-size="13" font-weight="800" text-anchor="middle">BLOCK N (LINKED)</text>
+                    <text x="450" y="88" fill="#1E1B4B" font-size="12" font-weight="700" text-anchor="middle">Prev Hash: 0x7A4F...91C</text>
+                    <text x="450" y="114" fill="#6D28D9" font-size="11" font-weight="700" text-anchor="middle">Header Hash: 0x3E9B...04D</text>
+                    <text x="450" y="140" fill="#64748B" font-size="11" text-anchor="middle">Tamper-Evident Seal</text>
+
+                    <line x1="570" y1="95" x2="640" y2="95" stroke="#6D28D9" stroke-width="3"/>
+                    <polygon points="640,95 630,89 630,101" fill="#6D28D9"/>
+
+                    <rect x="640" y="25" width="240" height="140" rx="14" fill="#F5F0FF" stroke="#6D28D9" stroke-width="2.5"/>
+                    <rect x="640" y="25" width="240" height="36" rx="14" fill="url(#g1)"/>
+                    <text x="760" y="48" fill="#FFFFFF" font-size="13" font-weight="800" text-anchor="middle">BLOCK N+1 (GLOBAL SYNC)</text>
+                    <text x="760" y="88" fill="#1E1B4B" font-size="12" font-weight="700" text-anchor="middle">Prev Hash: 0x3E9B...04D</text>
+                    <text x="760" y="114" fill="#6D28D9" font-size="11" font-weight="700" text-anchor="middle">Header Hash: 0x9C12...88A</text>
+                    <text x="760" y="140" fill="#64748B" font-size="11" text-anchor="middle">Perpetual Node Replication</text>
+                </svg>`
+            },
+            {
+                id: "sec-2",
+                kicker: "Infrastructure Layer",
+                title: "BNB Chain Network Architecture",
+                svgIcon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="5" r="2"/><circle cx="19" cy="19" r="2"/><circle cx="5" cy="19" r="2"/><line x1="14.2" y1="9.8" x2="17.5" y2="6.5"/><line x1="9.8" y1="9.8" x2="6.5" y2="6.5"/><line x1="14.2" y1="14.2" x2="17.5" y2="17.5"/><line x1="9.8" y1="14.2" x2="6.5" y2="17.5"/></svg>`,
+                blocks: [
+                    {
+                        heading: "1. EVM Execution Engine & Validator Block Production",
+                        paragraphs: [
+                            "BNB Chain provides an Ethereum Virtual Machine (EVM) compatible execution layer engineered for rapid block finality, predictable gas metering, and high daily transaction throughput. When a user signs a payload with their wallet key, the transaction broadcasts across the peer-to-peer gossip layer into validator memory pools worldwide.",
+                            "Active validators assemble valid transactions into ordered blocks and execute every smart contract opcode deterministically inside the EVM. Because EVM state transitions are strictly deterministic, every full node independently verifying the block computes the exact same resulting state root."
+                        ]
+                    },
+                    {
+                        heading: "2. Low-Latency Settlement & Native Gas Economics",
+                        paragraphs: [
+                            "Short block intervals allow transactions on BNB Chain to achieve confirmation rapidly without prolonged congestion queues. Transaction fees are denominated in native BNB, keeping routine token transfers, approvals, and smart contract interactions affordable for global users.",
+                            "Maintained validator synchronization and open RPC endpoints ensure that wallets, block explorers, and decentralized applications can query live balances and contract state with high reliability."
+                        ]
+                    },
+                    {
+                        heading: "3. Multi-Node State Synchronization & Archival Integrity",
+                        paragraphs: [
+                            "Full nodes continuously validate incoming block headers, verify elliptic curve signatures, and replay EVM state transitions locally. Archive nodes additionally retain historical state snapshots at every block height, allowing developers and auditors to inspect historical account balances and contract storage at any past timestamp.",
+                            "This multi-tier node topology guarantees that decentralized applications remain responsive under peak global traffic while preserving complete cryptographic verifiability from block zero onward."
+                        ]
+                    }
+                ],
+                highlights: [
+                    { title: "Full EVM Compatibility", text: "Executes standard Solidity smart contract bytecode with deterministic state roots across all nodes." },
+                    { title: "High-Speed Block Cadence", text: "Delivers rapid block inclusion and prompt confirmation receipts on public explorers." },
+                    { title: "Efficient BNB Gas Costs", text: "Keeps operational fees low for routine BEP-20 transfers and contract interactions." }
+                ],
+                diagramSvg: `<svg width="100%" height="165" viewBox="0 0 900 165" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="25" y="32" width="190" height="100" rx="14" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2.2"/>
+                    <text x="120" y="72" fill="#6D28D9" font-size="13" font-weight="800" text-anchor="middle">1. Signed Payload</text>
+                    <text x="120" y="98" fill="#334155" font-size="11" text-anchor="middle">ECDSA Wallet Signature</text>
+                    <line x1="215" y1="82" x2="255" y2="82" stroke="#6D28D9" stroke-width="2.5"/>
+                    <rect x="255" y="32" width="190" height="100" rx="14" fill="#F5F0FF" stroke="#6D28D9" stroke-width="2.2"/>
+                    <text x="350" y="72" fill="#6D28D9" font-size="13" font-weight="800" text-anchor="middle">2. Validator Ordering</text>
+                    <text x="350" y="98" fill="#334155" font-size="11" text-anchor="middle">Block Assembly &amp; Consensus</text>
+                    <line x1="445" y1="82" x2="485" y2="82" stroke="#6D28D9" stroke-width="2.5"/>
+                    <rect x="485" y="32" width="190" height="100" rx="14" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2.2"/>
+                    <text x="580" y="72" fill="#6D28D9" font-size="13" font-weight="800" text-anchor="middle">3. EVM Execution</text>
+                    <text x="580" y="98" fill="#334155" font-size="11" text-anchor="middle">Deterministic Bytecode Run</text>
+                    <line x1="675" y1="82" x2="715" y2="82" stroke="#6D28D9" stroke-width="2.5"/>
+                    <rect x="715" y="32" width="160" height="100" rx="14" fill="#6D28D9"/>
+                    <text x="795" y="72" fill="#FFFFFF" font-size="13" font-weight="800" text-anchor="middle">4. State Root</text>
+                    <text x="795" y="98" fill="#EDE9FE" font-size="11" text-anchor="middle">Committed On-Chain</text>
+                </svg>`
+            },
+            {
+                id: "sec-3",
+                kicker: "Token Settlement Standard",
+                title: "BEP-20 Standard & USDT on BNB Chain",
+                svgIcon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 8h6M12 8v8M8.5 11.5c0 1.5 7 1.5 7 0"/></svg>`,
+                blocks: [
+                    {
+                        heading: "1. Internal Balance Mappings & Standardized Token Interfaces",
+                        paragraphs: [
+                            "The BEP-20 specification defines a uniform smart contract interface for fungible digital assets on BNB Chain. Rather than existing as standalone files inside your phone or browser, your BEP-20 USDT balance is recorded inside an internal ledger mapping stored within the USDT smart contract's on-chain storage.",
+                            "When you initiate a transfer, your wallet submits a signed call to the token contract's transfer function. The contract verifies that your recorded balance covers the transfer amount, subtracts the amount from your address mapping, adds it to the recipient's mapping, and emits a permanent Transfer event log."
+                        ]
+                    },
+                    {
+                        heading: "2. Gas Fee Mechanics & Contract Address Verification",
+                        paragraphs: [
+                            "Every state-changing call to the BEP-20 USDT contract—whether transferring tokens or granting a spender allowance—requires a small amount of native BNB to compensate validators for computation and storage writes.",
+                            "Because anyone can deploy a contract with a similar ticker symbol, enterprise operational discipline requires verifying the exact official BEP-20 USDT contract address on a trusted block explorer before sending or receiving funds."
+                        ]
+                    },
+                    {
+                        heading: "3. Decimal Precision & Atomic Balance Accounting",
+                        paragraphs: [
+                            "BEP-20 tokens track balances as unsigned 256-bit integers scaled by a fixed decimals constant (18 decimals on BNB Chain). Using exact integer arithmetic eliminates floating-point rounding discrepancies across all smart contracts, wallets, and decentralized liquidity pools.",
+                            "Furthermore, standardized read getters including balanceOf(address), totalSupply(), and allowance(owner, spender) allow any wallet or auditor to inspect token accounting transparently in real time."
+                        ]
+                    }
+                ],
+                highlights: [
+                    { title: "Contract-Tracked Balances", text: "Token holdings reside in verifiable on-chain contract mappings tied to your public address." },
+                    { title: "BNB Gas Requirement", text: "Maintain a modest native BNB balance so BEP-20 USDT transactions execute without delay." },
+                    { title: "Immutable Event Logs", text: "Every transfer emits indexed Transfer logs readable across all block explorers." }
+                ],
+                diagramSvg: `<svg width="100%" height="160" viewBox="0 0 900 160" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="30" y="30" width="250" height="100" rx="14" fill="#F5F0FF" stroke="#6D28D9" stroke-width="2.2"/>
+                    <text x="155" y="70" fill="#6D28D9" font-size="13" font-weight="800" text-anchor="middle">Verify BEP-20 Contract</text>
+                    <text x="155" y="96" fill="#334155" font-size="11" text-anchor="middle">Confirm BNB Chain Network</text>
+                    <line x1="280" y1="80" x2="325" y2="80" stroke="#6D28D9" stroke-width="2.5"/>
+                    <rect x="325" y="30" width="250" height="100" rx="14" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2.2"/>
+                    <text x="450" y="70" fill="#6D28D9" font-size="13" font-weight="800" text-anchor="middle">Pay Gas in Native BNB</text>
+                    <text x="450" y="96" fill="#334155" font-size="11" text-anchor="middle">Invoke transfer(to, amount)</text>
+                    <line x1="575" y1="80" x2="620" y2="80" stroke="#6D28D9" stroke-width="2.5"/>
+                    <rect x="620" y="30" width="250" height="100" rx="14" fill="#6D28D9"/>
+                    <text x="745" y="70" fill="#FFFFFF" font-size="13" font-weight="800" text-anchor="middle">Updated On-Chain Ledger</text>
+                    <text x="745" y="96" fill="#EDE9FE" font-size="11" text-anchor="middle">Transfer Event Emitted</text>
+                </svg>`
+            },
+            {
+                id: "sec-4",
+                kicker: "Governance & Immutability",
+                title: "Renounced Decentralized Smart Contracts",
+                svgIcon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16" r="1"/></svg>`,
+                blocks: [
+                    {
+                        heading: "1. Zero-Address Ownership Renouncement Mechanics",
+                        paragraphs: [
+                            "Smart contracts built with administrative access controls initially assign an owner address capable of invoking privileged configuration methods. When the deployer executes renounceOwnership(), the contract permanently overwrites the owner state variable with the cryptographic zero address: 0x0000000000000000000000000000000000000000.",
+                            "Because no human, institution, or private key generator can derive a valid signing key for the zero address, administrative privileges are permanently extinguished on-chain and can never be reclaimed."
+                        ]
+                    },
+                    {
+                        heading: "2. Autonomous Code Governance & Public Verification",
+                        paragraphs: [
+                            "Once ownership is renounced on a non-upgradeable verified contract, no administrator can alter fee parameters, pause user transfers, blacklist addresses, or inject arbitrary overrides. The contract operates strictly as an autonomous public utility governed by its immutable bytecode.",
+                            "Any participant can independently confirm renounced status by inspecting the contract's public owner() read method and OwnershipTransferred event log on a block explorer."
+                        ]
+                    },
+                    {
+                        heading: "3. Trust Minimization Through Verifiable Bytecode",
+                        paragraphs: [
+                            "In traditional software agreements, users must trust corporate administrators not to change terms unilaterally. In a renounced smart contract, trust is replaced by cryptographic proof: the deployed bytecode is locked in permanent storage, ensuring identical execution rules for every user worldwide.",
+                            "Combining verified source code with permanent zero-address ownership establishes an auditable, non-discretionary governance baseline."
+                        ]
+                    }
+                ],
+                highlights: [
+                    { title: "Unspendable Zero Address", text: "Ownership routes irreversibly to 0x000...000 where no private key exists." },
+                    { title: "No Privileged Overrides", text: "Eliminates unilateral admin changes after deployment and renouncement." },
+                    { title: "Transparent Read Proof", text: "Publicly verifiable at any time through the on-chain owner() state getter." }
+                ],
+                diagramSvg: `<svg width="100%" height="150" viewBox="0 0 900 150" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="30" y="28" width="260" height="94" rx="14" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2.2"/>
+                    <text x="160" y="68" fill="#6D28D9" font-size="13" font-weight="800" text-anchor="middle">renounceOwnership()</text>
+                    <text x="160" y="92" fill="#334155" font-size="11" text-anchor="middle">Final Administrative Transaction</text>
+                    <line x1="290" y1="75" x2="360" y2="75" stroke="#6D28D9" stroke-width="2.5"/>
+                    <rect x="360" y="28" width="510" height="94" rx="14" fill="#6D28D9"/>
+                    <text x="615" y="68" fill="#FFFFFF" font-size="13" font-weight="800" text-anchor="middle">owner = 0x0000000000000000000000000000000000000000</text>
+                    <text x="615" y="92" fill="#EDE9FE" font-size="11" text-anchor="middle">Immutable Autonomous Execution • Zero Admin Backdoors</text>
+                </svg>`
+            },
+            {
+                id: "sec-5",
+                kicker: "Resilience & Continuity",
+                title: "Perpetual Decentralized Systems",
+                svgIcon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`,
+                blocks: [
+                    {
+                        heading: "1. Eliminating Corporate Server & Subscription Dependencies",
+                        paragraphs: [
+                            "Conventional web applications rely on centralized cloud hosting, proprietary databases, and recurring administrative billing. If a vendor sunsets its servers or revokes API credentials, user records and application workflows halt immediately.",
+                            "In contrast, smart contracts and ledger histories deployed onto a decentralized blockchain reside inside the shared state replicated across independent validator and archive nodes worldwide."
+                        ]
+                    },
+                    {
+                        heading: "2. Multi-Node State Persistence Across Time",
+                        paragraphs: [
+                            "As long as network nodes continue producing blocks and maintaining peer-to-peer synchronization, deployed contracts remain callable and historical ledger entries remain verifiable without central permission or renewal fees.",
+                            "Even if a single frontend interface goes offline, any user or developer can interact directly with the underlying smart contracts through alternative RPC endpoints, command-line tools, or block explorer interfaces."
+                        ]
+                    },
+                    {
+                        heading: "3. Geographic Fault Tolerance & Censorship Resistance",
+                        paragraphs: [
+                            "Because nodes operate across diverse continents, cloud providers, and independent home or institutional servers, regional outages cannot erase ledger history or halt global state progression."
+                        ]
+                    }
+                ],
+                highlights: [
+                    { title: "No Master Kill-Switch", text: "Operates independently of any single company's private cloud infrastructure." },
+                    { title: "Global Node Redundancy", text: "Thousands of synchronized copies preserve contract state and transaction history." },
+                    { title: "Permissionless Access", text: "Any compliant RPC node can read state and broadcast valid transactions." }
+                ],
+                diagramSvg: `<svg width="100%" height="150" viewBox="0 0 900 150" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="30" y="28" width="280" height="94" rx="14" fill="#F5F0FF" stroke="#6D28D9" stroke-width="2.2"/>
+                    <text x="170" y="68" fill="#6D28D9" font-size="13" font-weight="800" text-anchor="middle">Decentralized Node Mesh</text>
+                    <text x="170" y="92" fill="#334155" font-size="11" text-anchor="middle">Independent Global Replication</text>
+                    <line x1="310" y1="75" x2="380" y2="75" stroke="#6D28D9" stroke-width="2.5"/>
+                    <rect x="380" y="28" width="490" height="94" rx="14" fill="#6D28D9"/>
+                    <text x="625" y="68" fill="#FFFFFF" font-size="13" font-weight="800" text-anchor="middle">Perpetual On-Chain Availability</text>
+                    <text x="625" y="92" fill="#EDE9FE" font-size="11" text-anchor="middle">Continuous 24/7 Smart Contract &amp; Ledger Continuity</text>
+                </svg>`
+            },
+            {
+                id: "sec-6",
+                kicker: "Cryptographic Primitives",
+                title: "Cryptographic Hashing (SHA-256 & Keccak)",
+                svgIcon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 1 7 7c0 2.38-1.19 4.47-3 5.74V17a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-2.26C6.19 13.47 5 11.38 5 9a7 7 0 0 1 7-7z"/><path d="M9 21h6"/><path d="M10 12h4"/></svg>`,
+                blocks: [
+                    {
+                        heading: "1. Deterministic Fingerprinting & Avalanche Sensitivity",
+                        paragraphs: [
+                            "Cryptographic hash functions such as SHA-256 and Keccak-256 map arbitrary-length binary inputs into fixed 256-bit hexadecimal digests. Every identical input produces the exact same output digest, yet altering even a single bit changes roughly half of the output bits unpredictably.",
+                            "This avalanche property guarantees that data integrity can be verified instantaneously by recomputing a hash rather than comparing gigabytes of raw records."
+                        ]
+                    },
+                    {
+                        heading: "2. Core Roles Across EVM & Block Headers",
+                        paragraphs: [
+                            "Inside EVM blockchains, Keccak-256 derives wallet addresses from public keys, computes 4-byte smart contract function selectors, indexes event topic signatures, and links consecutive block headers into an immutable chain.",
+                            "Because cryptographic hashes are one-way functions, publishing a hash commitment proves data existed at a specific block height without revealing confidential underlying payloads until desired."
+                        ]
+                    },
+                    {
+                        heading: "3. Tamper-Evident Auditability at Scale",
+                        paragraphs: [
+                            "Whether verifying a single transaction ID or validating an entire multi-terabyte archival chain, cryptographic hash verification delivers mathematical certainty in microseconds."
+                        ]
+                    }
+                ],
+                highlights: [
+                    { title: "Collision Resistance", text: "Computationally infeasible for two distinct inputs to produce an identical 256-bit digest." },
+                    { title: "Pre-Image Security", text: "One-way mathematical transformation prevents reconstructing private inputs from a digest." },
+                    { title: "Instant Integrity Audit", text: "Detects single-bit modifications anywhere inside block payloads." }
+                ],
+                diagramSvg: `<svg width="100%" height="150" viewBox="0 0 900 150" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="30" y="28" width="240" height="94" rx="14" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2.2"/>
+                    <text x="150" y="78" fill="#1E1B4B" font-size="13" font-weight="800" text-anchor="middle">Arbitrary Input Payload</text>
+                    <line x1="270" y1="75" x2="330" y2="75" stroke="#6D28D9" stroke-width="2.5"/>
+                    <rect x="330" y="28" width="240" height="94" rx="14" fill="#F5F0FF" stroke="#6D28D9" stroke-width="2.2"/>
+                    <text x="450" y="78" fill="#6D28D9" font-size="13" font-weight="800" text-anchor="middle">Keccak-256 / SHA-256</text>
+                    <line x1="570" y1="75" x2="630" y2="75" stroke="#6D28D9" stroke-width="2.5"/>
+                    <rect x="630" y="28" width="240" height="94" rx="14" fill="#6D28D9"/>
+                    <text x="750" y="78" fill="#FFFFFF" font-size="13" font-weight="800" text-anchor="middle">Fixed 256-Bit Digest</text>
+                </svg>`
+            },
+            {
+                id: "sec-7",
+                kicker: "Authentication & Custody",
+                title: "Digital Signatures & Elliptic Curve Key Pairs",
+                svgIcon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>`,
+                blocks: [
+                    {
+                        heading: "1. Non-Custodial Authorization Without Key Exposure",
+                        paragraphs: [
+                            "Blockchain accounts rely on elliptic curve asymmetric cryptography (secp256k1) pairing a 256-bit secret private key with a derived public address. When you approve a transaction, your wallet signs the transaction hash locally inside secure device memory.",
+                            "Validators verify the signature mathematically against your public address, proving authentic authorization without your private key ever traversing the internet."
+                        ]
+                    },
+                    {
+                        heading: "2. Replay Protection & Domain Separation",
+                        paragraphs: [
+                            "Modern EIP-155 and EIP-712 signature standards bind chain identifiers and structured typed data directly into the signed digest, preventing signatures created on one network from being replayed on another.",
+                            "Inspecting typed signature fields before confirming ensures you always know whether you are signing an off-chain authentication challenge or authorizing an on-chain state transition."
+                        ]
+                    },
+                    {
+                        heading: "3. Public Key Recovery & Zero-Trust Verification",
+                        paragraphs: [
+                            "Using ECDSA ecrecover mathematics, every validating node independently recovers the exact signer address from the signature components (v, r, s) and transaction hash, eliminating centralized password databases."
+                        ]
+                    }
+                ],
+                highlights: [
+                    { title: "Local Hardware Signing", text: "Private keys remain isolated inside your wallet environment during signing." },
+                    { title: "Mathematical Proof", text: "Any network node can verify signature validity using only public parameters." },
+                    { title: "Chain-ID Binding", text: "Prevents cross-chain transaction replay across incompatible networks." }
+                ],
+                diagramSvg: `<svg width="100%" height="150" viewBox="0 0 900 150" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="30" y="28" width="240" height="94" rx="14" fill="#F5F0FF" stroke="#6D28D9" stroke-width="2.2"/>
+                    <text x="150" y="78" fill="#6D28D9" font-size="13" font-weight="800" text-anchor="middle">Private Key (Local Only)</text>
+                    <line x1="270" y1="75" x2="330" y2="75" stroke="#6D28D9" stroke-width="2.5"/>
+                    <rect x="330" y="28" width="240" height="94" rx="14" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2.2"/>
+                    <text x="450" y="78" fill="#1E1B4B" font-size="13" font-weight="800" text-anchor="middle">ECDSA Signature (v, r, s)</text>
+                    <line x1="570" y1="75" x2="630" y2="75" stroke="#6D28D9" stroke-width="2.5"/>
+                    <rect x="630" y="28" width="240" height="94" rx="14" fill="#6D28D9"/>
+                    <text x="750" y="78" fill="#FFFFFF" font-size="13" font-weight="800" text-anchor="middle">Public Address Verified</text>
+                </svg>`
+            },
+            {
+                id: "sec-8",
+                kicker: "Distributed Agreement",
+                title: "Consensus & Double-Spend Prevention",
+                svgIcon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/></svg>`,
+                blocks: [
+                    {
+                        heading: "1. Establishing Canonical Transaction Ordering",
+                        paragraphs: [
+                            "In an open distributed network without a central clearing bank, nodes require deterministic consensus rules to agree on the exact chronological sequence of transactions and prevent conflicting double-spend attempts.",
+                            "Once a transaction spending an account's balance is included in a finalized block, every honest node updates that account's state and immediately rejects any subsequent transaction attempting to spend the same balance twice."
+                        ]
+                    },
+                    {
+                        heading: "2. Economic Stake & Validator Accountability",
+                        paragraphs: [
+                            "Validators bond economic stake and follow strict protocol rules to propose and attest blocks. Malicious equivocation or invalid state transitions are rejected by full nodes and penalized by protocol slashing rules.",
+                            "Rapid finality ensures that merchants, protocols, and everyday users can rely on confirmed blocks without prolonged settlement uncertainty."
+                        ]
+                    },
+                    {
+                        heading: "3. Deterministic Fork Choice & Finality Guarantees",
+                        paragraphs: [
+                            "Consensus finality mechanisms lock confirmed blocks against chain reorganizations, giving cross-border settlements and smart contract state updates irreversible mathematical certainty."
+                        ]
+                    }
+                ],
+                highlights: [
+                    { title: "Canonical Ledger History", text: "Aligns all independent nodes around one authoritative sequence of blocks." },
+                    { title: "Double-Spend Immunity", text: "Deterministic state updates prevent duplicate spending of confirmed balances." },
+                    { title: "Validator Accountability", text: "Protocol rules penalize equivocation and enforce valid block production." }
+                ],
+                diagramSvg: `<svg width="100%" height="150" viewBox="0 0 900 150" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="30" y="28" width="240" height="94" rx="14" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2.2"/>
+                    <text x="150" y="78" fill="#1E1B4B" font-size="13" font-weight="800" text-anchor="middle">Mempool Transactions</text>
+                    <line x1="270" y1="75" x2="330" y2="75" stroke="#6D28D9" stroke-width="2.5"/>
+                    <rect x="330" y="28" width="240" height="94" rx="14" fill="#F5F0FF" stroke="#6D28D9" stroke-width="2.2"/>
+                    <text x="450" y="78" fill="#6D28D9" font-size="13" font-weight="800" text-anchor="middle">Validator Consensus</text>
+                    <line x1="570" y1="75" x2="630" y2="75" stroke="#6D28D9" stroke-width="2.5"/>
+                    <rect x="630" y="28" width="240" height="94" rx="14" fill="#6D28D9"/>
+                    <text x="750" y="78" fill="#FFFFFF" font-size="13" font-weight="800" text-anchor="middle">Single Finalized Order</text>
+                </svg>`
+            },
+            {
+                id: "sec-9",
+                kicker: "Data Structures",
+                title: "Merkle Trees & Cryptographic State Proofs",
+                svgIcon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M12 7.5v4.5l-6 3.5M12 12l6 3.5"/></svg>`,
+                blocks: [
+                    {
+                        heading: "1. Hierarchical Hash Aggregation in Block Headers",
+                        paragraphs: [
+                            "Merkle trees and Merkle Patricia Tries organize thousands of individual transactions, receipts, and account balances into a single 32-byte root digest committed inside each block header.",
+                            "This compact structure allows lightweight verifiers and cross-chain bridges to confirm that a specific transaction or storage slot exists inside a block using only a logarithmic branch of sibling hashes."
+                        ]
+                    },
+                    {
+                        heading: "2. State Root & Receipt Root Separation",
+                        paragraphs: [
+                            "EVM block headers maintain separate cryptographic roots for transactions, execution receipts, and global account state, enabling granular verification of both historical logs and current contract storage without re-executing unrelated transactions.",
+                            "Light clients and mobile wallets rely on Merkle inclusion proofs to verify balance updates securely with minimal bandwidth overhead."
+                        ]
+                    }
+                ],
+                highlights: [
+                    { title: "32-Byte Root Commitment", text: "Summarizes massive datasets into one compact block header digest." },
+                    { title: "Logarithmic Inclusion Proofs", text: "Verifies individual records without downloading the entire ledger." },
+                    { title: "Tri-Root Header Design", text: "Separates transactions, receipts, and world state roots cleanly." }
+                ],
+                diagramSvg: `<svg width="100%" height="155" viewBox="0 0 900 155" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="330" y="16" width="240" height="44" rx="10" fill="#6D28D9"/>
+                    <text x="450" y="43" fill="#FFFFFF" font-size="13" font-weight="800" text-anchor="middle">Block Header Merkle Root</text>
+                    <line x1="390" y1="60" x2="220" y2="92" stroke="#6D28D9" stroke-width="2.5"/>
+                    <line x1="510" y1="60" x2="680" y2="92" stroke="#6D28D9" stroke-width="2.5"/>
+                    <rect x="100" y="92" width="240" height="44" rx="10" fill="#F5F0FF" stroke="#6D28D9" stroke-width="2"/>
+                    <text x="220" y="119" fill="#6D28D9" font-size="12" font-weight="800" text-anchor="middle">Left Subtree Digest</text>
+                    <rect x="560" y="92" width="240" height="44" rx="10" fill="#F5F0FF" stroke="#6D28D9" stroke-width="2"/>
+                    <text x="680" y="119" fill="#6D28D9" font-size="12" font-weight="800" text-anchor="middle">Right Subtree Digest</text>
+                </svg>`
+            },
+            {
+                id: "sec-10",
+                kicker: "Programmable Logic",
+                title: "Smart Contracts & Deterministic Execution",
+                svgIcon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M10 13l-2 2 2 2M14 13l2 2-2 2"/></svg>`,
+                blocks: [
+                    {
+                        heading: "1. Self-Executing Bytecode Deployed on-Chain",
+                        paragraphs: [
+                            "Smart contracts are compiled EVM programs stored at dedicated blockchain addresses alongside persistent contract storage slots. When triggered by a transaction, the EVM executes the contract's instructions strictly according to its programmed logic.",
+                            "Because every node runs identical bytecode against identical inputs, smart contracts eliminate discretionary human intermediaries and guarantee predictable outcomes."
+                        ]
+                    },
+                    {
+                        heading: "2. Source Code Verification & ABI Transparency",
+                        paragraphs: [
+                            "Publishing verified Solidity source code on block explorers allows any engineer or user to audit the exact functions, modifiers, and state variables governing a contract.",
+                            "Application Binary Interface (ABI) schemas define exact parameter encodings so wallets and decentralized applications can format calls accurately and decode return values cleanly."
+                        ]
+                    },
+                    {
+                        heading: "3. Atomic Composability Across Decentralized Protocols",
+                        paragraphs: [
+                            "Smart contracts can invoke other verified contracts within a single atomic transaction—if any step fails validation, the entire execution sequence reverts cleanly without partial state corruption."
+                        ]
+                    }
+                ],
+                highlights: [
+                    { title: "Deterministic Bytecode", text: "Produces identical state outputs across every validating node on the network." },
+                    { title: "Persistent Storage Slots", text: "Maintains balances and protocol parameters directly on-chain." },
+                    { title: "Public Source Audits", text: "Verified source code matches deployed bytecode byte-for-byte." }
+                ],
+                diagramSvg: `<svg width="100%" height="150" viewBox="0 0 900 150" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="30" y="28" width="240" height="94" rx="14" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2.2"/>
+                    <text x="150" y="78" fill="#1E1B4B" font-size="13" font-weight="800" text-anchor="middle">ABI Calldata Input</text>
+                    <line x1="270" y1="75" x2="330" y2="75" stroke="#6D28D9" stroke-width="2.5"/>
+                    <rect x="330" y="28" width="240" height="94" rx="14" fill="#F5F0FF" stroke="#6D28D9" stroke-width="2.2"/>
+                    <text x="450" y="78" fill="#6D28D9" font-size="13" font-weight="800" text-anchor="middle">Verified EVM Bytecode</text>
+                    <line x1="570" y1="75" x2="630" y2="75" stroke="#6D28D9" stroke-width="2.5"/>
+                    <rect x="630" y="28" width="240" height="94" rx="14" fill="#6D28D9"/>
+                    <text x="750" y="78" fill="#FFFFFF" font-size="13" font-weight="800" text-anchor="middle">Deterministic State Update</text>
+                </svg>`
+            },
+            {
+                id: "sec-11",
+                kicker: "Resource Metering",
+                title: "Gas Metering & Bounded Computation",
+                svgIcon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20a8 8 0 1 0-8-8"/><path d="M12 12l4-3"/><circle cx="12" cy="12" r="2"/><path d="M4 16h6M3 20h7"/></svg>`,
+                blocks: [
+                    {
+                        heading: "1. Preventing Infinite Loops & Network Denial-of-Service",
+                        paragraphs: [
+                            "Every EVM instruction—from arithmetic additions to persistent storage writes—consumes an exact schedule of gas units. By requiring senders to attach a gas limit funded in BNB, the protocol guarantees that every transaction terminates within bounded computational steps.",
+                            "If execution exceeds the supplied gas limit, the EVM cleanly reverts all state changes while compensating validators for the computational cycles already performed."
+                        ]
+                    },
+                    {
+                        heading: "2. Optimizing Storage Writes vs. Read Calls",
+                        paragraphs: [
+                            "Off-chain view calls that read public contract variables execute locally on an RPC node without broadcasting a transaction or spending BNB gas, making balance checks and contract audits free and instantaneous.",
+                            "Understanding gas pricing (Gwei) and block gas limits enables users and automated systems to calibrate transaction priority accurately during busy network intervals."
+                        ]
+                    }
+                ],
+                highlights: [
+                    { title: "Halting Guarantee", text: "Metered gas limits prevent infinite loops from stalling block production." },
+                    { title: "Atomic Revert Safety", text: "Out-of-gas failures roll back partial state updates cleanly." },
+                    { title: "Zero-Gas View Queries", text: "Reading public contract state requires no on-chain fee." }
+                ],
+                diagramSvg: `<svg width="100%" height="150" viewBox="0 0 900 150" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="30" y="28" width="240" height="94" rx="14" fill="#F5F0FF" stroke="#6D28D9" stroke-width="2.2"/>
+                    <text x="150" y="78" fill="#6D28D9" font-size="13" font-weight="800" text-anchor="middle">Gas Limit × Gas Price</text>
+                    <line x1="270" y1="75" x2="330" y2="75" stroke="#6D28D9" stroke-width="2.5"/>
+                    <rect x="330" y="28" width="240" height="94" rx="14" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2.2"/>
+                    <text x="450" y="78" fill="#1E1B4B" font-size="13" font-weight="800" text-anchor="middle">Opcode Gas Accounting</text>
+                    <line x1="570" y1="75" x2="630" y2="75" stroke="#6D28D9" stroke-width="2.5"/>
+                    <rect x="630" y="28" width="240" height="94" rx="14" fill="#6D28D9"/>
+                    <text x="750" y="78" fill="#FFFFFF" font-size="13" font-weight="800" text-anchor="middle">Clean Commit or Revert</text>
+                </svg>`
+            },
+            {
+                id: "sec-12",
+                kicker: "Operational Custody",
+                title: "Fund Safety & Self-Custody Discipline",
+                svgIcon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 12h.01M18 12h.01"/></svg>`,
+                blocks: [
+                    {
+                        heading: "1. Pre-Transaction Verification Controls",
+                        paragraphs: [
+                            "Self-custody grants sovereign control over digital assets without institutional intermediaries, which makes rigorous pre-transaction verification essential. Because finalized blockchain transfers are irreversible, always verify the destination address, active network (BNB Chain), and token contract before signing.",
+                            "Maintaining a dedicated BNB gas reserve ensures that outgoing BEP-20 USDT transfers and allowance revocations execute smoothly whenever needed."
+                        ]
+                    },
+                    {
+                        heading: "2. Compartmentalized Wallet Architecture",
+                        paragraphs: [
+                            "Separating long-term treasury storage from daily interactive wallets isolates operational exposure and keeps core reserves insulated from routine dApp sessions.",
+                            "Sending a small verification transfer before moving larger balances confirms end-to-end address accuracy and network alignment."
+                        ]
+                    },
+                    {
+                        heading: "3. Checksum Address Validation (EIP-55)",
+                        paragraphs: [
+                            "Mixed-case EVM addresses embed a built-in Keccak checksum that allows compliant wallets to detect accidental character typos before broadcasting funds."
+                        ]
+                    }
+                ],
+                highlights: [
+                    { title: "Full Address Verification", text: "Confirm both prefix and suffix characters before approving transfers." },
+                    { title: "Dedicated Gas Reserve", text: "Keep native BNB funded for uninterrupted network execution." },
+                    { title: "Vault vs. Daily Separation", text: "Isolate long-term holdings from everyday interactive wallets." }
+                ],
+                diagramSvg: `<svg width="100%" height="150" viewBox="0 0 900 150" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="30" y="28" width="240" height="94" rx="14" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2.2"/>
+                    <text x="150" y="78" fill="#1E1B4B" font-size="13" font-weight="800" text-anchor="middle">1. Verify Chain &amp; Address</text>
+                    <line x1="270" y1="75" x2="330" y2="75" stroke="#6D28D9" stroke-width="2.5"/>
+                    <rect x="330" y="28" width="240" height="94" rx="14" fill="#F5F0FF" stroke="#6D28D9" stroke-width="2.2"/>
+                    <text x="450" y="78" fill="#6D28D9" font-size="13" font-weight="800" text-anchor="middle">2. Inspect Signing Prompt</text>
+                    <line x1="570" y1="75" x2="630" y2="75" stroke="#6D28D9" stroke-width="2.5"/>
+                    <rect x="630" y="28" width="240" height="94" rx="14" fill="#6D28D9"/>
+                    <text x="750" y="78" fill="#FFFFFF" font-size="13" font-weight="800" text-anchor="middle">3. Confirm On-Chain Hash</text>
+                </svg>`
+            },
+            {
+                id: "sec-13",
+                kicker: "Perimeter Security",
+                title: "Anti-Phishing & Clone Domain Defense",
+                svgIcon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><circle cx="12" cy="11" r="2.5"/><path d="M12 13.5v2.5"/></svg>`,
+                blocks: [
+                    {
+                        heading: "1. Neutralizing Homograph & Lookalike Domain Attacks",
+                        paragraphs: [
+                            "Phishing campaigns frequently register lookalike domains using subtle character substitutions or sponsored search placements to mimic legitimate web portals. Connecting a wallet to an unverified clone can expose users to deceptive approval signatures.",
+                            "Always verify the exact canonical domain (lonay.app) in your browser's address bar and access official resources via saved bookmarks rather than unsolicited links."
+                        ]
+                    },
+                    {
+                        heading: "2. Wallet Origin Prompt Inspection",
+                        paragraphs: [
+                            "Every browser wallet popup displays the requesting origin URL at the top of the signature prompt—confirming that origin before clicking sign blocks spoofed overlays and iframe injections.",
+                            "Combining strict bookmark discipline with TLS certificate verification eliminates lookalike domain impersonation."
+                        ]
+                    }
+                ],
+                highlights: [
+                    { title: "Canonical Domain Discipline", text: "Verify lonay.app explicitly before interacting with any web portal." },
+                    { title: "Bookmark Navigation", text: "Bypass search-engine ad spoofing by using verified bookmarks." },
+                    { title: "Origin Header Review", text: "Check the domain displayed inside every wallet signature modal." }
+                ],
+                diagramSvg: `<svg width="100%" height="150" viewBox="0 0 900 150" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="30" y="28" width="370" height="94" rx="14" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2.2"/>
+                    <text x="215" y="78" fill="#1E1B4B" font-size="13" font-weight="800" text-anchor="middle">Unverified Forwarded Link / Ad Clone</text>
+                    <line x1="400" y1="75" x2="500" y2="75" stroke="#6D28D9" stroke-width="2.5"/>
+                    <rect x="500" y="28" width="370" height="94" rx="14" fill="#6D28D9"/>
+                    <text x="685" y="78" fill="#FFFFFF" font-size="13" font-weight="800" text-anchor="middle">Verified Bookmark: lonay.app</text>
+                </svg>`
+            },
+            {
+                id: "sec-14",
+                kicker: "Key Management",
+                title: "Seed Phrase & Private Key Protection",
+                svgIcon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M10.85 12.15L19 4"/><path d="M18 5l2 2"/><path d="M15 8l2 2"/></svg>`,
+                blocks: [
+                    {
+                        heading: "1. Air-Gapped Recovery Phrase Storage Standards",
+                        paragraphs: [
+                            "A BIP-39 mnemonic recovery phrase deterministically derives every private key inside an HD wallet. Any party who obtains those 12 or 24 words gains unrestricted unilateral control over all associated funds.",
+                            "Store recovery phrases strictly offline on durable physical media—never inside cloud notes, screenshots, email drafts, or messaging apps."
+                        ]
+                    },
+                    {
+                        heading: "2. Zero-Exception Anti-Disclosure Policy",
+                        paragraphs: [
+                            "No legitimate protocol engineer, moderator, or automated verification portal will ever ask for your recovery phrase or raw private key. Treat any website or message requesting seed words as an immediate phishing attempt.",
+                            "Testing backup legibility offline ensures you can restore wallet access reliably if a device is ever lost or damaged."
+                        ]
+                    }
+                ],
+                highlights: [
+                    { title: "Strictly Offline Media", text: "Record recovery words physically away from internet-connected devices." },
+                    { title: "Zero Digital Copies", text: "Avoid screenshots, cloud sync folders, and clipboard managers." },
+                    { title: "Absolute Confidentiality", text: "Never enter seed phrases into web forms or support chats." }
+                ],
+                diagramSvg: `<svg width="100%" height="150" viewBox="0 0 900 150" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="30" y="28" width="400" height="94" rx="14" fill="#6D28D9"/>
+                    <text x="230" y="78" fill="#FFFFFF" font-size="13" font-weight="800" text-anchor="middle">Offline Physical Backup (Air-Gapped)</text>
+                    <rect x="470" y="28" width="400" height="94" rx="14" fill="#F5F0FF" stroke="#6D28D9" stroke-width="2.2"/>
+                    <text x="670" y="78" fill="#6D28D9" font-size="13" font-weight="800" text-anchor="middle">Never Shared Online or Entered in Forms</text>
+                </svg>`
+            },
+            {
+                id: "sec-15",
+                kicker: "Permission Governance",
+                title: "Token Allowances & Spender Revocation",
+                svgIcon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/><circle cx="12" cy="12" r="3"/></svg>`,
+                blocks: [
+                    {
+                        heading: "1. How BEP-20 Approve & TransferFrom Permissions Operate",
+                        paragraphs: [
+                            "Interacting with decentralized protocols often involves calling approve(spender, amount) on a BEP-20 contract, authorizing a smart contract address to pull up to a defined token allowance during execution.",
+                            "Granting bounded allowances scoped to the immediate transaction amount—and periodically revoking stale permissions—minimizes residual exposure."
+                        ]
+                    },
+                    {
+                        heading: "2. Routine Allowance Hygiene Audits",
+                        paragraphs: [
+                            "Inspecting active token approvals via reputable block explorer token-approval tools lets you reset unused spender allowances back to zero cleanly.",
+                            "Verifying the spender contract address and allowance cap inside your wallet prompt before signing keeps token custody tightly governed."
+                        ]
+                    }
+                ],
+                highlights: [
+                    { title: "Exact-Amount Approvals", text: "Avoid unnecessary unlimited allowances on experimental contracts." },
+                    { title: "Spender Address Check", text: "Confirm the exact contract receiving approval before signing." },
+                    { title: "Periodic Zero-Reset", text: "Revoke stale approvals after completing contract interactions." }
+                ],
+                diagramSvg: `<svg width="100%" height="150" viewBox="0 0 900 150" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="30" y="28" width="240" height="94" rx="14" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2.2"/>
+                    <text x="150" y="78" fill="#1E1B4B" font-size="13" font-weight="800" text-anchor="middle">Scoped Approve()</text>
+                    <line x1="270" y1="75" x2="330" y2="75" stroke="#6D28D9" stroke-width="2.5"/>
+                    <rect x="330" y="28" width="240" height="94" rx="14" fill="#F5F0FF" stroke="#6D28D9" stroke-width="2.2"/>
+                    <text x="450" y="78" fill="#6D28D9" font-size="13" font-weight="800" text-anchor="middle">Verified Contract Use</text>
+                    <line x1="570" y1="75" x2="630" y2="75" stroke="#6D28D9" stroke-width="2.5"/>
+                    <rect x="630" y="28" width="240" height="94" rx="14" fill="#6D28D9"/>
+                    <text x="750" y="78" fill="#FFFFFF" font-size="13" font-weight="800" text-anchor="middle">Revoke To Zero</text>
+                </svg>`
+            },
+            {
+                id: "sec-16",
+                kicker: "Social Engineering Defense",
+                title: "Social Scams & Impersonation Countermeasures",
+                svgIcon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="18" y1="8" x2="23" y2="13"/><line x1="23" y1="8" x2="18" y2="13"/></svg>`,
+                blocks: [
+                    {
+                        heading: "1. Identifying Impostor Accounts & Artificial Urgency",
+                        paragraphs: [
+                            "Social engineering attackers copy official avatars, display names, and announcements to send unsolicited direct messages promising urgent account validation or bonus claims.",
+                            "Treating unsolicited DMs as untrusted by default and verifying every handle against official project channels eliminates this entire attack vector."
+                        ]
+                    },
+                    {
+                        heading: "2. Single Source of Truth Verification",
+                        paragraphs: [
+                            "Rely exclusively on the official Telegram channel (@Lonay30) and canonical domain (lonay.app) linked inside this documentation.",
+                            "Disabling unsolicited group invites and private message requests from unknown accounts further hardens personal communication channels."
+                        ]
+                    }
+                ],
+                highlights: [
+                    { title: "Zero Unsolicited Support", text: "Official teams never initiate private messages requesting wallet actions." },
+                    { title: "Handle-Level Verification", text: "Verify exact @Lonay30 handles rather than copied display names." },
+                    { title: "Reject Urgent Prompts", text: "Countdown pressure in private chats signals social engineering." }
+                ],
+                diagramSvg: `<svg width="100%" height="150" viewBox="0 0 900 150" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="30" y="28" width="370" height="94" rx="14" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2.2"/>
+                    <text x="215" y="78" fill="#1E1B4B" font-size="13" font-weight="800" text-anchor="middle">Unsolicited DM / Fake Support</text>
+                    <line x1="400" y1="75" x2="500" y2="75" stroke="#6D28D9" stroke-width="2.5"/>
+                    <rect x="500" y="28" width="370" height="94" rx="14" fill="#6D28D9"/>
+                    <text x="685" y="78" fill="#FFFFFF" font-size="13" font-weight="800" text-anchor="middle">Official Channel @Lonay30</text>
+                </svg>`
+            },
+            {
+                id: "sec-17",
+                kicker: "Asset Hygiene",
+                title: "Unsolicited Airdrops & Trap Token Isolation",
+                svgIcon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>`,
+                blocks: [
+                    {
+                        heading: "1. Why Public Addresses Receive Unrequested Dust Drops",
+                        paragraphs: [
+                            "Because all blockchain addresses are publicly visible on-chain, automated scripts occasionally broadcast unsolicited tokens containing promotional URLs inside their token name or symbol metadata.",
+                            "Simply holding an unrequested token in your wallet poses no risk; danger arises only if a user visits the embedded phishing URL or signs an approval transaction on an untrusted site."
+                        ]
+                    },
+                    {
+                        heading: "2. Clean Wallet Filtering Practices",
+                        paragraphs: [
+                            "Hide or ignore unknown tokens in your wallet interface and interact strictly with verified contract addresses.",
+                            "Never attempt to swap or bridge unverified unsolicited tokens on unfamiliar portals."
+                        ]
+                    }
+                ],
+                highlights: [
+                    { title: "Passive Visibility Is Safe", text: "Unrequested tokens cannot drain funds unless you sign a malicious transaction." },
+                    { title: "Ignore Metadata URLs", text: "Never visit websites advertised inside unknown token names." },
+                    { title: "Hide Unverified Assets", text: "Keep your wallet view focused on verified contracts." }
+                ],
+                diagramSvg: `<svg width="100%" height="150" viewBox="0 0 900 150" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="30" y="28" width="370" height="94" rx="14" fill="#F5F0FF" stroke="#6D28D9" stroke-width="2.2"/>
+                    <text x="215" y="78" fill="#6D28D9" font-size="13" font-weight="800" text-anchor="middle">Unknown Dust Token / URL Name</text>
+                    <line x1="400" y1="75" x2="500" y2="75" stroke="#6D28D9" stroke-width="2.5"/>
+                    <rect x="500" y="28" width="370" height="94" rx="14" fill="#6D28D9"/>
+                    <text x="685" y="78" fill="#FFFFFF" font-size="13" font-weight="800" text-anchor="middle">Leave Untouched • Zero Approvals</text>
+                </svg>`
+            },
+            {
+                id: "sec-18",
+                kicker: "On-Chain Auditability",
+                title: "Block Explorers & Independent Verification",
+                svgIcon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><path d="M8 11h6M11 8v6"/></svg>`,
+                blocks: [
+                    {
+                        heading: "1. Auditing Transaction Hashes, Logs & Contract Bytecode",
+                        paragraphs: [
+                            "Block explorers index every block, transaction receipt, internal trace, and verified Solidity source file in real time. Rather than trusting edited screenshots, users can verify exact settlement facts directly from the canonical ledger.",
+                            "Checking a transaction hash confirms execution status (Success vs. Reverted), block confirmation depth, exact gas consumed, and decoded Transfer event parameters."
+                        ]
+                    },
+                    {
+                        heading: "2. Direct Read/Write Contract Inspection",
+                        paragraphs: [
+                            "Explorers allow direct inspection of public contract getters such as totalSupply(), balanceOf(), and owner() without intermediary wrappers.",
+                            "Cross-checking contract verification badges ensures that published Solidity code compiles identically to the bytecode stored on-chain."
+                        ]
+                    }
+                ],
+                highlights: [
+                    { title: "Canonical Receipt Proof", text: "Verify transaction status, block number, and gas metrics by tx hash." },
+                    { title: "Decoded Event Logs", text: "Inspect exact token sender, recipient, and transfer quantities." },
+                    { title: "Direct State Getters", text: "Query live smart contract variables independently." }
+                ],
+                diagramSvg: `<svg width="100%" height="150" viewBox="0 0 900 150" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="30" y="28" width="240" height="94" rx="14" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2.2"/>
+                    <text x="150" y="78" fill="#1E1B4B" font-size="13" font-weight="800" text-anchor="middle">Transaction Hash (0x...)</text>
+                    <line x1="270" y1="75" x2="330" y2="75" stroke="#6D28D9" stroke-width="2.5"/>
+                    <rect x="330" y="28" width="240" height="94" rx="14" fill="#F5F0FF" stroke="#6D28D9" stroke-width="2.2"/>
+                    <text x="450" y="78" fill="#6D28D9" font-size="13" font-weight="800" text-anchor="middle">Public Block Explorer</text>
+                    <line x1="570" y1="75" x2="630" y2="75" stroke="#6D28D9" stroke-width="2.5"/>
+                    <rect x="630" y="28" width="240" height="94" rx="14" fill="#6D28D9"/>
+                    <text x="750" y="78" fill="#FFFFFF" font-size="13" font-weight="800" text-anchor="middle">Verified Logs &amp; State</text>
+                </svg>`
+            },
+            {
+                id: "sec-19",
+                kicker: "Transaction Sequencing",
+                title: "Account Nonces & Mempool Queue Management",
+                svgIcon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`,
+                blocks: [
+                    {
+                        heading: "1. Strict Sequential Nonce Execution Rules",
+                        paragraphs: [
+                            "Every EVM account maintains a monotonically increasing transaction counter called a nonce. Validators execute transactions from a given sender strictly in sequential nonce order (0, 1, 2, 3...) without skipping gaps.",
+                            "This sequential counter guarantees transaction ordering and prevents previously broadcast transactions from ever being re-executed."
+                        ]
+                    },
+                    {
+                        heading: "2. Resolving Queued Transactions Cleanly",
+                        paragraphs: [
+                            "If an early nonce remains pending due to an underpriced gas setting, subsequent transactions wait in the queue until that nonce confirms or is replaced with an updated gas fee.",
+                            "Broadcasting a zero-value self-transfer using the exact same nonce with higher gas cleanly clears any stalled mempool entry."
+                        ]
+                    }
+                ],
+                highlights: [
+                    { title: "Zero-Gap Ordering", text: "Nonce N+1 remains queued until Nonce N is confirmed on-chain." },
+                    { title: "Replay Immunity", text: "Used nonces cannot be replayed once committed to a block." },
+                    { title: "Same-Nonce Replacement", text: "Updating gas on a pending nonce replaces the stalled entry cleanly." }
+                ],
+                diagramSvg: `<svg width="100%" height="150" viewBox="0 0 900 150" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="30" y="28" width="240" height="94" rx="14" fill="#6D28D9"/>
+                    <text x="150" y="78" fill="#FFFFFF" font-size="13" font-weight="800" text-anchor="middle">Nonce #10 (Confirmed)</text>
+                    <line x1="270" y1="75" x2="330" y2="75" stroke="#6D28D9" stroke-width="2.5"/>
+                    <rect x="330" y="28" width="240" height="94" rx="14" fill="#F5F0FF" stroke="#6D28D9" stroke-width="2.2"/>
+                    <text x="450" y="78" fill="#6D28D9" font-size="13" font-weight="800" text-anchor="middle">Nonce #11 (Active)</text>
+                    <line x1="570" y1="75" x2="630" y2="75" stroke="#6D28D9" stroke-width="2.5"/>
+                    <rect x="630" y="28" width="240" height="94" rx="14" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2.2"/>
+                    <text x="750" y="78" fill="#1E1B4B" font-size="13" font-weight="800" text-anchor="middle">Nonce #12 (Queued)</text>
+                </svg>`
+            },
+            {
+                id: "sec-20",
+                kicker: "Decentralized Liquidity",
+                title: "Liquidity Pools & Automated Market Makers",
+                svgIcon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>`,
+                blocks: [
+                    {
+                        heading: "1. Constant-Product Reserve Pricing Mechanics",
+                        paragraphs: [
+                            "Decentralized exchanges on BNB Chain replace centralized order books with smart contract liquidity pools holding paired token reserves—such as an asset paired against BEP-20 USDT.",
+                            "Exchange rates adjust algorithmically according to reserve ratios, enabling continuous permissionless swaps settled atomically inside a single transaction."
+                        ]
+                    },
+                    {
+                        heading: "2. Slippage Tolerance & Depth Evaluation",
+                        paragraphs: [
+                            "Inspecting pool liquidity depth and configuring realistic minimum-output slippage bounds protects swaps against adverse price movement.",
+                            "Because AMM swaps settle atomically on-chain, either the exact minimum output reaches your wallet or the entire transaction reverts cleanly."
+                        ]
+                    }
+                ],
+                highlights: [
+                    { title: "Algorithmic Reserve Pricing", text: "Swap quotes derive deterministically from live on-chain pool balances." },
+                    { title: "Atomic Swap Settlement", text: "Input debit and output delivery succeed together or revert completely." },
+                    { title: "Explicit Slippage Bounds", text: "Minimum received guards protect execution quality." }
+                ],
+                diagramSvg: `<svg width="100%" height="150" viewBox="0 0 900 150" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="30" y="28" width="240" height="94" rx="14" fill="#F5F0FF" stroke="#6D28D9" stroke-width="2.2"/>
+                    <text x="150" y="78" fill="#6D28D9" font-size="13" font-weight="800" text-anchor="middle">Token + USDT Pool</text>
+                    <line x1="270" y1="75" x2="330" y2="75" stroke="#6D28D9" stroke-width="2.5"/>
+                    <rect x="330" y="28" width="240" height="94" rx="14" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2.2"/>
+                    <text x="450" y="78" fill="#1E1B4B" font-size="13" font-weight="800" text-anchor="middle">AMM Invariant Curve</text>
+                    <line x1="570" y1="75" x2="630" y2="75" stroke="#6D28D9" stroke-width="2.5"/>
+                    <rect x="630" y="28" width="240" height="94" rx="14" fill="#6D28D9"/>
+                    <text x="750" y="78" fill="#FFFFFF" font-size="13" font-weight="800" text-anchor="middle">Atomic Settlement</text>
+                </svg>`
+            },
+            {
+                id: "sec-21",
+                kicker: "Network Alignment",
+                title: "Multi-Chain Network Selection & Accuracy",
+                svgIcon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.5 8.5l7 7"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/></svg>`,
+                blocks: [
+                    {
+                        heading: "1. Confirming BNB Chain (BEP-20) Across Both Endpoints",
+                        paragraphs: [
+                            "Because EVM networks share identical 0x hexadecimal address formatting, stablecoins like USDT exist independently across several distinct blockchains.",
+                            "Always verify that both your sending wallet and the receiving destination explicitly select BNB Chain (BEP-20) before initiating any transfer."
+                        ]
+                    },
+                    {
+                        heading: "2. Cross-Chain Bridge Discipline",
+                        paragraphs: [
+                            "Moving assets between distinct networks requires verified canonical bridges rather than direct cross-network transfers.",
+                            "Confirming Chain ID 56 inside your wallet network selector ensures transactions broadcast exclusively to BNB Smart Chain Mainnet."
+                        ]
+                    }
+                ],
+                highlights: [
+                    { title: "Endpoint Network Match", text: "Confirm BNB Chain (BEP-20) on both sender and receiver interfaces." },
+                    { title: "Chain-ID Verification", text: "Ensure your wallet is switched to BNB Smart Chain Mainnet (Chain ID 56)." },
+                    { title: "Receipt Archiving", text: "Save transaction hashes for immediate cross-party verification." }
+                ],
+                diagramSvg: `<svg width="100%" height="150" viewBox="0 0 900 150" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="30" y="28" width="240" height="94" rx="14" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2.2"/>
+                    <text x="150" y="78" fill="#1E1B4B" font-size="13" font-weight="800" text-anchor="middle">Sender: BNB Chain</text>
+                    <line x1="270" y1="75" x2="330" y2="75" stroke="#6D28D9" stroke-width="2.5"/>
+                    <rect x="330" y="28" width="240" height="94" rx="14" fill="#F5F0FF" stroke="#6D28D9" stroke-width="2.2"/>
+                    <text x="450" y="78" fill="#6D28D9" font-size="13" font-weight="800" text-anchor="middle">Chain ID 56 Alignment</text>
+                    <line x1="570" y1="75" x2="630" y2="75" stroke="#6D28D9" stroke-width="2.5"/>
+                    <rect x="630" y="28" width="240" height="94" rx="14" fill="#6D28D9"/>
+                    <text x="750" y="78" fill="#FFFFFF" font-size="13" font-weight="800" text-anchor="middle">Receiver: BEP-20 Match</text>
+                </svg>`
+            },
+            {
+                id: "sec-22",
+                kicker: "Secure Engineering",
+                title: "Smart Contract Security Patterns",
+                svgIcon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>`,
+                blocks: [
+                    {
+                        heading: "1. Checks-Effects-Interactions & Reentrancy Guards",
+                        paragraphs: [
+                            "Enterprise-grade smart contracts enforce strict Checks-Effects-Interactions ordering: validating caller preconditions first, updating internal storage balances second, and performing external contract calls last.",
+                            "Combined with explicit reentrancy locks and integer overflow protection, this architecture prevents state manipulation during external calls."
+                        ]
+                    },
+                    {
+                        heading: "2. Immutable Parameters & Renounced Ownership",
+                        paragraphs: [
+                            "Eliminating mutable admin hooks and renouncing ownership guarantees that contract behavior remains transparent and consistent over its entire lifecycle.",
+                            "Comprehensive unit testing and deterministic invariant checks verify that protocol accounting remains balanced across every edge case."
+                        ]
+                    }
+                ],
+                highlights: [
+                    { title: "Checks-Effects-Interactions", text: "Updates internal balances before making external calls." },
+                    { title: "Immutable Architecture", text: "Prevents arbitrary post-deployment logic substitutions." },
+                    { title: "Auditable Modifiers", text: "Enforces clear access boundaries across every function." }
+                ],
+                diagramSvg: `<svg width="100%" height="150" viewBox="0 0 900 150" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="30" y="28" width="240" height="94" rx="14" fill="#F5F0FF" stroke="#6D28D9" stroke-width="2.2"/>
+                    <text x="150" y="78" fill="#6D28D9" font-size="13" font-weight="800" text-anchor="middle">1. Validate Checks</text>
+                    <line x1="270" y1="75" x2="330" y2="75" stroke="#6D28D9" stroke-width="2.5"/>
+                    <rect x="330" y="28" width="240" height="94" rx="14" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2.2"/>
+                    <text x="450" y="78" fill="#1E1B4B" font-size="13" font-weight="800" text-anchor="middle">2. Commit State Effects</text>
+                    <line x1="570" y1="75" x2="630" y2="75" stroke="#6D28D9" stroke-width="2.5"/>
+                    <rect x="630" y="28" width="240" height="94" rx="14" fill="#6D28D9"/>
+                    <text x="750" y="78" fill="#FFFFFF" font-size="13" font-weight="800" text-anchor="middle">3. Safe External Call</text>
+                </svg>`
+            },
+            {
+                id: "sec-23",
+                kicker: "Endpoint Hardening",
+                title: "Browser & Workstation Security Hygiene",
+                svgIcon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/><path d="M9 10l2 2 4-4"/></svg>`,
+                blocks: [
+                    {
+                        heading: "1. Isolating Wallet Profiles from General Browsing",
+                        paragraphs: [
+                            "Browser extensions share page-level execution contexts depending on granted permissions. Maintaining a dedicated browser profile exclusively for blockchain interactions reduces exposure to unrelated third-party extensions.",
+                            "Keeping browser engines, wallet extensions, and operating systems patched closes known sandbox vulnerabilities promptly."
+                        ]
+                    },
+                    {
+                        heading: "2. Hardware-Backed Workstation Discipline",
+                        paragraphs: [
+                            "Never unlock self-custody wallets on shared terminals, public workstations, or unencrypted networks.",
+                            "Enabling full-disk encryption and automatic screen-lock timeouts protects local keystores from physical workstation access."
+                        ]
+                    }
+                ],
+                highlights: [
+                    { title: "Dedicated Wallet Profile", text: "Separate blockchain browsing from everyday general extensions." },
+                    { title: "Prompt Security Patching", text: "Keep browsers and wallet extensions updated to latest releases." },
+                    { title: "Trusted Private Hardware", text: "Operate wallets exclusively on personal, encrypted devices." }
+                ],
+                diagramSvg: `<svg width="100%" height="150" viewBox="0 0 900 150" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="30" y="28" width="240" height="94" rx="14" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2.2"/>
+                    <text x="150" y="78" fill="#1E1B4B" font-size="13" font-weight="800" text-anchor="middle">Isolated Browser Profile</text>
+                    <line x1="270" y1="75" x2="330" y2="75" stroke="#6D28D9" stroke-width="2.5"/>
+                    <rect x="330" y="28" width="240" height="94" rx="14" fill="#F5F0FF" stroke="#6D28D9" stroke-width="2.2"/>
+                    <text x="450" y="78" fill="#6D28D9" font-size="13" font-weight="800" text-anchor="middle">Verified Wallet Extension</text>
+                    <line x1="570" y1="75" x2="630" y2="75" stroke="#6D28D9" stroke-width="2.5"/>
+                    <rect x="630" y="28" width="240" height="94" rx="14" fill="#6D28D9"/>
+                    <text x="750" y="78" fill="#FFFFFF" font-size="13" font-weight="800" text-anchor="middle">Hardened Session Environment</text>
+                </svg>`
+            },
+            {
+                id: "sec-24",
+                kicker: "Containment & Recovery",
+                title: "Incident Response & Key Rotation Protocol",
+                svgIcon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>`,
+                blocks: [
+                    {
+                        heading: "1. Rapid Containment & Permission Revocation",
+                        paragraphs: [
+                            "If an unauthorized allowance or suspicious signature is ever detected, immediate containment limits exposure: disconnect active site sessions, revoke all token spender approvals, and transfer remaining assets to a newly generated offline wallet.",
+                            "Once a recovery phrase is suspected of exposure, permanently retire that wallet and never reuse its derived addresses."
+                        ]
+                    },
+                    {
+                        heading: "2. Forensic Transaction Documentation",
+                        paragraphs: [
+                            "Preserve relevant transaction hashes and timestamps from the block explorer for structured post-incident review.",
+                            "Auditing connected dApp sessions and browser extensions prevents recurring exposure on the newly initialized wallet."
+                        ]
+                    }
+                ],
+                highlights: [
+                    { title: "Immediate Revocation", text: "Reset active spender allowances to zero on any affected wallet." },
+                    { title: "Clean Key Generation", text: "Migrate funds to a freshly generated offline recovery phrase." },
+                    { title: "Permanent Retirement", text: "Never reuse any wallet suspected of key compromise." }
+                ],
+                diagramSvg: `<svg width="100%" height="150" viewBox="0 0 900 150" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="30" y="28" width="240" height="94" rx="14" fill="#F5F0FF" stroke="#6D28D9" stroke-width="2.2"/>
+                    <text x="150" y="78" fill="#6D28D9" font-size="13" font-weight="800" text-anchor="middle">1. Revoke Permissions</text>
+                    <line x1="270" y1="75" x2="330" y2="75" stroke="#6D28D9" stroke-width="2.5"/>
+                    <rect x="330" y="28" width="240" height="94" rx="14" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2.2"/>
+                    <text x="450" y="78" fill="#1E1B4B" font-size="13" font-weight="800" text-anchor="middle">2. Generate Fresh Keys</text>
+                    <line x1="570" y1="75" x2="630" y2="75" stroke="#6D28D9" stroke-width="2.5"/>
+                    <rect x="630" y="28" width="240" height="94" rx="14" fill="#6D28D9"/>
+                    <text x="750" y="78" fill="#FFFFFF" font-size="13" font-weight="800" text-anchor="middle">3. Migrate &amp; Retire Old</text>
+                </svg>`
+            },
+            {
+                id: "sec-25",
+                kicker: "Technical References",
+                title: "Global Blockchain Documentation & Security Blogs",
+                svgIcon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`,
+                blocks: [
+                    {
+                        heading: "1. Authoritative Protocol Specifications & Engineering Research",
+                        paragraphs: [
+                            "Consulting primary protocol documentation and peer-reviewed smart contract security research ensures your operational decisions rely on verified engineering specifications rather than unverified commentary.",
+                            "The curated global engineering references below provide direct access to official BNB Chain standards, Ethereum Virtual Machine specifications, OpenZeppelin security audits, and structured educational resources."
+                        ]
+                    }
+                ],
+                externalLinks: [
+                    { title: "BNB Chain Official Documentation ↗", url: "https://docs.bnbchain.org/", desc: "Core architecture, BEP-20 token standards, validator mechanics, and EVM guides." },
+                    { title: "Ethereum Developer Documentation ↗", url: "https://ethereum.org/en/developers/docs/", desc: "Foundational specifications covering consensus, cryptography, Merkle tries, and gas." },
+                    { title: "OpenZeppelin Security Research Blog ↗", url: "https://blog.openzeppelin.com/", desc: "Smart contract auditing patterns, ownership renouncement, and defensive Solidity design." },
+                    { title: "Binance Academy Knowledge Base ↗", url: "https://academy.binance.com/en", desc: "Structured educational guides on blockchain security, self-custody, and token standards." }
+                ],
+                diagramSvg: `<svg width="100%" height="120" viewBox="0 0 900 120" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="30" y="22" width="840" height="76" rx="14" fill="#F5F0FF" stroke="#6D28D9" stroke-width="2.2"/>
+                    <text x="450" y="66" fill="#6D28D9" font-size="14" font-weight="800" text-anchor="middle">BNB Chain Docs • Ethereum Specifications • OpenZeppelin Research • Binance Academy</text>
+                </svg>`
+            },
+            {
+                id: "sec-26",
+                kicker: "Multimedia Briefings",
+                title: "Global YouTube Channels & Technical Explainers",
+                svgIcon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><polygon points="10 9 15 12 10 15 10 9"/></svg>`,
+                blocks: [
+                    {
+                        heading: "1. Visual Walkthroughs of Blocks, Hashing & Consensus",
+                        paragraphs: [
+                            "Explore structured visual explanations and official ecosystem channels covering cryptographic hashing, distributed ledgers, and EVM execution.",
+                            "Each video briefing below opens directly in a new tab so you can follow visual diagrams alongside these technical specifications."
+                        ]
+                    }
+                ],
+                externalLinks: [
+                    { title: "Simply Explained — How Does a Blockchain Work ↗", url: "https://www.youtube.com/watch?v=SSo_EIwHSd4", desc: "Visual breakdown of cryptographic hashes, block chaining, and tamper resistance." },
+                    { title: "Binance Academy — How Does Blockchain Work ↗", url: "https://www.youtube.com/watch?v=3rL0OIXbMio", desc: "Clear overview of decentralized ledgers, validation, and network security." },
+                    { title: "BNB Chain Official YouTube Channel ↗", url: "https://www.youtube.com/@BNBChain", desc: "Official ecosystem briefings, technical workshops, and network updates." },
+                    { title: "Ethereum Foundation YouTube Channel ↗", url: "https://www.youtube.com/@EthereumFoundation", desc: "Core protocol research talks and EVM architecture sessions." }
+                ],
+                diagramSvg: `<svg width="100%" height="120" viewBox="0 0 900 120" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="30" y="22" width="840" height="76" rx="14" fill="#6D28D9"/>
+                    <text x="450" y="66" fill="#FFFFFF" font-size="14" font-weight="800" text-anchor="middle">Simply Explained • Binance Academy • BNB Chain Official • Ethereum Foundation</text>
+                </svg>`
+            },
+            {
+                id: "sec-27",
+                kicker: "International Video Directory",
+                title: "Blockchain Explainers by Country (12 Languages)",
+                svgIcon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`,
+                blocks: [
+                    {
+                        heading: "1. Direct Country-Specific YouTube Explainers",
+                        paragraphs: [
+                            "Select any country card below to launch a direct YouTube blockchain explanation in that country's language, including Russia in Russian and concluding with Saudi Arabia in Arabic.",
+                            "This multilingual index enables international participants to review core distributed ledger principles in their native language."
+                        ]
+                    }
+                ],
+                externalLinks: [
+                    { title: "🇺🇸 United States (English) ↗", url: "https://www.youtube.com/watch?v=SSo_EIwHSd4", desc: "Direct YouTube blockchain explanation in English for the United States." },
+                    { title: "🇬🇧 United Kingdom (English) ↗", url: "https://www.youtube.com/watch?v=3rL0OIXbMio", desc: "Direct YouTube blockchain explanation in English for the United Kingdom." },
+                    { title: "🇩🇪 Germany (German) ↗", url: "https://www.youtube.com/watch?v=ptD-JjcWNt4", desc: "Direct YouTube blockchain explanation in German for Germany." },
+                    { title: "🇨🇭 Switzerland (German) ↗", url: "https://www.youtube.com/watch?v=4FU3tc-foaI", desc: "Direct YouTube blockchain explanation in German for Switzerland." },
+                    { title: "🇫🇷 France (French) ↗", url: "https://youtu.be/bKtFYnrDXFk?si=X909GKOfbbZu9nSs", desc: "Direct YouTube blockchain explanation in French for France." },
+                    { title: "🇯🇵 Japan (Japanese) ↗", url: "https://youtu.be/knR1MnVHD_A?si=-Sxy6PyVxPiycQlV", desc: "Direct YouTube blockchain explanation in Japanese for Japan." },
+                    { title: "🇰🇷 South Korea (Korean) ↗", url: "https://youtu.be/9gOOZgo9YDU?si=kNZWgQ4QBI27lhzU", desc: "Direct YouTube blockchain explanation in Korean for South Korea." },
+                    { title: "🇹🇷 Turkey (Turkish) ↗", url: "https://youtu.be/SeXq73dOP-o?si=HN2mrzWnH-kckG1y", desc: "Direct YouTube blockchain explanation in Turkish for Turkey." },
+                    { title: "🇮🇳 India (Hindi / English) ↗", url: "https://youtu.be/RaQKTgGyyyo?si=aSXHPpechgC3tcbu", desc: "Direct YouTube blockchain explanation for India." },
+                    { title: "🇧🇷 Brazil (Portuguese) ↗", url: "https://youtu.be/dZid_N5i6Tg?si=zkR8w6ZkVatwZSvG", desc: "Direct YouTube blockchain explanation in Portuguese for Brazil." },
+                    { title: "🇷🇺 Russia (Russian) ↗", url: "https://youtu.be/ksZ6YhrErOk?si=7M28-qOGJe7dRyJ5", desc: "Direct YouTube blockchain explanation in Russian for Russia." },
+                    { title: "🇸🇦 Saudi Arabia (Arabic) ↗", url: "https://www.youtube.com/watch?v=J4JB6etn5Bw", desc: "Direct YouTube blockchain explanation in Arabic for Saudi Arabia." }
+                ],
+                diagramSvg: `<svg width="100%" height="120" viewBox="0 0 900 120" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="30" y="22" width="840" height="76" rx="14" fill="#F5F0FF" stroke="#6D28D9" stroke-width="2.2"/>
+                    <text x="450" y="66" fill="#6D28D9" font-size="12.5" font-weight="800" text-anchor="middle">USA • UK • Germany • Switzerland • France • Japan • South Korea • Turkey • India • Brazil • Russia • Saudi Arabia</text>
+                </svg>`
+            },
+            {
+                id: "sec-28",
+                kicker: "Governance Standard",
+                title: "Pre-Action Security Verification Checklist",
+                svgIcon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>`,
+                blocks: [
+                    {
+                        heading: "1. Standardized Four-Point Operational Verification",
+                        paragraphs: [
+                            "Executing a disciplined four-point verification protocol prior to signing any transaction eliminates domain spoofing, wrong-network transfers, and unintended contract approvals.",
+                            "Confirming domain authenticity, network selection, contract addresses, and wallet signature parameters before approval protects self-custodied assets consistently."
+                        ]
+                    },
+                    {
+                        heading: "2. Post-Transaction Confirmation Audit",
+                        paragraphs: [
+                            "After broadcasting any transfer or contract interaction, verify the resulting transaction hash on the public block explorer to confirm successful block inclusion and exact event emission."
+                        ]
+                    }
+                ],
+                highlights: [
+                    { title: "1. Canonical Domain Verification", text: "Confirm lonay.app explicitly in the browser address bar." },
+                    { title: "2. BNB Chain Alignment", text: "Ensure wallet and destination both operate on BNB Chain (BEP-20)." },
+                    { title: "3. Exact Address & Contract Audit", text: "Verify full destination and token contract addresses before sending." }
+                ],
+                diagramSvg: `<svg width="100%" height="120" viewBox="0 0 900 120" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="30" y="22" width="840" height="76" rx="14" fill="#6D28D9"/>
+                    <text x="450" y="66" fill="#FFFFFF" font-size="14" font-weight="800" text-anchor="middle">1. Domain Check • 2. BNB Chain Match • 3. Verified Address • 4. Prompt Review</text>
+                </svg>`
+            },
+            {
+                id: "sec-29",
+                kicker: "Canonical Infrastructure",
+                title: "Official Domain",
+                isDomainOnlyView: true,
+                svgIcon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><circle cx="7" cy="6.5" r="0.8" fill="#6D28D9"/><circle cx="10" cy="6.5" r="0.8" fill="#6D28D9"/><path d="M8 14h8"/></svg>`,
+                domainValue: "lonay.app",
+                domainText: "lonay.app is the official domain for Lonay. Always verify that your browser address bar displays lonay.app and avoid lookalike or misspelled domains."
+            },
+            {
+                id: "sec-30",
+                kicker: "Direct Community Link",
+                title: "Official Telegram Channel",
+                isDirectChannelAction: true,
+                channelUrl: "https://t.me/Lonay30",
+                svgIcon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L3 10.5l6.75 2.25L18 6l-6.75 8.25L13.5 21 21 3z"/></svg>`
+            }
+        ];
+
+        const drawerSectionsContainer = document.getElementById("drawerSectionsContainer");
+        const mainStage = document.getElementById("mainStage");
+
+        function renderAllViews() {
+            SECTIONS.forEach((sec, index) => {
+                const navBtn = document.createElement("button");
+                navBtn.type = "button";
+                navBtn.className = "drawer-nav-btn" + (index === 0 ? " active" : "");
+                navBtn.id = "drawer-btn-" + sec.id;
+
+                if (sec.isDirectChannelAction) {
+                    navBtn.onclick = () => {
+                        window.open(sec.channelUrl, "_blank", "noopener,noreferrer");
+                    };
+                } else {
+                    navBtn.onclick = () => {
+                        openSection(sec.id);
+                        closeLeftDrawerOnMobile();
+                    };
+                }
+
+                navBtn.innerHTML = `
+                    <span class="drawer-nav-left">
+                        <span class="drawer-mini-svg">${sec.svgIcon}</span>
+                        <span class="drawer-nav-label">${sec.title}</span>
+                    </span>
+                    <span>${sec.isDirectChannelAction ? "↗" : "›"}</span>
+                `;
+                drawerSectionsContainer.appendChild(navBtn);
+
+                if (sec.isDirectChannelAction) {
+                    return;
+                }
+
+                const view = document.createElement("section");
+                view.className = "section-view" + (index === 0 ? " active" : "");
+                view.id = "view-" + sec.id;
+
+                let inner = `
+                    <div class="section-header-row">
+                        <span class="section-icon-badge">${sec.svgIcon}</span>
+                        <div>
+                            <span class="section-kicker">${sec.kicker || "Enterprise Documentation"}</span>
+                            <h1 class="section-title">${sec.title}</h1>
+                        </div>
+                    </div>
+                `;
+
+                if (sec.showAnimatedBlockchainGraphic) {
+                    inner += `
+                        <div class="animated-blockchain-visual" aria-label="Global Blockchain Network Visualization">
+                            <svg width="100%" height="260" viewBox="0 0 920 260" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <radialGradient id="globeCoreGrad" cx="50%" cy="50%" r="50%">
+                                        <stop offset="0%" stop-color="#7C3AED"/>
+                                        <stop offset="65%" stop-color="#5B21B6"/>
+                                        <stop offset="100%" stop-color="#3B0764"/>
+                                    </radialGradient>
+                                    <linearGradient id="nodeGrad" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#8B5CF6"/>
+                                        <stop offset="100%" stop-color="#6D28D9"/>
+                                    </linearGradient>
+                                </defs>
+
+                                <!-- Outer Orbital Rings -->
+                                <g class="mesh-ring-cw">
+                                    <circle cx="460" cy="130" r="108" fill="none" stroke="#C4B5FD" stroke-width="1.5" stroke-dasharray="5 7"/>
+                                    <circle cx="460" cy="22" r="5" fill="#7C3AED"/>
+                                    <circle cx="568" cy="130" r="5" fill="#6D28D9"/>
+                                    <circle cx="460" cy="238" r="5" fill="#7C3AED"/>
+                                    <circle cx="352" cy="130" r="5" fill="#6D28D9"/>
+                                </g>
+                                <g class="mesh-ring-ccw">
+                                    <circle cx="460" cy="130" r="82" fill="none" stroke="#A78BFA" stroke-width="1.4" stroke-dasharray="3 6"/>
+                                </g>
+
+                                <!-- Global Mesh Interconnect Lines -->
+                                <line x1="140" y1="62" x2="310" y2="95" stroke="#7C3AED" stroke-width="2.2" class="mesh-link-flow"/>
+                                <line x1="140" y1="198" x2="310" y2="165" stroke="#7C3AED" stroke-width="2.2" class="mesh-link-flow"/>
+                                <line x1="310" y1="95" x2="460" y2="130" stroke="#6D28D9" stroke-width="2.6" class="mesh-link-flow"/>
+                                <line x1="310" y1="165" x2="460" y2="130" stroke="#6D28D9" stroke-width="2.6" class="mesh-link-flow"/>
+                                <line x1="780" y1="62" x2="610" y2="95" stroke="#7C3AED" stroke-width="2.2" class="mesh-link-flow"/>
+                                <line x1="780" y1="198" x2="610" y2="165" stroke="#7C3AED" stroke-width="2.2" class="mesh-link-flow"/>
+                                <line x1="610" y1="95" x2="460" y2="130" stroke="#6D28D9" stroke-width="2.6" class="mesh-link-flow"/>
+                                <line x1="610" y1="165" x2="460" y2="130" stroke="#6D28D9" stroke-width="2.6" class="mesh-link-flow"/>
+                                <line x1="140" y1="62" x2="140" y2="198" stroke="#A78BFA" stroke-width="1.8" class="mesh-link-flow"/>
+                                <line x1="780" y1="62" x2="780" y2="198" stroke="#A78BFA" stroke-width="1.8" class="mesh-link-flow"/>
+                                <line x1="310" y1="95" x2="610" y2="95" stroke="#C4B5FD" stroke-width="1.6" class="mesh-link-flow"/>
+                                <line x1="310" y1="165" x2="610" y2="165" stroke="#C4B5FD" stroke-width="1.6" class="mesh-link-flow"/>
+
+                                <!-- Central Global Blockchain Sphere -->
+                                <circle cx="460" cy="130" r="56" fill="url(#globeCoreGrad)" stroke="#DDD6FE" stroke-width="2.5"/>
+                                <ellipse cx="460" cy="130" rx="56" ry="20" fill="none" stroke="#C4B5FD" stroke-width="1.4"/>
+                                <ellipse cx="460" cy="130" rx="22" ry="56" fill="none" stroke="#C4B5FD" stroke-width="1.4"/>
+                                <line x1="404" y1="130" x2="516" y2="130" stroke="#DDD6FE" stroke-width="1.4"/>
+                                <line x1="460" y1="74" x2="460" y2="186" stroke="#DDD6FE" stroke-width="1.4"/>
+                                <polygon points="460,108 479,119 479,141 460,152 441,141 441,119" fill="#FFFFFF" fill-opacity="0.18" stroke="#FFFFFF" stroke-width="1.8"/>
+
+                                <!-- Satellite Hexagonal Validator Nodes -->
+                                <g class="mesh-node-pulse" transform="translate(140, 62)">
+                                    <polygon points="0,-24 21,-12 21,12 0,24 -21,12 -21,-12" fill="url(#nodeGrad)" stroke="#FFFFFF" stroke-width="2"/>
+                                    <circle cx="0" cy="0" r="6" fill="#FFFFFF"/>
+                                </g>
+                                <g class="mesh-node-pulse" transform="translate(140, 198)">
+                                    <polygon points="0,-24 21,-12 21,12 0,24 -21,12 -21,-12" fill="url(#nodeGrad)" stroke="#FFFFFF" stroke-width="2"/>
+                                    <circle cx="0" cy="0" r="6" fill="#FFFFFF"/>
+                                </g>
+                                <g class="mesh-node-pulse" transform="translate(310, 95)">
+                                    <polygon points="0,-20 17,-10 17,10 0,20 -17,10 -17,-10" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2.5"/>
+                                    <circle cx="0" cy="0" r="5" fill="#6D28D9"/>
+                                </g>
+                                <g class="mesh-node-pulse" transform="translate(310, 165)">
+                                    <polygon points="0,-20 17,-10 17,10 0,20 -17,10 -17,-10" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2.5"/>
+                                    <circle cx="0" cy="0" r="5" fill="#6D28D9"/>
+                                </g>
+                                <g class="mesh-node-pulse" transform="translate(610, 95)">
+                                    <polygon points="0,-20 17,-10 17,10 0,20 -17,10 -17,-10" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2.5"/>
+                                    <circle cx="0" cy="0" r="5" fill="#6D28D9"/>
+                                </g>
+                                <g class="mesh-node-pulse" transform="translate(610, 165)">
+                                    <polygon points="0,-20 17,-10 17,10 0,20 -17,10 -17,-10" fill="#FFFFFF" stroke="#6D28D9" stroke-width="2.5"/>
+                                    <circle cx="0" cy="0" r="5" fill="#6D28D9"/>
+                                </g>
+                                <g class="mesh-node-pulse" transform="translate(780, 62)">
+                                    <polygon points="0,-24 21,-12 21,12 0,24 -21,12 -21,-12" fill="url(#nodeGrad)" stroke="#FFFFFF" stroke-width="2"/>
+                                    <circle cx="0" cy="0" r="6" fill="#FFFFFF"/>
+                                </g>
+                                <g class="mesh-node-pulse" transform="translate(780, 198)">
+                                    <polygon points="0,-24 21,-12 21,12 0,24 -21,12 -21,-12" fill="url(#nodeGrad)" stroke="#FFFFFF" stroke-width="2"/>
+                                    <circle cx="0" cy="0" r="6" fill="#FFFFFF"/>
+                                </g>
+                            </svg>
+                        </div>
+                    `;
+                }
+
+                if (sec.isDomainOnlyView) {
+                    inner += `
+                        <div class="domain-box">
+                            <div style="font-size:0.86rem;font-weight:800;color:var(--purple-primary);text-transform:uppercase;letter-spacing:1px;">Official Project Domain</div>
+                            <div class="domain-pill">${sec.domainValue}</div>
+                            <p style="max-width:680px;margin:10px auto 0;color:var(--text-dark);font-size:1rem;">${sec.domainText}</p>
+                        </div>
+                    `;
+                } else {
+                    if (sec.blocks && sec.blocks.length) {
+                        sec.blocks.forEach(b => {
+                            const paras = b.paragraphs.map(p => `<p>${p}</p>`).join("");
+                            inner += `<div class="prose-card"><h3>${b.heading}</h3>${paras}</div>`;
+                        });
+                    }
+
+                    if (sec.highlights && sec.highlights.length) {
+                        inner += `<div class="cards-two">`;
+                        sec.highlights.forEach(h => {
+                            inner += `<div class="highlight-box"><h4>${h.title}</h4><p>${h.text}</p></div>`;
+                        });
+                        inner += `</div>`;
+                    }
+
+                    if (sec.externalLinks && sec.externalLinks.length) {
+                        inner += `<div class="cards-two">`;
+                        sec.externalLinks.forEach(item => {
+                            inner += `
+                                <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="ext-link-card">
+                                    <h4>${item.title}</h4>
+                                    <p>${item.desc}</p>
+                                </a>
+                            `;
+                        });
+                        inner += `</div>`;
+                    }
+
+                    if (sec.diagramSvg) {
+                        inner += `
+                            <div class="diagram-panel">
+                                ${sec.diagramSvg}
+                            </div>
+                        `;
+                    }
+                }
+
+                view.innerHTML = inner;
+                mainStage.appendChild(view);
+            });
+        }
+
+        function openSection(sectionId) {
+            document.querySelectorAll(".section-view").forEach(v => v.classList.remove("active"));
+            document.querySelectorAll("#drawerSectionsContainer .drawer-nav-btn").forEach(b => b.classList.remove("active"));
+
+            const targetView = document.getElementById("view-" + sectionId);
+            const targetBtn = document.getElementById("drawer-btn-" + sectionId);
+
+            if (targetView) targetView.classList.add("active");
+            if (targetBtn) targetBtn.classList.add("active");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function toggleLeftDrawer() {
+            const drawer = document.getElementById("leftDrawer");
+            const arrowBtn = document.getElementById("leftArrowBtn");
+            const isOpen = drawer.classList.toggle("open");
+            arrowBtn.classList.toggle("drawer-open", isOpen);
+            arrowBtn.textContent = isOpen ? "✕" : "➜";
+            if (window.innerWidth > 820) {
+                mainStage.classList.toggle("shifted", isOpen);
+            }
+        }
+
+        function closeLeftDrawerOnMobile() {
+            if (window.innerWidth <= 820) {
+                const drawer = document.getElementById("leftDrawer");
+                const arrowBtn = document.getElementById("leftArrowBtn");
+                drawer.classList.remove("open");
+                arrowBtn.classList.remove("drawer-open");
+                arrowBtn.textContent = "➜";
+            }
+        }
+
+        function toggleCountryBox() {
+            const box = document.getElementById("countryBox");
+            const caret = document.getElementById("countryArrow");
+            const opened = box.classList.toggle("open");
+            caret.textContent = opened ? "▲" : "▼";
+        }
+
+        renderAllViews();
+    </script>
+</body>
+</html>
