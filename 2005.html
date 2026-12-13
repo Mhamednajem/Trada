@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مراسلة</title>
+  <script src="https://cdn.jsdelivr.net/npm/gun/gun.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.11.1/dist/ethers.umd.min.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: #0b0714;
+      color: #f8fafc;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 820px;
+      height: 96vh;
+      background: #130c24;
+      border: 1px solid #2b1a4d;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .name-gate {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      padding: 24px;
+    }
+
+    .name-gate input {
+      width: 100%;
+      max-width: 340px;
+      padding: 13px 16px;
+      border-radius: 10px;
+      border: 1px solid #7c3aed;
+      background: #1b1133;
+      color: #fff;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .name-gate button {
+      width: 100%;
+      max-width: 340px;
+      padding: 12px 18px;
+      border-radius: 10px;
+      border: none;
+      background: linear-gradient(90deg, #7c3aed, #10b981);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .chat-box {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .messages {
+      flex: 1;
+      padding: 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .msg {
+      max-width: 78%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: #1d1236;
+      border: 1px solid #2e1d54;
+      align-self: flex-start;
+    }
+
+    .msg.mine {
+      background: #122925;
+      border-color: #10b981;
+      align-self: flex-end;
+    }
+
+    .msg-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+      font-size: 12px;
+    }
+
+    .msg-name {
+      font-weight: 700;
+      color: #22c55e;
+    }
+
+    .msg.mine .msg-name {
+      color: #c084fc;
+    }
+
+    .msg-wallet {
+      color: #94a3b8;
+      font-family: monospace;
+      font-size: 11px;
+      direction: ltr;
+    }
+
+    .msg-body {
+      font-size: 14.5px;
+      line-height: 1.5;
+      word-break: break-word;
+    }
+
+    .msg-body a {
+      color: #34d399;
+      text-decoration: underline;
+    }
+
+    .composer {
+      display: flex;
+      gap: 10px;
+      padding: 14px;
+      background: #0f091d;
+      border-top: 1px solid #2b1a4d;
+    }
+
+    .composer input {
+      flex: 1;
+      padding: 12px 15px;
+      border-radius: 10px;
+      border: 1px solid #7c3aed;
+      background: #1b1133;
+      color: #fff;
+      font-size: 14.5px;
+      outline: none;
+    }
+
+    .composer button {
+      padding: 12px 22px;
+      border-radius: 10px;
+      border: none;
+      background: linear-gradient(90deg, #7c3aed, #10b981);
+      color: #fff;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div id="nameGate" class="name-gate">
+      <input type="text" id="nameInput" placeholder="ادخل اسمك للدخول" autocomplete="off" />
+      <button type="button" id="saveNameBtn">حفظ</button>
+    </div>
+
+    <div id="chatBox" class="chat-box">
+      <div id="messages" class="messages"></div>
+      <form id="sendForm" class="composer">
+        <input type="text" id="msgInput" placeholder="اكتب رسالتك..." autocomplete="off" required />
+        <button type="submit">ارسال</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_MESSAGES_KEY = 'w3_local_messages_v2';
+    const STORAGE_WALLET_KEY = 'w3_detected_wallet_v2';
+    const NAME_KEY_PREFIX = 'w3_wallet_name_';
+
+    const gun = Gun([
+      'https://gun-manhattan.herokuapp.com/gun',
+      'https://relay.peer.ooo/gun'
+    ]);
+    const room = gun.get('w3-direct-chat-stream-v2');
+    const channel = new BroadcastChannel('w3_direct_chat_channel_v2');
+
+    let walletAddress = '';
+    let userName = '';
+    const seenIds = new Set();
+
+    const nameGate = document.getElementById('nameGate');
+    const nameInput = document.getElementById('nameInput');
+    const saveNameBtn = document.getElementById('saveNameBtn');
+    const chatBox = document.getElementById('chatBox');
+    const messagesEl = document.getElementById('messages');
+    const sendForm = document.getElementById('sendForm');
+    const msgInput = document.getElementById('msgInput');
+
+    function shortWallet(addr) {
+      if (!addr) return '';
+      return `${addr.slice(0, 6)}...${addr.slice(-4)}`;
+    }
+
+    function formatText(text) {
+      const safe = text
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+      return safe.replace(
+        /(https?:\/\/[^\s]+)/g,
+        '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>'
+      );
+    }
+
+    function getLocalMessages() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_MESSAGES_KEY) || '[]');
+      } catch {
+        return [];
+      }
+    }
+
+    function saveMessageLocally(msg) {
+      const list = getLocalMessages();
+      if (!list.some(item => item.id === msg.id)) {
+        list.push(msg);
+        list.sort((a, b) => a.ts - b.ts);
+        localStorage.setItem(STORAGE_MESSAGES_KEY, JSON.stringify(list));
+      }
+    }
+
+    function renderMessage(msg) {
+      if (!msg || !msg.id || !msg.text || seenIds.has(msg.id)) return;
+      seenIds.add(msg.id);
+      saveMessageLocally(msg);
+
+      const isMine =
+        walletAddress &&
+        msg.wallet &&
+        msg.wallet.toLowerCase() === walletAddress.toLowerCase();
+
+      const item = document.createElement('div');
+      item.className = `msg ${isMine ? 'mine' : ''}`;
+      item.dataset.ts = msg.ts || 0;
+
+      const head = document.createElement('div');
+      head.className = 'msg-head';
+
+      const nameSpan = document.createElement('span');
+      nameSpan.className = 'msg-name';
+      nameSpan.textContent = msg.name || 'مستخدم';
+
+      const walletSpan = document.createElement('span');
+      walletSpan.className = 'msg-wallet';
+      walletSpan.textContent = shortWallet(msg.wallet);
+
+      head.appendChild(nameSpan);
+      head.appendChild(walletSpan);
+
+      const body = document.createElement('div');
+      body.className = 'msg-body';
+      body.innerHTML = formatText(msg.text);
+
+      item.appendChild(head);
+      item.appendChild(body);
+
+      const children = Array.from(messagesEl.children);
+      const next = children.find(el => Number(el.dataset.ts) > Number(item.dataset.ts));
+      if (next) {
+        messagesEl.insertBefore(item, next);
+      } else {
+        messagesEl.appendChild(item);
+      }
+
+      messagesEl.scrollTop = messagesEl.scrollHeight;
+    }
+
+    async function detectWallet() {
+      if (window.ethereum) {
+        try {
+          const accounts = await window.ethereum.request({ method: 'eth_accounts' });
+          if (accounts && accounts[0]) {
+            localStorage.setItem(STORAGE_WALLET_KEY, accounts[0]);
+            return accounts[0];
+          }
+          const requested = await window.ethereum.request({ method: 'eth_requestAccounts' });
+          if (requested && requested[0]) {
+            localStorage.setItem(STORAGE_WALLET_KEY, requested[0]);
+            return requested[0];
+          }
+        } catch {
+          // fallback if user rejects prompt
+        }
+      }
+
+      let stored = localStorage.getItem(STORAGE_WALLET_KEY);
+      if (!stored) {
+        stored = ethers.Wallet.createRandom().address;
+        localStorage.setItem(STORAGE_WALLET_KEY, stored);
+      }
+      return stored;
+    }
+
+    function openChat(savedName) {
+      userName = savedName.trim();
+      localStorage.setItem(`${NAME_KEY_PREFIX}${walletAddress.toLowerCase()}`, userName);
+      nameGate.style.display = 'none';
+      chatBox.style.display = 'flex';
+
+      getLocalMessages().forEach(renderMessage);
+
+      room.map().on((data) => {
+        if (data && data.id && data.text && data.ts) {
+          renderMessage(data);
+        }
+      });
+
+      channel.onmessage = (event) => {
+        if (event.data) {
+          renderMessage(event.data);
+        }
+      };
+
+      window.addEventListener('storage', (event) => {
+        if (event.key === STORAGE_MESSAGES_KEY) {
+          getLocalMessages().forEach(renderMessage);
+        }
+      });
+    }
+
+    saveNameBtn.addEventListener('click', () => {
+      const val = nameInput.value.trim();
+      if (!val) return;
+      openChat(val);
+    });
+
+    nameInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        const val = nameInput.value.trim();
+        if (val) openChat(val);
+      }
+    });
+
+    sendForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = msgInput.value.trim();
+      if (!text) return;
+
+      const msg = {
+        id: `${Date.now()}_${Math.random().toString(36).slice(2, 9)}`,
+        name: userName,
+        wallet: walletAddress,
+        text,
+        ts: Date.now()
+      };
+
+      renderMessage(msg);
+      channel.postMessage(msg);
+      room.get(msg.id).put(msg);
+      msgInput.value = '';
+    });
+
+    (async function init() {
+      walletAddress = await detectWallet();
+      const existingName = localStorage.getItem(`${NAME_KEY_PREFIX}${walletAddress.toLowerCase()}`);
+      if (existingName) {
+        openChat(existingName);
+      }
+    })();
+  </script>
+</body>
+</html>
