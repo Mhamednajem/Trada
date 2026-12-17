@@ -1,0 +1,3048 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" id="html-root">
+<head>
+    <meta name="google" content="notranslate">
+    <title class="notranslate" translate="no">Explore Web3 Lonay</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="icon-512x512.png">
+    <link rel="shortcut icon" type="image/png" href="favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="icon-512x512.png">
+    <link rel="apple-touch-icon-precomposed" href="icon-512x512.png">
+    <link rel="manifest" href="manifest.json">
+
+    <meta name="msapplication-TileImage" content="icon-512x512.png">
+    <meta name="msapplication-TileColor" content="#050508">
+    <meta name="theme-color" content="#050508">
+
+    <meta name="application-name" content="Explore Web3 Lonay">
+    <meta name="apple-mobile-web-app-title" content="Explore Web3 Lonay">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://lonay.app">
+    <meta property="og:title" content="Explore Web3 Lonay">
+    <meta property="og:image" content="https://lonay.app/icon-512x512.png">
+    <meta property="og:image:secure_url" content="https://lonay.app/icon-512x512.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="512">
+    <meta property="og:image:height" content="512">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://lonay.app">
+    <meta name="twitter:title" content="Explore Web3 Lonay">
+    <meta name="twitter:image" content="https://lonay.app/icon-512x512.png">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/5.7.2/ethers.umd.min.js"></script>
+
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                autoDisplay: false
+            }, 'google_translate_element');
+        }
+    </script>
+    <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+    <style>
+        :root {
+            --bg-main: #06040a;
+            --bg-card: rgba(16, 10, 26, 0.88);
+            --border-color: rgba(139, 92, 246, 0.28);
+            --border-glow: rgba(0, 255, 136, 0.5);
+            --text-primary: #ffffff;
+            --text-secondary: #c4b5fd;
+            --accent-cyan: #10b981;
+            --accent-blue: #8b5cf6;
+            --accent-purple: #8b5cf6;
+            --accent-green: #00ff88;
+            --accent-dark-green: #00a859;
+            --accent-red: #ff3b5c;
+            --accent-gold: #00ff88;
+            --primary-gradient: linear-gradient(135deg, #00ff88 0%, #a855f7 50%, #8b5cf6 100%);
+            --header-bg: rgba(9, 5, 16, 0.98);
+            --header-h: 54px;
+            --purple-item-bg: rgba(139, 92, 246, 0.14);
+            --purple-item-border: rgba(168, 85, 247, 0.34);
+            --purple-item-hover-bg: linear-gradient(90deg, rgba(139, 92, 246, 0.36), rgba(168, 85, 247, 0.24));
+            --purple-item-hover-border: rgba(192, 132, 252, 0.72);
+            --purple-item-active-bg: linear-gradient(90deg, rgba(139, 92, 246, 0.44), rgba(0, 138, 72, 0.42));
+            --purple-icon-bg: linear-gradient(135deg, rgba(139, 92, 246, 0.36), rgba(168, 85, 247, 0.22));
+            --purple-icon-border: 1px solid rgba(192, 132, 252, 0.42);
+        }
+
+        html, body {
+            top: 0 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            width: 100% !important;
+            height: 100% !important;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            overflow: hidden !important;
+            position: relative;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', 'Tajawal', sans-serif;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        header {
+            background: linear-gradient(90deg, rgba(19, 9, 38, 0.99) 0%, rgba(6, 33, 22, 0.99) 100%);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(168, 85, 247, 0.42);
+            padding: 4px 14px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: var(--header-h);
+            z-index: 1000;
+            box-shadow: 0 6px 28px rgba(139, 92, 246, 0.25), 0 2px 16px rgba(0, 168, 89, 0.2);
+            transform: translateZ(0);
+            direction: ltr !important;
+        }
+
+        header.layout-rtl {
+            background: linear-gradient(270deg, rgba(19, 9, 38, 0.99) 0%, rgba(6, 33, 22, 0.99) 100%);
+            justify-content: flex-start;
+        }
+
+        .logo-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+            direction: ltr;
+        }
+
+        header.layout-rtl .logo-box {
+            flex-direction: row-reverse;
+        }
+
+        .logo-box img.logo-icon {
+            width: 31px;
+            height: 31px;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+            border: 1.5px solid #a855f7;
+            box-shadow: 0 0 14px rgba(168, 85, 247, 0.75), 0 0 8px rgba(139, 92, 246, 0.6);
+        }
+
+        .logo-box span {
+            font-weight: 800;
+            font-size: 17px;
+            letter-spacing: 0.5px;
+            background: linear-gradient(135deg, #c084fc 0%, #34d399 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: none;
+            filter: drop-shadow(0 0 8px rgba(0, 168, 89, 0.35));
+        }
+
+        .top-menu-wrapper {
+            position: fixed !important;
+            top: calc((var(--header-h) - 35px) / 2) !important;
+            left: 14px !important;
+            right: auto !important;
+            z-index: 1010;
+            flex-shrink: 0;
+            direction: ltr !important;
+        }
+
+        header.layout-rtl .top-menu-wrapper {
+            left: auto !important;
+            right: 14px !important;
+            direction: rtl !important;
+        }
+
+        .top-menu-btn {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.34), rgba(0, 168, 89, 0.28));
+            border: 1px solid rgba(168, 85, 247, 0.65);
+            color: #5cf2a6;
+            height: 35px;
+            padding: 0 12px;
+            border-radius: 11px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-width: 82px;
+            font-size: 12.5px;
+            font-weight: 800;
+            cursor: pointer;
+            flex-shrink: 0;
+            box-shadow: 0 4px 16px rgba(139, 92, 246, 0.32), 0 0 12px rgba(0, 168, 89, 0.22);
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        header.layout-rtl .top-menu-btn {
+            direction: rtl;
+        }
+
+        .top-menu-btn:hover {
+            border-color: #34d399;
+            box-shadow: 0 0 18px rgba(139, 92, 246, 0.45), 0 0 14px rgba(0, 168, 89, 0.38);
+        }
+
+        .top-menu-lines {
+            display: inline-flex;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 15px;
+            height: 11px;
+            flex-shrink: 0;
+        }
+
+        .top-menu-lines span {
+            display: block;
+            width: 100%;
+            height: 1.9px;
+            border-radius: 2px;
+            background: linear-gradient(90deg, #c084fc, #10b981);
+        }
+
+        .top-menu-label {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1.2;
+            color: inherit;
+            white-space: nowrap;
+            min-height: 16px;
+        }
+
+        .top-menu-dropdown {
+            display: none;
+            position: fixed !important;
+            top: calc(var(--header-h) + 8px) !important;
+            left: 14px !important;
+            right: auto !important;
+            width: 326px;
+            max-width: calc(100vw - 20px);
+            max-height: calc(100vh - var(--header-h) - 18px);
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            -webkit-overflow-scrolling: touch;
+            background: linear-gradient(160deg, rgba(24, 12, 46, 0.99) 0%, rgba(7, 36, 24, 0.99) 100%);
+            border: 1px solid rgba(168, 85, 247, 0.55);
+            border-radius: 16px;
+            padding: 10px;
+            box-shadow: 0 18px 46px rgba(0, 0, 0, 0.95), 0 0 24px rgba(139, 92, 246, 0.28), 0 0 18px rgba(0, 168, 89, 0.24);
+            z-index: 1015;
+            flex-direction: column;
+            gap: 6px;
+            transform: translateZ(0);
+            backface-visibility: hidden;
+            direction: ltr !important;
+        }
+
+        header.layout-rtl .top-menu-dropdown {
+            left: auto !important;
+            right: 14px !important;
+            direction: rtl !important;
+        }
+
+        .top-menu-dropdown.open {
+            display: flex;
+        }
+
+        .top-menu-lang-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 6px 8px 9px 8px;
+            border-bottom: 1px solid rgba(168, 85, 247, 0.28);
+            margin-bottom: 2px;
+            position: relative;
+        }
+
+        .globe-icon-btn {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.3), rgba(0, 168, 89, 0.26));
+            border: 1px solid rgba(168, 85, 247, 0.55);
+            color: #5cf2a6;
+            height: 34px;
+            padding: 0 9px;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-size: 11px;
+            cursor: pointer;
+            flex-shrink: 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.45);
+        }
+
+        .globe-icon-btn:hover {
+            border-color: #34d399;
+        }
+
+        .globe-icon-btn img.flag-outer-img {
+            width: 24px;
+            height: 17px;
+            object-fit: cover;
+            border-radius: 3px;
+            box-shadow: 0 0 6px rgba(0,0,0,0.65);
+            display: block;
+        }
+
+        .globe-icon-btn i.arrow-icon {
+            font-size: 9px;
+            transition: transform 0.12s ease;
+        }
+
+        .globe-icon-btn.active i.arrow-icon {
+            transform: rotate(180deg);
+        }
+
+        .country-picker-trigger {
+            flex: 1;
+            min-width: 0;
+            height: 34px;
+            padding: 0 10px;
+            border-radius: 10px;
+            border: 1px solid rgba(168, 85, 247, 0.45);
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.24), rgba(0, 168, 89, 0.2));
+            color: #e9d5ff;
+            font-size: 12px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        .country-picker-trigger:hover {
+            border-color: #34d399;
+            color: #6ef7b2;
+        }
+
+        .country-picker-text {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            text-align: left;
+            color: inherit;
+        }
+
+        header.layout-rtl .country-picker-text {
+            text-align: right;
+        }
+
+        .flag-dropdown-panel {
+            display: none;
+            position: fixed !important;
+            top: calc(var(--header-h) + 56px) !important;
+            left: 14px !important;
+            right: auto !important;
+            background: linear-gradient(160deg, rgba(22, 11, 42, 0.99) 0%, rgba(6, 32, 21, 0.99) 100%);
+            border: 1px solid rgba(168, 85, 247, 0.6);
+            border-radius: 16px;
+            padding: 12px;
+            width: 90%;
+            max-width: 330px;
+            max-height: 390px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.95);
+            z-index: 1020;
+            flex-direction: column;
+            gap: 8px;
+            direction: ltr !important;
+        }
+
+        header.layout-rtl .flag-dropdown-panel {
+            left: auto !important;
+            right: 14px !important;
+            direction: rtl !important;
+        }
+
+        .flag-dropdown-panel.show { display: flex; }
+
+        .flag-search-input {
+            width: 100%;
+            padding: 8px 12px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(168, 85, 247, 0.45);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 12px;
+            outline: none;
+            text-align: left;
+        }
+
+        header.layout-rtl .flag-search-input {
+            text-align: right;
+        }
+
+        .flag-search-input:focus {
+            border-color: #34d399;
+            box-shadow: 0 0 10px rgba(0, 168, 89, 0.35);
+        }
+
+        .flag-list-scroll {
+            overflow-y: auto;
+            max-height: 290px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            padding-right: 4px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        header.layout-rtl .flag-list-scroll {
+            padding-right: 0;
+            padding-left: 4px;
+        }
+
+        .flag-list-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .flag-list-scroll::-webkit-scrollbar-thumb {
+            background: rgba(16, 185, 129, 0.65);
+            border-radius: 4px;
+        }
+
+        .flag-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 9px 11px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 12px;
+            color: var(--text-primary);
+        }
+
+        .flag-item:hover {
+            background: linear-gradient(90deg, rgba(139, 92, 246, 0.28), rgba(0, 168, 89, 0.28));
+            color: #6ef7b2;
+        }
+
+        .flag-item .flag-left-group {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .flag-item .flag-list-img {
+            width: 24px;
+            height: 17px;
+            object-fit: cover;
+            border-radius: 3px;
+            display: block;
+            flex-shrink: 0;
+        }
+
+        .flag-item .lang-label {
+            font-weight: 800;
+            color: #5cf2a6;
+        }
+
+        .flag-item .country-label {
+            font-weight: 600;
+            color: #d8b4fe;
+            font-size: 11px;
+            text-align: right;
+        }
+
+        header.layout-rtl .flag-item .country-label {
+            text-align: left;
+        }
+
+        .top-menu-item {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 10px;
+            width: 100%;
+            min-height: 42px;
+            padding: 8px 11px;
+            border-radius: 11px;
+            border: 1px solid var(--purple-item-border);
+            background: var(--purple-item-bg);
+            color: #e9d5ff;
+            cursor: pointer;
+            text-align: left;
+            flex-shrink: 0;
+            transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+        }
+
+        header.layout-rtl .top-menu-item {
+            text-align: right;
+        }
+
+        .top-menu-item * {
+            pointer-events: none;
+        }
+
+        .top-menu-item .nav-svg-wrap {
+            width: 26px;
+            height: 26px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            background: var(--purple-icon-bg);
+            border: var(--purple-icon-border);
+            color: #5cf2a6;
+            font-size: 13px;
+            flex-shrink: 0;
+            box-shadow: 0 0 12px rgba(168, 85, 247, 0.25), inset 0 0 6px rgba(139, 92, 246, 0.28);
+        }
+
+        .top-menu-item .nav-svg-wrap.featured-section-icon {
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.52), rgba(0, 255, 136, 0.28));
+            border: 1px solid rgba(216, 180, 254, 0.72);
+            color: #7ef9ba;
+            font-size: 13.5px;
+            box-shadow: 0 0 14px rgba(168, 85, 247, 0.45), 0 0 10px rgba(0, 255, 136, 0.22);
+        }
+
+        .top-menu-item .nav-label {
+            font-size: 12.5px;
+            font-weight: 800;
+            line-height: 1.3;
+            text-align: left;
+            white-space: normal;
+            word-break: break-word;
+            overflow-wrap: anywhere;
+            flex: 1 1 auto;
+            min-width: 0;
+            min-height: 16px;
+            color: inherit;
+        }
+
+        header.layout-rtl .top-menu-item .nav-label {
+            text-align: right;
+        }
+
+        .top-menu-item .nav-text {
+            display: inline;
+            color: inherit;
+            line-height: 1.3;
+        }
+
+        .top-menu-item:hover {
+            color: #ffffff;
+            background: var(--purple-item-hover-bg);
+            border-color: var(--purple-item-hover-border);
+        }
+
+        .top-menu-item.active {
+            color: #6ef7b2;
+            background: var(--purple-item-active-bg);
+            border-color: #10b981;
+            box-shadow: 0 0 14px rgba(139, 92, 246, 0.25), 0 0 14px rgba(0, 168, 89, 0.3);
+        }
+
+        .telegram-dual-row {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+            width: 100%;
+            margin-top: 2px;
+            margin-bottom: 2px;
+            flex-shrink: 0;
+        }
+
+        .telegram-social-btn {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            min-width: 0;
+            min-height: 46px;
+            padding: 7px 8px;
+            border-radius: 12px;
+            border: 1px solid rgba(56, 189, 248, 0.65);
+            background: linear-gradient(135deg, rgba(14, 116, 144, 0.42) 0%, rgba(16, 185, 129, 0.26) 55%, rgba(139, 92, 246, 0.32) 100%);
+            color: #e0f2fe;
+            text-decoration: none;
+            cursor: pointer;
+            box-shadow: 0 4px 16px rgba(14, 165, 233, 0.25), 0 0 12px rgba(0, 255, 136, 0.16);
+            transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .telegram-social-btn:hover {
+            border-color: #38bdf8;
+            color: #ffffff;
+            box-shadow: 0 0 18px rgba(56, 189, 248, 0.48), 0 0 14px rgba(0, 255, 136, 0.32);
+        }
+
+        .telegram-social-left {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            min-width: 0;
+            flex: 1 1 auto;
+        }
+
+        .telegram-badge-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #38bdf8, #0284c7);
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            flex-shrink: 0;
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.65);
+        }
+
+        .telegram-social-label {
+            font-size: 11px;
+            font-weight: 800;
+            line-height: 1.22;
+            color: inherit;
+            white-space: nowrap;
+            overflow: visible;
+            text-overflow: clip;
+            flex: 1 1 auto;
+            min-width: 0;
+            text-align: left;
+        }
+
+        header.layout-rtl .telegram-social-label {
+            text-align: right;
+        }
+
+        .telegram-ext-icon {
+            color: #7dd3fc;
+            font-size: 10px;
+            flex-shrink: 0;
+        }
+
+        .isolated-extra-block {
+            margin-top: 6px;
+            padding-top: 8px;
+            border-top: 1px solid var(--purple-item-border);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .isolated-extra-item {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 10px;
+            width: 100%;
+            min-height: 42px;
+            padding: 8px 11px;
+            border-radius: 11px;
+            border: 1px solid var(--purple-item-border);
+            background: var(--purple-item-bg);
+            color: #e9d5ff;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: left;
+            flex-shrink: 0;
+            appearance: none;
+            -webkit-appearance: none;
+            transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+        }
+
+        header.layout-rtl .isolated-extra-item {
+            text-align: right;
+        }
+
+        .isolated-extra-item * {
+            pointer-events: none;
+        }
+
+        .isolated-extra-item:hover {
+            color: #ffffff;
+            background: var(--purple-item-hover-bg);
+            border-color: var(--purple-item-hover-border);
+        }
+
+        .isolated-extra-item.active {
+            color: #6ef7b2;
+            background: var(--purple-item-active-bg);
+            border-color: #10b981;
+            box-shadow: 0 0 14px rgba(139, 92, 246, 0.25), 0 0 14px rgba(0, 168, 89, 0.3);
+        }
+
+        .isolated-extra-icon {
+            width: 26px;
+            height: 26px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            background: var(--purple-icon-bg);
+            border: var(--purple-icon-border);
+            color: #5cf2a6;
+            font-size: 13px;
+            flex-shrink: 0;
+            box-shadow: 0 0 10px rgba(168, 85, 247, 0.22);
+        }
+
+        .isolated-extra-icon.featured-section-icon {
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.52), rgba(0, 255, 136, 0.28));
+            border: 1px solid rgba(216, 180, 254, 0.72);
+            color: #7ef9ba;
+            font-size: 13.5px;
+            box-shadow: 0 0 14px rgba(168, 85, 247, 0.45), 0 0 10px rgba(0, 255, 136, 0.22);
+        }
+
+        .isolated-extra-label {
+            font-size: 12px;
+            font-weight: 800;
+            line-height: 1.3;
+            flex: 1 1 auto;
+            min-width: 0;
+            color: inherit;
+        }
+
+        .isolated-arrow-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #00ff88;
+            font-size: 12px;
+            flex-shrink: 0;
+        }
+
+        .page-section {
+            display: none;
+            padding: 0;
+            margin: 0;
+            width: 100%;
+            height: calc(100vh - var(--header-h));
+            position: absolute;
+            top: var(--header-h);
+            left: 0;
+            background-color: var(--bg-main);
+        }
+
+        .page-section.active { display: block; }
+
+        .content-frame {
+            width: 100%;
+            height: 100%;
+            border: none;
+            outline: none;
+            display: block;
+            background: transparent;
+        }
+
+        .wallet-popover-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(4, 2, 10, 0.55);
+            z-index: 1020;
+        }
+
+        .wallet-popover-backdrop.show {
+            display: block;
+        }
+
+        .wallet-quick-popup {
+            display: none;
+            position: fixed;
+            bottom: 22px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 92%;
+            max-width: 400px;
+            background: rgba(14, 8, 24, 0.99);
+            border: 1px solid var(--border-glow);
+            border-radius: 18px;
+            padding: 14px;
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.92), 0 0 25px rgba(0, 255, 136, 0.18);
+            z-index: 1025;
+            flex-direction: column;
+            gap: 12px;
+            animation: slideUpPop 0.12s ease-out;
+        }
+
+        .wallet-quick-popup.show {
+            display: flex;
+        }
+
+        .wallet-popup-header {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .wallet-popup-logo {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            border: 1.5px solid var(--accent-green);
+            background: rgba(0, 255, 136, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            overflow: hidden;
+            box-shadow: 0 0 14px rgba(0, 255, 136, 0.25);
+        }
+
+        .wallet-popup-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .wallet-popup-title-group {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+        }
+
+        .wallet-popup-brand {
+            font-size: 13px;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: 0.3px;
+        }
+
+        .wallet-popup-status {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--accent-green);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .wallet-popup-status.is-connected {
+            color: #00ff88;
+            text-shadow: 0 0 8px rgba(0, 255, 136, 0.45);
+        }
+
+        .wallet-status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--accent-green);
+            box-shadow: 0 0 8px var(--accent-green);
+            flex-shrink: 0;
+        }
+
+        .wallet-popup-action-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .wallet-popup-addr-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+            flex: 1;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            padding: 9px 11px;
+            border-radius: 11px;
+            color: var(--accent-green);
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        .wallet-popup-addr-text {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            direction: ltr;
+        }
+
+        .wallet-popup-copy-btn {
+            background: linear-gradient(135deg, #00ff88, #10b981);
+            border: none;
+            color: #06040a;
+            padding: 9px 14px;
+            border-radius: 11px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            flex-shrink: 0;
+            white-space: nowrap;
+            box-shadow: 0 0 14px rgba(0, 255, 136, 0.4);
+        }
+
+        .web3-guard-modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(4, 2, 10, 0.78);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            z-index: 10500;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+        }
+
+        .web3-guard-modal-backdrop.show {
+            display: flex;
+        }
+
+        .web3-guard-modal-card {
+            width: 100%;
+            max-width: 390px;
+            background: rgba(14, 8, 24, 0.99);
+            border: 1px solid var(--border-glow);
+            border-radius: 20px;
+            padding: 20px 18px;
+            box-shadow: 0 22px 55px rgba(0, 0, 0, 0.95), 0 0 28px rgba(0, 255, 136, 0.22);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            text-align: center;
+            direction: ltr;
+        }
+
+        .web3-guard-modal-card.rtl-card {
+            direction: rtl;
+        }
+
+        .web3-guard-icon {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto;
+            border-radius: 14px;
+            border: 1.5px solid var(--accent-green);
+            background: rgba(0, 255, 136, 0.1);
+            color: var(--accent-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            box-shadow: 0 0 18px rgba(0, 255, 136, 0.3);
+        }
+
+        .web3-guard-title {
+            font-size: 15px;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .web3-guard-message {
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1.6;
+            color: var(--text-secondary);
+        }
+
+        .web3-guard-close-btn {
+            background: linear-gradient(135deg, #00ff88, #10b981);
+            border: none;
+            color: #06040a;
+            padding: 10px 16px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            width: 100%;
+            box-shadow: 0 0 16px rgba(0, 255, 136, 0.35);
+        }
+
+        .gmail-copy-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(0, 255, 136, 0.38);
+            border-radius: 12px;
+            padding: 10px 12px;
+            direction: ltr;
+        }
+
+        .gmail-copy-email {
+            font-size: 13px;
+            font-weight: 800;
+            color: #00ff88;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            user-select: text;
+        }
+
+        .gmail-copy-action-btn {
+            background: linear-gradient(135deg, #00ff88, #10b981);
+            border: none;
+            color: #06040a;
+            padding: 7px 13px;
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            flex-shrink: 0;
+        }
+
+        #ui-status-notifier {
+            display: none;
+            padding: 12px 16px;
+            border-radius: 14px;
+            font-size: 13px;
+            position: fixed;
+            top: 62px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10000;
+            text-align: center;
+            font-weight: 800;
+            line-height: 1.4;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.85);
+            width: 90%;
+            max-width: 420px;
+        }
+
+        .status-error {
+            background: rgba(255, 20, 60, 0.98) !important;
+            border: 2px solid #ff4d6d !important;
+            color: #ffffff !important;
+            box-shadow: 0 0 30px rgba(255, 30, 70, 0.6) !important;
+        }
+
+        .status-info {
+            background: rgba(139, 92, 246, 0.98) !important;
+            border: 2px solid var(--accent-green) !important;
+            color: #ffffff !important;
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.5) !important;
+        }
+
+        .status-success {
+            background: rgba(0, 230, 118, 0.98) !important;
+            border: 2px solid #69f0ae !important;
+            color: #050811 !important;
+            box-shadow: 0 0 30px rgba(0, 230, 118, 0.6) !important;
+        }
+
+        @keyframes slideUpPop { from { opacity: 0; transform: translate(-50%, 6px); } to { opacity: 1; transform: translate(-50%, 0); } }
+
+        .goog-te-banner-frame,
+        .goog-te-balloon-frame,
+        #goog-gt-tt,
+        #goog-gt-vt,
+        .goog-te-spinner-pos,
+        .goog-te-spinner,
+        .VIpgJd-yD32b-Lg26de,
+        .VIpgJd-yD32b-sA2Bfd,
+        .VIpgJd-yD32b-sA2Bfd-OWX366-Lg26de,
+        .VIpgJd-yD32b-Lg26de-OWX366-sA2Bfd,
+        .VIpgJd-Z4411e-b9f4x,
+        .VIpgJd-Z4411e-O9bGo,
+        .VIpgJd-Z4411e-b9f4x-ah50f-HglA2d,
+        .goog-te-gadget-icon,
+        .goog-te-gadget-simple img,
+        .goog-te-gadget-simple {
+            display: none !important;
+            visibility: hidden !important;
+            opacity: 0 !important;
+            pointer-events: none !important;
+            width: 0 !important;
+            height: 0 !important;
+            max-width: 0 !important;
+            max-height: 0 !important;
+            position: absolute !important;
+            left: -9999px !important;
+            top: -9999px !important;
+        }
+
+        #google_translate_element {
+            position: fixed !important;
+            left: -9999px !important;
+            top: -9999px !important;
+            width: 1px !important;
+            height: 1px !important;
+            overflow: hidden !important;
+            opacity: 0.01 !important;
+            pointer-events: none !important;
+        }
+
+        .goog-text-highlight,
+        font[style*="background-color"] {
+            background-color: transparent !important;
+            background: transparent !important;
+            box-shadow: none !important;
+            border: none !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="google_translate_element"></div>
+
+    <header id="main-header" class="layout-ltr">
+        <div class="logo-box notranslate" translate="no">
+            <img src="icon-512x512.png" alt="Lonay Logo" class="logo-icon notranslate" onerror="this.onerror=null;this.src='/favicon.ico';">
+            <span class="notranslate" translate="no">Lonay</span>
+        </div>
+
+        <div class="top-menu-wrapper" id="top-menu-wrapper">
+            <button type="button" class="top-menu-btn" id="top-menu-btn" onclick="toggleTopMenu(event)" aria-label="Menu">
+                <span class="top-menu-lines notranslate" translate="no" aria-hidden="true">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </span>
+                <span class="top-menu-label notranslate" translate="no" id="top-menu-btn-label">Menu</span>
+            </button>
+
+            <div class="top-menu-dropdown" id="top-menu-dropdown" onclick="event.stopPropagation()">
+                <div class="top-menu-lang-row">
+                    <button type="button" class="globe-icon-btn notranslate" translate="no" id="country-flag-btn" onclick="toggleFlagMenu(event)">
+                        <span id="flag-placeholder"><img class="flag-outer-img" src="https://flagcdn.com/w80/us.png" alt="US" onerror="this.onerror=null;this.src='icon-512x512.png';" /></span>
+                        <i class="fa-solid fa-chevron-down arrow-icon"></i>
+                    </button>
+
+                    <button type="button" class="country-picker-trigger notranslate" translate="no" id="country-picker-trigger" onclick="toggleFlagMenu(event)">
+                        <span class="country-picker-text notranslate" translate="no" id="selected-country-label">United States</span>
+                        <i class="fa-solid fa-chevron-down" style="font-size: 10px;"></i>
+                    </button>
+                </div>
+
+                <div class="flag-dropdown-panel notranslate" translate="no" id="flag-dropdown" onclick="event.stopPropagation()">
+                    <input type="text" class="flag-search-input notranslate" translate="no" id="flag-search" placeholder="Search language or country..." oninput="filterFlags()">
+                    <div class="flag-list-scroll notranslate" translate="no" id="flag-list"></div>
+                </div>
+
+                <button type="button" class="top-menu-item active" id="nav-item-peetx" onclick="switchTab('peetx')">
+                    <span class="nav-svg-wrap featured-section-icon notranslate" translate="no">
+                        <i class="fa-solid fa-rocket"></i>
+                    </span>
+                    <span class="nav-label notranslate" translate="no"><span class="nav-text notranslate" translate="no" data-i18n-key="project">About Project</span></span>
+                </button>
+
+                <button type="button" class="top-menu-item" id="nav-item-invest" onclick="switchTab('invest')">
+                    <span class="nav-svg-wrap featured-section-icon notranslate" translate="no">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </span>
+                    <span class="nav-label notranslate" translate="no"><span class="nav-text notranslate" translate="no" data-i18n-key="investment">Investment</span></span>
+                </button>
+
+                <button type="button" class="top-menu-item" id="nav-item-team" onclick="switchTab('team')">
+                    <span class="nav-svg-wrap notranslate" translate="no">
+                        <i class="fa-solid fa-users-gear"></i>
+                    </span>
+                    <span class="nav-label notranslate" translate="no"><span class="nav-text notranslate" translate="no" data-i18n-key="team">Team</span></span>
+                </button>
+
+                <button type="button" class="top-menu-item" id="nav-item-salary" onclick="switchTab('salary')">
+                    <span class="nav-svg-wrap notranslate" translate="no">
+                        <i class="fa-solid fa-sack-dollar"></i>
+                    </span>
+                    <span class="nav-label notranslate" translate="no"><span class="nav-text notranslate" translate="no" data-i18n-key="monthlySalary">Monthly Salary</span></span>
+                </button>
+
+                <button type="button" class="top-menu-item" id="nav-item-referrals" onclick="switchTab('referrals')">
+                    <span class="nav-svg-wrap notranslate" translate="no">
+                        <i class="fa-solid fa-hand-holding-dollar"></i>
+                    </span>
+                    <span class="nav-label notranslate" translate="no"><span class="nav-text notranslate" translate="no" data-i18n-key="financialSharing">Financial Sharing</span></span>
+                </button>
+
+                <button type="button" class="top-menu-item" id="nav-item-wallet" onclick="openWalletFromMenu()">
+                    <span class="nav-svg-wrap notranslate" translate="no">
+                        <i class="fa-solid fa-wallet"></i>
+                    </span>
+                    <span class="nav-label notranslate" translate="no"><span class="nav-text notranslate" translate="no" data-i18n-key="wallet">Wallet</span></span>
+                </button>
+
+                <div class="telegram-dual-row notranslate" translate="no" id="telegram-dual-row">
+                    <a href="https://t.me/Lonay31" target="_blank" rel="noopener noreferrer" class="telegram-social-btn" id="telegram-group-link" onclick="closeTopMenu()">
+                        <span class="telegram-social-left">
+                            <span class="telegram-badge-icon"><i class="fa-brands fa-telegram"></i></span>
+                            <span class="telegram-social-label" data-telegram-key="projectGroup">Project Group</span>
+                        </span>
+                        <span class="telegram-ext-icon"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                    </a>
+
+                    <a href="https://t.me/Lonay30" target="_blank" rel="noopener noreferrer" class="telegram-social-btn" id="telegram-channel-link" onclick="closeTopMenu()">
+                        <span class="telegram-social-left">
+                            <span class="telegram-badge-icon"><i class="fa-brands fa-telegram"></i></span>
+                            <span class="telegram-social-label" data-telegram-key="projectChannel">Project Channel</span>
+                        </span>
+                        <span class="telegram-ext-icon"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                    </a>
+                </div>
+
+                <div class="isolated-extra-block notranslate" translate="no" id="isolated-extra-block">
+                    <button type="button" class="isolated-extra-item notranslate" translate="no" id="nav-item-regestr" onclick="switchTab('regestr')">
+                        <span class="isolated-extra-icon"><i class="fa-solid fa-user-plus"></i></span>
+                        <span class="isolated-extra-label notranslate" translate="no"><span class="extra-i18n-text notranslate" translate="no" data-extra-key="howToRegister">How to Register for the Project</span></span>
+                        <span class="isolated-arrow-badge"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                    </button>
+
+                    <button type="button" class="isolated-extra-item notranslate" translate="no" id="nav-item-on" onclick="switchTab('on')">
+                        <span class="isolated-extra-icon featured-section-icon"><i class="fa-solid fa-link"></i></span>
+                        <span class="isolated-extra-label notranslate" translate="no"><span class="extra-i18n-text notranslate" translate="no" data-extra-key="lonayBlockchainGuide">Lonay and Blockchain Overview</span></span>
+                        <span class="isolated-arrow-badge"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                    </button>
+
+                    <button type="button" class="isolated-extra-item notranslate" translate="no" id="nav-item-paper" onclick="switchTab('paper')">
+                        <span class="isolated-extra-icon"><i class="fa-solid fa-file-lines"></i></span>
+                        <span class="isolated-extra-label notranslate" translate="no"><span class="extra-i18n-text notranslate" translate="no" data-extra-key="whitePaper">Project White Paper</span></span>
+                        <span class="isolated-arrow-badge"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                    </button>
+
+                    <button type="button" class="isolated-extra-item notranslate" translate="no" id="nav-item-daily" onclick="switchTab('daily')">
+                        <span class="isolated-extra-icon"><i class="fa-solid fa-coins"></i></span>
+                        <span class="isolated-extra-label notranslate" translate="no"><span class="extra-i18n-text notranslate" translate="no" data-extra-key="profitSources">Project Revenue Sources</span></span>
+                        <span class="isolated-arrow-badge"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                    </button>
+
+                    <button type="button" class="isolated-extra-item notranslate" translate="no" id="extra-item-github" onclick="openExternalGithub()">
+                        <span class="isolated-extra-icon"><i class="fa-brands fa-github"></i></span>
+                        <span class="isolated-extra-label notranslate" translate="no"><span class="extra-i18n-text notranslate" translate="no" data-extra-key="githubRepo">GitHub Repository</span></span>
+                        <span class="isolated-arrow-badge"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                    </button>
+
+                    <button type="button" class="isolated-extra-item notranslate" translate="no" id="extra-item-gmail" onclick="openGmailModal()">
+                        <span class="isolated-extra-icon"><i class="fa-solid fa-envelope"></i></span>
+                        <span class="isolated-extra-label notranslate" translate="no"><span class="extra-i18n-text notranslate" translate="no" data-extra-key="gmailSupport">Technical Support via Gmail</span></span>
+                        <span class="isolated-arrow-badge"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div id="ui-status-notifier" class="notranslate" translate="no"></div>
+
+    <div class="web3-guard-modal-backdrop notranslate" translate="no" id="web3-guard-modal" onclick="closeWeb3GuardModal()">
+        <div class="web3-guard-modal-card notranslate" translate="no" id="web3-guard-modal-card" onclick="event.stopPropagation()">
+            <div class="web3-guard-icon notranslate" translate="no">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <div class="web3-guard-title notranslate" translate="no" id="web3-guard-title">Web3 Browser Required</div>
+            <div class="web3-guard-message notranslate" translate="no" id="web3-guard-message">
+                Please open the project link only inside Web3 browsers of all decentralized wallets to prevent user fraud. Your wallet security is our priority.
+            </div>
+            <button type="button" class="web3-guard-close-btn notranslate" translate="no" id="web3-guard-close-btn" onclick="closeWeb3GuardModal()">OK</button>
+        </div>
+    </div>
+
+    <div class="web3-guard-modal-backdrop notranslate" translate="no" id="gmail-support-modal" onclick="closeGmailModal()">
+        <div class="web3-guard-modal-card notranslate" translate="no" id="gmail-support-modal-card" onclick="event.stopPropagation()">
+            <div class="web3-guard-icon notranslate" translate="no">
+                <i class="fa-solid fa-envelope"></i>
+            </div>
+            <div class="web3-guard-title notranslate" translate="no" id="gmail-modal-title">Official Support Account</div>
+            <div class="gmail-copy-box notranslate" translate="no">
+                <span class="gmail-copy-email notranslate" translate="no" id="official-support-email">lonay@gmail.com</span>
+                <button type="button" class="gmail-copy-action-btn" onclick="copySupportEmail()">
+                    <i class="fa-regular fa-copy"></i>
+                    <span id="gmail-copy-btn-label">Copy</span>
+                </button>
+            </div>
+            <div class="web3-guard-message notranslate" translate="no" id="gmail-modal-message">Copy it and contact us anytime directly.</div>
+            <button type="button" class="web3-guard-close-btn notranslate" translate="no" id="gmail-modal-close-btn" onclick="closeGmailModal()">Close</button>
+        </div>
+    </div>
+
+    <section class="page-section active" id="section-peetx">
+        <iframe src="PeetX.html" class="content-frame" id="iframe-peetx" title="About Project" onload="handleIframeLoad(this, 'peetx')"></iframe>
+    </section>
+
+    <section class="page-section" id="section-invest">
+        <iframe src="invest.html" class="content-frame" id="iframe-invest" title="Investment" onload="handleIframeLoad(this, 'invest')"></iframe>
+    </section>
+
+    <section class="page-section" id="section-team">
+        <iframe src="team.html" class="content-frame" id="iframe-team" title="Team" onload="handleIframeLoad(this, 'team')"></iframe>
+    </section>
+
+    <section class="page-section" id="section-salary">
+        <iframe src="LonayRewardBridge.html" class="content-frame" id="iframe-salary" title="Monthly Salary" onload="handleIframeLoad(this, 'salary')"></iframe>
+    </section>
+
+    <section class="page-section" id="section-referrals">
+        <iframe src="go5550.html" class="content-frame" id="iframe-referrals" title="Financial Sharing" onload="handleIframeLoad(this, 'referrals')"></iframe>
+    </section>
+
+    <section class="page-section" id="section-daily">
+        <iframe src="Daily.html" class="content-frame" id="iframe-daily" title="Project Revenue Sources" onload="handleIframeLoad(this, 'daily')"></iframe>
+    </section>
+
+    <section class="page-section" id="section-regestr">
+        <iframe src="regestr.html" class="content-frame" id="iframe-regestr" title="How to Register for the Project" onload="handleIframeLoad(this, 'regestr')"></iframe>
+    </section>
+
+    <section class="page-section" id="section-on">
+        <iframe src="on.html" class="content-frame" id="iframe-on" title="Lonay and Blockchain Overview" onload="handleIframeLoad(this, 'on')"></iframe>
+    </section>
+
+    <section class="page-section" id="section-paper">
+        <iframe src="paper.html" class="content-frame" id="iframe-paper" title="Project White Paper" onload="handleIframeLoad(this, 'paper')"></iframe>
+    </section>
+
+    <div class="wallet-popover-backdrop" id="wallet-popover-backdrop" onclick="closeWalletPopup()"></div>
+    <div class="wallet-quick-popup" id="wallet-quick-popup">
+        <div class="wallet-popup-header">
+            <div class="wallet-popup-logo notranslate" translate="no">
+                <img src="icon-512x512.png" alt="Lonay Wallet Logo" onerror="this.onerror=null;this.src='/favicon.ico';">
+            </div>
+            <div class="wallet-popup-title-group">
+                <span class="wallet-popup-brand notranslate" translate="no">Lonay Web3</span>
+                <span class="wallet-popup-status notranslate" translate="no" id="wallet-popup-status-text">
+                    <span class="wallet-status-dot"></span>
+                    <span id="wallet-popup-status-label">Connect</span>
+                </span>
+            </div>
+        </div>
+
+        <div class="wallet-popup-action-row">
+            <div class="wallet-popup-addr-box notranslate" translate="no">
+                <i class="fa-solid fa-wallet" style="font-size:15px;flex-shrink:0;"></i>
+                <span class="wallet-popup-addr-text" id="wallet-popup-addr-value">0x...</span>
+            </div>
+            <button type="button" class="wallet-popup-copy-btn notranslate" translate="no" id="wallet-popup-copy-btn" onclick="handleWalletPopupAction()">
+                <i class="fa-solid fa-link" id="wallet-popup-action-icon"></i>
+                <span id="wallet-popup-copy-label">Connect</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const SUPPORT_EMAIL_DISPLAY = 'lonay@gmail.com';
+        const SUPPORT_EMAIL_FULL = 'lonay2031@gmail.com';
+
+        let sessionState = {
+            walletConnected: false,
+            walletAddress: null,
+            currentLang: 'en',
+            currentCountry: 'US',
+            currentCountryName: 'United States',
+            activeTabId: 'peetx'
+        };
+
+        const RTL_LANGS = new Set(['ar', 'fa', 'ur', 'he', 'ps', 'sd', 'ug', 'dv', 'yi']);
+
+        const TELEGRAM_LABELS = {
+            en: { projectGroup: "Project Group", projectChannel: "Project Channel" },
+            ar: { projectGroup: "مجموعة المشروع", projectChannel: "قناة المشروع" },
+            "zh-CN": { projectGroup: "项目群组", projectChannel: "项目频道" },
+            "zh-TW": { projectGroup: "項目群組", projectChannel: "項目頻道" },
+            es: { projectGroup: "Grupo del Proyecto", projectChannel: "Canal del Proyecto" },
+            fr: { projectGroup: "Groupe du Projet", projectChannel: "Chaîne du Projet" },
+            de: { projectGroup: "Projektgruppe", projectChannel: "Projektkanal" },
+            ru: { projectGroup: "Группа проекта", projectChannel: "Канал проекта" },
+            ja: { projectGroup: "プロジェクトグループ", projectChannel: "プロジェクトチャンネル" },
+            ko: { projectGroup: "프로젝트 그룹", projectChannel: "프로젝트 채널" },
+            tr: { projectGroup: "Proje Grubu", projectChannel: "Proje Kanalı" },
+            pt: { projectGroup: "Grupo do Projeto", projectChannel: "Canal do Projeto" },
+            it: { projectGroup: "Gruppo del Progetto", projectChannel: "Canale del Progetto" },
+            fa: { projectGroup: "گروه پروژه", projectChannel: "کانال پروژه" },
+            ur: { projectGroup: "پروجیکٹ گروپ", projectChannel: "پروجیکٹ چینل" },
+            hi: { projectGroup: "प्रोजेक्ट ग्रुप", projectChannel: "प्रोजेक्ट चैनल" },
+            id: { projectGroup: "Grup Proyek", projectChannel: "Kanal Proyek" },
+            ms: { projectGroup: "Kumpulan Projek", projectChannel: "Saluran Projek" },
+            vi: { projectGroup: "Nhóm dự án", projectChannel: "Kênh dự án" },
+            th: { projectGroup: "กลุ่มโปรเจกต์", projectChannel: "ช่องโปรเจกต์" },
+            nl: { projectGroup: "Projectgroep", projectChannel: "Projectkanaal" },
+            pl: { projectGroup: "Grupa Projektu", projectChannel: "Kanał Projektu" },
+            uk: { projectGroup: "Група проєкту", projectChannel: "Канал проєкту" }
+        };
+
+        const MENU_LOCALIZED_LABELS = {
+            en: {
+                menu: "Menu",
+                project: "About Project",
+                investment: "Investment",
+                team: "Team",
+                monthlySalary: "Monthly Salary",
+                financialSharing: "Financial Sharing",
+                profitSources: "Project Revenue Sources",
+                wallet: "Wallet"
+            },
+            ar: {
+                menu: "القائمة",
+                project: "حول المشروع",
+                investment: "الاستثمار",
+                team: "الفريق",
+                monthlySalary: "راتبي شهري",
+                financialSharing: "المشاركة المالية",
+                profitSources: "مصادر أرباح المشروع",
+                wallet: "المحفظة"
+            },
+            "zh-CN": { menu: "菜单", project: "关于项目", investment: "投资", team: "团队", monthlySalary: "月薪奖励", financialSharing: "财务共享", profitSources: "项目利润来源", wallet: "钱包" },
+            "zh-TW": { menu: "選單", project: "關於項目", investment: "投資", team: "團隊", monthlySalary: "月薪獎勵", financialSharing: "財務共享", profitSources: "項目利潤來源", wallet: "錢包" },
+            es: { menu: "Menú", project: "Acerca del Proyecto", investment: "Inversión", team: "Equipo", monthlySalary: "Salario Mensual", financialSharing: "Compartición Financiera", profitSources: "Fuentes de Beneficios del Proyecto", wallet: "Billetera" },
+            fr: { menu: "Menu", project: "À propos du Projet", investment: "Investissement", team: "Équipe", monthlySalary: "Salaire Mensuel", financialSharing: "Partage Financier", profitSources: "Sources de Profits du Projet", wallet: "Portefeuille" },
+            de: { menu: "Menü", project: "Über das Projekt", investment: "Investition", team: "Team", monthlySalary: "Monatsgehalt", financialSharing: "Finanzielle Beteiligung", profitSources: "Projektgewinnquellen", wallet: "Wallet" },
+            ru: { menu: "Меню", project: "О проекте", investment: "Инвестиции", team: "Команда", monthlySalary: "Ежемесячная зарплата", financialSharing: "Финансовое участие", profitSources: "Источники прибыли проекта", wallet: "Кошелёк" },
+            ja: { menu: "メニュー", project: "プロジェクト概要", investment: "投資", team: "チーム", monthlySalary: "月次報酬", financialSharing: "利益シェア", profitSources: "プロジェクト収益源", wallet: "ウォレット" },
+            ko: { menu: "메뉴", project: "프로젝트 소개", investment: "투자", team: "팀", monthlySalary: "월간 급여", financialSharing: "재무 공유", profitSources: "프로젝트 수익원", wallet: "지갑" },
+            tr: { menu: "Menü", project: "Proje Hakkında", investment: "Yatırım", team: "Ekip", monthlySalary: "Aylık Maaş", financialSharing: "Finansal Paylaşım", profitSources: "Proje Kâr Kaynakları", wallet: "Cüzdan" },
+            pt: { menu: "Menu", project: "Sobre o Projeto", investment: "Investimento", team: "Equipe", monthlySalary: "Salário Mensal", financialSharing: "Compartilhamento Financeiro", profitSources: "Fontes de Lucro do Projeto", wallet: "Carteira" },
+            it: { menu: "Menu", project: "Sul Progetto", investment: "Investimento", team: "Team", monthlySalary: "Stipendio Mensile", financialSharing: "Condivisione Finanziaria", profitSources: "Fonti di Profitto del Progetto", wallet: "Portafoglio" },
+            fa: { menu: "منو", project: "درباره پروژه", investment: "سرمایه‌گذاری", team: "تیم", monthlySalary: "حقوق ماهانه", financialSharing: "اشتراک مالی", profitSources: "منابع سود پروژه", wallet: "کیف پول" },
+            ur: { menu: "مینو", project: "پروجیکٹ کے بارے میں", investment: "سرمایہ کاری", team: "ٹیم", monthlySalary: "ماہانہ تنخواہ", financialSharing: "مالی اشتراک", profitSources: "پروجیکٹ منافع کے ذرائع", wallet: "والیٹ" },
+            hi: { menu: "मेनू", project: "प्रोजेक्ट के बारे में", investment: "निवेश", team: "टीम", monthlySalary: "मासिक वेतन", financialSharing: "वित्तीय साझाकरण", profitSources: "प्रोजेक्ट लाभ स्रोत", wallet: "वॉलेट" },
+            id: { menu: "Menu", project: "Tentang Proyek", investment: "Investasi", team: "Tim", monthlySalary: "Gaji Bulanan", financialSharing: "Berbagi Finansial", profitSources: "Sumber Keuntungan Proyek", wallet: "Dompet" },
+            ms: { menu: "Menu", project: "Tentang Projek", investment: "Pelaburan", team: "Pasukan", monthlySalary: "Gaji Bulanan", financialSharing: "Perkongsian Kewangan", profitSources: "Sumber Keuntungan Projek", wallet: "Dompet" },
+            vi: { menu: "Menu", project: "Về dự án", investment: "Đầu tư", team: "Đội ngũ", monthlySalary: "Lương Hàng Tháng", financialSharing: "Chia sẻ tài chính", profitSources: "Nguồn lợi nhuận dự án", wallet: "Ví" },
+            th: { menu: "เมนู", project: "เกี่ยวกับโปรเจกต์", investment: "การลงทุน", team: "ทีม", monthlySalary: "เงินเดือนรายเดือน", financialSharing: "การแบ่งปันทางการเงิน", profitSources: "แหล่งกำไรของโปรเจกต์", wallet: "กระเป๋าเงิน" },
+            nl: { menu: "Menu", project: "Over het Project", investment: "Investering", team: "Team", monthlySalary: "Maandsalaris", financialSharing: "Financiële Deling", profitSources: "Winstbronnen van het Project", wallet: "Wallet" },
+            pl: { menu: "Menu", project: "O Projekcie", investment: "Inwestycja", team: "Zespół", monthlySalary: "Pensja Miesięczna", financialSharing: "Współdzielenie Finansowe", profitSources: "Źródła Zysku Projektu", wallet: "Portfel" },
+            uk: { menu: "Меню", project: "Про проєкт", investment: "Інвестиції", team: "Команда", monthlySalary: "Щомісячна зарплата", financialSharing: "Фінансова участь", profitSources: "Джерела прибутку проєкту", wallet: "Гаманець" }
+        };
+
+        const ISOLATED_EXTRA_LABELS = {
+            en: {
+                githubRepo: "GitHub Repository",
+                lonayBlockchainGuide: "Lonay and Blockchain Overview",
+                howToRegister: "How to Register for the Project",
+                whitePaper: "Project White Paper",
+                profitSources: "Project Revenue Sources",
+                gmailSupport: "Technical Support via Gmail"
+            },
+            ar: {
+                githubRepo: "مستودع جيت هاب",
+                lonayBlockchainGuide: "شرح لوناي والبلوكجين",
+                howToRegister: "كيف التسجيل في المشروع",
+                whitePaper: "الورقة البيضاء للمشروع",
+                profitSources: "مصادر أرباح المشروع",
+                gmailSupport: "تواصل عبر Gmail للدعم الفني"
+            },
+            "zh-CN": { githubRepo: "GitHub 仓库", lonayBlockchainGuide: "Lonay 与区块链说明", howToRegister: "如何注册项目", whitePaper: "项目白皮书", profitSources: "项目利润来源", gmailSupport: "通过 Gmail 联系技术支持" },
+            "zh-TW": { githubRepo: "GitHub 儲存庫", lonayBlockchainGuide: "Lonay 與區塊鏈說明", howToRegister: "如何註冊項目", whitePaper: "項目白皮書", profitSources: "項目利潤來源", gmailSupport: "透過 Gmail 聯繫技術支援" },
+            es: { githubRepo: "Repositorio de GitHub", lonayBlockchainGuide: "Explicación de Lonay y Blockchain", howToRegister: "Cómo registrarse en el proyecto", whitePaper: "Libro blanco del proyecto", profitSources: "Fuentes de Beneficios del Proyecto", gmailSupport: "Contactar soporte técnico por Gmail" },
+            fr: { githubRepo: "Dépôt GitHub", lonayBlockchainGuide: "Explication Lonay et Blockchain", howToRegister: "Comment s'inscrire au projet", whitePaper: "Livre blanc du projet", profitSources: "Sources de Profits du Projet", gmailSupport: "Contacter le support technique via Gmail" },
+            de: { githubRepo: "GitHub-Repository", lonayBlockchainGuide: "Lonay- und Blockchain-Erklärung", howToRegister: "So registrieren Sie sich beim Projekt", whitePaper: "Projekt-Whitepaper", profitSources: "Projektgewinnquellen", gmailSupport: "Technischen Support per Gmail kontaktieren" },
+            ru: { githubRepo: "Репозиторий GitHub", lonayBlockchainGuide: "Объяснение Lonay и блокчейна", howToRegister: "Как зарегистрироваться в проекте", whitePaper: "Белая книга проекта", profitSources: "Источники прибыли проекта", gmailSupport: "Связаться с техподдержкой через Gmail" },
+            ja: { githubRepo: "GitHubリポジトリ", lonayBlockchainGuide: "Lonayとブロックチェーンの解説", howToRegister: "プロジェクトへの登録方法", whitePaper: "プロジェクトホワイトペーパー", profitSources: "プロジェクト収益源", gmailSupport: "Gmailでテクニカルサポートに連絡" },
+            ko: { githubRepo: "GitHub 저장소", lonayBlockchainGuide: "Lonay 및 블록체인 설명", howToRegister: "프로젝트 등록 방법", whitePaper: "프로젝트 백서", profitSources: "프로젝트 수익원", gmailSupport: "Gmail로 기술 지원 문의" },
+            tr: { githubRepo: "GitHub Deposu", lonayBlockchainGuide: "Lonay ve Blockchain açıklaması", howToRegister: "Projeye nasıl kayıt olunur", whitePaper: "Proje Beyaz Kağıdı", profitSources: "Proje Kâr Kaynakları", gmailSupport: "Gmail üzerinden teknik destekle iletişime geçin" },
+            pt: { githubRepo: "Repositório GitHub", lonayBlockchainGuide: "Explicação de Lonay e Blockchain", howToRegister: "Como se registrar no projeto", whitePaper: "White paper do projeto", profitSources: "Fontes de Lucro do Projeto", gmailSupport: "Contatar suporte técnico via Gmail" },
+            it: { githubRepo: "Repository GitHub", lonayBlockchainGuide: "Spiegazione su Lonay e Blockchain", howToRegister: "Come registrarsi al progetto", whitePaper: "White paper del projeto", profitSources: "Fonti di Profitto del Progetto", gmailSupport: "Contatta il supporto tecnico tramite Gmail" },
+            fa: { githubRepo: "مخزن گیت‌هاب", lonayBlockchainGuide: "توضیح لونا و بلاکچین", howToRegister: "نحوه ثبت‌نام در پروژه", whitePaper: "وایت‌پیپر پروژه", profitSources: "منابع سود پروژه", gmailSupport: "تماس با پشتیبانی فنی از طریق Gmail" },
+            ur: { githubRepo: "گٹ ہب ریپوزٹری", lonayBlockchainGuide: "لونے اور بلاک چین کی وضاحت", howToRegister: "پروجیکٹ میں رجسٹر کرنے کا طریقہ", whitePaper: "پروجیکٹ وائٹ پیپر", profitSources: "پروجیکٹ منافع کے ذرائع", gmailSupport: "جی میل کے ذریعے ٹیکنیکل سپورٹ سے رابطہ کریں" },
+            hi: { githubRepo: "GitHub रिपॉजिटरी", lonayBlockchainGuide: "Lonay और ब्लॉकचेन की व्याख्या", howToRegister: "प्रोजेक्ट में रजिस्टर कैसे करें", whitePaper: "प्रोजेक्ट व्हाइट पेपर", profitSources: "प्रोजेक्ट लाभ स्रोत", gmailSupport: "Gmail के माध्यम से तकनीकी सहायता से संपर्क करें" },
+            id: { githubRepo: "Repositori GitHub", lonayBlockchainGuide: "Penjelasan Lonay dan Blockchain", howToRegister: "Cara mendaftar di proyek", whitePaper: "White paper proyek", profitSources: "Sumber Keuntungan Proyek", gmailSupport: "Hubungi dukungan teknis melalui Gmail" },
+            ms: { githubRepo: "Repositori GitHub", lonayBlockchainGuide: "Penerangan Lonay dan Blockchain", howToRegister: "Cara mendaftar dalam projek", whitePaper: "Kertas putih projek", profitSources: "Sumber Keuntungan Projek", gmailSupport: "Hubungi sokongan teknikal melalui Gmail" },
+            vi: { githubRepo: "Kho lưu trữ GitHub", lonayBlockchainGuide: "Giải thích về Lonay và Blockchain", howToRegister: "Cách đăng ký tham gia dự án", whitePaper: "Sách trắng dự án", profitSources: "Nguồn lợi nhuận dự án", gmailSupport: "Liên hệ hỗ trợ kỹ thuật qua Gmail" },
+            th: { githubRepo: "ที่เก็บ GitHub", lonayBlockchainGuide: "คำอธิบาย Lonay และบล็อกเชน", howToRegister: "วิธีลงทะเบียนในโปรเจกต์", whitePaper: "ไวท์เปเปอร์ของโปรเจกต์", profitSources: "แหล่งกำไรของโปรเจกต์", gmailSupport: "ติดต่อฝ่ายสนับสนุนด้านเทคนิคผ่าน Gmail" },
+            nl: { githubRepo: "GitHub-repository", lonayBlockchainGuide: "Uitleg over Lonay en Blockchain", howToRegister: "Hoe registreren voor het project", whitePaper: "Whitepaper van het project", profitSources: "Winstbronnen van het Project", gmailSupport: "Neem contact op met technische ondersteuning via Gmail" },
+            pl: { githubRepo: "Repozytorium GitHub", lonayBlockchainGuide: "Wyjaśnienie Lonay i Blockchain", howToRegister: "Jak zarejestrować się w projekcie", whitePaper: "Biała księga projektu", profitSources: "Źródła Zysku Projektu", gmailSupport: "Skontaktuj się z pomocą techniczną przez Gmail" },
+            uk: { githubRepo: "Репозиторій GitHub", lonayBlockchainGuide: "Пояснення Lonay та блокчейну", howToRegister: "Як зареєструватися в проєкті", whitePaper: "Біла книга проєкту", profitSources: "Джерела прибутку проєкту", gmailSupport: "Зв'язатися з техпідтримкою через Gmail" }
+        };
+
+        const MODAL_SUPPORT_I18N = {
+            en: {
+                gmailTitle: "Official Support Account",
+                gmailCopy: "Copy",
+                gmailMessage: "Copy it and contact us anytime directly.",
+                gmailClose: "Close",
+                emailCopied: "Email copied successfully!"
+            },
+            ar: {
+                gmailTitle: "حساب الدعم الرسمي",
+                gmailCopy: "نسخ",
+                gmailMessage: "انسخه وتواصل معنا مباشرة في أي وقت.",
+                gmailClose: "إغلاق",
+                emailCopied: "تم نسخ البريد الإلكتروني بنجاح!"
+            },
+            "zh-CN": { gmailTitle: "官方支持账号", gmailCopy: "复制", gmailMessage: "复制邮箱地址，随时直接联系我们。", gmailClose: "关闭", emailCopied: "邮箱已成功复制！" },
+            "zh-TW": { gmailTitle: "官方支援帳號", gmailCopy: "複製", gmailMessage: "複製電子郵件地址，隨時直接聯繫我們。", gmailClose: "關閉", emailCopied: "電子郵件已成功複製！" },
+            es: { gmailTitle: "Cuenta Oficial de Soporte", gmailCopy: "Copiar", gmailMessage: "Cópiala y contáctanos directamente en cualquier momento.", gmailClose: "Cerrar", emailCopied: "¡Correo copiado con éxito!" },
+            fr: { gmailTitle: "Compte Officiel de Support", gmailCopy: "Copier", gmailMessage: "Copiez-la et contactez-nous directement à tout moment.", gmailClose: "Fermer", emailCopied: "E-mail copié avec succès !" },
+            de: { gmailTitle: "Offizielles Support-Konto", gmailCopy: "Kopieren", gmailMessage: "Kopieren Sie die Adresse und kontaktieren Sie uns jederzeit direkt.", gmailClose: "Schließen", emailCopied: "E-Mail erfolgreich kopiert!" },
+            ru: { gmailTitle: "Официальный аккаунт поддержки", gmailCopy: "Копировать", gmailMessage: "Скопируйте адрес и свяжитесь с нами напрямую в любое время.", gmailClose: "Закрыть", emailCopied: "Адрес электронной почты скопирован!" },
+            ja: { gmailTitle: "公式サポートアカウント", gmailCopy: "コピー", gmailMessage: "コピーしていつでも直接お問い合わせください。", gmailClose: "閉じる", emailCopied: "メールアドレスをコピーしました！" },
+            ko: { gmailTitle: "공식 지원 계정", gmailCopy: "복사", gmailMessage: "주소를 복사하여 언제든지 직접 문의하세요.", gmailClose: "닫기", emailCopied: "이메일이 복사되었습니다!" },
+            tr: { gmailTitle: "Resmi Destek Hesabı", gmailCopy: "Kopyala", gmailMessage: "Kopyalayın ve istediğiniz zaman doğrudan bizimle iletişime geçin.", gmailClose: "Kapat", emailCopied: "E-posta başarıyla kopyalandı!" },
+            pt: { gmailTitle: "Conta Oficial de Suporte", gmailCopy: "Copiar", gmailMessage: "Copie e fale conosco diretamente a qualquer momento.", gmailClose: "Fechar", emailCopied: "E-mail copiado com sucesso!" },
+            it: { gmailTitle: "Account Ufficiale di Supporto", gmailCopy: "Copia", gmailMessage: "Copialo e contattaci direttamente in qualsiasi momento.", gmailClose: "Chiudi", emailCopied: "Email copiata con successo!" },
+            fa: { gmailTitle: "حساب رسمی پشتیبانی", gmailCopy: "کپی", gmailMessage: "آن را کپی کنید و در هر زمان مستقیماً با ما تماس بگیرید.", gmailClose: "بستن", emailCopied: "ایمیل با موفقیت کپی شد!" },
+            ur: { gmailTitle: "آفیشل سپورٹ اکاؤنٹ", gmailCopy: "کاپی", gmailMessage: "اسے کاپی کریں اور کسی بھی وقت براہ راست ہم سے رابطہ کریں۔", gmailClose: "بند کریں", emailCopied: "ایمیل کامیابی سے کاپی ہو گئی!" },
+            hi: { gmailTitle: "आधिकारिक सहायता खाता", gmailCopy: "कॉपी करें", gmailMessage: "इसे कॉपी करें और कभी भी सीधे हमसे संपर्क करें।", gmailClose: "बंद करें", emailCopied: "ईमेल सफलतापूर्वक कॉपी हो गया!" },
+            id: { gmailTitle: "Akun Dukungan Resmi", gmailCopy: "Salin", gmailMessage: "Salin dan hubungi kami langsung kapan saja.", gmailClose: "Tutup", emailCopied: "Email berhasil disalin!" },
+            ms: { gmailTitle: "Akaun Sokongan Rasmi", gmailCopy: "Salin", gmailMessage: "Salin dan hubungi kami secara terus pada bila-bila masa.", gmailClose: "Tutup", emailCopied: "E-mel berjaya disalin!" },
+            vi: { gmailTitle: "Tài Khoản Hỗ Trợ Chính Thức", gmailCopy: "Sao chép", gmailMessage: "Sao chép và liên hệ trực tiếp với chúng tôi bất cứ lúc nào.", gmailClose: "Đóng", emailCopied: "Đã sao chép email thành công!" },
+            th: { gmailTitle: "บัญชีฝ่ายสนับสนุนอย่างเป็นทางการ", gmailCopy: "คัดลอก", gmailMessage: "คัดลอกและติดต่อเราโดยตรงได้ทุกเวลา", gmailClose: "ปิด", emailCopied: "คัดลอกอีเมลเรียบร้อยแล้ว!" },
+            nl: { gmailTitle: "Officieel Supportaccount", gmailCopy: "Kopiëren", gmailMessage: "Kopieer het en neem op elk moment direct contact met ons op.", gmailClose: "Sluiten", emailCopied: "E-mail succesvol gekopieerd!" },
+            pl: { gmailTitle: "Oficjalne Konto Wsparcia", gmailCopy: "Kopiuj", gmailMessage: "Skopiuj i skontaktuj się z nami bezpośrednio w dowolnym momencie.", gmailClose: "Zamknij", emailCopied: "E-mail skopiowany pomyślnie!" },
+            uk: { gmailTitle: "Офіційний акаунт підтримки", gmailCopy: "Копіювати", gmailMessage: "Скопіюйте та зв'яжіться з нами напряму будь-коли.", gmailClose: "Закрити", emailCopied: "Електронну пошту успішно скопійовано!" }
+        };
+
+        const WALLET_I18N_BY_LANG = {
+            en: {
+                connect: "Connect",
+                connected: "Connected",
+                copyAddress: "Copy Address",
+                copiedMsg: "Address copied successfully!",
+                web3RequiredTitle: "Web3 Browser Required",
+                web3RequiredMsg: "Please open the project link only inside Web3 browsers of all decentralized wallets to prevent user fraud. Your wallet security is our priority.",
+                okBtn: "OK",
+                networkError: "Please switch to BNB Smart Chain network."
+            },
+            ar: {
+                connect: "اتصال",
+                connected: "متصل",
+                copyAddress: "نسخ العنوان",
+                copiedMsg: "تم نسخ العنوان بنجاح!",
+                web3RequiredTitle: "مطلوب متصفح Web3",
+                web3RequiredMsg: "يرجى فتح رابط المشروع داخل متصفح Web3 الخاص بالمحافظ اللامركزية فقط لتجنب أي احتيال. أمان محفظتك أولويتنا.",
+                okBtn: "حسناً",
+                networkError: "يرجى التبديل إلى شبكة BNB Smart Chain."
+            },
+            "zh-CN": {
+                connect: "连接",
+                connected: "已连接",
+                copyAddress: "复制地址",
+                copiedMsg: "地址复制成功！",
+                web3RequiredTitle: "需要 Web3 浏览器",
+                web3RequiredMsg: "为防止欺诈，请仅在去中心化钱包的 Web3 浏览器中打开项目链接。您的钱包安全是我们的首要任务。",
+                okBtn: "确定",
+                networkError: "请切换到 BNB Smart Chain 网络。"
+            },
+            "zh-TW": {
+                connect: "連接",
+                connected: "已連接",
+                copyAddress: "複製地址",
+                copiedMsg: "地址複製成功！",
+                web3RequiredTitle: "需要 Web3 瀏覽器",
+                web3RequiredMsg: "為防止詐騙，請僅在去中心化錢包的 Web3 瀏覽器中開啟專案連結。您的錢包安全是我們的首要任務。",
+                okBtn: "確定",
+                networkError: "請切換至 BNB Smart Chain 網路。"
+            },
+            es: {
+                connect: "Conectar",
+                connected: "Conectado",
+                copyAddress: "Copiar dirección",
+                copiedMsg: "¡Dirección copiada con éxito!",
+                web3RequiredTitle: "Se requiere navegador Web3",
+                web3RequiredMsg: "Abre el enlace del proyecto únicamente dentro de los navegadores Web3 de billeteras descentralizadas para prevenir fraudes. La seguridad de tu billetera es nuestra prioridad.",
+                okBtn: "Aceptar",
+                networkError: "Cambia a la red BNB Smart Chain."
+            },
+            fr: {
+                connect: "Connecter",
+                connected: "Connecté",
+                copyAddress: "Copier l'adresse",
+                copiedMsg: "Adresse copiée avec succès !",
+                web3RequiredTitle: "Navigateur Web3 requis",
+                web3RequiredMsg: "Veuillez ouvrir le lien du projet uniquement dans les navigateurs Web3 des portefeuilles décentralisés afin d'éviter toute fraude. La sécurité de votre portefeuille est notre priorité.",
+                okBtn: "OK",
+                networkError: "Veuillez passer au réseau BNB Smart Chain."
+            },
+            de: {
+                connect: "Verbinden",
+                connected: "Verbunden",
+                copyAddress: "Adresse kopieren",
+                copiedMsg: "Adresse erfolgreich kopiert!",
+                web3RequiredTitle: "Web3-Browser erforderlich",
+                web3RequiredMsg: "Bitte öffnen Sie den Projektlink nur in den Web3-Browsern dezentraler Wallets, um Betrug zu vermeiden. Ihre Wallet-Sicherheit hat für uns oberste Priorität.",
+                okBtn: "OK",
+                networkError: "Bitte wechseln Sie zum BNB Smart Chain-Netzwerk."
+            },
+            ru: {
+                connect: "Подключить",
+                connected: "Подключено",
+                copyAddress: "Копировать адрес",
+                copiedMsg: "Адрес успешно скопирован!",
+                web3RequiredTitle: "Требуется браузер Web3",
+                web3RequiredMsg: "Открывайте ссылку проекта только во встроенных Web3-браузерах децентрализованных кошельков во избежание мошенничества. Безопасность вашего кошелька — наш приоритет.",
+                okBtn: "ОК",
+                networkError: "Переключитесь на сеть BNB Smart Chain."
+            },
+            ja: {
+                connect: "接続",
+                connected: "接続済み",
+                copyAddress: "アドレスをコピー",
+                copiedMsg: "アドレスをコピーしました！",
+                web3RequiredTitle: "Web3ブラウザが必要です",
+                web3RequiredMsg: "不正行為を防ぐため、プロジェクトリンクは分散型ウォレットのWeb3ブラウザ内でのみ開いてください。ウォレットのセキュリティが最優先です。",
+                okBtn: "OK",
+                networkError: "BNB Smart Chainネットワークに切り替えてください。"
+            },
+            ko: {
+                connect: "연결",
+                connected: "연결됨",
+                copyAddress: "주소 복사",
+                copiedMsg: "주소가 복사되었습니다!",
+                web3RequiredTitle: "Web3 브라우저 필요",
+                web3RequiredMsg: "사기를 방지하려면 탈중앙화 지갑의 Web3 브라우저 내에서만 프로젝트 링크를 열어 주세요. 지갑 보안이 최우선입니다.",
+                okBtn: "확인",
+                networkError: "BNB Smart Chain 네트워크로 전환해 주세요."
+            },
+            tr: {
+                connect: "Bağlan",
+                connected: "Bağlandı",
+                copyAddress: "Adresi Kopyala",
+                copiedMsg: "Adres başarıyla kopyalandı!",
+                web3RequiredTitle: "Web3 Tarayıcı Gerekli",
+                web3RequiredMsg: "Dolandırıcılığı önlemek için proje bağlantısını yalnızca merkeziyetsiz cüzdanların Web3 tarayıcılarında açın. Cüzdan güvenliğiniz önceliğimizdir.",
+                okBtn: "Tamam",
+                networkError: "Lütfen BNB Smart Chain ağına geçin."
+            },
+            pt: {
+                connect: "Conectar",
+                connected: "Conectado",
+                copyAddress: "Copiar endereço",
+                copiedMsg: "Endereço copiado com sucesso!",
+                web3RequiredTitle: "Navegador Web3 necessário",
+                web3RequiredMsg: "Abra o link do projeto apenas nos navegadores Web3 de carteiras descentralizadas para evitar fraudes. A segurança da sua carteira é a nossa prioridade.",
+                okBtn: "OK",
+                networkError: "Mude para a rede BNB Smart Chain."
+            },
+            it: {
+                connect: "Connetti",
+                connected: "Connesso",
+                copyAddress: "Copia indirizzo",
+                copiedMsg: "Indirizzo copiato con successo!",
+                web3RequiredTitle: "Browser Web3 richiesto",
+                web3RequiredMsg: "Apri il link del progetto solo all'interno dei browser Web3 dei wallet decentralizzati per prevenire frodi. La sicurezza del tuo wallet è la nostra priorità.",
+                okBtn: "OK",
+                networkError: "Passa alla rete BNB Smart Chain."
+            },
+            fa: {
+                connect: "اتصال",
+                connected: "متصل",
+                copyAddress: "کپی آدرس",
+                copiedMsg: "آدرس با موفقیت کپی شد!",
+                web3RequiredTitle: "نیاز به مرورگر Web3",
+                web3RequiredMsg: "برای جلوگیری از کلاهبرداری، لینک پروژه را فقط در مرورگر Web3 کیف پول‌های غیرمتمرکز باز کنید. امنیت کیف پول شما اولویت ماست.",
+                okBtn: "تأیید",
+                networkError: "لطفاً به شبکه BNB Smart Chain تغییر دهید."
+            },
+            ur: {
+                connect: "کنیکٹ کریں",
+                connected: "منسلک",
+                copyAddress: "ایڈریس کاپی کریں",
+                copiedMsg: "ایڈریس کامیابی سے کاپی ہو گیا!",
+                web3RequiredTitle: "Web3 براؤزر درکار ہے",
+                web3RequiredMsg: "دھوکہ دہی سے بچنے کے لیے پروجیکٹ لنک صرف ڈی سینٹرلائزڈ والیٹس کے Web3 براؤزرز میں کھولیں۔ آپ کے والیٹ کی سیکیورٹی ہماری ترجیح ہے۔",
+                okBtn: "ٹھیک ہے",
+                networkError: "براہ کرم BNB Smart Chain نیٹ ورک پر سوئچ کریں۔"
+            }
+        };
+
+        function isRtlLanguage(langCode) {
+            if (!langCode) return false;
+            const baseLang = String(langCode).toLowerCase().split('-')[0];
+            return RTL_LANGS.has(String(langCode).toLowerCase()) || RTL_LANGS.has(baseLang);
+        }
+
+        function getWalletTexts(langCode) {
+            const baseLang = String(langCode || 'en').split('-')[0];
+            return WALLET_I18N_BY_LANG[langCode] || WALLET_I18N_BY_LANG[baseLang] || WALLET_I18N_BY_LANG.en;
+        }
+
+        function getSupportModalTexts(langCode) {
+            const baseLang = String(langCode || 'en').split('-')[0];
+            return MODAL_SUPPORT_I18N[langCode] || MODAL_SUPPORT_I18N[baseLang] || MODAL_SUPPORT_I18N.en;
+        }
+
+        function getTelegramLabels(langCode) {
+            const baseLang = String(langCode || 'en').split('-')[0];
+            return TELEGRAM_LABELS[langCode] || TELEGRAM_LABELS[baseLang] || TELEGRAM_LABELS.en;
+        }
+
+        const COUNTRIES_LIST = [
+            {code:"US", flagCode:"us", langName:"English", countryName:"United States", lang:"en"},
+            {code:"GB", flagCode:"gb", langName:"English", countryName:"United Kingdom", lang:"en"},
+            {code:"CA", flagCode:"ca", langName:"English / Français", countryName:"Canada", lang:"en"},
+            {code:"AU", flagCode:"au", langName:"English", countryName:"Australia", lang:"en"},
+            {code:"DE", flagCode:"de", langName:"Deutsch", countryName:"Germany", lang:"de"},
+            {code:"FR", flagCode:"fr", langName:"Français", countryName:"France", lang:"fr"},
+            {code:"ES", flagCode:"es", langName:"Español", countryName:"Spain", lang:"es"},
+            {code:"IT", flagCode:"it", langName:"Italiano", countryName:"Italy", lang:"it"},
+            {code:"PT", flagCode:"pt", langName:"Português", countryName:"Portugal", lang:"pt"},
+            {code:"BR", flagCode:"br", langName:"Português", countryName:"Brazil", lang:"pt"},
+            {code:"RU", flagCode:"ru", langName:"Русский", countryName:"Russia", lang:"ru"},
+            {code:"CN", flagCode:"cn", langName:"简体中文", countryName:"China", lang:"zh-CN"},
+            {code:"JP", flagCode:"jp", langName:"日本語", countryName:"Japan", lang:"ja"},
+            {code:"KR", flagCode:"kr", langName:"한국어", countryName:"South Korea", lang:"ko"},
+            {code:"IN", flagCode:"in", langName:"हिन्दी", countryName:"India", lang:"hi"},
+            {code:"PK", flagCode:"pk", langName:"اردو", countryName:"Pakistan", lang:"ur"},
+            {code:"TR", flagCode:"tr", langName:"Türkçe", countryName:"Turkey", lang:"tr"},
+            {code:"IR", flagCode:"ir", langName:"فارسی", countryName:"Iran", lang:"fa"},
+            {code:"NL", flagCode:"nl", langName:"Nederlands", countryName:"Netherlands", lang:"nl"},
+            {code:"SE", flagCode:"se", langName:"Svenska", countryName:"Sweden", lang:"sv"},
+            {code:"NO", flagCode:"no", langName:"Norsk", countryName:"Norway", lang:"no"},
+            {code:"FI", flagCode:"fi", langName:"Suomi", countryName:"Finland", lang:"fi"},
+            {code:"DK", flagCode:"dk", langName:"Dansk", countryName:"Denmark", lang:"da"},
+            {code:"PL", flagCode:"pl", langName:"Polski", countryName:"Poland", lang:"pl"},
+            {code:"UA", flagCode:"ua", langName:"Українська", countryName:"Ukraine", lang:"uk"},
+            {code:"ID", flagCode:"id", langName:"Bahasa Indonesia", countryName:"Indonesia", lang:"id"},
+            {code:"MY", flagCode:"my", langName:"Bahasa Melayu", countryName:"Malaysia", lang:"ms"},
+            {code:"TH", flagCode:"th", langName:"ไทย", countryName:"Thailand", lang:"th"},
+            {code:"VN", flagCode:"vn", langName:"Tiếng Việt", countryName:"Vietnam", lang:"vi"},
+            {code:"PH", flagCode:"ph", langName:"Tagalog", countryName:"Philippines", lang:"tl"},
+            {code:"MX", flagCode:"mx", langName:"Español", countryName:"Mexico", lang:"es"},
+            {code:"AR", flagCode:"ar", langName:"Español", countryName:"Argentina", lang:"es"},
+            {code:"ZA", flagCode:"za", langName:"English", countryName:"South Africa", lang:"en"},
+            {code:"NG", flagCode:"ng", langName:"English", countryName:"Nigeria", lang:"en"},
+            {code:"BD", flagCode:"bd", langName:"বাংলা", countryName:"Bangladesh", lang:"bn"},
+            {code:"GR", flagCode:"gr", langName:"Ελληνικά", countryName:"Greece", lang:"el"},
+            {code:"CZ", flagCode:"cz", langName:"Čeština", countryName:"Czech Republic", lang:"cs"},
+            {code:"HU", flagCode:"hu", langName:"Magyar", countryName:"Hungary", lang:"hu"},
+            {code:"RO", flagCode:"ro", langName:"Română", countryName:"Romania", lang:"ro"},
+            {code:"CH", flagCode:"ch", langName:"Deutsch / Français", countryName:"Switzerland", lang:"de"},
+            {code:"AT", flagCode:"at", langName:"Deutsch", countryName:"Austria", lang:"de"},
+            {code:"BE", flagCode:"be", langName:"Nederlands / Français", countryName:"Belgium", lang:"nl"},
+            {code:"NZ", flagCode:"nz", langName:"English", countryName:"New Zealand", lang:"en"},
+            {code:"SG", flagCode:"sg", langName:"English / 中文", countryName:"Singapore", lang:"en"},
+            {code:"IE", flagCode:"ie", langName:"English / Gaeilge", countryName:"Ireland", lang:"en"},
+            {code:"CL", flagCode:"cl", langName:"Español", countryName:"Chile", lang:"es"},
+            {code:"CO", flagCode:"co", langName:"Español", countryName:"Colombia", lang:"es"},
+            {code:"PE", flagCode:"pe", langName:"Español", countryName:"Peru", lang:"es"},
+            {code:"VE", flagCode:"ve", langName:"Español", countryName:"Venezuela", lang:"es"},
+            {code:"IL", flagCode:"il", langName:"עברית", countryName:"Israel", lang:"he"},
+            {code:"KZ", flagCode:"kz", langName:"Қазақша / Русский", countryName:"Kazakhstan", lang:"ru"},
+            {code:"UZ", flagCode:"uz", langName:"Oʻzbekcha", countryName:"Uzbekistan", lang:"uz"},
+            {code:"AZ", flagCode:"az", langName:"Azərbaycan", countryName:"Azerbaijan", lang:"az"},
+            {code:"GE", flagCode:"ge", langName:"ქართული", countryName:"Georgia", lang:"ka"},
+            {code:"AM", flagCode:"am", langName:"Հայերեն", countryName:"Armenia", lang:"am"},
+            {code:"BY", flagCode:"by", langName:"Беларуская", countryName:"Belarus", lang:"be"},
+            {code:"SK", flagCode:"sk", langName:"Slovenčina", countryName:"Slovakia", lang:"sk"},
+            {code:"BG", flagCode:"bg", langName:"Български", countryName:"Bulgaria", lang:"bg"},
+            {code:"HR", flagCode:"hr", langName:"Hrvatski", countryName:"Croatia", lang:"hr"},
+            {code:"RS", flagCode:"rs", langName:"Српски", countryName:"Serbia", lang:"sr"},
+            {code:"SI", flagCode:"si", langName:"Slovenščina", countryName:"Slovenia", lang:"sl"},
+            {code:"LT", flagCode:"lt", langName:"Lietuvių", countryName:"Lithuania", lang:"lt"},
+            {code:"LV", flagCode:"lv", langName:"Latviešu", countryName:"Latvia", lang:"lv"},
+            {code:"EE", flagCode:"ee", langName:"Eesti", countryName:"Estonia", lang:"et"},
+            {code:"IS", flagCode:"is", langName:"Íslenska", countryName:"Iceland", lang:"is"},
+            {code:"LU", flagCode:"lu", langName:"Lëtzebuergesch", countryName:"Luxembourg", lang:"fr"},
+            {code:"MT", flagCode:"mt", langName:"Malti", countryName:"Malta", lang:"mt"},
+            {code:"CY", flagCode:"cy", langName:"Ελληνικά", countryName:"Cyprus", lang:"el"},
+            {code:"AL", flagCode:"al", langName:"Shqip", countryName:"Albania", lang:"sq"},
+            {code:"MK", flagCode:"mk", langName:"Македонски", countryName:"North Macedonia", lang:"mk"},
+            {code:"BA", flagCode:"ba", langName:"Bosanski", countryName:"Bosnia and Herzegovina", lang:"bs"},
+            {code:"MD", flagCode:"md", langName:"Română", countryName:"Moldova", lang:"ro"},
+            {code:"ME", flagCode:"me", langName:"Crnogorski", countryName:"Montenegro", lang:"sr"},
+            {code:"AF", flagCode:"af", langName:"فارسی / پښتو", countryName:"Afghanistan", lang:"fa"},
+            {code:"LK", flagCode:"lk", langName:"සිංහල / தமிழ்", countryName:"Sri Lanka", lang:"si"},
+            {code:"NP", flagCode:"np", langName:"नेपाली", countryName:"Nepal", lang:"ne"},
+            {code:"MM", flagCode:"mm", langName:"မြန်မာ", countryName:"Myanmar", lang:"my"},
+            {code:"KH", flagCode:"kh", langName:"ភាសាខ្មែរ", countryName:"Cambodia", lang:"km"},
+            {code:"LA", flagCode:"la", langName:"ລາວ", countryName:"Laos", lang:"lo"},
+            {code:"MN", flagCode:"mn", langName:"Монгол", countryName:"Mongolia", lang:"mn"},
+            {code:"TW", flagCode:"tw", langName:"繁體中文", countryName:"Taiwan", lang:"zh-TW"},
+            {code:"HK", flagCode:"hk", langName:"繁體中文", countryName:"Hong Kong", lang:"zh-TW"},
+            {code:"KE", flagCode:"ke", langName:"Kiswahili", countryName:"Kenya", lang:"sw"},
+            {code:"TZ", flagCode:"tz", langName:"Kiswahili", countryName:"Tanzania", lang:"sw"},
+            {code:"UG", flagCode:"ug", langName:"English", countryName:"Uganda", lang:"en"},
+            {code:"ET", flagCode:"et", langName:"አማርኛ", countryName:"Ethiopia", lang:"am"},
+            {code:"GH", flagCode:"gh", langName:"English", countryName:"Ghana", lang:"en"},
+            {code:"CI", flagCode:"ci", langName:"Français", countryName:"Ivory Coast", lang:"fr"},
+            {code:"SN", flagCode:"sn", langName:"Français", countryName:"Senegal", lang:"fr"},
+            {code:"CM", flagCode:"cm", langName:"Français / English", countryName:"Cameroon", lang:"fr"},
+            {code:"AO", flagCode:"ao", langName:"Português", countryName:"Angola", lang:"pt"},
+            {code:"MZ", flagCode:"mz", langName:"Português", countryName:"Mozambique", lang:"pt"},
+            {code:"ZW", flagCode:"zw", langName:"English", countryName:"Zimbabwe", lang:"en"},
+            {code:"EC", flagCode:"ec", langName:"Español", countryName:"Ecuador", lang:"es"},
+            {code:"GT", flagCode:"gt", langName:"Español", countryName:"Guatemala", lang:"es"},
+            {code:"CU", flagCode:"cu", langName:"Español", countryName:"Cuba", lang:"es"},
+            {code:"BO", flagCode:"bo", langName:"Español", countryName:"Bolivia", lang:"es"},
+            {code:"DO", flagCode:"do", langName:"Español", countryName:"Dominican Republic", lang:"es"},
+            {code:"HN", flagCode:"hn", langName:"Español", countryName:"Honduras", lang:"es"},
+            {code:"PY", flagCode:"py", langName:"Español", countryName:"Paraguay", lang:"es"},
+            {code:"SV", flagCode:"sv", langName:"Español", countryName:"El Salvador", lang:"es"},
+            {code:"NI", flagCode:"ni", langName:"Español", countryName:"Nicaragua", lang:"es"},
+            {code:"CR", flagCode:"cr", langName:"Español", countryName:"Costa Rica", lang:"es"},
+            {code:"PR", flagCode:"pr", langName:"Español", countryName:"Puerto Rico", lang:"es"},
+            {code:"UY", flagCode:"uy", langName:"Español", countryName:"Uruguay", lang:"es"},
+            {code:"PA", flagCode:"pa", langName:"Español", countryName:"Panama", lang:"es"},
+            {code:"JM", flagCode:"jm", langName:"English", countryName:"Jamaica", lang:"en"},
+            {code:"HT", flagCode:"ht", langName:"Kreyòl Ayisyen", countryName:"Haiti", lang:"ht"},
+            {code:"TJ", flagCode:"tj", langName:"Тоҷикӣ", countryName:"Tajikistan", lang:"tg"},
+            {code:"TM", flagCode:"tm", langName:"Türkmençe", countryName:"Turkmenistan", lang:"tk"},
+            {code:"KG", flagCode:"kg", langName:"Кыргызча", countryName:"Kyrgyzstan", lang:"ky"},
+            {code:"SO", flagCode:"so", langName:"Soomaali", countryName:"Somalia", lang:"so"},
+            {code:"FJ", flagCode:"fj", langName:"English", countryName:"Fiji", lang:"en"},
+            {code:"PG", flagCode:"pg", langName:"Tok Pisin", countryName:"Papua New Guinea", lang:"en"},
+            {code:"BW", flagCode:"bw", langName:"English", countryName:"Botswana", lang:"en"},
+            {code:"NA", flagCode:"na", langName:"English", countryName:"Namibia", lang:"en"},
+            {code:"RW", flagCode:"rw", langName:"Kinyarwanda", countryName:"Rwanda", lang:"rw"},
+            {code:"GA", flagCode:"ga", langName:"Français", countryName:"Gabon", lang:"fr"},
+            {code:"CG", flagCode:"cg", langName:"Français", countryName:"Congo", lang:"fr"},
+            {code:"CD", flagCode:"cd", langName:"Français", countryName:"DR Congo", lang:"fr"},
+            {code:"MG", flagCode:"mg", langName:"Malagasy", countryName:"Madagascar", lang:"mg"},
+            {code:"AD", flagCode:"ad", langName:"Català", countryName:"Andorra", lang:"ca"},
+            {code:"MC", flagCode:"mc", langName:"Français", countryName:"Monaco", lang:"fr"},
+            {code:"SM", flagCode:"sm", langName:"Italiano", countryName:"San Marino", lang:"it"},
+            {code:"VA", flagCode:"va", langName:"Italiano", countryName:"Vatican City", lang:"it"},
+            {code:"LI", flagCode:"li", langName:"Deutsch", countryName:"Liechtenstein", lang:"de"},
+            {code:"BZ", flagCode:"bz", langName:"English", countryName:"Belize", lang:"en"},
+            {code:"GY", flagCode:"gy", langName:"English", countryName:"Guyana", lang:"en"},
+            {code:"SR", flagCode:"sr", langName:"Nederlands", countryName:"Suriname", lang:"nl"},
+            {code:"BS", flagCode:"bs", langName:"English", countryName:"Bahamas", lang:"en"},
+            {code:"BB", flagCode:"bb", langName:"English", countryName:"Barbados", lang:"en"},
+            {code:"TT", flagCode:"tt", langName:"English", countryName:"Trinidad and Tobago", lang:"en"},
+            {code:"CV", flagCode:"cv", langName:"Português", countryName:"Cape Verde", lang:"pt"},
+            {code:"ST", flagCode:"st", langName:"Português", countryName:"Sao Tome and Principe", lang:"pt"},
+            {code:"GW", flagCode:"gw", langName:"Português", countryName:"Guinea-Bissau", lang:"pt"},
+            {code:"TL", flagCode:"tl", langName:"Tetum", countryName:"Timor-Leste", lang:"pt"},
+            {code:"GQ", flagCode:"gq", langName:"Español", countryName:"Equatorial Guinea", lang:"es"},
+            {code:"SC", flagCode:"sc", langName:"Français", countryName:"Seychelles", lang:"fr"},
+            {code:"MU", flagCode:"mu", langName:"English", countryName:"Mauritius", lang:"en"},
+            {code:"AW", flagCode:"aw", langName:"Nederlands", countryName:"Aruba", lang:"nl"},
+            {code:"AG", flagCode:"ag", langName:"English", countryName:"Antigua and Barbuda", lang:"en"},
+            {code:"AI", flagCode:"ai", langName:"English", countryName:"Anguilla", lang:"en"},
+            {code:"AS", flagCode:"as", langName:"English", countryName:"American Samoa", lang:"en"},
+            {code:"BM", flagCode:"bm", langName:"English", countryName:"Bermuda", lang:"en"},
+            {code:"BT", flagCode:"bt", langName:"རྫོང་ཁ", countryName:"Bhutan", lang:"dz"},
+            {code:"BI", flagCode:"bi", langName:"Kirundi", countryName:"Burundi", lang:"fr"},
+            {code:"BJ", flagCode:"bj", langName:"Français", countryName:"Benin", lang:"fr"},
+            {code:"BF", flagCode:"bf", langName:"Français", countryName:"Burkina Faso", lang:"fr"},
+            {code:"CF", flagCode:"cf", langName:"Français", countryName:"Central African Republic", lang:"fr"},
+            {code:"CK", flagCode:"ck", langName:"English", countryName:"Cook Islands", lang:"en"},
+            {code:"CW", flagCode:"cw", langName:"Papiamentu", countryName:"Curacao", lang:"nl"},
+            {code:"KY", flagCode:"ky", langName:"English", countryName:"Cayman Islands", lang:"en"},
+            {code:"DM", flagCode:"dm", langName:"English", countryName:"Dominica", lang:"en"},
+            {code:"ER", flagCode:"er", langName:"ትግርኛ", countryName:"Eritrea", lang:"ti"},
+            {code:"FM", flagCode:"fm", langName:"English", countryName:"Micronesia", lang:"en"},
+            {code:"FO", flagCode:"fo", langName:"Føroyskt", countryName:"Faroe Islands", lang:"fo"},
+            {code:"GD", flagCode:"gd", langName:"English", countryName:"Grenada", lang:"en"},
+            {code:"GL", flagCode:"gl", langName:"Kalaallisut", countryName:"Greenland", lang:"kl"},
+            {code:"GM", flagCode:"gm", langName:"English", countryName:"Gambia", lang:"en"},
+            {code:"GN", flagCode:"gn", langName:"Français", countryName:"Guinea", lang:"fr"},
+            {code:"GU", flagCode:"gu", langName:"English", countryName:"Guam", lang:"en"},
+            {code:"KN", flagCode:"kn", langName:"English", countryName:"Saint Kitts and Nevis", lang:"en"},
+            {code:"LC", flagCode:"lc", langName:"English", countryName:"Saint Lucia", lang:"en"},
+            {code:"LR", flagCode:"lr", langName:"English", countryName:"Liberia", lang:"en"},
+            {code:"LS", flagCode:"ls", langName:"Sesotho", countryName:"Lesotho", lang:"en"},
+            {code:"MW", flagCode:"mw", langName:"Chichewa", countryName:"Malawi", lang:"en"},
+            {code:"MV", flagCode:"mv", langName:"ދިވެހި", countryName:"Maldives", lang:"dv"},
+            {code:"NC", flagCode:"nc", langName:"Français", countryName:"New Caledonia", lang:"fr"},
+            {code:"NE", flagCode:"ne", langName:"Français", countryName:"Niger", lang:"fr"},
+            {code:"NR", flagCode:"nr", langName:"English", countryName:"Nauru", lang:"en"},
+            {code:"PF", flagCode:"pf", langName:"Français", countryName:"French Polynesia", lang:"fr"},
+            {code:"PW", flagCode:"pw", langName:"English", countryName:"Palau", lang:"en"},
+            {code:"SL", flagCode:"sl", langName:"English", countryName:"Sierra Leone", lang:"en"},
+            {code:"SZ", flagCode:"sz", langName:"SiSwati", countryName:"Eswatini", lang:"en"},
+            {code:"TD", flagCode:"td", langName:"Français", countryName:"Chad", lang:"fr"},
+            {code:"TG", flagCode:"tg", langName:"Français", countryName:"Togo", lang:"fr"},
+            {code:"TO", flagCode:"to", langName:"English", countryName:"Tonga", lang:"en"},
+            {code:"TV", flagCode:"tv", langName:"English", countryName:"Tuvalu", lang:"en"},
+            {code:"VU", flagCode:"vu", langName:"Bislama", countryName:"Vanuatu", lang:"en"},
+            {code:"WS", flagCode:"ws", langName:"English", countryName:"Samoa", lang:"sm"},
+            {code:"ZM", flagCode:"zm", langName:"English", countryName:"Zambia", lang:"en"},
+            {code:"AX", flagCode:"ax", langName:"Svenska", countryName:"Aland Islands", lang:"sv"},
+            {code:"MQ", flagCode:"mq", langName:"Français", countryName:"Martinique", lang:"fr"},
+            {code:"GP", flagCode:"gp", langName:"Français", countryName:"Guadeloupe", lang:"fr"},
+            {code:"RE", flagCode:"re", langName:"Français", countryName:"Reunion", lang:"fr"},
+            {code:"YT", flagCode:"yt", langName:"Français", countryName:"Mayotte", lang:"fr"},
+            {code:"GF", flagCode:"gf", langName:"Français", countryName:"French Guiana", lang:"fr"},
+            {code:"PM", flagCode:"pm", langName:"Français", countryName:"Saint Pierre and Miquelon", lang:"fr"},
+            {code:"WF", flagCode:"wf", langName:"Français", countryName:"Wallis and Futuna", lang:"fr"},
+            {code:"BL", flagCode:"bl", langName:"Français", countryName:"Saint Barthelemy", lang:"fr"},
+            {code:"MF", flagCode:"mf", langName:"Français", countryName:"Saint Martin", lang:"fr"},
+            {code:"SX", flagCode:"sx", langName:"Nederlands", countryName:"Sint Maarten", lang:"nl"},
+            {code:"VG", flagCode:"vg", langName:"English", countryName:"British Virgin Islands", lang:"en"},
+            {code:"VI", flagCode:"vi", langName:"English", countryName:"United States Virgin Islands", lang:"en"},
+            {code:"TC", flagCode:"tc", langName:"English", countryName:"Turks and Caicos Islands", lang:"en"},
+            {code:"MS", flagCode:"ms", langName:"English", countryName:"Montserrat", lang:"en"},
+            {code:"GI", flagCode:"gi", langName:"English", countryName:"Gibraltar", lang:"en"},
+            {code:"IM", flagCode:"im", langName:"English", countryName:"Isle of Man", lang:"en"},
+            {code:"JE", flagCode:"je", langName:"English", countryName:"Jersey", lang:"en"},
+            {code:"GG", flagCode:"gg", langName:"English", countryName:"Guernsey", lang:"en"},
+            {code:"MP", flagCode:"mp", langName:"English", countryName:"Northern Mariana Islands", lang:"en"},
+            {code:"KI", flagCode:"ki", langName:"English", countryName:"Kiribati", lang:"en"},
+            {code:"MH", flagCode:"mh", langName:"English", countryName:"Marshall Islands", lang:"en"},
+            {code:"NU", flagCode:"nu", langName:"English", countryName:"Niue", lang:"en"},
+            {code:"TK", flagCode:"tk", langName:"English", countryName:"Tokelau", lang:"en"},
+            {code:"NF", flagCode:"nf", langName:"English", countryName:"Norfolk Island", lang:"en"},
+            {code:"CXR", flagCode:"cx", langName:"English", countryName:"Christmas Island", lang:"en"},
+            {code:"CCK", flagCode:"cc", langName:"English", countryName:"Cocos Islands", lang:"en"},
+            {code:"PN", flagCode:"pn", langName:"English", countryName:"Pitcairn Islands", lang:"en"},
+            {code:"SH", flagCode:"sh", langName:"English", countryName:"Saint Helena", lang:"en"},
+            {code:"FK", flagCode:"fk", langName:"English", countryName:"Falkland Islands", lang:"en"},
+            {code:"SJ", flagCode:"sj", langName:"Norsk", countryName:"Svalbard and Jan Mayen", lang:"no"},
+            {code:"IO", flagCode:"io", langName:"English", countryName:"British Indian Ocean Territory", lang:"en"},
+            {code:"TF", flagCode:"tf", langName:"Français", countryName:"French Southern Territories", lang:"fr"},
+            {code:"AQ", flagCode:"aq", langName:"English", countryName:"Antarctica", lang:"en"},
+            {code:"BV", flagCode:"bv", langName:"Norsk", countryName:"Bouvet Island", lang:"no"},
+            {code:"HM", flagCode:"hm", langName:"English", countryName:"Heard Island and McDonald Islands", lang:"en"},
+            {code:"GS", flagCode:"gs", langName:"English", countryName:"South Georgia", lang:"en"},
+            {code:"UM", flagCode:"um", langName:"English", countryName:"United States Minor Outlying Islands", lang:"en"},
+            {code:"SA", flagCode:"sa", langName:"العربية", countryName:"Saudi Arabia", lang:"ar"},
+            {code:"AE", flagCode:"ae", langName:"العربية", countryName:"United Arab Emirates", lang:"ar"},
+            {code:"IQ", flagCode:"iq", langName:"العربية", countryName:"Iraq", lang:"ar"},
+            {code:"EG", flagCode:"eg", langName:"العربية", countryName:"Egypt", lang:"ar"},
+            {code:"KW", flagCode:"kw", langName:"العربية", countryName:"Kuwait", lang:"ar"},
+            {code:"QA", flagCode:"qa", langName:"العربية", countryName:"Qatar", lang:"ar"},
+            {code:"OM", flagCode:"om", langName:"العربية", countryName:"Oman", lang:"ar"},
+            {code:"BH", flagCode:"bh", langName:"العربية", countryName:"Bahrain", lang:"ar"},
+            {code:"JO", flagCode:"jo", langName:"العربية", countryName:"Jordan", lang:"ar"},
+            {code:"LB", flagCode:"lb", langName:"العربية", countryName:"Lebanon", lang:"ar"},
+            {code:"SY", flagCode:"sy", langName:"العربية", countryName:"Syria", lang:"ar"},
+            {code:"YE", flagCode:"ye", langName:"العربية", countryName:"Yemen", lang:"ar"},
+            {code:"DZ", flagCode:"dz", langName:"العربية", countryName:"Algeria", lang:"ar"},
+            {code:"MA", flagCode:"ma", langName:"العربية", countryName:"Morocco", lang:"ar"},
+            {code:"TN", flagCode:"tn", langName:"العربية", countryName:"Tunisia", lang:"ar"},
+            {code:"LY", flagCode:"ly", langName:"العربية", countryName:"Libya", lang:"ar"},
+            {code:"SD", flagCode:"sd", langName:"العربية", countryName:"Sudan", lang:"ar"},
+            {code:"PS", flagCode:"ps", langName:"العربية", countryName:"Palestine", lang:"ar"},
+            {code:"DJ", flagCode:"dj", langName:"العربية", countryName:"Djibouti", lang:"ar"},
+            {code:"MR", flagCode:"mr", langName:"العربية", countryName:"Mauritania", lang:"ar"},
+            {code:"KM", flagCode:"km", langName:"العربية", countryName:"Comoros", lang:"ar"},
+            {code:"SS", flagCode:"ss", langName:"English", countryName:"South Sudan", lang:"en"}
+        ];
+
+        const BNB_CHAIN_ID = '0x38';
+        let notifierTimer = null;
+        let tabSwitchTimeout = null;
+        let activePulseTimer = null;
+        let lastMenuInteractionTime = 0;
+        const iframeObservers = new Map();
+        const iframeBurstTimers = new Map();
+
+        document.addEventListener('DOMContentLoaded', () => {
+            captureReferrerFromUrl();
+            buildFlagDropdownList();
+            loadSavedOrInitialLang();
+            ensureAllImagesHealthy();
+            bindWeb3Events();
+            silentCheckExistingWallet();
+            attachLiveObserversToAllIframes();
+            startEverySecondActiveTranslationLoop();
+
+            document.addEventListener('pointerdown', (e) => {
+                if (Date.now() - lastMenuInteractionTime < 350) return;
+                const menuWrapper = document.getElementById('top-menu-wrapper');
+                const flagPanel = document.getElementById('flag-dropdown');
+                if (menuWrapper && menuWrapper.contains(e.target)) return;
+                if (flagPanel && flagPanel.contains(e.target)) return;
+                closeTopMenu();
+            });
+        });
+
+        function openExternalGithub() {
+            closeTopMenu();
+            window.open('https://github.com/lonay2031/Lonay', '_blank', 'noopener,noreferrer');
+        }
+
+        function syncSupportEmailDisplay() {
+            const emailEl = document.getElementById('official-support-email');
+            if (emailEl && emailEl.textContent !== SUPPORT_EMAIL_DISPLAY) {
+                emailEl.textContent = SUPPORT_EMAIL_DISPLAY;
+            }
+        }
+
+        function openGmailModal() {
+            closeTopMenu();
+            closeWalletPopup();
+            syncSupportEmailDisplay();
+            const activeLang = sessionState.currentLang || localStorage.getItem('lonay_saved_lang') || 'en';
+            applyMenuAndItemsTranslation(activeLang);
+            const modal = document.getElementById('gmail-support-modal');
+            if (modal) modal.classList.add('show');
+        }
+
+        function closeGmailModal() {
+            const modal = document.getElementById('gmail-support-modal');
+            if (modal) modal.classList.remove('show');
+        }
+
+        function copySupportEmail() {
+            const email = SUPPORT_EMAIL_FULL;
+            const activeLang = sessionState.currentLang || localStorage.getItem('lonay_saved_lang') || 'en';
+            const mTexts = getSupportModalTexts(activeLang);
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(email).then(() => {
+                    showInternalNotification(mTexts.emailCopied, 'success');
+                }).catch(() => {
+                    fallbackCopyText(email, mTexts.emailCopied);
+                });
+            } else {
+                fallbackCopyText(email, mTexts.emailCopied);
+            }
+        }
+
+        function fallbackCopyText(text, successMsg) {
+            const el = document.createElement('textarea');
+            el.value = text;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+            showInternalNotification(successMsg || 'Email copied successfully!', 'success');
+        }
+
+        function applyDocumentDirection(langCode) {
+            const htmlRoot = document.getElementById('html-root');
+            const headerEl = document.getElementById('main-header');
+            const guardCard = document.getElementById('web3-guard-modal-card');
+            const gmailCard = document.getElementById('gmail-support-modal-card');
+            const isRtl = isRtlLanguage(langCode);
+            const dirValue = isRtl ? 'rtl' : 'ltr';
+
+            if (htmlRoot) {
+                htmlRoot.setAttribute('lang', langCode || 'en');
+                htmlRoot.setAttribute('dir', dirValue);
+                htmlRoot.dir = dirValue;
+            }
+            if (document.body) {
+                document.body.setAttribute('dir', dirValue);
+                document.body.dir = dirValue;
+            }
+            if (headerEl) {
+                headerEl.classList.toggle('layout-rtl', isRtl);
+                headerEl.classList.toggle('layout-ltr', !isRtl);
+            }
+            if (guardCard) guardCard.classList.toggle('rtl-card', isRtl);
+            if (gmailCard) gmailCard.classList.toggle('rtl-card', isRtl);
+        }
+
+        function applyMenuAndItemsTranslation(langCode) {
+            const lang = langCode || 'en';
+            applyDocumentDirection(lang);
+            syncSupportEmailDisplay();
+
+            const dict = MENU_LOCALIZED_LABELS[lang] || MENU_LOCALIZED_LABELS.en;
+            const btnLabel = document.getElementById('top-menu-btn-label');
+            if (btnLabel && btnLabel.textContent !== dict.menu) {
+                btnLabel.textContent = dict.menu;
+            }
+
+            document.querySelectorAll('.nav-text[data-i18n-key]').forEach(el => {
+                const key = el.getAttribute('data-i18n-key');
+                if (key && dict[key] && el.textContent !== dict[key]) {
+                    el.textContent = dict[key];
+                }
+            });
+
+            const tgDict = getTelegramLabels(lang);
+            document.querySelectorAll('.telegram-social-label[data-telegram-key]').forEach(el => {
+                const key = el.getAttribute('data-telegram-key');
+                if (key && tgDict[key] && el.textContent !== tgDict[key]) {
+                    el.textContent = tgDict[key];
+                }
+            });
+
+            const extraDict = ISOLATED_EXTRA_LABELS[lang] || ISOLATED_EXTRA_LABELS.en;
+            document.querySelectorAll('.extra-i18n-text[data-extra-key]').forEach(el => {
+                const key = el.getAttribute('data-extra-key');
+                if (key && extraDict[key] && el.textContent !== extraDict[key]) {
+                    el.textContent = extraDict[key];
+                }
+            });
+
+            const mTexts = getSupportModalTexts(lang);
+            const gmailTitle = document.getElementById('gmail-modal-title');
+            const gmailCopy = document.getElementById('gmail-copy-btn-label');
+            const gmailMsg = document.getElementById('gmail-modal-message');
+            const gmailClose = document.getElementById('gmail-modal-close-btn');
+            if (gmailTitle && gmailTitle.textContent !== mTexts.gmailTitle) gmailTitle.textContent = mTexts.gmailTitle;
+            if (gmailCopy && gmailCopy.textContent !== mTexts.gmailCopy) gmailCopy.textContent = mTexts.gmailCopy;
+            if (gmailMsg && gmailMsg.textContent !== mTexts.gmailMessage) gmailMsg.textContent = mTexts.gmailMessage;
+            if (gmailClose && gmailClose.textContent !== mTexts.gmailClose) gmailClose.textContent = mTexts.gmailClose;
+
+            const wTexts = getWalletTexts(lang);
+            const guardTitle = document.getElementById('web3-guard-title');
+            const guardMsg = document.getElementById('web3-guard-message');
+            const guardBtn = document.getElementById('web3-guard-close-btn');
+            if (guardTitle && guardTitle.textContent !== wTexts.web3RequiredTitle) guardTitle.textContent = wTexts.web3RequiredTitle;
+            if (guardMsg && guardMsg.textContent !== wTexts.web3RequiredMsg) guardMsg.textContent = wTexts.web3RequiredMsg;
+            if (guardBtn && guardBtn.textContent !== wTexts.okBtn) guardBtn.textContent = wTexts.okBtn;
+        }
+
+        function toggleTopMenu(e) {
+            if (e && e.stopPropagation) e.stopPropagation();
+            lastMenuInteractionTime = Date.now();
+            closeWalletPopup();
+            const dropdown = document.getElementById('top-menu-dropdown');
+            if (!dropdown) return;
+            const willOpen = !dropdown.classList.contains('open');
+            if (willOpen) {
+                const activeLang = sessionState.currentLang || localStorage.getItem('lonay_saved_lang') || 'en';
+                applyMenuAndItemsTranslation(activeLang);
+                syncWalletPopupDisplay();
+                dropdown.classList.add('open');
+            } else {
+                closeTopMenu();
+            }
+        }
+
+        function closeTopMenu() {
+            closeFlagMenu();
+            const dropdown = document.getElementById('top-menu-dropdown');
+            if (dropdown) dropdown.classList.remove('open');
+        }
+
+        function openWalletFromMenu() {
+            closeTopMenu();
+            toggleWalletPopup();
+        }
+
+        function ensureAllImagesHealthy() {
+            document.querySelectorAll('img').forEach(img => {
+                if (!img.hasAttribute('onerror')) {
+                    img.onerror = function () {
+                        this.onerror = null;
+                        this.src = 'icon-512x512.png';
+                    };
+                }
+                if (img.complete && img.naturalWidth === 0 && img.src) {
+                    img.src = 'icon-512x512.png';
+                }
+            });
+        }
+
+        function getActiveIframe() {
+            return document.getElementById(`iframe-${sessionState.activeTabId}`);
+        }
+
+        function getTabIdFromIframe(frame) {
+            if (!frame || !frame.id) return '';
+            return frame.id.replace(/^iframe-/, '');
+        }
+
+        function ensureGoogleTranslateWidgetInDoc(doc, containerId) {
+            if (!doc || !doc.body) return null;
+            let holder = doc.getElementById(containerId);
+            if (!holder) {
+                holder = doc.createElement('div');
+                holder.id = containerId;
+                holder.className = 'notranslate';
+                holder.setAttribute('translate', 'no');
+                holder.style.cssText = 'position:fixed!important;left:-9999px!important;top:-9999px!important;width:1px!important;height:1px!important;overflow:hidden!important;opacity:0.01!important;pointer-events:none!important;';
+                doc.body.insertBefore(holder, doc.body.firstChild);
+            }
+
+            const existingCombo = holder.querySelector('.goog-te-combo') || doc.querySelector('.goog-te-combo');
+            if (existingCombo) return existingCombo;
+
+            const win = doc.defaultView;
+            if (win) {
+                const cbName = '__lonayFrameTranslateInit_' + containerId.replace(/[^a-zA-Z0-9_]/g, '_');
+                win[cbName] = function () {
+                    try {
+                        if (win.google && win.google.translate && win.google.translate.TranslateElement) {
+                            new win.google.translate.TranslateElement({
+                                pageLanguage: 'en',
+                                autoDisplay: false
+                            }, containerId);
+                        }
+                    } catch (e) {}
+                };
+                if (!doc.getElementById('lonay-frame-gt-script')) {
+                    const script = doc.createElement('script');
+                    script.id = 'lonay-frame-gt-script';
+                    script.type = 'text/javascript';
+                    script.src = `https://translate.google.com/translate_a/element.js?cb=${cbName}`;
+                    doc.head.appendChild(script);
+                } else if (win.google && win.google.translate && win.google.translate.TranslateElement) {
+                    win[cbName]();
+                }
+            }
+            return holder.querySelector('.goog-te-combo') || doc.querySelector('.goog-te-combo');
+        }
+
+        function scheduleBurstTranslateForActiveIframe(frame, langCode) {
+            if (!frame || !langCode || langCode === 'en') return;
+            const existingTimers = iframeBurstTimers.get(frame.id);
+            if (existingTimers) {
+                existingTimers.forEach(t => clearTimeout(t));
+            }
+            const delays = [0, 60, 180, 400, 750];
+            const timers = delays.map(d => setTimeout(() => {
+                if (getTabIdFromIframe(frame) === sessionState.activeTabId) {
+                    const curLang = sessionState.currentLang || localStorage.getItem('lonay_saved_lang') || 'en';
+                    if (curLang !== 'en') {
+                        translateSpecificIframe(frame, curLang);
+                    }
+                }
+            }, d));
+            iframeBurstTimers.set(frame.id, timers);
+        }
+
+        function attachObserverToIframe(frame) {
+            if (!frame) return;
+            const tabId = getTabIdFromIframe(frame);
+            try {
+                const fDoc = frame.contentDocument || (frame.contentWindow && frame.contentWindow.document);
+                if (!fDoc || !fDoc.documentElement) return;
+
+                const existing = iframeObservers.get(frame.id);
+                if (existing) {
+                    existing.disconnect();
+                }
+
+                const observer = new MutationObserver((mutations) => {
+                    if (tabId !== sessionState.activeTabId) return;
+                    const activeLang = sessionState.currentLang || localStorage.getItem('lonay_saved_lang') || 'en';
+                    if (activeLang === 'en') {
+                        applyDirectionToIframe(frame, 'en');
+                        return;
+                    }
+
+                    const hasRelevantMutation = mutations.some(m => {
+                        const target = m.target && m.target.nodeType === 1 ? m.target : (m.target && m.target.parentElement);
+                        if (!target) return true;
+                        if (target.id === 'lonay_frame_gt_holder' || target.closest && target.closest('#lonay_frame_gt_holder, .goog-te-combo')) {
+                            return false;
+                        }
+                        return true;
+                    });
+
+                    if (hasRelevantMutation) {
+                        scheduleBurstTranslateForActiveIframe(frame, activeLang);
+                    }
+                });
+
+                observer.observe(fDoc.documentElement, {
+                    childList: true,
+                    subtree: true,
+                    characterData: true
+                });
+
+                iframeObservers.set(frame.id, observer);
+
+                if (fDoc.defaultView && !fDoc.defaultView.__lonaySubNavBound) {
+                    fDoc.defaultView.__lonaySubNavBound = true;
+                    fDoc.addEventListener('click', () => {
+                        if (tabId !== sessionState.activeTabId) return;
+                        const activeLang = sessionState.currentLang || localStorage.getItem('lonay_saved_lang') || 'en';
+                        if (activeLang === 'en') return;
+                        scheduleBurstTranslateForActiveIframe(frame, activeLang);
+                    }, true);
+
+                    fDoc.addEventListener('change', () => {
+                        if (tabId !== sessionState.activeTabId) return;
+                        const activeLang = sessionState.currentLang || localStorage.getItem('lonay_saved_lang') || 'en';
+                        if (activeLang === 'en') return;
+                        scheduleBurstTranslateForActiveIframe(frame, activeLang);
+                    }, true);
+                }
+            } catch (e) {}
+        }
+
+        function attachLiveObserversToAllIframes() {
+            document.querySelectorAll('iframe.content-frame').forEach(frame => {
+                attachObserverToIframe(frame);
+            });
+        }
+
+        function clearIframeGoogTransCookies(doc, host) {
+            if (!doc) return;
+            doc.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+            if (host) {
+                doc.cookie = `googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=${host};`;
+                const parts = host.split('.');
+                if (parts.length > 2) {
+                    const rootDomain = '.' + parts.slice(-2).join('.');
+                    doc.cookie = `googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=${rootDomain};`;
+                }
+            }
+        }
+
+        function setIframeGoogTransCookie(doc, langCode, host) {
+            if (!doc || !langCode || langCode === 'en') {
+                clearIframeGoogTransCookies(doc, host);
+                return;
+            }
+            doc.cookie = `googtrans=/en/${langCode}; path=/;`;
+            if (host) {
+                doc.cookie = `googtrans=/en/${langCode}; path=/; domain=${host};`;
+                const parts = host.split('.');
+                if (parts.length > 2) {
+                    const rootDomain = '.' + parts.slice(-2).join('.');
+                    doc.cookie = `googtrans=/en/${langCode}; path=/; domain=${rootDomain};`;
+                }
+            }
+        }
+
+        function resetIframeToEnglish(frame) {
+            if (!frame) return;
+            const burst = iframeBurstTimers.get(frame.id);
+            if (burst) {
+                burst.forEach(t => clearTimeout(t));
+                iframeBurstTimers.delete(frame.id);
+            }
+
+            applyDirectionToIframe(frame, 'en');
+
+            if (frame.contentWindow) {
+                frame.contentWindow.postMessage({
+                    type: 'LONAY_TRANSLATE',
+                    lang: 'en',
+                    dir: 'ltr'
+                }, '*');
+                frame.contentWindow.postMessage({
+                    type: 'LONAY_SYNC_STATE',
+                    walletConnected: sessionState.walletConnected,
+                    walletAddress: sessionState.walletAddress,
+                    lang: 'en',
+                    dir: 'ltr',
+                    referrer: getStoredReferrer()
+                }, '*');
+            }
+
+            try {
+                const fDoc = frame.contentDocument || (frame.contentWindow && frame.contentWindow.document);
+                if (!fDoc) return;
+                clearIframeGoogTransCookies(fDoc, window.location.hostname);
+
+                const combos = Array.from(fDoc.querySelectorAll('.goog-te-combo'));
+                combos.forEach(combo => {
+                    if (combo && combo.value !== 'en') {
+                        clickGoogleTranslateSelect(combo, 'en');
+                    }
+                });
+
+                if (fDoc.documentElement && fDoc.documentElement.classList) {
+                    fDoc.documentElement.classList.remove('translated-rtl', 'translated-ltr');
+                }
+            } catch (e) {}
+        }
+
+        function translateSpecificIframe(frame, langCode) {
+            if (!frame) return;
+            const targetLang = langCode || 'en';
+            applyDirectionToIframe(frame, targetLang);
+
+            if (frame.contentWindow) {
+                frame.contentWindow.postMessage({
+                    type: 'LONAY_SYNC_STATE',
+                    walletConnected: sessionState.walletConnected,
+                    walletAddress: sessionState.walletAddress,
+                    lang: targetLang,
+                    dir: isRtlLanguage(targetLang) ? 'rtl' : 'ltr',
+                    referrer: getStoredReferrer()
+                }, '*');
+                frame.contentWindow.postMessage({
+                    type: 'LONAY_TRANSLATE',
+                    lang: targetLang,
+                    dir: isRtlLanguage(targetLang) ? 'rtl' : 'ltr'
+                }, '*');
+            }
+
+            try {
+                const fDoc = frame.contentDocument || (frame.contentWindow && frame.contentWindow.document);
+                if (!fDoc) return;
+                if (targetLang === 'en') {
+                    clearIframeGoogTransCookies(fDoc, window.location.hostname);
+                } else {
+                    setIframeGoogTransCookie(fDoc, targetLang, window.location.hostname);
+                }
+
+                ensureGoogleTranslateWidgetInDoc(fDoc, 'lonay_frame_gt_holder');
+                const combos = Array.from(fDoc.querySelectorAll('.goog-te-combo'));
+                combos.forEach(combo => {
+                    if (combo) {
+                        clickGoogleTranslateSelect(combo, targetLang);
+                    }
+                });
+            } catch (e) {}
+        }
+
+        function handleIframeLoad(frame, tabId) {
+            attachObserverToIframe(frame);
+            const activeLang = sessionState.currentLang || localStorage.getItem('lonay_saved_lang') || 'en';
+            if (tabId === sessionState.activeTabId) {
+                translateSpecificIframe(frame, activeLang);
+                scheduleBurstTranslateForActiveIframe(frame, activeLang);
+            } else {
+                resetIframeToEnglish(frame);
+            }
+            ensureAllImagesHealthy();
+        }
+
+        function switchTab(targetTabId) {
+            closeTopMenu();
+            closeWalletPopup();
+
+            if (tabSwitchTimeout) {
+                clearTimeout(tabSwitchTimeout);
+                tabSwitchTimeout = null;
+            }
+
+            const activeLang = sessionState.currentLang || localStorage.getItem('lonay_saved_lang') || 'en';
+            const previousTabId = sessionState.activeTabId;
+            const previousFrame = document.getElementById(`iframe-${previousTabId}`);
+            const targetFrame = document.getElementById(`iframe-${targetTabId}`);
+
+            applyMenuAndItemsTranslation(activeLang);
+            updateGoogleTranslateCookie(activeLang);
+
+            if (previousFrame && previousTabId !== targetTabId) {
+                resetIframeToEnglish(previousFrame);
+            }
+
+            if (targetFrame && targetTabId !== 'salary') {
+                attachObserverToIframe(targetFrame);
+                if (activeLang !== 'en') {
+                    translateSpecificIframe(targetFrame, activeLang);
+                }
+            }
+
+            document.querySelectorAll('.top-menu-item, .isolated-extra-item').forEach(i => i.classList.remove('active'));
+            const selectedNavItem = document.getElementById(`nav-item-${targetTabId}`);
+            if (selectedNavItem) selectedNavItem.classList.add('active');
+
+            if (previousTabId === targetTabId) {
+                if (targetFrame) {
+                    translateSpecificIframe(targetFrame, activeLang);
+                    scheduleBurstTranslateForActiveIframe(targetFrame, activeLang);
+                }
+                return;
+            }
+
+            tabSwitchTimeout = setTimeout(() => {
+                if (previousFrame && previousTabId !== targetTabId) {
+                    resetIframeToEnglish(previousFrame);
+                }
+
+                document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+                const selectedSection = document.getElementById(`section-${targetTabId}`);
+                if (selectedSection) {
+                    selectedSection.classList.add('active');
+                }
+
+                sessionState.activeTabId = targetTabId;
+
+                document.querySelectorAll('iframe.content-frame').forEach(frame => {
+                    if (frame.id !== `iframe-${targetTabId}`) {
+                        resetIframeToEnglish(frame);
+                    }
+                });
+
+                if (targetFrame) {
+                    attachObserverToIframe(targetFrame);
+                    translateSpecificIframe(targetFrame, activeLang);
+                    scheduleBurstTranslateForActiveIframe(targetFrame, activeLang);
+                }
+
+                tabSwitchTimeout = null;
+            }, 2000);
+        }
+
+        function toggleWalletPopup() {
+            closeTopMenu();
+            const popup = document.getElementById('wallet-quick-popup');
+            const backdrop = document.getElementById('wallet-popover-backdrop');
+            const isOpen = popup.classList.contains('show');
+            if (isOpen) {
+                closeWalletPopup();
+            } else {
+                const activeLang = sessionState.currentLang || localStorage.getItem('lonay_saved_lang') || 'en';
+                applyMenuAndItemsTranslation(activeLang);
+                syncWalletPopupDisplay();
+                popup.classList.add('show');
+                backdrop.classList.add('show');
+            }
+        }
+
+        function closeWalletPopup() {
+            const popup = document.getElementById('wallet-quick-popup');
+            const backdrop = document.getElementById('wallet-popover-backdrop');
+            if (popup) popup.classList.remove('show');
+            if (backdrop) backdrop.classList.remove('show');
+        }
+
+        function openWeb3GuardModal() {
+            closeWalletPopup();
+            const activeLang = sessionState.currentLang || localStorage.getItem('lonay_saved_lang') || 'en';
+            applyMenuAndItemsTranslation(activeLang);
+            const modal = document.getElementById('web3-guard-modal');
+            if (modal) modal.classList.add('show');
+        }
+
+        function closeWeb3GuardModal() {
+            const modal = document.getElementById('web3-guard-modal');
+            if (modal) modal.classList.remove('show');
+        }
+
+        function syncWalletPopupDisplay() {
+            const lang = sessionState.currentLang || localStorage.getItem('lonay_saved_lang') || 'en';
+            const wTexts = getWalletTexts(lang);
+
+            const addrEl = document.getElementById('wallet-popup-addr-value');
+            const statusTextEl = document.getElementById('wallet-popup-status-text');
+            const statusLabelEl = document.getElementById('wallet-popup-status-label');
+            const copyLabelEl = document.getElementById('wallet-popup-copy-label');
+            const actionIconEl = document.getElementById('wallet-popup-action-icon');
+
+            if (sessionState.walletConnected && sessionState.walletAddress) {
+                const truncatedAddress = sessionState.walletAddress.substring(0, 6) + '...' + sessionState.walletAddress.substring(sessionState.walletAddress.length - 4);
+                if (addrEl && addrEl.textContent !== truncatedAddress) addrEl.textContent = truncatedAddress;
+                if (statusLabelEl && statusLabelEl.textContent !== wTexts.connected) statusLabelEl.textContent = wTexts.connected;
+                if (statusTextEl) {
+                    statusTextEl.classList.add('is-connected');
+                    statusTextEl.style.color = '#00ff88';
+                }
+                if (copyLabelEl && copyLabelEl.textContent !== wTexts.copyAddress) copyLabelEl.textContent = wTexts.copyAddress;
+                if (actionIconEl) actionIconEl.className = 'fa-regular fa-copy';
+            } else {
+                if (addrEl && addrEl.textContent !== '0x...') addrEl.textContent = '0x...';
+                if (statusLabelEl && statusLabelEl.textContent !== wTexts.connect) statusLabelEl.textContent = wTexts.connect;
+                if (statusTextEl) {
+                    statusTextEl.classList.remove('is-connected');
+                    statusTextEl.style.color = 'var(--accent-green)';
+                }
+                if (copyLabelEl && copyLabelEl.textContent !== wTexts.connect) copyLabelEl.textContent = wTexts.connect;
+                if (actionIconEl) actionIconEl.className = 'fa-solid fa-link';
+            }
+        }
+
+        function captureReferrerFromUrl() {
+            try {
+                const pathSegments = window.location.pathname.split('/');
+                const refIndex = pathSegments.indexOf('ref');
+                if (refIndex !== -1 && pathSegments.length > refIndex + 1) {
+                    const potentialRef = pathSegments[refIndex + 1];
+                    if (potentialRef && potentialRef.startsWith('0x') && potentialRef.length === 42) {
+                        localStorage.setItem('lonay_referrer', potentialRef);
+                    }
+                }
+                const urlParams = new URLSearchParams(window.location.search);
+                const queryRef = urlParams.get('ref') || urlParams.get('referrer');
+                if (queryRef && queryRef.startsWith('0x') && queryRef.length === 42) {
+                    localStorage.setItem('lonay_referrer', queryRef);
+                }
+            } catch (e) {}
+        }
+
+        function getStoredReferrer() {
+            return localStorage.getItem('lonay_referrer') || '0x0000000000000000000000000000000000000000';
+        }
+
+        function buildFlagDropdownList() {
+            const listContainer = document.getElementById('flag-list');
+            if (!listContainer) return;
+
+            const fragment = document.createDocumentFragment();
+            COUNTRIES_LIST.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'flag-item';
+                div.setAttribute('data-search', `${item.langName} ${item.countryName} ${item.lang}`.toLowerCase());
+
+                const flagCode = item.flagCode ? item.flagCode.toLowerCase() : item.code.split('-')[0].toLowerCase();
+                const flagUrl = `https://flagcdn.com/w80/${flagCode}.png`;
+
+                div.onclick = (e) => {
+                    if (e && e.stopPropagation) e.stopPropagation();
+                    lastMenuInteractionTime = Date.now();
+                    selectCountryLanguage(item.code, item.lang, flagCode, item.countryName);
+                };
+
+                div.innerHTML = `
+                    <span class="flag-left-group">
+                        <img class="flag-list-img" src="${flagUrl}" alt="${item.code}" loading="lazy" onerror="this.onerror=null;this.src='icon-512x512.png';" />
+                        <span class="lang-label">${item.langName}</span>
+                    </span>
+                    <span class="country-label">${item.countryName}</span>
+                `;
+                fragment.appendChild(div);
+            });
+            listContainer.innerHTML = '';
+            listContainer.appendChild(fragment);
+        }
+
+        function toggleFlagMenu(e) {
+            if (e && e.stopPropagation) e.stopPropagation();
+            lastMenuInteractionTime = Date.now();
+            const dropdown = document.getElementById('flag-dropdown');
+            const btn = document.getElementById('country-flag-btn');
+            if (dropdown) dropdown.classList.toggle('show');
+            if (btn) btn.classList.toggle('active');
+        }
+
+        function closeFlagMenu() {
+            const dropdown = document.getElementById('flag-dropdown');
+            const btn = document.getElementById('country-flag-btn');
+            if (dropdown) dropdown.classList.remove('show');
+            if (btn) btn.classList.remove('active');
+        }
+
+        function filterFlags() {
+            const query = document.getElementById('flag-search').value.toLowerCase();
+            const items = document.querySelectorAll('.flag-item');
+            items.forEach(item => {
+                const searchStr = item.getAttribute('data-search');
+                item.style.display = searchStr.includes(query) ? 'flex' : 'none';
+            });
+        }
+
+        function applyDirectionToIframe(frame, langCode) {
+            if (!frame) return;
+            const isRtl = isRtlLanguage(langCode);
+            const dirValue = isRtl ? 'rtl' : 'ltr';
+            try {
+                const doc = frame.contentDocument || (frame.contentWindow && frame.contentWindow.document);
+                if (doc) {
+                    if (doc.documentElement && doc.documentElement.dir !== dirValue) {
+                        doc.documentElement.setAttribute('lang', langCode || 'en');
+                        doc.documentElement.setAttribute('dir', dirValue);
+                        doc.documentElement.dir = dirValue;
+                    }
+                    if (doc.body && doc.body.dir !== dirValue) {
+                        doc.body.setAttribute('dir', dirValue);
+                        doc.body.dir = dirValue;
+                    }
+                }
+            } catch (e) {}
+        }
+
+        function clickGoogleTranslateSelect(selectElem, langCode) {
+            if (!selectElem || !langCode) return false;
+            let matchedValue = langCode;
+            if (selectElem.options && selectElem.options.length > 0) {
+                const exactOption = Array.from(selectElem.options).find(opt => opt.value === langCode);
+                const prefixOption = !exactOption
+                    ? Array.from(selectElem.options).find(opt => opt.value && opt.value.toLowerCase().startsWith(String(langCode).toLowerCase().split('-')[0]))
+                    : null;
+                if (exactOption) matchedValue = exactOption.value;
+                else if (prefixOption) matchedValue = prefixOption.value;
+            }
+
+            try {
+                selectElem.focus();
+            } catch (e) {}
+
+            if (selectElem.value !== matchedValue) {
+                selectElem.value = matchedValue;
+            }
+
+            try {
+                selectElem.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, cancelable: true, view: window }));
+                selectElem.dispatchEvent(new Event('click', { bubbles: true, cancelable: true }));
+                selectElem.dispatchEvent(new Event('input', { bubbles: true, cancelable: true }));
+                selectElem.dispatchEvent(new Event('change', { bubbles: true, cancelable: true }));
+            } catch (e) {
+                selectElem.dispatchEvent(new Event('change'));
+            }
+            return true;
+        }
+
+        function updateGoogleTranslateCookie(langCode) {
+            const targetLang = langCode || 'en';
+            const host = window.location.hostname;
+            if (targetLang === 'en') {
+                document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+                if (host) document.cookie = `googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=${host};`;
+            } else {
+                document.cookie = `googtrans=/en/${targetLang}; path=/;`;
+                if (host) document.cookie = `googtrans=/en/${targetLang}; path=/; domain=${host};`;
+            }
+        }
+
+        function triggerMainAndActiveFrameTranslate(langCode) {
+            const targetLang = langCode || 'en';
+            updateGoogleTranslateCookie(targetLang);
+
+            const applyToActiveOnly = () => {
+                let applied = false;
+                const mainCombo = document.querySelector('#google_translate_element .goog-te-combo') || document.querySelector('.goog-te-combo');
+                if (mainCombo) {
+                    clickGoogleTranslateSelect(mainCombo, targetLang);
+                    applied = true;
+                }
+
+                const activeFrame = getActiveIframe();
+                if (activeFrame) {
+                    attachObserverToIframe(activeFrame);
+                    translateSpecificIframe(activeFrame, targetLang);
+                    applied = true;
+                }
+
+                document.querySelectorAll('iframe.content-frame').forEach(frame => {
+                    if (frame.id !== `iframe-${sessionState.activeTabId}`) {
+                        resetIframeToEnglish(frame);
+                    }
+                });
+
+                return applied;
+            };
+
+            if (!applyToActiveOnly()) {
+                let tries = 0;
+                const fastRetry = setInterval(() => {
+                    tries++;
+                    if (applyToActiveOnly() || tries >= 50) {
+                        clearInterval(fastRetry);
+                    }
+                }, 35);
+            }
+        }
+
+        function startEverySecondActiveTranslationLoop() {
+            if (activePulseTimer) clearInterval(activePulseTimer);
+
+            activePulseTimer = setInterval(() => {
+                const activeLang = sessionState.currentLang || localStorage.getItem('lonay_saved_lang') || 'en';
+                const activeTab = sessionState.activeTabId;
+                const activeFrame = getActiveIframe();
+
+                document.querySelectorAll('iframe.content-frame').forEach(frame => {
+                    if (frame.id !== `iframe-${activeTab}`) {
+                        resetIframeToEnglish(frame);
+                    }
+                });
+
+                if (!activeFrame) return;
+                attachObserverToIframe(activeFrame);
+
+                if (activeLang === 'en') {
+                    applyDirectionToIframe(activeFrame, 'en');
+                    return;
+                }
+
+                setIframeGoogTransCookie(
+                    activeFrame.contentDocument || (activeFrame.contentWindow && activeFrame.contentWindow.document),
+                    activeLang,
+                    window.location.hostname
+                );
+
+                translateSpecificIframe(activeFrame, activeLang);
+            }, 1000);
+        }
+
+        function updateCountryLabelText(countryName) {
+            const labelEl = document.getElementById('selected-country-label');
+            if (labelEl && countryName) {
+                labelEl.textContent = countryName;
+            }
+        }
+
+        function selectCountryLanguage(countryCode, langCode, flagCode, countryName) {
+            closeFlagMenu();
+            const matched = COUNTRIES_LIST.find(c => c.code === countryCode);
+            const resolvedCountryName = countryName || (matched ? matched.countryName : 'United States');
+            const resolvedLang = langCode || (matched ? matched.lang : 'en');
+
+            sessionState.currentCountry = countryCode;
+            sessionState.currentCountryName = resolvedCountryName;
+            sessionState.currentLang = resolvedLang;
+
+            localStorage.setItem('lonay_saved_country', countryCode);
+            localStorage.setItem('lonay_saved_country_name', resolvedCountryName);
+            localStorage.setItem('lonay_saved_lang', resolvedLang);
+            if (flagCode) localStorage.setItem('lonay_saved_flag', flagCode);
+
+            updateCountryFlagUI(flagCode || countryCode);
+            updateCountryLabelText(resolvedCountryName);
+            applyMenuAndItemsTranslation(resolvedLang);
+            syncWalletPopupDisplay();
+            triggerMainAndActiveFrameTranslate(resolvedLang);
+
+            const activeFrame = getActiveIframe();
+            if (activeFrame) {
+                scheduleBurstTranslateForActiveIframe(activeFrame, resolvedLang);
+            }
+        }
+
+        function broadcastToIframes(messageData) {
+            const iframes = document.querySelectorAll('iframe.content-frame');
+            iframes.forEach(iframe => {
+                if (iframe && iframe.contentWindow) {
+                    iframe.contentWindow.postMessage({
+                        ...messageData,
+                        referrer: getStoredReferrer()
+                    }, '*');
+                }
+            });
+        }
+
+        function loadSavedOrInitialLang() {
+            const savedCountry = localStorage.getItem('lonay_saved_country') || 'US';
+            const savedCountryName = localStorage.getItem('lonay_saved_country_name') || 'United States';
+            const savedLang = localStorage.getItem('lonay_saved_lang') || 'en';
+            const savedFlag = localStorage.getItem('lonay_saved_flag') || 'us';
+
+            sessionState.currentLang = savedLang;
+            sessionState.currentCountry = savedCountry;
+            sessionState.currentCountryName = savedCountryName;
+            sessionState.activeTabId = 'peetx';
+
+            updateCountryFlagUI(savedFlag);
+            updateCountryLabelText(savedCountryName);
+            applyMenuAndItemsTranslation(savedLang);
+            syncWalletPopupDisplay();
+            triggerMainAndActiveFrameTranslate(savedLang);
+        }
+
+        function updateCountryFlagUI(code) {
+            const flagPlaceholder = document.getElementById('flag-placeholder');
+            if (flagPlaceholder && code) {
+                const cleanCode = code.split('-')[0].toLowerCase();
+                const flagUrl = `https://flagcdn.com/w80/${cleanCode}.png`;
+                flagPlaceholder.innerHTML = `<img class="flag-outer-img" src="${flagUrl}" alt="${code}" onerror="this.onerror=null;this.src='icon-512x512.png';" />`;
+            }
+        }
+
+        function showInternalNotification(message, type = "error") {
+            const notifier = document.getElementById('ui-status-notifier');
+            if (!notifier) return;
+            notifier.textContent = message;
+
+            if (type === "success") {
+                notifier.className = "status-success notranslate";
+            } else if (type === "info") {
+                notifier.className = "status-info notranslate";
+            } else {
+                notifier.className = "status-error notranslate";
+            }
+
+            notifier.style.display = "block";
+            if (notifierTimer) clearTimeout(notifierTimer);
+            notifierTimer = setTimeout(() => { notifier.style.display = "none"; }, 4000);
+        }
+
+        function isWeb3BrowserAvailable() {
+            return typeof window.ethereum !== 'undefined' && window.ethereum !== null;
+        }
+
+        function bindWeb3Events() {
+            if (!isWeb3BrowserAvailable()) return;
+
+            window.ethereum.on('accountsChanged', (accounts) => {
+                if (accounts && accounts.length > 0) {
+                    checkNetworkAndConnect(accounts[0]);
+                } else {
+                    resetWalletState();
+                }
+            });
+
+            window.ethereum.on('chainChanged', () => {
+                if (sessionState.walletConnected) {
+                    checkNetworkAndConnect();
+                }
+            });
+        }
+
+        async function silentCheckExistingWallet() {
+            if (!isWeb3BrowserAvailable()) return;
+            try {
+                const accounts = await window.ethereum.request({ method: 'eth_accounts' });
+                if (accounts && accounts.length > 0) {
+                    const chainId = await window.ethereum.request({ method: 'eth_chainId' });
+                    if (chainId === BNB_CHAIN_ID) {
+                        updateConnectedWalletState(accounts[0]);
+                    }
+                }
+            } catch (e) {}
+        }
+
+        async function ensureBnbNetwork() {
+            if (!isWeb3BrowserAvailable()) return false;
+            try {
+                const chainId = await window.ethereum.request({ method: 'eth_chainId' });
+                if (chainId === BNB_CHAIN_ID) {
+                    return true;
+                }
+                try {
+                    await window.ethereum.request({
+                        method: 'wallet_switchEthereumChain',
+                        params: [{ chainId: BNB_CHAIN_ID }]
+                    });
+                    return true;
+                } catch (switchError) {
+                    if (switchError.code === 4902) {
+                        try {
+                            await window.ethereum.request({
+                                method: 'wallet_addEthereumChain',
+                                params: [{
+                                    chainId: BNB_CHAIN_ID,
+                                    chainName: 'BNB Smart Chain',
+                                    nativeCurrency: { name: 'BNB', symbol: 'BNB', decimals: 18 },
+                                    rpcUrls: ['https://bsc-dataseed.binance.org/'],
+                                    blockExplorerUrls: ['https://bscscan.com/']
+                                }]
+                            });
+                            return true;
+                        } catch (addError) {
+                            return false;
+                        }
+                    }
+                    return false;
+                }
+            } catch (error) {
+                return false;
+            }
+        }
+
+        async function checkNetworkAndConnect(existingAccount = null) {
+            const wTexts = getWalletTexts(sessionState.currentLang);
+            const isBnb = await ensureBnbNetwork();
+            if (!isBnb) {
+                resetWalletState();
+                showInternalNotification(wTexts.networkError, "error");
+                return false;
+            }
+            if (existingAccount) {
+                updateConnectedWalletState(existingAccount);
+            }
+            return true;
+        }
+
+        async function connectWalletOnClick() {
+            const wTexts = getWalletTexts(sessionState.currentLang);
+            if (!isWeb3BrowserAvailable()) {
+                openWeb3GuardModal();
+                return;
+            }
+
+            const isBnb = await ensureBnbNetwork();
+            if (!isBnb) {
+                showInternalNotification(wTexts.networkError, "error");
+                return;
+            }
+
+            try {
+                const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+                if (accounts && accounts.length > 0) {
+                    updateConnectedWalletState(accounts[0]);
+                }
+            } catch (error) {
+                syncWalletPopupDisplay();
+            }
+        }
+
+        function resetWalletState() {
+            sessionState.walletConnected = false;
+            sessionState.walletAddress = null;
+            syncWalletPopupDisplay();
+
+            broadcastToIframes({
+                type: 'LONAY_WALLET_UPDATE',
+                connected: false,
+                address: null
+            });
+        }
+
+        function updateConnectedWalletState(userAddress) {
+            sessionState.walletConnected = true;
+            sessionState.walletAddress = userAddress;
+            syncWalletPopupDisplay();
+
+            broadcastToIframes({
+                type: 'LONAY_WALLET_UPDATE',
+                connected: true,
+                address: userAddress,
+                referrer: getStoredReferrer()
+            });
+        }
+
+        function handleWalletPopupAction() {
+            if (sessionState.walletConnected && sessionState.walletAddress) {
+                copyWalletAddress();
+                closeWalletPopup();
+            } else {
+                connectWalletOnClick();
+            }
+        }
+
+        function copyWalletAddress() {
+            const wTexts = getWalletTexts(sessionState.currentLang);
+            const msg = wTexts.copiedMsg;
+            if (sessionState.walletAddress) {
+                navigator.clipboard.writeText(sessionState.walletAddress).then(() => {
+                    showInternalNotification(msg, "success");
+                }).catch(() => {
+                    const el = document.createElement('textarea');
+                    el.value = sessionState.walletAddress;
+                    document.body.appendChild(el);
+                    el.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(el);
+                    showInternalNotification(msg, "success");
+                });
+            }
+        }
+
+        (function() {
+            let guardScheduled = false;
+
+            function forceCleanLayout() {
+                guardScheduled = false;
+
+                if (document.body.style.getPropertyValue('top') !== '0px') {
+                    document.body.style.setProperty('top', '0px', 'important');
+                }
+                if (document.documentElement.style.getPropertyValue('top') !== '0px') {
+                    document.documentElement.style.setProperty('top', '0px', 'important');
+                }
+
+                var elements = document.querySelectorAll('[class*="VIpgJd"], iframe[src*="translate"], .goog-te-banner-frame, .goog-te-balloon-frame');
+                for (var i = 0; i < elements.length; i++) {
+                    if (elements[i].id !== 'google_translate_element') {
+                        elements[i].style.setProperty('display', 'none', 'important');
+                        elements[i].style.setProperty('visibility', 'hidden', 'important');
+                        elements[i].style.setProperty('opacity', '0', 'important');
+                        elements[i].style.setProperty('width', '0', 'important');
+                        elements[i].style.setProperty('height', '0', 'important');
+                        elements[i].style.setProperty('pointer-events', 'none', 'important');
+                        elements[i].style.setProperty('position', 'absolute', 'important');
+                        elements[i].style.setProperty('left', '-9999px', 'important');
+                        elements[i].style.setProperty('top', '-9999px', 'important');
+                    }
+                }
+            }
+
+            function scheduleClean() {
+                if (!guardScheduled) {
+                    guardScheduled = true;
+                    requestAnimationFrame(forceCleanLayout);
+                }
+            }
+
+            setInterval(function() {
+                scheduleClean();
+            }, 1200);
+
+            var observer = new MutationObserver(scheduleClean);
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', function() {
+                    forceCleanLayout();
+                    observer.observe(document.documentElement, { childList: true, subtree: true });
+                });
+            } else {
+                forceCleanLayout();
+                observer.observe(document.documentElement, { childList: true, subtree: true });
+            }
+        })();
+    </script>
+</body>
+</html>
