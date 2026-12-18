@@ -1,0 +1,2243 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" translate="yes">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="google" content="translate" />
+  <title>Cooperative Leader Portal &amp; Instant USDT Loan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.2/ethers.umd.min.js"></script>
+
+  <style>
+    :root {
+      --bg-main: #080c11;
+      --bg-surface: rgba(17, 24, 34, 0.78);
+      --bg-surface-strong: #121a25;
+      --emerald: #10b981;
+      --emerald-light: #34d399;
+      --purple-light: #c084fc;
+      --purple-soft: #9333ea;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --drawer-closed-x: -100%;
+    }
+
+    html[dir="rtl"] {
+      --drawer-closed-x: 100%;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      line-height: 1.55;
+    }
+
+    body {
+      background-image:
+        radial-gradient(circle at 14% 6%, rgba(16, 185, 129, 0.16), transparent 36%),
+        radial-gradient(circle at 86% 12%, rgba(192, 132, 252, 0.16), transparent 40%),
+        linear-gradient(180deg, #080c11 0%, #0b1017 100%);
+    }
+
+    .num-ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      background: rgba(8, 12, 17, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .menu-trigger {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(192, 132, 252, 0.32);
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.16s ease, border-color 0.2s ease;
+    }
+
+    .menu-trigger:hover {
+      transform: translateY(-1px);
+      border-color: var(--emerald-light);
+    }
+
+    .topbar-brand {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 10, 0.72);
+      backdrop-filter: blur(6px);
+      z-index: 9990;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.22s ease, visibility 0.22s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .side-drawer {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      right: auto;
+      width: 292px;
+      max-width: 84vw;
+      background: #0d131b;
+      border-right: 1px solid var(--border-subtle);
+      border-left: none;
+      z-index: 9999;
+      transform: translate3d(var(--drawer-closed-x), 0, 0);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      padding: 22px 16px;
+      box-shadow: 24px 0 60px rgba(0, 0, 0, 0.65);
+      pointer-events: auto;
+      touch-action: pan-y;
+      will-change: transform;
+    }
+
+    html[dir="rtl"] .side-drawer {
+      left: auto;
+      right: 0;
+      border-right: none;
+      border-left: 1px solid var(--border-subtle);
+      box-shadow: -24px 0 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .side-drawer.open {
+      transform: translate3d(0, 0, 0) !important;
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .drawer-label {
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    .drawer-close {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 14px 15px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      touch-action: manipulation;
+      transition: all 0.18s ease;
+    }
+
+    html[dir="rtl"] .nav-item {
+      text-align: right;
+    }
+
+    .nav-item:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-primary);
+    }
+
+    .nav-item.active {
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.18), rgba(147, 51, 234, 0.18));
+      border-color: rgba(16, 185, 129, 0.55);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .nav-item svg {
+      color: var(--purple-light);
+      flex-shrink: 0;
+    }
+
+    .nav-item.active svg {
+      color: var(--emerald-light);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 18px 16px 44px;
+    }
+
+    .view-section {
+      display: none;
+    }
+
+    .view-section.active {
+      display: block;
+      animation: fadeSection 0.2s ease;
+    }
+
+    @keyframes fadeSection {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-panel {
+      position: relative;
+      border-radius: var(--radius-lg);
+      padding: 22px 20px;
+      background: linear-gradient(150deg, rgba(16, 185, 129, 0.11), rgba(18, 26, 37, 0.92) 48%, rgba(147, 51, 234, 0.12));
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .badge-leader {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--emerald-light);
+    }
+
+    .tier-pill {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--purple-light);
+    }
+
+    .wallet-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 0 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 12.5px;
+    }
+
+    .wallet-addr-text {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--text-secondary);
+    }
+
+    .wallet-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-ghost {
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-ghost.emerald {
+      color: var(--emerald-light);
+      border-color: rgba(16, 185, 129, 0.35);
+      background: rgba(16, 185, 129, 0.1);
+    }
+
+    .salary-hero-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    .salary-label {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .salary-amount-line {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .salary-number {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+    }
+
+    .salary-unit {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--emerald-light);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .usdt-logo {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      object-fit: contain;
+    }
+
+    .countdown-inline {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      min-width: 220px;
+    }
+
+    .countdown-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--purple-light);
+    }
+
+    .countdown-meta .ready-state {
+      color: var(--emerald-light);
+    }
+
+    .countdown-stream {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .time-seg {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
+    }
+
+    .time-seg strong {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .time-seg span {
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .eligibility-line {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
+    .eligibility-line strong {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--emerald-light);
+      font-weight: 600;
+    }
+
+    .btn-primary,
+    .btn-claim {
+      width: 100%;
+      padding: 15px 18px;
+      border: none;
+      border-radius: 15px;
+      background: linear-gradient(135deg, var(--emerald) 0%, #059669 55%, var(--purple-soft) 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      box-shadow: 0 12px 28px -10px rgba(16, 185, 129, 0.48);
+      transition: transform 0.16s ease, opacity 0.2s ease;
+    }
+
+    .btn-primary:hover:not(:disabled),
+    .btn-claim:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:disabled,
+    .btn-claim:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      background: linear-gradient(135deg, #1e293b, #334155);
+      box-shadow: none;
+    }
+
+    .static-banner-box {
+      width: 100%;
+      aspect-ratio: 1050 / 530;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      position: relative;
+      margin-bottom: 16px;
+      border: 1px solid var(--border-subtle);
+      background: #0d131a;
+    }
+
+    .static-banner-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .contract-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .contract-title {
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .contract-addr {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--emerald-light);
+      margin-top: 2px;
+    }
+
+    .bscscan-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(192, 132, 252, 0.14);
+      border: 1px solid rgba(192, 132, 252, 0.32);
+      color: var(--purple-light);
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 20px 0 12px;
+    }
+
+    .section-head h2 {
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .section-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--purple-light);
+      background: rgba(192, 132, 252, 0.12);
+      padding: 4px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+    }
+
+    .stat-box-label {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .stat-box-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .stat-box-val.emerald { color: var(--emerald-light); }
+    .stat-box-val.purple { color: var(--purple-light); }
+
+    .tier-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tier-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .tier-card.active-tier {
+      border-color: var(--emerald);
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.1), var(--bg-surface));
+    }
+
+    .tier-card.unlocked-tier {
+      border-color: rgba(192, 132, 252, 0.45);
+    }
+
+    .tier-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .tier-name-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tier-badge {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .tier-title-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--purple-light);
+    }
+
+    .active-status-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--emerald-light);
+      background: rgba(16, 185, 129, 0.14);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .tier-salary-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--emerald-light);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tier-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    .metric-row {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .metric-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .metric-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .metric-sub {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--purple-light);
+    }
+
+    .metric-sub.done {
+      color: var(--emerald-light);
+    }
+
+    .btn-upgrade-salary {
+      margin-top: 12px;
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(192, 132, 252, 0.5);
+      background: linear-gradient(135deg, rgba(192, 132, 252, 0.24), rgba(147, 51, 234, 0.34));
+      color: #f3e8ff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .loan-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px 18px;
+      margin-bottom: 16px;
+    }
+
+    .loan-max-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .loan-max-label {
+      font-size: 13px;
+      color: var(--text-secondary);
+      font-weight: 700;
+    }
+
+    .loan-max-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--emerald-light);
+    }
+
+    .input-group-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .input-range-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--purple-light);
+    }
+
+    .usdt-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(8, 12, 17, 0.75);
+      border: 1px solid rgba(192, 132, 252, 0.32);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .usdt-input-wrap input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #ffffff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .usdt-input-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--emerald-light);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .loan-summary-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .loan-mini-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      padding: 11px 12px;
+    }
+
+    .loan-mini-lbl {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-bottom: 3px;
+    }
+
+    .loan-mini-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--purple-light);
+    }
+
+    .tenure-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tenure-btn {
+      padding: 11px 6px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tenure-btn.active {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(192, 132, 252, 0.22));
+      border-color: var(--emerald-light);
+      color: #ffffff;
+    }
+
+    .coming-soon-banner {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: var(--emerald-light);
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .coming-soon-banner.show {
+      display: block;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .faq-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .faq-q {
+      width: 100%;
+      padding: 15px 16px;
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    html[dir="rtl"] .faq-q {
+      text-align: right;
+    }
+
+    .faq-q svg {
+      flex-shrink: 0;
+      color: var(--purple-light);
+      transition: transform 0.22s ease;
+    }
+
+    .faq-item.open .faq-q svg {
+      transform: rotate(180deg);
+    }
+
+    .faq-a {
+      display: none;
+      padding: 0 16px 16px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.72;
+    }
+
+    .faq-item.open .faq-a {
+      display: block;
+    }
+
+    .tx-toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(130%);
+      width: calc(100% - 32px);
+      max-width: 480px;
+      background: #121b26;
+      border: 1px solid var(--emerald);
+      border-radius: 16px;
+      padding: 14px 15px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.8);
+      z-index: 9995;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow: hidden;
+    }
+
+    .tx-toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .tx-toast-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--emerald-light);
+      margin-bottom: 3px;
+    }
+
+    .tx-toast-desc {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .tx-toast-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 11px;
+    }
+
+    .btn-toast-scan {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--emerald), var(--purple-soft));
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .btn-toast-dismiss {
+      padding: 8px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .toast-progress {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 3px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--emerald-light), var(--purple-light));
+      transform-origin: left;
+    }
+
+    @keyframes shrinkProgress {
+      from { transform: scaleX(1); }
+      to { transform: scaleX(0); }
+    }
+
+    @media (max-width: 480px) {
+      .container { padding: 14px 14px 38px; }
+      .tenure-grid { grid-template-columns: repeat(2, 1fr); }
+      .tier-metrics { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body translate="yes">
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="menu-trigger" id="openDrawerBtn" aria-label="Open Navigation Menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="4" y1="7" x2="16" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="14" y2="17"></line>
+          <polyline points="17 14 20 17 17 20"></polyline>
+        </svg>
+      </button>
+      <span class="topbar-brand" data-i18n="brand">Leader Portal</span>
+    </div>
+  </header>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="side-drawer" id="sideDrawer" aria-hidden="true">
+    <div class="drawer-header">
+      <span class="drawer-label" data-i18n="menu">Menu</span>
+      <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Close Menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <nav class="nav-list">
+      <button type="button" class="nav-item active" data-target="view-dashboard">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+          <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"></path>
+        </svg>
+        <span data-i18n="nav_home">Home</span>
+      </button>
+
+      <button type="button" class="nav-item" data-target="view-team">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+          <path d="M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"></path>
+          <path d="M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"></path>
+        </svg>
+        <span data-i18n="nav_level">Account Level</span>
+      </button>
+
+      <button type="button" class="nav-item" data-target="view-salary">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+          <rect x="2" y="5" width="20" height="14" rx="3"></rect>
+          <line x1="2" y1="10" x2="22" y2="10"></line>
+        </svg>
+        <span data-i18n="nav_salary">Salary Terms</span>
+      </button>
+
+      <button type="button" class="nav-item" data-target="view-loan">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+          <circle cx="12" cy="12" r="9"></circle>
+          <line x1="12" y1="6.5" x2="12" y2="17.5"></line>
+        </svg>
+        <span data-i18n="nav_loan">Loan Request</span>
+      </button>
+    </nav>
+  </aside>
+
+  <main class="container">
+
+    <!-- ==================== VIEW 1: HOME ==================== -->
+    <section id="view-dashboard" class="view-section active">
+
+      <div class="hero-panel">
+        <div class="hero-top">
+          <span class="badge-leader" data-i18n="badge_leader">Permanent Cooperative Reward</span>
+          <span class="tier-pill" id="heroTierBadge">Leader Level 1 - Start Leader</span>
+        </div>
+
+        <div class="wallet-bar">
+          <span class="wallet-addr-text">
+            <span data-i18n="wallet_label">Wallet:</span> <span id="connectedWalletAddr" class="num-ltr" translate="no">Not Connected</span>
+          </span>
+          <div class="wallet-actions">
+            <button type="button" class="btn-ghost emerald" id="connectWalletActionBtn" data-i18n="connect_wallet">Connect Wallet</button>
+            <button type="button" class="btn-ghost" id="copyWalletBtn" data-i18n="copy">Copy</button>
+          </div>
+        </div>
+
+        <div class="salary-hero-row">
+          <div>
+            <span class="salary-label" data-i18n="available_salary">Available Monthly Salary</span>
+            <div class="salary-amount-line">
+              <span class="salary-number num-ltr" id="claimableSalaryText" translate="no">0.00</span>
+              <span class="salary-unit">
+                <img src="usdt.png" alt="USDT" class="usdt-logo" onerror="this.style.display='none'" />
+                <span translate="no">USDT</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="countdown-inline">
+            <div class="countdown-meta">
+              <span id="timerStatusTitle" data-i18n="next_claim_countdown">Next Claim Countdown</span>
+              <span class="ready-state" id="cycleReadyBadge" data-i18n="ready">Ready</span>
+            </div>
+            <div class="countdown-stream num-ltr" translate="no">
+              <div class="time-seg"><strong id="cdDays">00</strong><span data-i18n="unit_d">d</span></div>
+              <div class="time-seg"><strong id="cdHours">00</strong><span data-i18n="unit_h">h</span></div>
+              <div class="time-seg"><strong id="cdMins">00</strong><span data-i18n="unit_m">m</span></div>
+              <div class="time-seg"><strong id="cdSecs">00</strong><span data-i18n="unit_s">s</span></div>
+            </div>
+            <div class="eligibility-line">
+              <span data-i18n="eligibility_date">Eligibility Date:</span> <strong id="eligibilityDateText" data-i18n="ready_now">Ready Now</strong>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-claim" id="claimSalaryBtn" disabled>
+          <span id="claimBtnLabel" data-i18n="claim_salary">Claim Salary</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M5 12h14"></path>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <div class="static-banner-box">
+        <img src="p1.png" alt="Leader Reward" />
+      </div>
+
+      <a href="https://bscscan.com/address/0x0870f74785A61364B065819E1F83e77aC9d99105" target="_blank" rel="noopener noreferrer" class="contract-card">
+        <div>
+          <div class="contract-title" data-i18n="reward_contract">Reward Contract</div>
+          <div class="contract-addr num-ltr" translate="no">0x0870f7...99105</div>
+        </div>
+        <div class="bscscan-action">
+          <span data-i18n="verify">Verify</span> <span translate="no">BscScan</span>
+        </div>
+      </a>
+
+      <div class="section-head">
+        <h2 data-i18n="faq_title">Frequently Asked Questions</h2>
+        <span class="section-tag" data-i18n="leader_guide">Leader Guide</span>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span data-i18n="faq_h1_q">Permanent Cooperative Leader Income</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-a" data-i18n="faq_h1_a">
+            Build your leadership legacy with a permanent monthly cooperative reward engineered for consistent growth. Every active Generation 1 partner and qualified team volume unlocks higher recurring USDT tiers across Leader Levels 1 to 14, paid directly every 30 days.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span data-i18n="faq_h2_q">How often is the salary claimed and how does it work?</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-a" data-i18n="faq_h2_a">
+            Monthly USDT salaries are claimed every 30 days exact. Every salary tier is a permanent cooperative reward linked to your connected wallet.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span data-i18n="faq_h3_q">How is my fixed monthly leader salary calculated?</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-a" data-i18n="faq_h3_a">
+            Your monthly USDT salary across Leader Levels 1 to 14 is determined by your qualified Generation 1 direct referrals and your active investment volume.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span data-i18n="faq_h4_q">Is this a permanent cooperative reward program?</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-a" data-i18n="faq_h4_a">
+            Yes. All leader salaries are permanent cooperative rewards linked to your wallet on BNB Smart Chain and eligible every 30 days.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: SALARY TERMS ==================== -->
+    <section id="view-salary" class="view-section">
+      <div class="section-head">
+        <h2 data-i18n="salary_overview">Salary Terms Overview</h2>
+        <span class="section-tag" id="salaryTabTierTag">Leader Level 1 - Start Leader</span>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-box-label" data-i18n="total_claimed">Total Salary Claimed</div>
+          <div class="stat-box-val emerald"><span id="totalClaimedVal" class="num-ltr" translate="no">0.00</span> <span translate="no">USDT</span></div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box-label" data-i18n="monthly_rate">Monthly Tier Rate</div>
+          <div class="stat-box-val purple"><span id="activeSalaryRateVal" class="num-ltr" translate="no">0.00</span> <span translate="no">USDT</span></div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box-label" data-i18n="payouts_received">Estimated Payouts Received</div>
+          <div class="stat-box-val"><span id="salaryCountVal" class="num-ltr" translate="no">0</span> <span data-i18n="payouts">Payouts</span></div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box-label" data-i18n="last_claim_date">Last Claim Date</div>
+          <div class="stat-box-val" style="font-size: 13px; padding-top: 4px;" id="lastClaimDateVal" data-i18n="no_claims">No Claims Yet</div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2 data-i18n="schedule_title">Leader Level 1 to 14 Schedule</h2>
+        <span class="section-tag" data-i18n="every_30_days">Every 30 Days</span>
+      </div>
+
+      <div class="tier-list" id="salaryScheduleList"></div>
+    </section>
+
+    <!-- ==================== VIEW 3: ACCOUNT LEVEL ==================== -->
+    <section id="view-team" class="view-section">
+      <div class="section-head">
+        <h2 data-i18n="account_network">Account Level &amp; Network</h2>
+        <span class="section-tag" data-i18n="live_onchain">Live On-Chain Data</span>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-box-label" data-i18n="gen1_refs">Current Gen 1 Referrals</div>
+          <div class="stat-box-val emerald num-ltr" id="teamGen1Val" translate="no">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box-label" data-i18n="active_inv_vol">Active Investment Volume</div>
+          <div class="stat-box-val purple"><span id="teamActiveInvVal" class="num-ltr" translate="no">0.00</span> <span translate="no">USDT</span></div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box-label" data-i18n="total_inv_vol">Total Invested Volume</div>
+          <div class="stat-box-val"><span id="teamTotalInvVal" class="num-ltr" translate="no">0.00</span> <span translate="no">USDT</span></div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box-label" data-i18n="self_inv">Self Investment</div>
+          <div class="stat-box-val" style="font-size: 14px; padding-top: 3px;" id="selfInvStatusVal" data-i18n="checking">Checking...</div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2 data-i18n="levels_1_14">Leader Level 1 to 14</h2>
+        <span class="section-tag" data-i18n="levels_range">Levels 1 – 14</span>
+      </div>
+
+      <div class="tier-list" id="teamTiersList"></div>
+    </section>
+
+    <!-- ==================== VIEW 4: LOAN REQUEST ==================== -->
+    <section id="view-loan" class="view-section">
+      <div class="section-head">
+        <h2><span data-i18n="loan_request_prefix">Loan Request</span> (<span translate="no">USDT</span>)</h2>
+        <span class="section-tag" data-i18n="max_6_months">Max 6 Months</span>
+      </div>
+
+      <div class="loan-panel">
+        <div class="loan-max-line">
+          <span class="loan-max-label" data-i18n="max_loan_avail">Maximum Loan Available</span>
+          <span class="loan-max-val"><span id="loanMaxLimitDisplay" class="num-ltr" translate="no">0.00</span> <span translate="no">USDT</span></span>
+        </div>
+
+        <label class="input-group-label" for="loanAmountInput">
+          <span data-i18n="enter_loan_amt">Enter Loan Amount</span>
+          <span class="input-range-tag"><span data-i18n="min_label">Min</span> <span id="loanRangeBadge" class="num-ltr" translate="no">5.00</span> <span translate="no">USDT</span></span>
+        </label>
+
+        <div class="usdt-input-wrap">
+          <input type="number" id="loanAmountInput" min="5" max="0" step="1" value="5" placeholder="5.00" />
+          <span class="usdt-input-badge">
+            <img src="usdt.png" alt="USDT" class="usdt-logo" onerror="this.style.display='none'" />
+            <span translate="no">USDT</span>
+          </span>
+        </div>
+
+        <div class="loan-summary-strip">
+          <div class="loan-mini-box">
+            <div class="loan-mini-lbl" data-i18n="est_deduction">Est. Monthly Deduction</div>
+            <div class="loan-mini-val"><span id="loanMonthlyInstallment" class="num-ltr" translate="no">0.00</span> <span translate="no">USDT</span></div>
+          </div>
+          <div class="loan-mini-box">
+            <div class="loan-mini-lbl" data-i18n="salary_coverage">Salary Coverage</div>
+            <div class="loan-mini-val num-ltr" id="loanSalaryCoverage" translate="no">0.0%</div>
+          </div>
+        </div>
+
+        <label class="input-group-label">
+          <span data-i18n="repayment_term">Repayment Term (Max 6 Months)</span>
+          <span class="input-range-tag" id="loanTermBadge">2 Months</span>
+        </label>
+
+        <div class="tenure-grid" id="tenureSelector">
+          <button type="button" class="tenure-btn" data-months="1" data-i18n="m1">1 Month</button>
+          <button type="button" class="tenure-btn active" data-months="2" data-i18n="m2">2 Months</button>
+          <button type="button" class="tenure-btn" data-months="3" data-i18n="m3">3 Months</button>
+          <button type="button" class="tenure-btn" data-months="6" data-i18n="m6">6 Months</button>
+        </div>
+
+        <button type="button" class="btn-primary" id="submitInstantLoanBtn">
+          <span data-i18n="req_loan_prefix">Request Instant</span> <span translate="no">USDT</span> <span data-i18n="req_loan_suffix">Loan</span>
+        </button>
+
+        <div class="coming-soon-banner" id="loanComingSoonBanner" data-i18n="loan_soon">
+          Instant loan withdrawal service will be available soon
+        </div>
+      </div>
+
+      <div class="static-banner-box">
+        <img src="p5.png" alt="Instant USDT Leader Loan" />
+      </div>
+
+      <div class="section-head">
+        <h2 data-i18n="loan_faq_title">Loan Frequently Asked Questions</h2>
+        <span class="section-tag" data-i18n="loan_guide">Loan Guide</span>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span data-i18n="faq_l1_q">What are the loan terms?</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-a" data-i18n="faq_l1_a">
+            Based on your salary, every loan can be repaid in up to 6 months maximum. Deductions align with your 30-day salary cycles.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span data-i18n="faq_l2_q">How does automatic salary repayment work?</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-a" data-i18n="faq_l2_a">
+            Your monthly installment is calculated by dividing the requested USDT loan amount across your selected repayment term.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span data-i18n="faq_l3_q">Who is eligible to request a loan?</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-a" data-i18n="faq_l3_a">
+            Any connected wallet holding an active Leader Level with a recurring monthly USDT salary is eligible.
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="tx-toast" id="txToast" role="alert">
+    <div>
+      <div class="tx-toast-title" id="txToastTitle">Transaction Confirmed</div>
+      <div class="tx-toast-desc" id="txToastDesc">Your request has been processed on BNB Smart Chain.</div>
+    </div>
+    <div class="tx-toast-actions">
+      <a href="#" target="_blank" rel="noopener noreferrer" class="btn-toast-scan" id="txToastScanLink">
+        <span data-i18n="view_on">View on</span> <span translate="no">BscScan</span>
+      </a>
+      <button type="button" class="btn-toast-dismiss" id="txToastCloseBtn" data-i18n="dismiss">Dismiss</button>
+    </div>
+    <div class="toast-progress" id="txToastProgress"></div>
+  </div>
+
+  <script>
+    const CONTRACT_ADDRESS = "0x0870f74785A61364B065819E1F83e77aC9d99105";
+    const BSC_CHAIN_ID_HEX = "0x38";
+    const BSC_RPC_FALLBACK = "https://bsc-dataseed.binance.org/";
+    const MIN_LOAN_USDT = 5;
+    const LOAN_SALARY_MULTIPLIER = 5;
+    const RTL_LANGS = new Set(["ar", "ur", "fa", "he"]);
+
+    const LEADER_LEVEL_TITLES = [
+      "Start Leader", "Step Leader", "Rising Leader", "Field Leader",
+      "Path Leader", "Momentum Leader", "Vanguard Leader", "Planning Leader",
+      "Pioneer Leader", "Execution Leader", "Expansion Leader", "Summit Leader",
+      "Leader of Leaders", "Supreme Leader"
+    ];
+
+    const LEADER_TITLES_I18N = {
+      en: LEADER_LEVEL_TITLES,
+      ar: [
+        "قائد البداية", "قائد الخطوة", "قائد صاعد", "قائد ميداني",
+        "قائد المسار", "قائد الزخم", "قائد الطليعة", "قائد التخطيط",
+        "قائد الريادة", "قائد التنفيذ", "قائد التوسع", "قائد القمة",
+        "قائد القادة", "القائد الأعلى"
+      ],
+      zh: [
+        "起步领袖", "进阶领袖", "新锐领袖", "实地领袖",
+        "路径领袖", "动能领袖", "先锋领袖", "规划领袖",
+        "开拓领袖", "执行领袖", "扩张领袖", "巅峰领袖",
+        "领袖之首", "至尊领袖"
+      ],
+      es: [
+        "Líder Inicial", "Líder de Paso", "Líder en Ascenso", "Líder de Campo",
+        "Líder de Ruta", "Líder de Impulso", "Líder de Vanguardia", "Líder de Planificación",
+        "Líder Pionero", "Líder de Ejecución", "Líder de Expansión", "Líder Cumbre",
+        "Líder de Líderes", "Líder Supremo"
+      ],
+      fr: [
+        "Leader Initial", "Leader d'Étape", "Leader Montant", "Leader Terrain",
+        "Leader Parcours", "Leader Élan", "Leader Avant-Garde", "Leader Stratégie",
+        "Leader Pionnier", "Leader Exécution", "Leader Expansion", "Leader Sommet",
+        "Leader des Leaders", "Leader Suprême"
+      ],
+      ur: [
+        "آغاز لیڈر", "قدم لیڈر", "ابھرتا لیڈر", "فیلڈ لیڈر",
+        "راہ لیڈر", "رفتار لیڈر", "ہراول لیڈر", "منصوبہ لیڈر",
+        "علمبردار لیڈر", "تکمیل لیڈر", "توسیع لیڈر", "عروج لیڈر",
+        "لیڈروں کا لیڈر", "اعلیٰ لیڈر"
+      ],
+      ru: [
+        "Лидер старта", "Лидер шага", "Растущий лидер", "Полевой лидер",
+        "Лидер пути", "Лидер импульса", "Лидер авангарда", "Лидер стратегии",
+        "Лидер-первопроходец", "Лидер исполнения", "Лидер роста", "Лидер вершины",
+        "Лидер лидеров", "Верховный лидер"
+      ],
+      tr: [
+        "Başlangıç Lideri", "Adım Lideri", "Yükselen Lider", "Saha Lideri",
+        "Rota Lideri", "İvme Lideri", "Öncü Lider", "Planlama Lideri",
+        "Vizyon Lideri", "Uygulama Lideri", "Genişleme Lideri", "Zirve Lideri",
+        "Liderlerin Lideri", "Yüce Lider"
+      ],
+      fa: [
+        "رهبر آغازین", "رهبر گام", "رهبر نوظهور", "رهبر میدانی",
+        "رهبر مسیر", "رهبر شتاب", "رهبر پیشرو", "رهبر برنامه‌ریز",
+        "رهبر پیشگام", "رهبر اجرا", "رهبر توسعه", "رهبر قله",
+        "رهبر رهبران", "رهبر ارشد"
+      ]
+    };
+
+    const BASE_EN = {
+      brand: "Leader Portal", menu: "Menu", nav_home: "Home", nav_level: "Account Level", nav_salary: "Salary Terms", nav_loan: "Loan Request",
+      badge_leader: "Permanent Cooperative Reward", wallet_label: "Wallet:", connect_wallet: "Connect Wallet", connected: "Connected", copy: "Copy",
+      available_salary: "Available Monthly Salary", next_claim_countdown: "Next Claim Countdown", next_claim_in: "Next Claim In", cycle_status: "Cycle Status",
+      ready: "Ready", locked: "Locked", unit_d: "d", unit_h: "h", unit_m: "m", unit_s: "s", eligibility_date: "Eligibility Date:", ready_now: "Ready Now", available_now: "Available Now",
+      claim_salary: "Claim Salary", processing_claim: "Processing Claim...", reward_contract: "Reward Contract", verify: "Verify",
+      faq_title: "Frequently Asked Questions", leader_guide: "Leader Guide",
+      faq_h1_q: "Permanent Cooperative Leader Income",
+      faq_h1_a: "Build your leadership legacy with a permanent monthly cooperative reward engineered for consistent growth. Every active Generation 1 partner and qualified team volume unlocks higher recurring USDT tiers across Leader Levels 1 to 14, paid directly every 30 days.",
+      faq_h2_q: "How often is the salary claimed and how does it work?",
+      faq_h2_a: "Monthly USDT salaries are claimed every 30 days exact. Every salary tier is a permanent cooperative reward linked to your connected wallet.",
+      faq_h3_q: "How is my fixed monthly leader salary calculated?",
+      faq_h3_a: "Your monthly USDT salary across Leader Levels 1 to 14 is determined by your qualified Generation 1 direct referrals and your active investment volume.",
+      faq_h4_q: "Is this a permanent cooperative reward program?",
+      faq_h4_a: "Yes. All leader salaries are permanent cooperative rewards linked to your wallet on BNB Smart Chain and eligible every 30 days.",
+      salary_overview: "Salary Terms Overview", total_claimed: "Total Salary Claimed", monthly_rate: "Monthly Tier Rate", payouts_received: "Estimated Payouts Received", payouts: "Payouts",
+      last_claim_date: "Last Claim Date", no_claims: "No Claims Yet", schedule_title: "Leader Level 1 to 14 Schedule", every_30_days: "Every 30 Days",
+      account_network: "Account Level & Network", live_onchain: "Live On-Chain Data", gen1_refs: "Current Gen 1 Referrals", active_inv_vol: "Active Investment Volume",
+      total_inv_vol: "Total Invested Volume", self_inv: "Self Investment", checking: "Checking...", active_ok: "Active ✓", inactive: "Inactive",
+      levels_1_14: "Leader Level 1 to 14", levels_range: "Levels 1 – 14", loan_request_prefix: "Loan Request", max_6_months: "Max 6 Months",
+      max_loan_avail: "Maximum Loan Available", enter_loan_amt: "Enter Loan Amount", min_label: "Min", est_deduction: "Est. Monthly Deduction",
+      salary_coverage: "Salary Coverage", repayment_term: "Repayment Term (Max 6 Months)", m1: "1 Month", m2: "2 Months", m3: "3 Months", m6: "6 Months",
+      req_loan_prefix: "Request Instant", req_loan_suffix: "Loan", loan_soon: "Instant loan withdrawal service will be available soon",
+      loan_faq_title: "Loan Frequently Asked Questions", loan_guide: "Loan Guide",
+      faq_l1_q: "What are the loan terms?", faq_l1_a: "Based on your salary, every loan can be repaid in up to 6 months maximum. Deductions align with your 30-day salary cycles.",
+      faq_l2_q: "How does automatic salary repayment work?", faq_l2_a: "Your monthly installment is calculated by dividing the requested USDT loan amount across your selected repayment term.",
+      faq_l3_q: "Who is eligible to request a loan?", faq_l3_a: "Any connected wallet holding an active Leader Level with a recurring monthly USDT salary is eligible.",
+      view_on: "View on", dismiss: "Dismiss", level_prefix: "Leader Level", current_level: "Current Level", active_level: "Active Level",
+      per_30_days: "/ 30 Days", req_gen1_label: "Required Gen 1 Referrals", partners: "Partners", req_inv_label: "Required Active Investment",
+      gen1_ref_label: "Gen 1 Referrals", target_label: "Target", cond_met: "Condition Reached ✓", remaining_label: "Remaining", referrals_word: "Referrals",
+      active_inv_label: "Active Investment", upgrade_salary: "Upgrade Salary", upgrading_to: "Upgrading to",
+      toast_copied_title: "Address Copied", toast_wallet_notice_title: "Wallet Notice", toast_wallet_notice_desc: "Connect a wallet first to copy its address.",
+      toast_claim_ok_title: "Salary Claimed Successfully!", toast_claim_ok_desc: "Your monthly USDT salary has been transferred.",
+      toast_claim_err_title: "Claim Notice", toast_claim_err_desc: "Transaction rejected or cycle not elapsed.",
+      toast_upgrade_ok_desc: "Your monthly USDT salary rank has been upgraded.", toast_upgrade_err_title: "Upgrade Notice", toast_upgrade_err_desc: "Unable to upgrade right now."
+    };
+
+    const DICT = {
+      en: BASE_EN,
+      ar: {
+        ...BASE_EN,
+        brand: "بوابة القادة", menu: "القائمة", nav_home: "الرئيسية", nav_level: "مستوى الحساب", nav_salary: "شروط الراتب", nav_loan: "طلب قرض",
+        badge_leader: "مكافأة تعاونية دائمة", wallet_label: "المحفظة:", connect_wallet: "ربط المحفظة", connected: "متصل", copy: "نسخ",
+        available_salary: "الراتب الشهري المتاح", next_claim_countdown: "العد التنازلي للمطالبة", next_claim_in: "المطالبة القادمة خلال", cycle_status: "حالة الدورة",
+        ready: "جاهز", locked: "مقفول", unit_d: "ي", unit_h: "س", unit_m: "د", unit_s: "ث", eligibility_date: "تاريخ الاستحقاق:", ready_now: "جاهز الآن", available_now: "متاح الآن",
+        claim_salary: "مطالبة بالراتب", processing_claim: "جاري تنفيذ المطالبة...", reward_contract: "عقد المكافآت", verify: "تحقق",
+        faq_title: "الأسئلة الشائعة", leader_guide: "دليل القادة",
+        faq_h1_q: "دخل القيادة التعاوني الدائم", faq_h1_a: "ابنِ إرثك القيادي بمكافأة تعاونية شهرية دائمة مصممة للنمو المستمر. كل شريك نشط في الجيل الأول وحجم فريق مؤهل يفتح مستويات USDT من 1 إلى 14 كل 30 يوماً.",
+        faq_h2_q: "كم مرة يتم سحب الراتب وكيف يعمل النظام؟", faq_h2_a: "تُصرف رواتب USDT الشهرية كل 30 يوماً بالضبط وترتبط بمحفظتك المتصلة بشكل دائم.",
+        faq_h3_q: "كيف يتم احتساب راتبي الشهري الثابت كقائد؟", faq_h3_a: "يعتمد على إحالاتك المباشرة المؤهلة في الجيل الأول وحجم الاستثمار النشط عبر المستويات 1 إلى 14.",
+        faq_h4_q: "هل هذا برنامج مكافآت تعاوني دائم؟", faq_h4_a: "نعم، جميع رواتب القادة دائمة على شبكة BNB Smart Chain وتُستحق كل 30 يوماً.",
+        salary_overview: "نظرة عامة على شروط الراتب", total_claimed: "إجمالي الرواتب المستلمة", monthly_rate: "معدل المستوى الشهري", payouts_received: "الدفعات المستلمة", payouts: "دفعات",
+        last_claim_date: "تاريخ آخر مطالبة", no_claims: "لا توجد مطالبات بعد", schedule_title: "جدول مستويات القيادة 1 إلى 14", every_30_days: "كل 30 يوماً",
+        account_network: "مستوى الحساب والشبكة", live_onchain: "بيانات مباشرة", gen1_refs: "إحالات الجيل الأول", active_inv_vol: "الاستثمار النشط",
+        total_inv_vol: "إجمالي الاستثمار", self_inv: "الاستثمار الذاتي", checking: "جاري التحقق...", active_ok: "نشط ✓", inactive: "غير نشط",
+        levels_1_14: "مستويات القيادة 1 إلى 14", levels_range: "المستويات 1 – 14", loan_request_prefix: "طلب قرض", max_6_months: "بحد أقصى 6 أشهر",
+        max_loan_avail: "الحد الأقصى للقرض", enter_loan_amt: "أدخل مبلغ القرض", min_label: "الحد الأدنى", est_deduction: "الخصم الشهري التقديري",
+        salary_coverage: "تغطية الراتب", repayment_term: "مدة السداد (بحد أقصى 6 أشهر)", m1: "شهر واحد", m2: "شهران", m3: "3 أشهر", m6: "6 أشهر",
+        req_loan_prefix: "طلب قرض فوري", req_loan_suffix: "", loan_soon: "خدمة سحب القروض الفورية ستتوفر قريباً",
+        loan_faq_title: "أسئلة القرض الشائعة", loan_guide: "دليل القرض", faq_l1_q: "ما هي شروط القرض؟", faq_l1_a: "بناءً على راتبك، يمكن سداد كل قرض خلال 6 أشهر كحد أقصى بما يتوافق مع دورات 30 يوماً.",
+        faq_l2_q: "كيف يعمل السداد التلقائي من الراتب؟", faq_l2_a: "يُحسب القسط الشهري بقسمة مبلغ القرض المطلوب على مدة السداد المختارة.",
+        faq_l3_q: "من المؤهل لطلب القرض؟", faq_l3_a: "أي محفظة متصلة تمتلك مستوى قيادة نشطاً مع راتب شهري متكرر مؤهلة.",
+        view_on: "عرض على", dismiss: "إغلاق", level_prefix: "المستوى", current_level: "المستوى الحالي", active_level: "المستوى النشط",
+        per_30_days: "/ 30 يوماً", req_gen1_label: "شركاء الجيل الأول المطلوبون", partners: "شركاء", req_inv_label: "الاستثمار النشط المطلوب",
+        gen1_ref_label: "إحالات الجيل الأول", target_label: "الهدف", cond_met: "تم تحقيق الشرط ✓", remaining_label: "المتبقي", referrals_word: "إحالات",
+        active_inv_label: "الاستثمار النشط", upgrade_salary: "ترقية الراتب", upgrading_to: "جاري الترقية إلى",
+        toast_copied_title: "تم نسخ العنوان", toast_wallet_notice_title: "تنبيه المحفظة", toast_wallet_notice_desc: "اربط المحفظة أولاً لنسخ عنوانها.",
+        toast_claim_ok_title: "تمت المطالبة بالراتب بنجاح!", toast_claim_ok_desc: "تم تحويل راتبك الشهري.", toast_claim_err_title: "تنبيه المطالبة",
+        toast_claim_err_desc: "تم رفض المعاملة أو لم تنتهِ الدورة بعد.", toast_upgrade_ok_desc: "تمت ترقية مستوى راتبك الشهري.", toast_upgrade_err_title: "تنبيه الترقية", toast_upgrade_err_desc: "تعذر تنفيذ الترقية حالياً."
+      },
+      zh: {
+        ...BASE_EN, brand: "领袖门户", menu: "菜单", nav_home: "首页", nav_level: "账户等级", nav_salary: "薪资条款", nav_loan: "借款申请",
+        badge_leader: "永久合作奖励", wallet_label: "钱包：", connect_wallet: "连接钱包", connected: "已连接", copy: "复制",
+        available_salary: "可用月薪", next_claim_countdown: "下次领取倒计时", next_claim_in: "下次领取剩余", cycle_status: "周期状态",
+        ready: "可领取", locked: "已锁定", unit_d: "天", unit_h: "时", unit_m: "分", unit_s: "秒", eligibility_date: "资格日期：", ready_now: "立即领取", available_now: "现已可用",
+        claim_salary: "领取薪资", processing_claim: "正在处理领取...", reward_contract: "奖励合约", verify: "验证",
+        faq_title: "常见问题", leader_guide: "领袖指南",
+        faq_h1_q: "永久合作领袖收益", faq_h1_a: "每 30 天发放一次，一代伙伴与合格团队业绩可解锁 1 至 14 级 USDT 奖励。",
+        faq_h2_q: "多久领取一次？", faq_h2_a: "每 30 天整可领取一次，与已连接钱包永久绑定。",
+        faq_h3_q: "固定月薪如何计算？", faq_h3_a: "由合格一代推荐人数与活跃投资量决定。",
+        faq_h4_q: "这是永久合作计划吗？", faq_h4_a: "是的，运行在 BNB Smart Chain，每 30 天可领取。",
+        salary_overview: "薪资条款概览", total_claimed: "累计已领薪资", monthly_rate: "月度等级费率", payouts_received: "预计已发放次数", payouts: "次",
+        last_claim_date: "上次领取日期", no_claims: "暂无记录", schedule_title: "领袖 1 至 14 级时间表", every_30_days: "每 30 天",
+        account_network: "账户等级与网络", live_onchain: "实时链上数据", gen1_refs: "当前一代推荐", active_inv_vol: "活跃投资量",
+        total_inv_vol: "累计投资量", self_inv: "个人投资", checking: "检查中...", active_ok: "已激活 ✓", inactive: "未激活",
+        levels_1_14: "领袖 1 至 14 级", levels_range: "1 – 14 级", loan_request_prefix: "借款申请", max_6_months: "最长 6 个月",
+        max_loan_avail: "最高可借额度", enter_loan_amt: "输入借款金额", min_label: "最低", est_deduction: "预计月扣款",
+        salary_coverage: "薪资覆盖率", repayment_term: "还款期限（最长 6 个月）", m1: "1 个月", m2: "2 个月", m3: "3 个月", m6: "6 个月",
+        req_loan_prefix: "申请即时", req_loan_suffix: "借款", loan_soon: "即时借款提现服务即将上线",
+        loan_faq_title: "借款常见问题", loan_guide: "借款指南",
+        faq_l1_q: "借款条款是什么？", faq_l1_a: "最长 6 个月分期，扣款与 30 天薪资周期对齐。",
+        faq_l2_q: "自动扣款如何运作？", faq_l2_a: "按所选期数平均分配借款金额。",
+        faq_l3_q: "谁有资格申请借款？", faq_l3_a: "拥有活跃领袖等级及稳定月薪的已连接钱包。",
+        view_on: "查看于", dismiss: "关闭",
+        level_prefix: "领袖等级", current_level: "当前等级", active_level: "生效等级", per_30_days: "/ 30 天",
+        req_gen1_label: "所需一代推荐", partners: "位伙伴", req_inv_label: "所需活跃投资",
+        gen1_ref_label: "一代推荐", target_label: "目标", cond_met: "已达标 ✓", remaining_label: "还差", referrals_word: "人",
+        active_inv_label: "活跃投资", upgrade_salary: "升级薪资", upgrading_to: "正在升级至"
+      },
+      es: { ...BASE_EN, brand: "Portal del Líder", menu: "Menú", nav_home: "Inicio", nav_level: "Nivel de Cuenta", nav_salary: "Términos Salariales", nav_loan: "Solicitar Préstamo", connect_wallet: "Conectar Billetera", connected: "Conectado", claim_salary: "Reclamar Salario", faq_title: "Preguntas Frecuentes", loan_request_prefix: "Solicitud de Préstamo", req_loan_prefix: "Solicitar Préstamo", req_loan_suffix: "Instantáneo", loan_soon: "El retiro instantáneo de préstamos estará disponible pronto", upgrade_salary: "Mejorar Salario" },
+      fr: { ...BASE_EN, brand: "Portail Leader", menu: "Menu", nav_home: "Accueil", nav_level: "Niveau du Compte", nav_salary: "Conditions de Salaire", nav_loan: "Demande de Prêt", connect_wallet: "Connecter", connected: "Connecté", claim_salary: "Réclamer le Salaire", faq_title: "Questions Fréquentes", loan_request_prefix: "Demande de Prêt", req_loan_prefix: "Demander un Prêt", req_loan_suffix: "Instantané", loan_soon: "Le retrait instantané de prêt sera bientôt disponible", upgrade_salary: "Améliorer le Salaire" },
+      ur: { ...BASE_EN, brand: "لیڈر پورٹل", menu: "مینو", nav_home: "ہوم", nav_level: "اکاؤنٹ لیول", nav_salary: "تنخواہ کی شرائط", nav_loan: "قرض کی درخواست", connect_wallet: "والیٹ جوڑیں", connected: "منسلک", claim_salary: "تنخواہ حاصل کریں", faq_title: "اکثر پوچھے گئے سوالات", loan_request_prefix: "قرض کی درخواست", req_loan_prefix: "فوری", req_loan_suffix: "قرض لیں", loan_soon: "فوری قرض نکالنے کی سروس جلد دستیاب ہوگی", upgrade_salary: "تنخواہ اپ گریڈ کریں" },
+      hi: { ...BASE_EN, brand: "लीडर पोर्टल", menu: "मेनू", nav_home: "होम", nav_level: "अकाउंट लेवल", nav_salary: "वेतन शर्तें", nav_loan: "लोन अनुरोध", connect_wallet: "वॉलेट जोड़ें", connected: "जुड़ा हुआ", claim_salary: "वेतन दावा करें", faq_title: "अक्सर पूछे जाने वाले प्रश्न", loan_request_prefix: "लोन अनुरोध", req_loan_prefix: "तुरंत", req_loan_suffix: "लोन लें", loan_soon: "तुरंत लोन निकासी सेवा जल्द उपलब्ध होगी", upgrade_salary: "वेतन अपग्रेड करें" },
+      ja: { ...BASE_EN, brand: "リーダーポータル", menu: "メニュー", nav_home: "ホーム", nav_level: "アカウントレベル", nav_salary: "給与条件", nav_loan: "ローン申請", connect_wallet: "ウォレット接続", connected: "接続済み", claim_salary: "給与を請求", faq_title: "よくある質問", loan_request_prefix: "ローン申請", req_loan_prefix: "即時", req_loan_suffix: "ローンを申請", loan_soon: "即時ローン出金サービスは近日提供予定です", upgrade_salary: "給与をアップグレード" },
+      ru: { ...BASE_EN, brand: "Портал лидеров", menu: "Меню", nav_home: "Главная", nav_level: "Уровень аккаунта", nav_salary: "Условия зарплаты", nav_loan: "Заявка на займ", connect_wallet: "Подключить кошелёк", connected: "Подключено", claim_salary: "Получить зарплату", faq_title: "Частые вопросы", loan_request_prefix: "Заявка на займ", req_loan_prefix: "Запросить мгновенный", req_loan_suffix: "займ", loan_soon: "Мгновенный вывод займов скоро будет доступен", upgrade_salary: "Повысить зарплату" },
+      tr: { ...BASE_EN, brand: "Lider Portalı", menu: "Menü", nav_home: "Ana Sayfa", nav_level: "Hesap Seviyesi", nav_salary: "Maaş Şartları", nav_loan: "Kredi Talebi", connect_wallet: "Cüzdan Bağla", connected: "Bağlandı", claim_salary: "Maaş Talep Et", faq_title: "Sık Sorulan Sorular", loan_request_prefix: "Kredi Talebi", req_loan_prefix: "Anında", req_loan_suffix: "Kredi İste", loan_soon: "Anında kredi çekim hizmeti yakında sunulacak", upgrade_salary: "Maaşı Yükselt" },
+      pt: { ...BASE_EN, brand: "Portal do Líder", menu: "Menu", nav_home: "Início", nav_level: "Nível da Conta", nav_salary: "Termos do Salário", nav_loan: "Solicitar Empréstimo", connect_wallet: "Conectar Carteira", connected: "Conectado", claim_salary: "Sacar Salário", faq_title: "Perguntas Frequentes", loan_request_prefix: "Solicitação de Empréstimo", req_loan_prefix: "Solicitar Empréstimo", req_loan_suffix: "Instantâneo", loan_soon: "O saque instantâneo de empréstimos estará disponível em breve", upgrade_salary: "Melhorar Salário" },
+      de: { ...BASE_EN, brand: "Leader-Portal", menu: "Menü", nav_home: "Startseite", nav_level: "Kontostufe", nav_salary: "Gehaltsbedingungen", nav_loan: "Kreditantrag", connect_wallet: "Wallet verbinden", connected: "Verbunden", claim_salary: "Gehalt anfordern", faq_title: "Häufige Fragen", loan_request_prefix: "Kreditantrag", req_loan_prefix: "Sofortkredit", req_loan_suffix: "beantragen", loan_soon: "Sofortige Kreditauszahlung folgt in Kürze", upgrade_salary: "Gehalt erhöhen" },
+      ko: { ...BASE_EN, brand: "리더 포털", menu: "메뉴", nav_home: "홈", nav_level: "계정 레벨", nav_salary: "급여 조건", nav_loan: "대출 신청", connect_wallet: "지갑 연결", connected: "연결됨", claim_salary: "급여 청구", faq_title: "자주 묻는 질문", loan_request_prefix: "대출 신청", req_loan_prefix: "즉시", req_loan_suffix: "대출 신청", loan_soon: "즉시 대출 출금 서비스가 곧 제공됩니다", upgrade_salary: "급여 업그레이드" },
+      id: { ...BASE_EN, brand: "Portal Pemimpin", menu: "Menu", nav_home: "Beranda", nav_level: "Level Akun", nav_salary: "Ketentuan Gaji", nav_loan: "Ajukan Pinjaman", connect_wallet: "Hubungkan Dompet", connected: "Terhubung", claim_salary: "Klaim Gaji", faq_title: "Pertanyaan Umum", loan_request_prefix: "Ajukan Pinjaman", req_loan_prefix: "Ajukan Pinjaman", req_loan_suffix: "Instan", loan_soon: "Layanan penarikan pinjaman instan akan segera hadir", upgrade_salary: "Tingkatkan Gaji" },
+      bn: { ...BASE_EN, brand: "লিডার পোর্টাল", menu: "মেনু", nav_home: "হোম", nav_level: "অ্যাকাউন্ট লেভেল", nav_salary: "বেতনের শর্ত", nav_loan: "ঋণের আবেদন", connect_wallet: "ওয়ালেট যুক্ত করুন", connected: "সংযুক্ত", claim_salary: "বেতন দাবি করুন", faq_title: "সাধারণ জিজ্ঞাসা", loan_request_prefix: "ঋণের আবেদন", req_loan_prefix: "তাৎক্ষণিক", req_loan_suffix: "ঋণ নিন", loan_soon: "তাৎক্ষণিক ঋণ উত্তোলন সেবা শীঘ্রই আসছে", upgrade_salary: "বেতন আপগ্রেড করুন" },
+      fa: {
+        ...BASE_EN, brand: "پرتال رهبران", menu: "منو", nav_home: "خانه", nav_level: "سطح حساب", nav_salary: "شرایط حقوق", nav_loan: "درخواست وام",
+        connect_wallet: "اتصال کیف پول", connected: "متصل", copy: "کپی", available_salary: "حقوق ماهانه در دسترس", claim_salary: "دریافت حقوق",
+        faq_title: "سوالات متداول", total_claimed: "مجموع حقوق دریافتی", monthly_rate: "نرخ ماهانه", loan_request_prefix: "درخواست وام",
+        req_loan_prefix: "درخواست وام فوری", req_loan_suffix: "", loan_soon: "سرویس برداشت فوری وام به‌زودی فعال می‌شود", upgrade_salary: "ارتقای حقوق"
+      },
+      he: {
+        ...BASE_EN, brand: "פורטל מנהיגים", menu: "תפריט", nav_home: "בית", nav_level: "רמת חשבון", nav_salary: "תנאי שכר", nav_loan: "בקשת הלוואה",
+        connect_wallet: "חבר ארנק", connected: "מחובר", copy: "העתק", available_salary: "שכר חודשי זמין", claim_salary: "משוך שכר",
+        faq_title: "שאלות נפוצות", total_claimed: "סה״כ שכר שנמשך", monthly_rate: "תעריף חודשי", loan_request_prefix: "בקשת הלוואה",
+        req_loan_prefix: "בקש הלוואת", req_loan_suffix: "מיידית", loan_soon: "שירות משיכת הלוואה מיידית יהיה זמין בקרוב", upgrade_salary: "שדרג שכר"
+      },
+      it: { ...BASE_EN, brand: "Portale Leader", menu: "Menu", nav_home: "Home", nav_level: "Livello Account", nav_salary: "Termini Stipendio", nav_loan: "Richiesta Prestito", connect_wallet: "Collega Wallet", connected: "Connesso", claim_salary: "Richiedi Stipendio", faq_title: "Domande Frequenti", loan_request_prefix: "Richiesta Prestito", req_loan_prefix: "Richiedi Prestito", req_loan_suffix: "Istantaneo", loan_soon: "Il prelievo istantaneo del prestito sarà presto disponibile", upgrade_salary: "Migliora Stipendio" },
+      vi: { ...BASE_EN, brand: "Cổng Thủ Lĩnh", menu: "Menu", nav_home: "Trang chủ", nav_level: "Cấp tài khoản", nav_salary: "Điều khoản lương", nav_loan: "Yêu cầu vay", connect_wallet: "Kết nối ví", connected: "Đã kết nối", claim_salary: "Nhận lương", faq_title: "Câu hỏi thường gặp", loan_request_prefix: "Yêu cầu vay", req_loan_prefix: "Yêu cầu vay", req_loan_suffix: "tức thì", loan_soon: "Dịch vụ rút khoản vay tức thì sẽ sớm ra mắt", upgrade_salary: "Nâng cấp lương" },
+      th: { ...BASE_EN, brand: "พอร์ทัลผู้นำ", menu: "เมนู", nav_home: "หน้าแรก", nav_level: "ระดับบัญชี", nav_salary: "เงื่อนไขเงินเดือน", nav_loan: "ขอสินเชื่อ", connect_wallet: "เชื่อมต่อกระเป๋า", connected: "เชื่อมต่อแล้ว", claim_salary: "รับเงินเดือน", faq_title: "คำถามที่พบบ่อย", loan_request_prefix: "ขอสินเชื่อ", req_loan_prefix: "ขอสินเชื่อ", req_loan_suffix: "ทันที", loan_soon: "บริการถอนสินเชื่อทันทีจะเปิดให้บริการเร็วๆ นี้", upgrade_salary: "อัปเกรดเงินเดือน" },
+      ms: { ...BASE_EN, brand: "Portal Pemimpin", menu: "Menu", nav_home: "Utama", nav_level: "Tahap Akaun", nav_salary: "Terma Gaji", nav_loan: "Mohon Pinjaman", connect_wallet: "Sambung Dompet", connected: "Bersambung", claim_salary: "Tuntut Gaji", faq_title: "Soalan Lazim", loan_request_prefix: "Mohon Pinjaman", req_loan_prefix: "Mohon Pinjaman", req_loan_suffix: "Segera", loan_soon: "Perkhidmatan pengeluaran pinjaman segera akan tersedia tidak lama lagi", upgrade_salary: "Naik Taraf Gaji" },
+      tl: { ...BASE_EN, brand: "Portal ng Lider", menu: "Menu", nav_home: "Home", nav_level: "Antas ng Account", nav_salary: "Mga Tuntunin sa Sahod", nav_loan: "Kahilingan sa Loan", connect_wallet: "Ikonekta ang Wallet", connected: "Nakakonekta", claim_salary: "I-claim ang Sahod", faq_title: "Mga Madalas Itanong", loan_request_prefix: "Kahilingan sa Loan", req_loan_prefix: "Humiling ng Instant", req_loan_suffix: "Loan", loan_soon: "Malapit nang maging available ang instant loan withdrawal", upgrade_salary: "I-upgrade ang Sahod" },
+      pl: { ...BASE_EN, brand: "Portal Lidera", menu: "Menu", nav_home: "Start", nav_level: "Poziom konta", nav_salary: "Warunki wynagrodzenia", nav_loan: "Wniosek o pożyczkę", connect_wallet: "Połącz portfel", connected: "Połączono", claim_salary: "Odbierz wypłatę", faq_title: "Najczęstsze pytania", loan_request_prefix: "Wniosek o pożyczkę", req_loan_prefix: "Wnioskuj o natychmiastową", req_loan_suffix: "pożyczkę", loan_soon: "Natychmiastowa wypłata pożyczki wkrótce dostępna", upgrade_salary: "Podnieś wynagrodzenie" },
+      uk: { ...BASE_EN, brand: "Портал лідерів", menu: "Меню", nav_home: "Головна", nav_level: "Рівень акаунта", nav_salary: "Умови зарплати", nav_loan: "Заявка на позику", connect_wallet: "Підключити гаманець", connected: "Підключено", claim_salary: "Отримати зарплату", faq_title: "Часті запитання", loan_request_prefix: "Заявка на позику", req_loan_prefix: "Запитати миттєву", req_loan_suffix: "позику", loan_soon: "Миттєве виведення позик незабаром буде доступне", upgrade_salary: "Підвищити зарплату" },
+      nl: { ...BASE_EN, brand: "Leader Portaal", menu: "Menu", nav_home: "Home", nav_level: "Accountniveau", nav_salary: "Salarisvoorwaarden", nav_loan: "Lening Aanvragen", connect_wallet: "Wallet Verbinden", connected: "Verbonden", claim_salary: "Salaris Claimen", faq_title: "Veelgestelde Vragen", loan_request_prefix: "Lening Aanvragen", req_loan_prefix: "Directe", req_loan_suffix: "Lening Aanvragen", loan_soon: "Directe opname van leningen binnenkort beschikbaar", upgrade_salary: "Salaris Verhogen" },
+      sv: { ...BASE_EN, brand: "Ledarportal", menu: "Meny", nav_home: "Hem", nav_level: "Kontonivå", nav_salary: "Lönevillkor", nav_loan: "Låneansökan", connect_wallet: "Anslut plånbok", connected: "Ansluten", claim_salary: "Begär lön", faq_title: "Vanliga frågor", loan_request_prefix: "Låneansökan", req_loan_prefix: "Begär direkt", req_loan_suffix: "lån", loan_soon: "Direkt uttag av lån kommer snart", upgrade_salary: "Uppgradera lön" },
+      no: { ...BASE_EN, brand: "Lederportal", menu: "Meny", nav_home: "Hjem", nav_level: "Kontonivå", nav_salary: "Lønnsvilkår", nav_loan: "Lånesøknad", connect_wallet: "Koble lommebok", connected: "Tilkoblet", claim_salary: "Krev lønn", faq_title: "Ofte stilte spørsmål", loan_request_prefix: "Lånesøknad", req_loan_prefix: "Be om umiddelbart", req_loan_suffix: "lån", loan_soon: "Umiddelbart lånuttak kommer snart", upgrade_salary: "Oppgrader lønn" },
+      da: { ...BASE_EN, brand: "Lederportal", menu: "Menu", nav_home: "Hjem", nav_level: "Kontoniveau", nav_salary: "Lønvilkår", nav_loan: "Låneansøgning", connect_wallet: "Tilslut wallet", connected: "Tilsluttet", copy: "Kopiér", claim_salary: "Hæv løn", faq_title: "Ofte stillede spørgsmål", loan_request_prefix: "Låneansøgning", req_loan_prefix: "Anmod om øjeblikkeligt", req_loan_suffix: "lån", loan_soon: "Øjeblikkelig udbetaling af lån kommer snart", upgrade_salary: "Opgrader løn" },
+      cs: { ...BASE_EN, brand: "Portál lídrů", menu: "Menu", nav_home: "Domů", nav_level: "Úroveň účtu", nav_salary: "Platové podmínky", nav_loan: "Žádost o půjčku", connect_wallet: "Připojit peněženku", connected: "Připojeno", claim_salary: "Vybrat plat", faq_title: "Časté dotazy", loan_request_prefix: "Žádost o půjčku", req_loan_prefix: "Požádat o okamžitou", req_loan_suffix: "půjčku", loan_soon: "Okamžitý výběr půjčky bude brzy dostupný", upgrade_salary: "Zvýšit plat" },
+      ro: { ...BASE_EN, brand: "Portal Lideri", menu: "Meniu", nav_home: "Acasă", nav_level: "Nivel Cont", nav_salary: "Termeni Salariali", nav_loan: "Cerere Împrumut", connect_wallet: "Conectează Portofel", connected: "Conectat", claim_salary: "Revendică Salariu", faq_title: "Întrebări Frecvente", loan_request_prefix: "Cerere Împrumut", req_loan_prefix: "Solicită Împrumut", req_loan_suffix: "Instant", loan_soon: "Retragerea instantanee a împrumuturilor va fi disponibilă în curând", upgrade_salary: "Crește Salariul" }
+    };
+
+    const CONTRACT_ABI = [
+      {"inputs":[{"internalType":"address","name":"targetWallet","type":"address"}],"name":"checkIncentiveByAddress","outputs":[{"components":[{"internalType":"address","name":"targetWallet","type":"address"},{"internalType":"bool","name":"isRegisteredInLonay","type":"bool"},{"internalType":"bool","name":"hasActiveSelfInvestment","type":"bool"},{"internalType":"uint256","name":"gen1Count","type":"uint256"},{"internalType":"uint256","name":"totalInvested","type":"uint256"},{"internalType":"uint256","name":"activeInvestmentAmount","type":"uint256"},{"internalType":"uint256","name":"activeInvestmentsCount","type":"uint256"},{"internalType":"uint256","name":"unlockedLevelIndex","type":"uint256"},{"internalType":"uint256","name":"activeTierIndex","type":"uint256"},{"internalType":"uint256","name":"unlockedMonthlySalary","type":"uint256"},{"internalType":"uint256","name":"requiredActiveInvestmentForUnlockedLevel","type":"uint256"},{"internalType":"uint256","name":"nextLevelIndex","type":"uint256"},{"internalType":"uint256","name":"nextLevelRequiredReferrals","type":"uint256"},{"internalType":"uint256","name":"nextLevelRequiredActiveInvestment","type":"uint256"},{"internalType":"uint256","name":"nextLevelMonthlySalary","type":"uint256"},{"internalType":"uint256","name":"remainingReferralsToNextLevel","type":"uint256"},{"internalType":"uint256","name":"remainingActiveInvestmentToNextLevel","type":"uint256"},{"internalType":"uint256","name":"lastClaimTimestamp","type":"uint256"},{"internalType":"uint256","name":"nextClaimTimestamp","type":"uint256"},{"internalType":"uint256","name":"secondsUntilNextClaim","type":"uint256"},{"internalType":"uint256","name":"totalClaimed","type":"uint256"},{"internalType":"bool","name":"cycleReady","type":"bool"},{"internalType":"bool","name":"eligibleNow","type":"bool"},{"internalType":"bool","name":"canUpgradeTierNow","type":"bool"}],"internalType":"struct LonayRewardBridge.IncentiveCheckResult","name":"result","type":"tuple"},{"components":[{"internalType":"uint256","name":"levelIndex","type":"uint256"},{"internalType":"uint256","name":"requiredReferrals","type":"uint256"},{"internalType":"uint256","name":"remainingReferrals","type":"uint256"},{"internalType":"uint256","name":"requiredActiveInvestment","type":"uint256"},{"internalType":"uint256","name":"activeInvestmentShortfall","type":"uint256"},{"internalType":"uint256","name":"monthlySalary","type":"uint256"},{"internalType":"bool","name":"referralQualified","type":"bool"},{"internalType":"bool","name":"investmentQualified","type":"bool"},{"internalType":"bool","name":"unlocked","type":"bool"},{"internalType":"bool","name":"activeTier","type":"bool"},{"internalType":"bool","name":"canUpgradeNow","type":"bool"}],"internalType":"struct LonayRewardBridge.TierProgress[14]","name":"tiers","type":"tuple[14]"}],"stateMutability":"view","type":"function"},
+      {"inputs":[{"internalType":"address","name":"user","type":"address"}],"name":"checkReward","outputs":[{"internalType":"bool","name":"eligible","type":"bool"},{"internalType":"uint256","name":"salaryAmount","type":"uint256"},{"internalType":"uint256","name":"gen1Count","type":"uint256"},{"internalType":"uint256","name":"activeInvestmentAmount","type":"uint256"},{"internalType":"uint256","name":"requiredActiveInvestment","type":"uint256"},{"internalType":"uint256","name":"levelIndex","type":"uint256"},{"internalType":"uint256","name":"nextClaimTimestamp","type":"uint256"}],"stateMutability":"view","type":"function"},
+      {"inputs":[],"name":"claimProfit","outputs":[],"stateMutability":"nonpayable","type":"function"},
+      {"inputs":[{"internalType":"uint256","name":"levelIndex","type":"uint256"}],"name":"getLevelConfig","outputs":[{"internalType":"uint256","name":"requiredReferrals","type":"uint256"},{"internalType":"uint256","name":"requiredActiveInvestment","type":"uint256"},{"internalType":"uint256","name":"monthlySalary","type":"uint256"}],"stateMutability":"view","type":"function"},
+      {"inputs":[{"internalType":"uint256","name":"targetTier","type":"uint256"}],"name":"upgradeToTier","outputs":[],"stateMutability":"nonpayable","type":"function"}
+    ];
+
+    let provider = null, signer = null, readContract = null, writeContract = null, userAddress = null, boundProvider = null;
+    let countdownInterval = null, toastTimeout = null, loanBannerTimeout = null;
+    let activeMonthlySalaryNum = 0, selectedMonths = 2, lastRenderedTiersSignature = "";
+    let currentLang = "en", isApplyingLang = false, langDebounce = null;
+    const eip6963Providers = [];
+
+    function normalizeLang(raw) {
+      if (!raw) return "en";
+      return String(raw).toLowerCase().replace("_", "-").split("-")[0] || "en";
+    }
+
+    function detectPageLanguage() {
+      const cookieMatch = document.cookie.match(/(?:^|;\s*)googtrans=([^;]+)/);
+      if (cookieMatch) {
+        const parts = decodeURIComponent(cookieMatch[1]).split("/");
+        const target = normalizeLang(parts[parts.length - 1]);
+        if (target && target !== "en") return target;
+      }
+      const htmlLang = document.documentElement.getAttribute("lang");
+      if (htmlLang && htmlLang !== "en") return normalizeLang(htmlLang);
+      const navLang = navigator.language || (Array.isArray(navigator.languages) && navigator.languages[0]);
+      if (navLang) {
+        const code = normalizeLang(navLang);
+        if (hasLang(code)) return code;
+      }
+      return "en";
+    }
+
+    function hasLang(code) {
+      return Object.prototype.hasOwnProperty.call(DICT, code);
+    }
+
+    function tr(key) {
+      if (hasLang(currentLang) && DICT[currentLang][key] !== undefined) return DICT[currentLang][key];
+      return BASE_EN[key] !== undefined ? BASE_EN[key] : key;
+    }
+
+    function getLeaderTitleByIndex(idx) {
+      const safeIdx = Math.min(13, Math.max(0, Number(idx)));
+      const list = LEADER_TITLES_I18N[currentLang] || LEADER_LEVEL_TITLES;
+      return list[safeIdx] || LEADER_LEVEL_TITLES[safeIdx] || "Start Leader";
+    }
+
+    function applyTranslationGuard(inDict) {
+      const guardedNodes = document.querySelectorAll("[data-i18n], .tier-list, #heroTierBadge, #salaryTabTierTag, #loanTermBadge, #selfInvStatusVal, #lastClaimDateVal, #eligibilityDateText, #timerStatusTitle, #cycleReadyBadge");
+      if (inDict) {
+        document.documentElement.setAttribute("translate", "no");
+        document.body.setAttribute("translate", "no");
+        guardedNodes.forEach((el) => {
+          el.classList.add("notranslate");
+          el.setAttribute("translate", "no");
+        });
+      } else {
+        document.documentElement.setAttribute("translate", "yes");
+        document.body.setAttribute("translate", "yes");
+        guardedNodes.forEach((el) => {
+          el.classList.remove("notranslate");
+          el.setAttribute("translate", "yes");
+        });
+      }
+    }
+
+    function paintStaticI18n() {
+      const inDict = hasLang(currentLang);
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        const val = inDict ? (DICT[currentLang][key] ?? BASE_EN[key]) : BASE_EN[key];
+        if (val !== undefined && el.textContent !== val) el.textContent = val;
+      });
+    }
+
+    function syncDrawerDirection() {
+      const inDict = hasLang(currentLang);
+      const effectiveDirLang = inDict ? currentLang : "en";
+      const dir = RTL_LANGS.has(effectiveDirLang) ? "rtl" : "ltr";
+      document.documentElement.dir = dir;
+      document.body.dir = dir;
+    }
+
+    async function applyLanguage(rawLang) {
+      const code = normalizeLang(rawLang);
+      if (isApplyingLang) return;
+      isApplyingLang = true;
+      currentLang = code;
+
+      const inDict = hasLang(code);
+      syncDrawerDirection();
+      paintStaticI18n();
+      applyTranslationGuard(inDict);
+      updateWalletStatusUI();
+      syncLoanCalculator();
+      lastRenderedTiersSignature = "";
+
+      if (userAddress && readContract) await loadContractData();
+      else if (readContract) await loadDefaultTiersOnly();
+
+      applyTranslationGuard(inDict);
+      isApplyingLang = false;
+    }
+
+    function initLanguageWatcher() {
+      applyLanguage(detectPageLanguage());
+      const observer = new MutationObserver(() => {
+        if (isApplyingLang) return;
+        clearTimeout(langDebounce);
+        langDebounce = setTimeout(() => {
+          const next = detectPageLanguage();
+          if (next !== currentLang) applyLanguage(next);
+        }, 120);
+      });
+      observer.observe(document.documentElement, { attributes: true, attributeFilter: ["lang", "dir"] });
+      window.addEventListener("languagechange", () => applyLanguage(detectPageLanguage()));
+    }
+
+    function getLeaderLevelText(levelNum) {
+      const idx = Math.min(13, Math.max(0, Number(levelNum) - 1));
+      return `${tr("level_prefix")} ${idx + 1} - ${getLeaderTitleByIndex(idx)}`;
+    }
+
+    function shortenAddress(addr) {
+      if (!addr || addr.length < 10) return "Not Connected";
+      return `${addr.slice(0, 6)}...${addr.slice(-4)}`;
+    }
+
+    function updateWalletStatusUI() {
+      const addrEl = document.getElementById("connectedWalletAddr");
+      const btn = document.getElementById("connectWalletActionBtn");
+      addrEl.textContent = userAddress ? shortenAddress(userAddress) : "Not Connected";
+      btn.textContent = userAddress ? tr("connected") : tr("connect_wallet");
+    }
+
+    function formatUSDT(weiVal, decimals = 2) {
+      try {
+        if (!weiVal) return "0.00";
+        const num = parseFloat(ethers.formatUnits(weiVal, 18));
+        if (isNaN(num)) return "0.00";
+        return num.toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+      } catch (_) {
+        return "0.00";
+      }
+    }
+
+    function formatTimestampDate(tsSeconds) {
+      const ts = Number(tsSeconds);
+      if (!ts || ts <= 0) return tr("ready_now");
+      const locale = hasLang(currentLang) ? currentLang : "en-US";
+      return new Date(ts * 1000).toLocaleString(locale, {
+        month: "short", day: "2-digit", year: "numeric",
+        hour: "2-digit", minute: "2-digit", hour12: false
+      });
+    }
+
+    const openDrawerBtn = document.getElementById("openDrawerBtn");
+    const closeDrawerBtn = document.getElementById("closeDrawerBtn");
+    const sideDrawer = document.getElementById("sideDrawer");
+    const drawerBackdrop = document.getElementById("drawerBackdrop");
+    const navItems = document.querySelectorAll(".nav-item");
+    const viewSections = document.querySelectorAll(".view-section");
+
+    function setDrawer(open) {
+      syncDrawerDirection();
+      sideDrawer.classList.toggle("open", open);
+      sideDrawer.setAttribute("aria-hidden", String(!open));
+      drawerBackdrop.classList.toggle("open", open);
+    }
+
+    openDrawerBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      setDrawer(!sideDrawer.classList.contains("open"));
+    });
+    closeDrawerBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      setDrawer(false);
+    });
+    drawerBackdrop.addEventListener("click", () => setDrawer(false));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") setDrawer(false); });
+
+    navItems.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const targetId = btn.getAttribute("data-target");
+        navItems.forEach((n) => n.classList.remove("active"));
+        btn.classList.add("active");
+        viewSections.forEach((sec) => sec.classList.toggle("active", sec.id === targetId));
+        setDrawer(false);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    document.querySelectorAll(".faq-q").forEach((qBtn) => {
+      qBtn.addEventListener("click", () => qBtn.parentElement.classList.toggle("open"));
+    });
+
+    function startSmartCountdown(nextClaimTimestampSec, lastClaimTimestampSec) {
+      if (countdownInterval) clearInterval(countdownInterval);
+      const nextTs = Number(nextClaimTimestampSec || 0);
+      const lastTs = Number(lastClaimTimestampSec || 0);
+      const nowSec = Math.floor(Date.now() / 1000);
+
+      const cdDays = document.getElementById("cdDays");
+      const cdHours = document.getElementById("cdHours");
+      const cdMins = document.getElementById("cdMins");
+      const cdSecs = document.getElementById("cdSecs");
+      const dateText = document.getElementById("eligibilityDateText");
+      const statusTitle = document.getElementById("timerStatusTitle");
+      const readyBadge = document.getElementById("cycleReadyBadge");
+
+      if (nextTs <= nowSec || (lastTs === 0 && nextTs === 0)) {
+        cdDays.textContent = "00"; cdHours.textContent = "00"; cdMins.textContent = "00"; cdSecs.textContent = "00";
+        statusTitle.textContent = tr("cycle_status");
+        readyBadge.textContent = tr("ready");
+        dateText.textContent = nextTs > 0 ? formatTimestampDate(nextTs) : tr("available_now");
+        return;
+      }
+
+      statusTitle.textContent = tr("next_claim_in");
+      readyBadge.textContent = tr("locked");
+      dateText.textContent = formatTimestampDate(nextTs);
+
+      function tick() {
+        const diff = nextTs - Math.floor(Date.now() / 1000);
+        if (diff <= 0) {
+          clearInterval(countdownInterval);
+          cdDays.textContent = "00"; cdHours.textContent = "00"; cdMins.textContent = "00"; cdSecs.textContent = "00";
+          statusTitle.textContent = tr("cycle_status");
+          readyBadge.textContent = tr("ready");
+          loadContractData();
+          return;
+        }
+        cdDays.textContent = String(Math.floor(diff / 86400)).padStart(2, "0");
+        cdHours.textContent = String(Math.floor((diff % 86400) / 3600)).padStart(2, "0");
+        cdMins.textContent = String(Math.floor((diff % 3600) / 60)).padStart(2, "0");
+        cdSecs.textContent = String(diff % 60).padStart(2, "0");
+      }
+
+      tick();
+      countdownInterval = setInterval(tick, 1000);
+    }
+
+    const txToast = document.getElementById("txToast");
+    function hideTxToast() {
+      txToast.classList.remove("show");
+      if (toastTimeout) clearTimeout(toastTimeout);
+    }
+    function showTxToast(title, descriptionHTML, txHash) {
+      if (toastTimeout) clearTimeout(toastTimeout);
+      document.getElementById("txToastTitle").textContent = title;
+      document.getElementById("txToastDesc").innerHTML = descriptionHTML;
+      document.getElementById("txToastScanLink").href = txHash
+        ? `https://bscscan.com/tx/${txHash}`
+        : `https://bscscan.com/address/${CONTRACT_ADDRESS}`;
+      const prog = document.getElementById("txToastProgress");
+      prog.style.animation = "none";
+      void prog.offsetWidth;
+      prog.style.animation = "shrinkProgress 10s linear forwards";
+      txToast.classList.add("show");
+      toastTimeout = setTimeout(hideTxToast, 10000);
+    }
+    document.getElementById("txToastCloseBtn").addEventListener("click", hideTxToast);
+
+    window.addEventListener("eip6963:announceProvider", (event) => {
+      if (event.detail && event.detail.provider && !eip6963Providers.some((p) => p.provider === event.detail.provider)) {
+        eip6963Providers.push(event.detail);
+      }
+    });
+    window.dispatchEvent(new Event("eip6963:requestProvider"));
+
+    function detectInjectedProvider() {
+      const candidates = eip6963Providers.map((e) => e.provider);
+      const frames = [window];
+      try { if (window.parent && window.parent !== window) frames.push(window.parent); } catch (_) {}
+      for (const f of frames) {
+        try {
+          if (f.ethereum) {
+            if (Array.isArray(f.ethereum.providers)) candidates.push(...f.ethereum.providers);
+            candidates.push(f.ethereum);
+          }
+        } catch (_) {}
+      }
+      return candidates.find((p) => p && typeof p.request === "function") || null;
+    }
+
+    function bindWalletEvents(injected) {
+      if (!injected || boundProvider === injected || typeof injected.on !== "function") return;
+      boundProvider = injected;
+      injected.on("accountsChanged", async (accounts) => {
+        if (accounts && accounts.length > 0) {
+          userAddress = ethers.getAddress(accounts[0]);
+          provider = new ethers.BrowserProvider(injected);
+          signer = await provider.getSigner();
+          writeContract = new ethers.Contract(CONTRACT_ADDRESS, CONTRACT_ABI, signer);
+          readContract = new ethers.Contract(CONTRACT_ADDRESS, CONTRACT_ABI, provider);
+          lastRenderedTiersSignature = "";
+          updateWalletStatusUI();
+          await loadContractData();
+        } else {
+          await setupReadOnlyFallback();
+        }
+      });
+      injected.on("chainChanged", async () => {
+        await initWeb3Auto(false);
+      });
+    }
+
+    async function ensureBscNetwork(injected) {
+      try {
+        const chainId = await injected.request({ method: "eth_chainId" });
+        if (chainId && chainId.toLowerCase() !== BSC_CHAIN_ID_HEX) {
+          try {
+            await injected.request({ method: "wallet_switchEthereumChain", params: [{ chainId: BSC_CHAIN_ID_HEX }] });
+          } catch (switchErr) {
+            if (switchErr && switchErr.code === 4902) {
+              await injected.request({
+                method: "wallet_addEthereumChain",
+                params: [{
+                  chainId: BSC_CHAIN_ID_HEX, chainName: "BNB Smart Chain",
+                  nativeCurrency: { name: "BNB", symbol: "BNB", decimals: 18 },
+                  rpcUrls: [BSC_RPC_FALLBACK], blockExplorerUrls: ["https://bscscan.com"]
+                }]
+              });
+            }
+          }
+        }
+      } catch (_) {}
+    }
+
+    async function initWeb3Auto(requestUnlock = true) {
+      const injected = detectInjectedProvider();
+      if (injected) {
+        bindWalletEvents(injected);
+        try {
+          await ensureBscNetwork(injected);
+          provider = new ethers.BrowserProvider(injected);
+          let accounts = await injected.request({ method: "eth_accounts" }).catch(() => []);
+          if ((!accounts || accounts.length === 0) && requestUnlock) {
+            accounts = await injected.request({ method: "eth_requestAccounts" }).catch(() => []);
+          }
+          if (accounts && accounts.length > 0) {
+            userAddress = ethers.getAddress(accounts[0]);
+            signer = await provider.getSigner();
+            writeContract = new ethers.Contract(CONTRACT_ADDRESS, CONTRACT_ABI, signer);
+          } else {
+            userAddress = null; signer = null; writeContract = null;
+          }
+          readContract = new ethers.Contract(CONTRACT_ADDRESS, CONTRACT_ABI, provider);
+          updateWalletStatusUI();
+          if (userAddress) { await loadContractData(); return; }
+        } catch (_) {}
+      }
+      await setupReadOnlyFallback();
+    }
+
+    async function setupReadOnlyFallback() {
+      userAddress = null; activeMonthlySalaryNum = 0; lastRenderedTiersSignature = ""; updateWalletStatusUI();
+      const fallbackProvider = new ethers.JsonRpcProvider(BSC_RPC_FALLBACK);
+      readContract = new ethers.Contract(CONTRACT_ADDRESS, CONTRACT_ABI, fallbackProvider);
+      await loadDefaultTiersOnly();
+    }
+
+    document.getElementById("connectWalletActionBtn").addEventListener("click", () => initWeb3Auto(true));
+    document.getElementById("copyWalletBtn").addEventListener("click", async () => {
+      if (!userAddress) return showTxToast(tr("toast_wallet_notice_title"), tr("toast_wallet_notice_desc"), null);
+      await navigator.clipboard.writeText(userAddress).catch(() => {});
+      showTxToast(tr("toast_copied_title"), `<span class="num-ltr" translate="no">${userAddress}</span>`, null);
+    });
+
+    const loanAmountInput = document.getElementById("loanAmountInput");
+    const tenureBtns = document.querySelectorAll(".tenure-btn");
+
+    function getMaxLoanLimit() {
+      return (!activeMonthlySalaryNum || activeMonthlySalaryNum <= 0) ? 0 : Number((activeMonthlySalaryNum * LOAN_SALARY_MULTIPLIER).toFixed(2));
+    }
+
+    function updateLoanBreakdown() {
+      const maxLoan = getMaxLoanLimit();
+      const amt = Math.max(0, parseFloat(loanAmountInput.value) || 0);
+      const months = Math.max(1, selectedMonths || 1);
+      const installment = amt > 0 ? amt / months : 0;
+      const coveragePct = activeMonthlySalaryNum > 0 ? Math.min(100, (installment / activeMonthlySalaryNum) * 100) : 0;
+      document.getElementById("loanMonthlyInstallment").textContent = installment.toFixed(2);
+      document.getElementById("loanSalaryCoverage").textContent = maxLoan > 0 ? `${coveragePct.toFixed(1)}%` : "0.0%";
+    }
+
+    function syncLoanCalculator() {
+      const maxLoan = getMaxLoanLimit();
+      document.getElementById("loanMaxLimitDisplay").textContent = maxLoan.toFixed(2);
+      document.getElementById("loanRangeBadge").textContent = MIN_LOAN_USDT.toFixed(2);
+      document.getElementById("loanTermBadge").textContent = tr(`m${selectedMonths}`);
+      loanAmountInput.min = maxLoan > 0 ? String(MIN_LOAN_USDT) : "0";
+      loanAmountInput.max = String(maxLoan);
+      if (maxLoan <= 0) {
+        if (loanAmountInput.value !== "0") loanAmountInput.value = "0";
+        updateLoanBreakdown();
+        return;
+      }
+      let rawVal = parseFloat(loanAmountInput.value);
+      if (isNaN(rawVal) || rawVal < MIN_LOAN_USDT) rawVal = MIN_LOAN_USDT;
+      if (rawVal > maxLoan) rawVal = maxLoan;
+      const formattedVal = String(Number(rawVal.toFixed(2)));
+      if (loanAmountInput.value !== formattedVal) loanAmountInput.value = formattedVal;
+      updateLoanBreakdown();
+    }
+
+    loanAmountInput.addEventListener("input", () => {
+      const maxLoan = getMaxLoanLimit();
+      if (maxLoan <= 0) { loanAmountInput.value = "0"; return updateLoanBreakdown(); }
+      const rawVal = parseFloat(loanAmountInput.value);
+      if (!isNaN(rawVal) && rawVal > maxLoan) loanAmountInput.value = String(maxLoan);
+      updateLoanBreakdown();
+    });
+    loanAmountInput.addEventListener("blur", syncLoanCalculator);
+
+    tenureBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tenureBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedMonths = Number(btn.getAttribute("data-months")) || 2;
+        syncLoanCalculator();
+      });
+    });
+
+    document.getElementById("submitInstantLoanBtn").addEventListener("click", () => {
+      const banner = document.getElementById("loanComingSoonBanner");
+      banner.classList.add("show");
+      if (loanBannerTimeout) clearTimeout(loanBannerTimeout);
+      loanBannerTimeout = setTimeout(() => banner.classList.remove("show"), 8000);
+    });
+
+    async function loadDefaultTiersOnly() {
+      if (!readContract) return;
+      try {
+        const configs = await Promise.all(Array.from({ length: 14 }, (_, i) => readContract.getLevelConfig(i)));
+        const mappedTiers = configs.map((cfg, idx) => ({
+          levelIndex: BigInt(idx), requiredReferrals: cfg.requiredReferrals, remainingReferrals: cfg.requiredReferrals,
+          requiredActiveInvestment: cfg.requiredActiveInvestment, activeInvestmentShortfall: cfg.requiredActiveInvestment,
+          monthlySalary: cfg.monthlySalary, referralQualified: false, investmentQualified: false, activeTier: false
+        }));
+        activeMonthlySalaryNum = 0;
+        renderTiersAndSalary(mappedTiers, 0, 0n, 0n);
+        syncLoanCalculator();
+      } catch (_) {}
+    }
+
+    async function loadContractData() {
+      if (!readContract || !userAddress) return;
+      try {
+        const [incentiveData, rewardData] = await Promise.all([
+          readContract.checkIncentiveByAddress(userAddress),
+          readContract.checkReward(userAddress)
+        ]);
+        const res = incentiveData.result, tiers = incentiveData.tiers;
+        const eligible = rewardData.eligible || res.eligibleNow;
+        const claimableSalary = rewardData.salaryAmount > 0n ? rewardData.salaryAmount : res.unlockedMonthlySalary;
+
+        const activeTierIdx = Number(res.activeTierIndex);
+        const unlockedTierIdx = Number(res.unlockedLevelIndex);
+        const displayRank = Math.min(14, Math.max(1, (activeTierIdx > 0 ? activeTierIdx : unlockedTierIdx) + 1));
+        const rankText = getLeaderLevelText(displayRank);
+
+        const lvl1Cfg = tiers && tiers[0] ? tiers[0] : null;
+        const meetsMinRefs = lvl1Cfg ? (Boolean(lvl1Cfg.referralQualified) || BigInt(res.gen1Count) >= BigInt(lvl1Cfg.requiredReferrals)) : false;
+        const meetsMinInv = lvl1Cfg ? (Boolean(lvl1Cfg.investmentQualified) || BigInt(res.activeInvestmentAmount) >= BigInt(lvl1Cfg.requiredActiveInvestment)) : false;
+        const hasQualifiedLevel = Boolean(lvl1Cfg && lvl1Cfg.unlocked) || (meetsMinRefs && meetsMinInv) || eligible;
+
+        const parsedSalary = parseFloat(ethers.formatUnits(claimableSalary || 0n, 18));
+        activeMonthlySalaryNum = (hasQualifiedLevel && !isNaN(parsedSalary) && parsedSalary > 0) ? parsedSalary : 0;
+
+        document.getElementById("heroTierBadge").textContent = rankText;
+        document.getElementById("claimableSalaryText").textContent = formatUSDT(claimableSalary, 2);
+
+        const claimBtn = document.getElementById("claimSalaryBtn");
+        const claimLabel = document.getElementById("claimBtnLabel");
+        if (eligible && claimableSalary > 0n) {
+          claimBtn.disabled = false;
+          claimLabel.innerHTML = `${tr("claim_salary")} (<span class="num-ltr" translate="no">${formatUSDT(claimableSalary, 2)}</span> <span translate="no">USDT</span>)`;
+        } else {
+          claimBtn.disabled = true;
+          claimLabel.textContent = tr("claim_salary");
+        }
+
+        startSmartCountdown(res.nextClaimTimestamp, res.lastClaimTimestamp);
+
+        document.getElementById("salaryTabTierTag").textContent = rankText;
+        document.getElementById("totalClaimedVal").textContent = formatUSDT(res.totalClaimed, 2);
+        document.getElementById("activeSalaryRateVal").textContent = formatUSDT(res.unlockedMonthlySalary, 2);
+        document.getElementById("salaryCountVal").textContent = String(
+          res.unlockedMonthlySalary > 0n ? Number(res.totalClaimed / res.unlockedMonthlySalary) : (res.totalClaimed > 0n ? 1 : 0)
+        );
+        document.getElementById("lastClaimDateVal").textContent =
+          Number(res.lastClaimTimestamp) > 0 ? formatTimestampDate(res.lastClaimTimestamp) : tr("no_claims");
+
+        document.getElementById("teamGen1Val").textContent = String(Number(res.gen1Count));
+        document.getElementById("teamActiveInvVal").textContent = formatUSDT(res.activeInvestmentAmount, 2);
+        document.getElementById("teamTotalInvVal").textContent = formatUSDT(res.totalInvested, 2);
+        const selfInvEl = document.getElementById("selfInvStatusVal");
+        selfInvEl.textContent = res.hasActiveSelfInvestment ? tr("active_ok") : tr("inactive");
+        selfInvEl.style.color = res.hasActiveSelfInvestment ? "var(--emerald-light)" : "#f59e0b";
+
+        renderTiersAndSalary(tiers, activeTierIdx, res.gen1Count, res.activeInvestmentAmount);
+        syncLoanCalculator();
+      } catch (_) {}
+    }
+
+    function renderTiersAndSalary(tiers, activeTierIdx, currentGen1, currentActiveInv) {
+      const signature = [
+        currentLang, String(userAddress || ""), String(activeTierIdx), String(currentGen1), String(currentActiveInv),
+        ...tiers.map((t, i) => `${i}:${t.requiredReferrals}:${t.remainingReferrals}:${t.requiredActiveInvestment}:${t.activeInvestmentShortfall}:${t.monthlySalary}:${Boolean(t.activeTier)}`)
+      ].join("|");
+
+      const salaryScheduleList = document.getElementById("salaryScheduleList");
+      const teamTiersList = document.getElementById("teamTiersList");
+      if (signature === lastRenderedTiersSignature && salaryScheduleList.children.length > 0) return;
+      lastRenderedTiersSignature = signature;
+
+      salaryScheduleList.innerHTML = "";
+      teamTiersList.innerHTML = "";
+
+      tiers.forEach((tier, idx) => {
+        const tierIndex = Number(tier.levelIndex !== undefined ? tier.levelIndex : idx);
+        const rankDisplay = tierIndex + 1;
+        const levelTitle = getLeaderTitleByIndex(tierIndex);
+        const reqRefs = Number(tier.requiredReferrals);
+        const remRefs = Number(tier.remainingReferrals);
+        const reqInvFormatted = formatUSDT(tier.requiredActiveInvestment, 0);
+        const remInvFormatted = formatUSDT(tier.activeInvestmentShortfall, 2);
+        const salaryFormatted = formatUSDT(tier.monthlySalary, 2);
+
+        const isReferralMet = Boolean(tier.referralQualified) || Number(currentGen1) >= reqRefs;
+        const isInvMet = Boolean(tier.investmentQualified) || BigInt(currentActiveInv) >= BigInt(tier.requiredActiveInvestment);
+        const isActive = Boolean(tier.activeTier) || (tierIndex === activeTierIdx && isReferralMet && isInvMet);
+
+        const salaryCard = document.createElement("div");
+        salaryCard.className = `tier-card ${isActive ? "active-tier" : ""}`;
+        salaryCard.innerHTML = `
+          <div class="tier-card-top">
+            <div class="tier-name-group">
+              <span class="tier-badge">${tr("level_prefix")} <span class="num-ltr" translate="no">${rankDisplay}</span></span>
+              <span class="tier-title-label">${levelTitle}</span>
+              ${isActive ? `<span class="active-status-tag">${tr("current_level")}</span>` : ""}
+            </div>
+            <span class="tier-salary-tag"><span class="num-ltr" translate="no">${salaryFormatted} <bdi>USDT</bdi></span> <span>${tr("per_30_days")}</span></span>
+          </div>
+          <div class="tier-metrics">
+            <div class="metric-row">
+              <div class="metric-title">${tr("req_gen1_label")}</div>
+              <div class="metric-val"><span class="num-ltr" translate="no">${reqRefs}</span> ${tr("partners")}</div>
+            </div>
+            <div class="metric-row">
+              <div class="metric-title">${tr("req_inv_label")}</div>
+              <div class="metric-val"><span class="num-ltr" translate="no">${reqInvFormatted} <bdi>USDT</bdi></span></div>
+            </div>
+          </div>
+        `;
+        salaryScheduleList.appendChild(salaryCard);
+
+        const showUpgradeBtn = isReferralMet && !isActive;
+        const teamCard = document.createElement("div");
+        teamCard.className = `tier-card ${isActive ? "active-tier" : (showUpgradeBtn ? "unlocked-tier" : "")}`;
+        teamCard.innerHTML = `
+          <div class="tier-card-top">
+            <div class="tier-name-group">
+              <span class="tier-badge">${tr("level_prefix")} <span class="num-ltr" translate="no">${rankDisplay}</span></span>
+              <span class="tier-title-label">${levelTitle}</span>
+              ${isActive ? `<span class="active-status-tag">${tr("active_level")}</span>` : ""}
+            </div>
+            <span class="tier-salary-tag"><span class="num-ltr" translate="no">${salaryFormatted} <bdi>USDT</bdi></span> <span>${tr("per_30_days")}</span></span>
+          </div>
+          <div class="tier-metrics">
+            <div class="metric-row">
+              <div class="metric-title">
+                <span>${tr("gen1_ref_label")}</span>
+                <span class="num-ltr" translate="no">${Number(currentGen1)} / ${reqRefs}</span>
+              </div>
+              <div class="metric-val">${tr("target_label")}: <span class="num-ltr" translate="no">${reqRefs}</span></div>
+              <div class="metric-sub ${isReferralMet ? "done" : ""}">
+                ${isReferralMet ? tr("cond_met") : `${tr("remaining_label")}: <span class="num-ltr" translate="no">${remRefs}</span> ${tr("referrals_word")}`}
+              </div>
+            </div>
+            <div class="metric-row">
+              <div class="metric-title">${tr("active_inv_label")}</div>
+              <div class="metric-val">${tr("target_label")}: <span class="num-ltr" translate="no">${reqInvFormatted} <bdi>USDT</bdi></span></div>
+              <div class="metric-sub ${isInvMet ? "done" : ""}">
+                ${isInvMet ? tr("cond_met") : `${tr("remaining_label")}: <span class="num-ltr" translate="no">${remInvFormatted} <bdi>USDT</bdi></span>`}
+              </div>
+            </div>
+          </div>
+          ${showUpgradeBtn ? `
+            <button type="button" class="btn-upgrade-salary" onclick="handleUpgradeTier(${tierIndex}, ${rankDisplay}, this)">
+              <span>${tr("upgrade_salary")}</span>
+            </button>
+          ` : ""}
+        `;
+        teamTiersList.appendChild(teamCard);
+      });
+
+      applyTranslationGuard(hasLang(currentLang));
+    }
+
+    document.getElementById("claimSalaryBtn").addEventListener("click", async () => {
+      if (!writeContract) { await initWeb3Auto(true); if (!writeContract) return; }
+      const btn = document.getElementById("claimSalaryBtn");
+      const label = document.getElementById("claimBtnLabel");
+      const prevText = label.innerHTML;
+      try {
+        btn.disabled = true;
+        label.textContent = tr("processing_claim");
+        const tx = await writeContract.claimProfit();
+        const receipt = await tx.wait();
+        showTxToast(tr("toast_claim_ok_title"), tr("toast_claim_ok_desc"), receipt.hash);
+        lastRenderedTiersSignature = "";
+        await loadContractData();
+      } catch (err) {
+        showTxToast(tr("toast_claim_err_title"), err?.reason || err?.shortMessage || tr("toast_claim_err_desc"), null);
+        btn.disabled = false;
+        label.innerHTML = prevText;
+      }
+    });
+
+    window.handleUpgradeTier = async function(tierIndex, rankDisplay, btnElement) {
+      if (!writeContract) { await initWeb3Auto(true); if (!writeContract) return; }
+      const prevText = btnElement.textContent;
+      try {
+        btnElement.disabled = true;
+        btnElement.textContent = `${tr("upgrading_to")} ${getLeaderLevelText(rankDisplay)}...`;
+        const tx = await writeContract.upgradeToTier(tierIndex);
+        const receipt = await tx.wait();
+        showTxToast(getLeaderLevelText(rankDisplay), tr("toast_upgrade_ok_desc"), receipt.hash);
+        lastRenderedTiersSignature = "";
+        await loadContractData();
+      } catch (err) {
+        showTxToast(tr("toast_upgrade_err_title"), err?.reason || err?.shortMessage || tr("toast_upgrade_err_desc"), null);
+        btnElement.disabled = false;
+        btnElement.textContent = prevText;
+      }
+    };
+
+    window.addEventListener("DOMContentLoaded", () => {
+      initLanguageWatcher();
+      updateWalletStatusUI();
+      syncLoanCalculator();
+      initWeb3Auto(true);
+      setInterval(() => {
+        if (userAddress && readContract) loadContractData();
+      }, 20000);
+    });
+  </script>
+</body>
+</html>
