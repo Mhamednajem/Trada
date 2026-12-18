@@ -1,0 +1,2017 @@
+<!DOCTYPE html>
+<html lang="en" translate="yes">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="google" content="translate" />
+  <title>Cooperative Leader Portal &amp; Instant USDT Loan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.2/ethers.umd.min.js"></script>
+
+  <style>
+    :root {
+      --bg-main: #080c11;
+      --bg-surface: rgba(17, 24, 34, 0.78);
+      --bg-surface-strong: #121a25;
+      --emerald: #10b981;
+      --emerald-light: #34d399;
+      --purple-light: #c084fc;
+      --purple-soft: #9333ea;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      line-height: 1.55;
+    }
+
+    body {
+      background-image:
+        radial-gradient(circle at 14% 6%, rgba(16, 185, 129, 0.16), transparent 36%),
+        radial-gradient(circle at 86% 12%, rgba(192, 132, 252, 0.16), transparent 40%),
+        linear-gradient(180deg, #080c11 0%, #0b1017 100%);
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      background: rgba(8, 12, 17, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .menu-trigger {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(192, 132, 252, 0.32);
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.2s ease;
+    }
+
+    .menu-trigger:hover {
+      transform: translateY(-1px);
+      border-color: var(--emerald-light);
+    }
+
+    .topbar-brand {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 10, 0.72);
+      backdrop-filter: blur(6px);
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .side-drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 292px;
+      max-width: 84vw;
+      background: #0d131b;
+      border-right: 1px solid var(--border-subtle);
+      z-index: 100;
+      transform: translateX(-100%);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      padding: 22px 16px;
+      box-shadow: 24px 0 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .side-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .drawer-label {
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    .drawer-close {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 14px 15px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.18s ease;
+    }
+
+    .nav-item:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-primary);
+    }
+
+    .nav-item.active {
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.18), rgba(147, 51, 234, 0.18));
+      border-color: rgba(16, 185, 129, 0.55);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .nav-item svg {
+      color: var(--purple-light);
+      flex-shrink: 0;
+    }
+
+    .nav-item.active svg {
+      color: var(--emerald-light);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 18px 16px 44px;
+    }
+
+    .view-section {
+      display: none;
+    }
+
+    .view-section.active {
+      display: block;
+      animation: fadeSection 0.2s ease;
+    }
+
+    @keyframes fadeSection {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Frameless text-on-hero layout */
+    .hero-panel {
+      position: relative;
+      border-radius: var(--radius-lg);
+      padding: 24px 20px 22px;
+      background:
+        linear-gradient(155deg, rgba(16, 185, 129, 0.13), rgba(13, 20, 30, 0.94) 48%, rgba(147, 51, 234, 0.14));
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      margin-bottom: 14px;
+    }
+
+    .badge-leader {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--emerald-light);
+    }
+
+    .tier-pill {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--purple-light);
+    }
+
+    .wallet-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 0 0 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 12.5px;
+    }
+
+    .wallet-addr-text {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--text-secondary);
+    }
+
+    .wallet-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-ghost {
+      padding: 6px 12px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-ghost.emerald {
+      color: var(--emerald-light);
+      border-color: rgba(16, 185, 129, 0.35);
+      background: rgba(16, 185, 129, 0.12);
+    }
+
+    .salary-hero-row {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .salary-balance-block {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .salary-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: block;
+    }
+
+    .salary-amount-line {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .salary-number {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .salary-unit {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--emerald-light);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .usdt-logo {
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      object-fit: contain;
+    }
+
+    /* Frameless inline countdown & eligibility text */
+    .countdown-inline {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.1);
+    }
+
+    .countdown-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--purple-light);
+    }
+
+    .countdown-meta .ready-state {
+      color: var(--emerald-light);
+    }
+
+    .countdown-stream {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .time-seg {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
+    }
+
+    .time-seg strong {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 21px;
+      font-weight: 800;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .time-seg span {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .eligibility-line {
+      font-size: 12px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .eligibility-line strong {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--emerald-light);
+      font-weight: 700;
+    }
+
+    .btn-primary,
+    .btn-claim {
+      width: 100%;
+      padding: 16px 18px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--emerald) 0%, #059669 52%, var(--purple-soft) 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      box-shadow: 0 14px 32px -12px rgba(16, 185, 129, 0.55);
+      transition: transform 0.16s ease, opacity 0.2s ease;
+    }
+
+    .btn-primary:hover:not(:disabled),
+    .btn-claim:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:disabled,
+    .btn-claim:disabled {
+      opacity: 0.58;
+      cursor: not-allowed;
+      background: linear-gradient(135deg, #1b2533, #29364a);
+      box-shadow: none;
+    }
+
+    .static-banner-box {
+      width: 100%;
+      aspect-ratio: 1050 / 530;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      position: relative;
+      margin-bottom: 16px;
+      border: 1px solid var(--border-subtle);
+      background: #0d131a;
+    }
+
+    .static-banner-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .contract-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .contract-title {
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .contract-addr {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--emerald-light);
+      margin-top: 2px;
+    }
+
+    .bscscan-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(192, 132, 252, 0.14);
+      border: 1px solid rgba(192, 132, 252, 0.32);
+      color: var(--purple-light);
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 20px 0 12px;
+    }
+
+    .section-head h2 {
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .section-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--purple-light);
+      background: rgba(192, 132, 252, 0.12);
+      padding: 4px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat-box {
+      background: linear-gradient(160deg, rgba(22, 32, 46, 0.86), rgba(13, 19, 28, 0.92));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-md);
+      padding: 16px 17px;
+      position: relative;
+    }
+
+    .stat-box-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 7px;
+    }
+
+    .stat-box-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-box-val.emerald { color: var(--emerald-light); }
+    .stat-box-val.purple { color: var(--purple-light); }
+
+    .tier-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tier-card {
+      background: linear-gradient(155deg, rgba(19, 28, 41, 0.86), rgba(12, 17, 25, 0.94));
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 16px 17px;
+    }
+
+    .tier-card.active-tier {
+      border-color: var(--emerald-light);
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.14), rgba(13, 20, 29, 0.95));
+      box-shadow: 0 12px 28px -20px rgba(16, 185, 129, 0.65);
+    }
+
+    .tier-card.unlocked-tier {
+      border-color: rgba(192, 132, 252, 0.45);
+    }
+
+    .tier-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .tier-name-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tier-badge {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-primary);
+    }
+
+    .tier-title-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--purple-light);
+    }
+
+    .active-status-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--emerald-light);
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .tier-salary-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--emerald-light);
+      padding: 5px 11px;
+      border-radius: 11px;
+      background: rgba(16, 185, 129, 0.11);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tier-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    .metric-row {
+      padding: 11px 13px;
+      border-radius: 13px;
+      background: rgba(8, 12, 17, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .metric-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .metric-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .metric-sub {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--purple-light);
+    }
+
+    .metric-sub.done {
+      color: var(--emerald-light);
+    }
+
+    .btn-upgrade-salary {
+      margin-top: 12px;
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(192, 132, 252, 0.5);
+      background: linear-gradient(135deg, rgba(192, 132, 252, 0.24), rgba(147, 51, 234, 0.34));
+      color: #f3e8ff;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .loan-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px 18px;
+      margin-bottom: 16px;
+    }
+
+    .loan-max-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .loan-max-label {
+      font-size: 13px;
+      color: var(--text-secondary);
+      font-weight: 700;
+    }
+
+    .loan-max-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--emerald-light);
+    }
+
+    .input-group-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .input-range-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--purple-light);
+    }
+
+    .usdt-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(8, 12, 17, 0.75);
+      border: 1px solid rgba(192, 132, 252, 0.32);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .usdt-input-wrap input {
+      flex: 1;
+      min-width: 0;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #ffffff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .usdt-input-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--emerald-light);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .loan-summary-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .loan-mini-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      padding: 11px 12px;
+    }
+
+    .loan-mini-lbl {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-bottom: 3px;
+    }
+
+    .loan-mini-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--purple-light);
+    }
+
+    .tenure-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tenure-btn {
+      padding: 11px 6px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tenure-btn.active {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(192, 132, 252, 0.22));
+      border-color: var(--emerald-light);
+      color: #ffffff;
+    }
+
+    .coming-soon-banner {
+      display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: var(--emerald-light);
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .coming-soon-banner.show {
+      display: block;
+    }
+
+    /* Smooth accordion FAQ */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .faq-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .faq-q {
+      width: 100%;
+      padding: 15px 16px;
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .faq-q svg {
+      flex-shrink: 0;
+      color: var(--purple-light);
+      transition: transform 0.22s ease;
+    }
+
+    .faq-item.open .faq-q svg {
+      transform: rotate(180deg);
+    }
+
+    .faq-a {
+      display: none;
+      padding: 0 16px 16px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.72;
+    }
+
+    .faq-item.open .faq-a {
+      display: block;
+    }
+
+    .tx-toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(130%);
+      width: calc(100% - 32px);
+      max-width: 480px;
+      background: #121b26;
+      border: 1px solid var(--emerald);
+      border-radius: 16px;
+      padding: 14px 15px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.8);
+      z-index: 200;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow: hidden;
+    }
+
+    .tx-toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .tx-toast-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--emerald-light);
+      margin-bottom: 3px;
+    }
+
+    .tx-toast-desc {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .tx-toast-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 11px;
+    }
+
+    .btn-toast-scan {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--emerald), var(--purple-soft));
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .btn-toast-dismiss {
+      padding: 8px 13px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .toast-progress {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 3px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--emerald-light), var(--purple-light));
+      transform-origin: left;
+    }
+
+    @keyframes shrinkProgress {
+      from { transform: scaleX(1); }
+      to { transform: scaleX(0); }
+    }
+
+    .spinner {
+      width: 17px;
+      height: 17px;
+      border: 2.5px solid rgba(255, 255, 255, 0.3);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @media (max-width: 480px) {
+      .container { padding: 14px 14px 38px; }
+      .tenure-grid { grid-template-columns: repeat(2, 1fr); }
+      .tier-metrics { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body translate="yes">
+
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="menu-trigger" id="openDrawerBtn" aria-label="Open Navigation Menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="4" y1="7" x2="16" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="14" y2="17"></line>
+          <polyline points="17 14 20 17 17 20"></polyline>
+        </svg>
+      </button>
+      <span class="topbar-brand">Leader Portal</span>
+    </div>
+  </header>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="side-drawer" id="sideDrawer">
+    <div class="drawer-header">
+      <span class="drawer-label">Menu</span>
+      <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Close Menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <nav class="nav-list">
+      <button type="button" class="nav-item active" data-target="view-dashboard">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+          <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"></path>
+        </svg>
+        <span>Home</span>
+      </button>
+
+      <button type="button" class="nav-item" data-target="view-team">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+          <path d="M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"></path>
+          <path d="M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"></path>
+        </svg>
+        <span>Account Level</span>
+      </button>
+
+      <button type="button" class="nav-item" data-target="view-salary">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+          <rect x="2" y="5" width="20" height="14" rx="3"></rect>
+          <line x1="2" y1="10" x2="22" y2="10"></line>
+        </svg>
+        <span>Salary Terms</span>
+      </button>
+
+      <button type="button" class="nav-item" data-target="view-loan">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+          <circle cx="12" cy="12" r="9"></circle>
+          <line x1="12" y1="6.5" x2="12" y2="17.5"></line>
+        </svg>
+        <span>Loan Request</span>
+      </button>
+    </nav>
+  </aside>
+
+  <main class="container">
+
+    <!-- ==================== VIEW 1: HOME ==================== -->
+    <section id="view-dashboard" class="view-section active" translate="yes">
+
+      <div class="hero-panel" translate="yes">
+        <div class="hero-top">
+          <span class="badge-leader" translate="yes">Permanent Cooperative Reward</span>
+          <span class="tier-pill" id="heroTierBadge" translate="yes">Leader Level 1 - Start Leader</span>
+        </div>
+
+        <div class="wallet-bar">
+          <span class="wallet-addr-text">
+            <span translate="yes">Wallet:</span> <span id="connectedWalletAddr" translate="no">Not Connected</span>
+          </span>
+          <div class="wallet-actions">
+            <button type="button" class="btn-ghost emerald" id="connectWalletActionBtn" translate="yes">Connect Wallet</button>
+            <button type="button" class="btn-ghost" id="copyWalletBtn" translate="yes">Copy</button>
+          </div>
+        </div>
+
+        <div class="salary-hero-row">
+          <div class="salary-balance-block">
+            <span class="salary-label" translate="yes">Available Monthly Salary</span>
+            <div class="salary-amount-line">
+              <span class="salary-number" id="claimableSalaryText" translate="no">0.00</span>
+              <span class="salary-unit">
+                <img src="usdt.png" alt="USDT" class="usdt-logo" onerror="this.style.display='none'" />
+                <span translate="no">USDT</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="countdown-inline">
+            <div class="countdown-meta">
+              <span id="timerStatusTitle" translate="yes">Next Claim Countdown</span>
+              <span class="ready-state" id="cycleReadyBadge" translate="yes">Ready</span>
+            </div>
+            <div class="countdown-stream">
+              <div class="time-seg"><strong id="cdDays" translate="no">00</strong><span translate="yes">d</span></div>
+              <div class="time-seg"><strong id="cdHours" translate="no">00</strong><span translate="yes">h</span></div>
+              <div class="time-seg"><strong id="cdMins" translate="no">00</strong><span translate="yes">m</span></div>
+              <div class="time-seg"><strong id="cdSecs" translate="no">00</strong><span translate="yes">s</span></div>
+            </div>
+            <div class="eligibility-line">
+              <span translate="yes">Eligibility Date:</span> <strong id="eligibilityDateText" translate="yes">Ready Now</strong>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="btn-claim" id="claimSalaryBtn" disabled>
+          <span id="claimBtnLabel" translate="yes">Claim Salary</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M5 12h14"></path>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <div class="static-banner-box">
+        <img src="p1.png" alt="Leader Reward" />
+      </div>
+
+      <a href="https://bscscan.com/address/0x0870f74785A61364B065819E1F83e77aC9d99105" target="_blank" rel="noopener noreferrer" class="contract-card">
+        <div>
+          <div class="contract-title">Reward Contract</div>
+          <div class="contract-addr" translate="no">0x0870f7...99105</div>
+        </div>
+        <div class="bscscan-action">
+          <span>Verify</span> <span translate="no">BscScan</span>
+        </div>
+      </a>
+
+      <div class="section-head">
+        <h2>Frequently Asked Questions</h2>
+        <span class="section-tag">Leader Guide</span>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span>Permanent Cooperative Leader Income</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-a">
+            Build your leadership legacy with a permanent monthly cooperative reward engineered for consistent growth. Every active Generation 1 partner and qualified team volume unlocks higher recurring <span translate="no">USDT</span> tiers across Leader Levels 1 to 14, paid directly every 30 days.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span>How often is the salary claimed and how does it work?</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-a">
+            Monthly <span translate="no">USDT</span> salaries are claimed every 30 days exact. Every salary tier is a permanent cooperative reward linked to your connected wallet.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span>How is my fixed monthly leader salary calculated?</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-a">
+            Your monthly <span translate="no">USDT</span> salary across Leader Levels 1 to 14 is determined by your qualified Generation 1 direct referrals and your active investment volume.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span>Is this a permanent cooperative reward program?</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-a">
+            Yes. All leader salaries are permanent cooperative rewards linked to your wallet on BNB Smart Chain and eligible every 30 days.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: SALARY TERMS ==================== -->
+    <section id="view-salary" class="view-section">
+      <div class="section-head">
+        <h2>Salary Terms Overview</h2>
+        <span class="section-tag" id="salaryTabTierTag">Leader Level 1 - Start Leader</span>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-box-label">Total Salary Claimed</div>
+          <div class="stat-box-val emerald"><span id="totalClaimedVal">0.00</span> <span translate="no">USDT</span></div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box-label">Monthly Tier Rate</div>
+          <div class="stat-box-val purple"><span id="activeSalaryRateVal">0.00</span> <span translate="no">USDT</span></div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box-label">Estimated Payouts Received</div>
+          <div class="stat-box-val"><span id="salaryCountVal">0</span> <span>Payouts</span></div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box-label">Last Claim Date</div>
+          <div class="stat-box-val" style="font-size: 13px; padding-top: 4px;" id="lastClaimDateVal">No Claims Yet</div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2>Leader Level 1 to 14 Schedule</h2>
+        <span class="section-tag">Every 30 Days</span>
+      </div>
+
+      <div class="tier-list" id="salaryScheduleList"></div>
+
+      <div class="section-head">
+        <h2>Salary Frequently Asked Questions</h2>
+        <span class="section-tag">Salary Guide</span>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span>Can my monthly salary rate decrease?</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-a">
+            No. Once your cooperative leader level is upgraded on-chain, your tier remains permanently linked to your wallet.
+          </div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span>What happens if I miss my 30-day claim date?</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-a">
+            Your eligibility remains open until you claim. Claiming later simply starts the next 30-day cycle from the moment of claim.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: ACCOUNT LEVEL ==================== -->
+    <section id="view-team" class="view-section">
+      <div class="section-head">
+        <h2>Account Level &amp; Network</h2>
+        <span class="section-tag">Live On-Chain Data</span>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-box-label">Current Gen 1 Referrals</div>
+          <div class="stat-box-val emerald" id="teamGen1Val">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box-label">Active Investment Volume</div>
+          <div class="stat-box-val purple"><span id="teamActiveInvVal">0.00</span> <span translate="no">USDT</span></div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box-label">Total Invested Volume</div>
+          <div class="stat-box-val"><span id="teamTotalInvVal">0.00</span> <span translate="no">USDT</span></div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-box-label">Self Investment</div>
+          <div class="stat-box-val" style="font-size: 14px; padding-top: 3px;" id="selfInvStatusVal">Checking...</div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2>Leader Level 1 to 14</h2>
+        <span class="section-tag">Levels 1 – 14</span>
+      </div>
+
+      <div class="tier-list" id="teamTiersList"></div>
+
+      <div class="section-head">
+        <h2>Account Level Frequently Asked Questions</h2>
+        <span class="section-tag">Level Guide</span>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span>How are Generation 1 referrals counted?</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-a">
+            Direct wallets registered under your invitation in the core contract are read directly on-chain and compared against each level target.
+          </div>
+        </div>
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span>Why do I need active investment volume?</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-a">
+            Each leader tier requires both the target partner count and the corresponding active <span translate="no">USDT</span> volume to unlock full eligibility.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: LOAN REQUEST ==================== -->
+    <section id="view-loan" class="view-section">
+      <div class="section-head">
+        <h2>Loan Request (<span translate="no">USDT</span>)</h2>
+        <span class="section-tag">Max 6 Months</span>
+      </div>
+
+      <div class="loan-panel">
+        <div class="loan-max-line">
+          <span class="loan-max-label">Maximum Loan Available</span>
+          <span class="loan-max-val"><span id="loanMaxLimitDisplay">0.00</span> <span translate="no">USDT</span></span>
+        </div>
+
+        <label class="input-group-label" for="loanAmountInput">
+          <span>Enter Loan Amount</span>
+          <span class="input-range-tag">Min <span id="loanRangeBadge">5.00</span> <span translate="no">USDT</span></span>
+        </label>
+
+        <div class="usdt-input-wrap">
+          <input type="number" id="loanAmountInput" min="5" max="0" step="1" value="5" placeholder="5.00" />
+          <span class="usdt-input-badge">
+            <img src="usdt.png" alt="USDT" class="usdt-logo" onerror="this.style.display='none'" />
+            <span translate="no">USDT</span>
+          </span>
+        </div>
+
+        <div class="loan-summary-strip">
+          <div class="loan-mini-box">
+            <div class="loan-mini-lbl">Est. Monthly Deduction</div>
+            <div class="loan-mini-val"><span id="loanMonthlyInstallment">0.00</span> <span translate="no">USDT</span></div>
+          </div>
+          <div class="loan-mini-box">
+            <div class="loan-mini-lbl">Salary Coverage</div>
+            <div class="loan-mini-val" id="loanSalaryCoverage">0.0%</div>
+          </div>
+        </div>
+
+        <label class="input-group-label">
+          <span>Repayment Term (Max 6 Months)</span>
+          <span class="input-range-tag" id="loanTermBadge">2 Months</span>
+        </label>
+
+        <div class="tenure-grid" id="tenureSelector">
+          <button type="button" class="tenure-btn" data-months="1">1 Month</button>
+          <button type="button" class="tenure-btn active" data-months="2">2 Months</button>
+          <button type="button" class="tenure-btn" data-months="3">3 Months</button>
+          <button type="button" class="tenure-btn" data-months="6">6 Months</button>
+        </div>
+
+        <button type="button" class="btn-primary" id="submitInstantLoanBtn">
+          <span>Request Instant</span> <span translate="no">USDT</span> <span>Loan</span>
+        </button>
+
+        <div class="coming-soon-banner" id="loanComingSoonBanner">
+          Instant loan withdrawal service will be available soon
+        </div>
+      </div>
+
+      <div class="static-banner-box">
+        <img src="p5.png" alt="Instant USDT Leader Loan" />
+      </div>
+
+      <div class="section-head">
+        <h2>Loan Frequently Asked Questions</h2>
+        <span class="section-tag">Loan Guide</span>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span>What are the loan terms?</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-a">
+            Based on your salary, every loan can be repaid in up to 6 months maximum. Deductions align with your 30-day salary cycles.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span>How does automatic salary repayment work?</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-a">
+            Your monthly installment is calculated by dividing the requested <span translate="no">USDT</span> loan amount across your selected repayment term.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-q">
+            <span>Who is eligible to request a loan?</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-a">
+            Any connected wallet holding an active Leader Level with a recurring monthly <span translate="no">USDT</span> salary is eligible.
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="tx-toast" id="txToast" role="alert">
+    <div>
+      <div class="tx-toast-title" id="txToastTitle">Transaction Confirmed</div>
+      <div class="tx-toast-desc" id="txToastDesc">Your request has been processed on BNB Smart Chain.</div>
+    </div>
+    <div class="tx-toast-actions">
+      <a href="#" target="_blank" rel="noopener noreferrer" class="btn-toast-scan" id="txToastScanLink">
+        <span>View on</span> <span translate="no">BscScan</span>
+      </a>
+      <button type="button" class="btn-toast-dismiss" id="txToastCloseBtn">Dismiss</button>
+    </div>
+    <div class="toast-progress" id="txToastProgress"></div>
+  </div>
+
+  <script>
+    const CONTRACT_ADDRESS = "0x0870f74785A61364B065819E1F83e77aC9d99105";
+    const BSC_CHAIN_ID_HEX = "0x38";
+    const BSC_RPC_FALLBACK = "https://bsc-dataseed.binance.org/";
+    const MIN_LOAN_USDT = 5;
+    const LOAN_SALARY_MULTIPLIER = 5;
+
+    const LEADER_LEVEL_TITLES = [
+      "Start Leader", "Step Leader", "Rising Leader", "Field Leader",
+      "Path Leader", "Momentum Leader", "Vanguard Leader", "Planning Leader",
+      "Pioneer Leader", "Execution Leader", "Expansion Leader", "Summit Leader",
+      "Leader of Leaders", "Supreme Leader"
+    ];
+
+    const CONTRACT_ABI = [
+      {"inputs":[{"internalType":"address","name":"targetWallet","type":"address"}],"name":"checkIncentiveByAddress","outputs":[{"components":[{"internalType":"address","name":"targetWallet","type":"address"},{"internalType":"bool","name":"isRegisteredInLonay","type":"bool"},{"internalType":"bool","name":"hasActiveSelfInvestment","type":"bool"},{"internalType":"uint256","name":"gen1Count","type":"uint256"},{"internalType":"uint256","name":"totalInvested","type":"uint256"},{"internalType":"uint256","name":"activeInvestmentAmount","type":"uint256"},{"internalType":"uint256","name":"activeInvestmentsCount","type":"uint256"},{"internalType":"uint256","name":"unlockedLevelIndex","type":"uint256"},{"internalType":"uint256","name":"activeTierIndex","type":"uint256"},{"internalType":"uint256","name":"unlockedMonthlySalary","type":"uint256"},{"internalType":"uint256","name":"requiredActiveInvestmentForUnlockedLevel","type":"uint256"},{"internalType":"uint256","name":"nextLevelIndex","type":"uint256"},{"internalType":"uint256","name":"nextLevelRequiredReferrals","type":"uint256"},{"internalType":"uint256","name":"nextLevelRequiredActiveInvestment","type":"uint256"},{"internalType":"uint256","name":"nextLevelMonthlySalary","type":"uint256"},{"internalType":"uint256","name":"remainingReferralsToNextLevel","type":"uint256"},{"internalType":"uint256","name":"remainingActiveInvestmentToNextLevel","type":"uint256"},{"internalType":"uint256","name":"lastClaimTimestamp","type":"uint256"},{"internalType":"uint256","name":"nextClaimTimestamp","type":"uint256"},{"internalType":"uint256","name":"secondsUntilNextClaim","type":"uint256"},{"internalType":"uint256","name":"totalClaimed","type":"uint256"},{"internalType":"bool","name":"cycleReady","type":"bool"},{"internalType":"bool","name":"eligibleNow","type":"bool"},{"internalType":"bool","name":"canUpgradeTierNow","type":"bool"}],"internalType":"struct LonayRewardBridge.IncentiveCheckResult","name":"result","type":"tuple"},{"components":[{"internalType":"uint256","name":"levelIndex","type":"uint256"},{"internalType":"uint256","name":"requiredReferrals","type":"uint256"},{"internalType":"uint256","name":"remainingReferrals","type":"uint256"},{"internalType":"uint256","name":"requiredActiveInvestment","type":"uint256"},{"internalType":"uint256","name":"activeInvestmentShortfall","type":"uint256"},{"internalType":"uint256","name":"monthlySalary","type":"uint256"},{"internalType":"bool","name":"referralQualified","type":"bool"},{"internalType":"bool","name":"investmentQualified","type":"bool"},{"internalType":"bool","name":"unlocked","type":"bool"},{"internalType":"bool","name":"activeTier","type":"bool"},{"internalType":"bool","name":"canUpgradeNow","type":"bool"}],"internalType":"struct LonayRewardBridge.TierProgress[14]","name":"tiers","type":"tuple[14]"}],"stateMutability":"view","type":"function"},
+      {"inputs":[{"internalType":"address","name":"user","type":"address"}],"name":"checkReward","outputs":[{"internalType":"bool","name":"eligible","type":"bool"},{"internalType":"uint256","name":"salaryAmount","type":"uint256"},{"internalType":"uint256","name":"gen1Count","type":"uint256"},{"internalType":"uint256","name":"activeInvestmentAmount","type":"uint256"},{"internalType":"uint256","name":"requiredActiveInvestment","type":"uint256"},{"internalType":"uint256","name":"levelIndex","type":"uint256"},{"internalType":"uint256","name":"nextClaimTimestamp","type":"uint256"}],"stateMutability":"view","type":"function"},
+      {"inputs":[],"name":"claimProfit","outputs":[],"stateMutability":"nonpayable","type":"function"},
+      {"inputs":[{"internalType":"uint256","name":"levelIndex","type":"uint256"}],"name":"getLevelConfig","outputs":[{"internalType":"uint256","name":"requiredReferrals","type":"uint256"},{"internalType":"uint256","name":"requiredActiveInvestment","type":"uint256"},{"internalType":"uint256","name":"monthlySalary","type":"uint256"}],"stateMutability":"view","type":"function"},
+      {"inputs":[{"internalType":"uint256","name":"targetTier","type":"uint256"}],"name":"upgradeToTier","outputs":[],"stateMutability":"nonpayable","type":"function"}
+    ];
+
+    let provider = null;
+    let signer = null;
+    let readContract = null;
+    let writeContract = null;
+    let userAddress = null;
+    let countdownInterval = null;
+    let toastTimeout = null;
+    let loanBannerTimeout = null;
+    let activeMonthlySalaryNum = 0;
+    let selectedMonths = 2;
+    let lastRenderedTiersSignature = "";
+    let lastTimerState = "";
+    let lastHeroTierText = "";
+    let lastClaimLabelHTML = "";
+    const eip6963Providers = [];
+
+    function setTextIfChanged(el, nextText) {
+      if (el && el.textContent !== nextText) el.textContent = nextText;
+    }
+
+    function getLeaderLevelText(levelNum) {
+      const idx = Math.min(13, Math.max(0, Number(levelNum) - 1));
+      return `Leader Level ${idx + 1} - ${LEADER_LEVEL_TITLES[idx] || "Start Leader"}`;
+    }
+
+    function shortenAddress(addr) {
+      if (!addr || addr.length < 10) return "Not Connected";
+      return `${addr.slice(0, 6)}...${addr.slice(-4)}`;
+    }
+
+    function updateWalletStatusUI() {
+      const addrEl = document.getElementById("connectedWalletAddr");
+      const btn = document.getElementById("connectWalletActionBtn");
+      if (userAddress) {
+        setTextIfChanged(addrEl, shortenAddress(userAddress));
+        setTextIfChanged(btn, "Connected");
+      } else {
+        setTextIfChanged(addrEl, "Not Connected");
+        setTextIfChanged(btn, "Connect Wallet");
+      }
+    }
+
+    function formatUSDT(weiVal, decimals = 2) {
+      try {
+        if (!weiVal) return "0.00";
+        const num = parseFloat(ethers.formatUnits(weiVal, 18));
+        if (isNaN(num)) return "0.00";
+        return num.toLocaleString("en-US", {
+          minimumFractionDigits: decimals,
+          maximumFractionDigits: decimals
+        });
+      } catch (_) {
+        return "0.00";
+      }
+    }
+
+    function formatTimestampDate(tsSeconds) {
+      const ts = Number(tsSeconds);
+      if (!ts || ts <= 0) return "Ready Now";
+      return new Date(ts * 1000).toLocaleString("en-US", {
+        month: "short", day: "2-digit", year: "numeric",
+        hour: "2-digit", minute: "2-digit", hour12: false
+      });
+    }
+
+    const openDrawerBtn = document.getElementById("openDrawerBtn");
+    const closeDrawerBtn = document.getElementById("closeDrawerBtn");
+    const sideDrawer = document.getElementById("sideDrawer");
+    const drawerBackdrop = document.getElementById("drawerBackdrop");
+    const navItems = document.querySelectorAll(".nav-item");
+    const viewSections = document.querySelectorAll(".view-section");
+
+    function setDrawer(open) {
+      sideDrawer.classList.toggle("open", open);
+      drawerBackdrop.classList.toggle("open", open);
+    }
+
+    openDrawerBtn.addEventListener("click", () => setDrawer(true));
+    closeDrawerBtn.addEventListener("click", () => setDrawer(false));
+    drawerBackdrop.addEventListener("click", () => setDrawer(false));
+
+    navItems.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const targetId = btn.getAttribute("data-target");
+        navItems.forEach((n) => n.classList.remove("active"));
+        btn.classList.add("active");
+        viewSections.forEach((sec) => sec.classList.toggle("active", sec.id === targetId));
+        setDrawer(false);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    // Independent FAQ toggles across ALL sections
+    document.querySelectorAll(".faq-q").forEach((qBtn) => {
+      qBtn.addEventListener("click", () => {
+        qBtn.parentElement.classList.toggle("open");
+      });
+    });
+
+    function startSmartCountdown(nextClaimTimestampSec, lastClaimTimestampSec) {
+      if (countdownInterval) clearInterval(countdownInterval);
+      const nextTs = Number(nextClaimTimestampSec || 0);
+      const lastTs = Number(lastClaimTimestampSec || 0);
+      const nowSec = Math.floor(Date.now() / 1000);
+
+      const cdDays = document.getElementById("cdDays");
+      const cdHours = document.getElementById("cdHours");
+      const cdMins = document.getElementById("cdMins");
+      const cdSecs = document.getElementById("cdSecs");
+      const dateText = document.getElementById("eligibilityDateText");
+      const statusTitle = document.getElementById("timerStatusTitle");
+      const readyBadge = document.getElementById("cycleReadyBadge");
+
+      if (nextTs <= nowSec || (lastTs === 0 && nextTs === 0)) {
+        setTextIfChanged(cdDays, "00");
+        setTextIfChanged(cdHours, "00");
+        setTextIfChanged(cdMins, "00");
+        setTextIfChanged(cdSecs, "00");
+        if (lastTimerState !== "ready") {
+          setTextIfChanged(statusTitle, "Cycle Status");
+          setTextIfChanged(readyBadge, "Ready");
+          lastTimerState = "ready";
+        }
+        setTextIfChanged(dateText, nextTs > 0 ? formatTimestampDate(nextTs) : "Available Now");
+        return;
+      }
+
+      if (lastTimerState !== "locked") {
+        setTextIfChanged(statusTitle, "Next Claim In");
+        setTextIfChanged(readyBadge, "Locked");
+        lastTimerState = "locked";
+      }
+      setTextIfChanged(dateText, formatTimestampDate(nextTs));
+
+      function tick() {
+        const diff = nextTs - Math.floor(Date.now() / 1000);
+        if (diff <= 0) {
+          clearInterval(countdownInterval);
+          setTextIfChanged(cdDays, "00");
+          setTextIfChanged(cdHours, "00");
+          setTextIfChanged(cdMins, "00");
+          setTextIfChanged(cdSecs, "00");
+          setTextIfChanged(statusTitle, "Cycle Status");
+          setTextIfChanged(readyBadge, "Ready");
+          lastTimerState = "ready";
+          loadContractData();
+          return;
+        }
+        setTextIfChanged(cdDays, String(Math.floor(diff / 86400)).padStart(2, "0"));
+        setTextIfChanged(cdHours, String(Math.floor((diff % 86400) / 3600)).padStart(2, "0"));
+        setTextIfChanged(cdMins, String(Math.floor((diff % 3600) / 60)).padStart(2, "0"));
+        setTextIfChanged(cdSecs, String(diff % 60).padStart(2, "0"));
+      }
+
+      tick();
+      countdownInterval = setInterval(tick, 1000);
+    }
+
+    const txToast = document.getElementById("txToast");
+    function hideTxToast() {
+      txToast.classList.remove("show");
+      if (toastTimeout) clearTimeout(toastTimeout);
+    }
+    function showTxToast(title, descriptionHTML, txHash) {
+      if (toastTimeout) clearTimeout(toastTimeout);
+      document.getElementById("txToastTitle").textContent = title;
+      document.getElementById("txToastDesc").innerHTML = descriptionHTML;
+      document.getElementById("txToastScanLink").href = txHash
+        ? `https://bscscan.com/tx/${txHash}`
+        : `https://bscscan.com/address/${CONTRACT_ADDRESS}`;
+      const prog = document.getElementById("txToastProgress");
+      prog.style.animation = "none";
+      void prog.offsetWidth;
+      prog.style.animation = "shrinkProgress 10s linear forwards";
+      txToast.classList.add("show");
+      toastTimeout = setTimeout(hideTxToast, 10000);
+    }
+    document.getElementById("txToastCloseBtn").addEventListener("click", hideTxToast);
+
+    window.addEventListener("eip6963:announceProvider", (event) => {
+      if (event.detail && event.detail.provider) {
+        if (!eip6963Providers.some((p) => p.provider === event.detail.provider)) {
+          eip6963Providers.push(event.detail);
+        }
+      }
+    });
+    window.dispatchEvent(new Event("eip6963:requestProvider"));
+
+    function detectInjectedProvider() {
+      const candidates = eip6963Providers.map((e) => e.provider);
+      const frames = [window];
+      try { if (window.parent && window.parent !== window) frames.push(window.parent); } catch (_) {}
+      for (const f of frames) {
+        try {
+          if (f.ethereum) {
+            if (Array.isArray(f.ethereum.providers)) candidates.push(...f.ethereum.providers);
+            candidates.push(f.ethereum);
+          }
+        } catch (_) {}
+      }
+      return candidates.find((p) => p && typeof p.request === "function") || null;
+    }
+
+    async function ensureBscNetwork(injected) {
+      try {
+        const chainId = await injected.request({ method: "eth_chainId" });
+        if (chainId && chainId.toLowerCase() !== BSC_CHAIN_ID_HEX) {
+          try {
+            await injected.request({ method: "wallet_switchEthereumChain", params: [{ chainId: BSC_CHAIN_ID_HEX }] });
+          } catch (switchErr) {
+            if (switchErr && switchErr.code === 4902) {
+              await injected.request({
+                method: "wallet_addEthereumChain",
+                params: [{
+                  chainId: BSC_CHAIN_ID_HEX,
+                  chainName: "BNB Smart Chain",
+                  nativeCurrency: { name: "BNB", symbol: "BNB", decimals: 18 },
+                  rpcUrls: [BSC_RPC_FALLBACK],
+                  blockExplorerUrls: ["https://bscscan.com"]
+                }]
+              });
+            }
+          }
+        }
+      } catch (_) {}
+    }
+
+    async function initWeb3Auto(requestUnlock = true) {
+      const injected = detectInjectedProvider();
+      if (injected) {
+        try {
+          await ensureBscNetwork(injected);
+          provider = new ethers.BrowserProvider(injected);
+          let accounts = await injected.request({ method: "eth_accounts" }).catch(() => []);
+          if ((!accounts || accounts.length === 0) && requestUnlock) {
+            accounts = await injected.request({ method: "eth_requestAccounts" }).catch(() => []);
+          }
+          if (accounts && accounts.length > 0) {
+            userAddress = ethers.getAddress(accounts[0]);
+            signer = await provider.getSigner();
+            writeContract = new ethers.Contract(CONTRACT_ADDRESS, CONTRACT_ABI, signer);
+          } else {
+            userAddress = null; signer = null; writeContract = null;
+          }
+          readContract = new ethers.Contract(CONTRACT_ADDRESS, CONTRACT_ABI, provider);
+          updateWalletStatusUI();
+          if (userAddress) { await loadContractData(); return; }
+        } catch (_) {}
+      }
+      await setupReadOnlyFallback();
+    }
+
+    async function setupReadOnlyFallback() {
+      userAddress = null;
+      activeMonthlySalaryNum = 0;
+      updateWalletStatusUI();
+      const fallbackProvider = new ethers.JsonRpcProvider(BSC_RPC_FALLBACK);
+      readContract = new ethers.Contract(CONTRACT_ADDRESS, CONTRACT_ABI, fallbackProvider);
+      await loadDefaultTiersOnly();
+    }
+
+    document.getElementById("connectWalletActionBtn").addEventListener("click", () => initWeb3Auto(true));
+    document.getElementById("copyWalletBtn").addEventListener("click", async () => {
+      if (!userAddress) return showTxToast("Wallet Notice", "Connect a wallet first to copy its address.", null);
+      await navigator.clipboard.writeText(userAddress).catch(() => {});
+      showTxToast("Address Copied", `<span translate="no">${userAddress}</span>`, null);
+    });
+
+    const loanAmountInput = document.getElementById("loanAmountInput");
+    const tenureBtns = document.querySelectorAll(".tenure-btn");
+
+    function getMaxLoanLimit() {
+      return (!activeMonthlySalaryNum || activeMonthlySalaryNum <= 0)
+        ? 0
+        : Number((activeMonthlySalaryNum * LOAN_SALARY_MULTIPLIER).toFixed(2));
+    }
+
+    function updateLoanBreakdown() {
+      const maxLoan = getMaxLoanLimit();
+      const amt = Math.max(0, parseFloat(loanAmountInput.value) || 0);
+      const months = Math.max(1, selectedMonths || 1);
+      const installment = amt > 0 ? amt / months : 0;
+      const coveragePct = activeMonthlySalaryNum > 0 ? Math.min(100, (installment / activeMonthlySalaryNum) * 100) : 0;
+      setTextIfChanged(document.getElementById("loanMonthlyInstallment"), installment.toFixed(2));
+      setTextIfChanged(document.getElementById("loanSalaryCoverage"), maxLoan > 0 ? `${coveragePct.toFixed(1)}%` : "0.0%");
+    }
+
+    function syncLoanCalculator() {
+      const maxLoan = getMaxLoanLimit();
+      setTextIfChanged(document.getElementById("loanMaxLimitDisplay"), maxLoan.toFixed(2));
+      setTextIfChanged(document.getElementById("loanRangeBadge"), MIN_LOAN_USDT.toFixed(2));
+      setTextIfChanged(document.getElementById("loanTermBadge"), selectedMonths === 1 ? "1 Month" : `${selectedMonths} Months`);
+      loanAmountInput.min = maxLoan > 0 ? String(MIN_LOAN_USDT) : "0";
+      loanAmountInput.max = String(maxLoan);
+      if (maxLoan <= 0) {
+        if (loanAmountInput.value !== "0") loanAmountInput.value = "0";
+        updateLoanBreakdown();
+        return;
+      }
+      let rawVal = parseFloat(loanAmountInput.value);
+      if (isNaN(rawVal) || rawVal < MIN_LOAN_USDT) rawVal = MIN_LOAN_USDT;
+      if (rawVal > maxLoan) rawVal = maxLoan;
+      const formattedVal = String(Number(rawVal.toFixed(2)));
+      if (loanAmountInput.value !== formattedVal) loanAmountInput.value = formattedVal;
+      updateLoanBreakdown();
+    }
+
+    loanAmountInput.addEventListener("input", () => {
+      const maxLoan = getMaxLoanLimit();
+      if (maxLoan <= 0) { loanAmountInput.value = "0"; return updateLoanBreakdown(); }
+      const rawVal = parseFloat(loanAmountInput.value);
+      if (!isNaN(rawVal) && rawVal > maxLoan) loanAmountInput.value = String(maxLoan);
+      updateLoanBreakdown();
+    });
+    loanAmountInput.addEventListener("blur", syncLoanCalculator);
+
+    tenureBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tenureBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedMonths = Number(btn.getAttribute("data-months")) || 2;
+        syncLoanCalculator();
+      });
+    });
+
+    document.getElementById("submitInstantLoanBtn").addEventListener("click", () => {
+      const banner = document.getElementById("loanComingSoonBanner");
+      banner.classList.add("show");
+      if (loanBannerTimeout) clearTimeout(loanBannerTimeout);
+      loanBannerTimeout = setTimeout(() => banner.classList.remove("show"), 8000);
+    });
+
+    async function loadDefaultTiersOnly() {
+      if (!readContract) return;
+      try {
+        const configs = await Promise.all(Array.from({ length: 14 }, (_, i) => readContract.getLevelConfig(i)));
+        const mappedTiers = configs.map((cfg, idx) => ({
+          levelIndex: BigInt(idx),
+          requiredReferrals: cfg.requiredReferrals,
+          remainingReferrals: cfg.requiredReferrals,
+          requiredActiveInvestment: cfg.requiredActiveInvestment,
+          activeInvestmentShortfall: cfg.requiredActiveInvestment,
+          monthlySalary: cfg.monthlySalary,
+          referralQualified: false, investmentQualified: false, activeTier: false
+        }));
+        activeMonthlySalaryNum = 0;
+        renderTiersAndSalary(mappedTiers, 0, 0n, 0n);
+        syncLoanCalculator();
+      } catch (_) {}
+    }
+
+    async function loadContractData() {
+      if (!readContract || !userAddress) return;
+      try {
+        const [incentiveData, rewardData] = await Promise.all([
+          readContract.checkIncentiveByAddress(userAddress),
+          readContract.checkReward(userAddress)
+        ]);
+        const res = incentiveData.result;
+        const tiers = incentiveData.tiers;
+        const eligible = rewardData.eligible || res.eligibleNow;
+        const claimableSalary = rewardData.salaryAmount > 0n ? rewardData.salaryAmount : res.unlockedMonthlySalary;
+
+        const activeTierIdx = Number(res.activeTierIndex);
+        const unlockedTierIdx = Number(res.unlockedLevelIndex);
+        const displayRank = Math.min(14, Math.max(1, (activeTierIdx > 0 ? activeTierIdx : unlockedTierIdx) + 1));
+        const rankText = getLeaderLevelText(displayRank);
+
+        const lvl1Cfg = tiers && tiers[0] ? tiers[0] : null;
+        const meetsMinRefs = lvl1Cfg ? (Boolean(lvl1Cfg.referralQualified) || BigInt(res.gen1Count) >= BigInt(lvl1Cfg.requiredReferrals)) : false;
+        const meetsMinInv = lvl1Cfg ? (Boolean(lvl1Cfg.investmentQualified) || BigInt(res.activeInvestmentAmount) >= BigInt(lvl1Cfg.requiredActiveInvestment)) : false;
+        const hasQualifiedLevel = Boolean(lvl1Cfg && lvl1Cfg.unlocked) || (meetsMinRefs && meetsMinInv) || eligible;
+
+        const parsedSalary = parseFloat(ethers.formatUnits(claimableSalary || 0n, 18));
+        activeMonthlySalaryNum = (hasQualifiedLevel && !isNaN(parsedSalary) && parsedSalary > 0) ? parsedSalary : 0;
+
+        if (rankText !== lastHeroTierText) {
+          setTextIfChanged(document.getElementById("heroTierBadge"), rankText);
+          setTextIfChanged(document.getElementById("salaryTabTierTag"), rankText);
+          lastHeroTierText = rankText;
+        }
+        setTextIfChanged(document.getElementById("claimableSalaryText"), formatUSDT(claimableSalary, 2));
+
+        const claimBtn = document.getElementById("claimSalaryBtn");
+        const claimLabel = document.getElementById("claimBtnLabel");
+        if (eligible && claimableSalary > 0n) {
+          claimBtn.disabled = false;
+          const nextHTML = `Claim Salary (<span translate="no">${formatUSDT(claimableSalary, 2)}</span> <span translate="no">USDT</span>)`;
+          if (nextHTML !== lastClaimLabelHTML) {
+            claimLabel.innerHTML = nextHTML;
+            lastClaimLabelHTML = nextHTML;
+          }
+        } else {
+          claimBtn.disabled = true;
+          if ("Claim Salary" !== lastClaimLabelHTML) {
+            claimLabel.textContent = "Claim Salary";
+            lastClaimLabelHTML = "Claim Salary";
+          }
+        }
+
+        startSmartCountdown(res.nextClaimTimestamp, res.lastClaimTimestamp);
+
+        setTextIfChanged(document.getElementById("totalClaimedVal"), formatUSDT(res.totalClaimed, 2));
+        setTextIfChanged(document.getElementById("activeSalaryRateVal"), formatUSDT(res.unlockedMonthlySalary, 2));
+        setTextIfChanged(document.getElementById("salaryCountVal"), String(
+          res.unlockedMonthlySalary > 0n ? Number(res.totalClaimed / res.unlockedMonthlySalary) : (res.totalClaimed > 0n ? 1 : 0)
+        ));
+        setTextIfChanged(document.getElementById("lastClaimDateVal"),
+          Number(res.lastClaimTimestamp) > 0 ? formatTimestampDate(res.lastClaimTimestamp) : "No Claims Yet"
+        );
+
+        setTextIfChanged(document.getElementById("teamGen1Val"), String(Number(res.gen1Count)));
+        setTextIfChanged(document.getElementById("teamActiveInvVal"), formatUSDT(res.activeInvestmentAmount, 2));
+        setTextIfChanged(document.getElementById("teamTotalInvVal"), formatUSDT(res.totalInvested, 2));
+        const selfInvEl = document.getElementById("selfInvStatusVal");
+        setTextIfChanged(selfInvEl, res.hasActiveSelfInvestment ? "Active ✓" : "Inactive");
+        selfInvEl.style.color = res.hasActiveSelfInvestment ? "var(--emerald-light)" : "#f59e0b";
+
+        renderTiersAndSalary(tiers, activeTierIdx, res.gen1Count, res.activeInvestmentAmount);
+        syncLoanCalculator();
+      } catch (_) {}
+    }
+
+    function renderTiersAndSalary(tiers, activeTierIdx, currentGen1, currentActiveInv) {
+      const signature = [
+        String(userAddress || ""), String(activeTierIdx), String(currentGen1), String(currentActiveInv),
+        ...tiers.map((t, i) => `${i}:${t.requiredReferrals}:${t.remainingReferrals}:${t.requiredActiveInvestment}:${t.activeInvestmentShortfall}:${t.monthlySalary}:${Boolean(t.activeTier)}`)
+      ].join("|");
+
+      const salaryScheduleList = document.getElementById("salaryScheduleList");
+      const teamTiersList = document.getElementById("teamTiersList");
+      if (signature === lastRenderedTiersSignature && salaryScheduleList.children.length > 0) return;
+      lastRenderedTiersSignature = signature;
+
+      salaryScheduleList.innerHTML = "";
+      teamTiersList.innerHTML = "";
+
+      tiers.forEach((tier, idx) => {
+        const tierIndex = Number(tier.levelIndex !== undefined ? tier.levelIndex : idx);
+        const rankDisplay = tierIndex + 1;
+        const levelTitle = LEADER_LEVEL_TITLES[tierIndex] || "Start Leader";
+        const reqRefs = Number(tier.requiredReferrals);
+        const remRefs = Number(tier.remainingReferrals);
+        const reqInvFormatted = formatUSDT(tier.requiredActiveInvestment, 0);
+        const remInvFormatted = formatUSDT(tier.activeInvestmentShortfall, 2);
+        const salaryFormatted = formatUSDT(tier.monthlySalary, 2);
+
+        const isReferralMet = Boolean(tier.referralQualified) || Number(currentGen1) >= reqRefs;
+        const isInvMet = Boolean(tier.investmentQualified) || BigInt(currentActiveInv) >= BigInt(tier.requiredActiveInvestment);
+        const isActive = Boolean(tier.activeTier) || (tierIndex === activeTierIdx && isReferralMet && isInvMet);
+
+        const salaryCard = document.createElement("div");
+        salaryCard.className = `tier-card ${isActive ? "active-tier" : ""}`;
+        salaryCard.innerHTML = `
+          <div class="tier-card-top">
+            <div class="tier-name-group">
+              <span class="tier-badge">Level ${rankDisplay}</span>
+              <span class="tier-title-label">${levelTitle}</span>
+              ${isActive ? `<span class="active-status-tag">Active Rate</span>` : ""}
+            </div>
+            <span class="tier-salary-tag">${salaryFormatted} <span translate="no">USDT</span> / 30d</span>
+          </div>
+          <div class="tier-metrics">
+            <div class="metric-row">
+              <div class="metric-title">Gen 1 Partners Required</div>
+              <div class="metric-val">${reqRefs} Partners</div>
+            </div>
+            <div class="metric-row">
+              <div class="metric-title">Active Volume Required</div>
+              <div class="metric-val">${reqInvFormatted} <span translate="no">USDT</span></div>
+            </div>
+          </div>
+        `;
+        salaryScheduleList.appendChild(salaryCard);
+
+        const showUpgradeBtn = isReferralMet && !isActive;
+        const teamCard = document.createElement("div");
+        teamCard.className = `tier-card ${isActive ? "active-tier" : (showUpgradeBtn ? "unlocked-tier" : "")}`;
+        teamCard.innerHTML = `
+          <div class="tier-card-top">
+            <div class="tier-name-group">
+              <span class="tier-badge">Leader Level ${rankDisplay}</span>
+              <span class="tier-title-label">${levelTitle}</span>
+              ${isActive ? `<span class="active-status-tag">Active Level</span>` : ""}
+            </div>
+            <span class="tier-salary-tag">${salaryFormatted} <span translate="no">USDT</span> / 30 Days</span>
+          </div>
+          <div class="tier-metrics">
+            <div class="metric-row">
+              <div class="metric-title">
+                <span>Gen 1 Referrals</span>
+                <span>${Number(currentGen1)} / ${reqRefs}</span>
+              </div>
+              <div class="metric-val">Target: ${reqRefs}</div>
+              <div class="metric-sub ${isReferralMet ? "done" : ""}">
+                ${isReferralMet ? "Condition Reached ✓" : `Remaining: ${remRefs} Referrals`}
+              </div>
+            </div>
+            <div class="metric-row">
+              <div class="metric-title">Active Investment</div>
+              <div class="metric-val">Target: ${reqInvFormatted} <span translate="no">USDT</span></div>
+              <div class="metric-sub ${isInvMet ? "done" : ""}">
+                ${isInvMet ? "Condition Reached ✓" : `Remaining: ${remInvFormatted} <span translate="no">USDT</span>`}
+              </div>
+            </div>
+          </div>
+          ${showUpgradeBtn ? `
+            <button type="button" class="btn-upgrade-salary" onclick="handleUpgradeTier(${tierIndex}, ${rankDisplay}, this)">
+              <span>Upgrade Salary</span>
+            </button>
+          ` : ""}
+        `;
+        teamTiersList.appendChild(teamCard);
+      });
+    }
+
+    document.getElementById("claimSalaryBtn").addEventListener("click", async () => {
+      if (!writeContract) { await initWeb3Auto(true); if (!writeContract) return; }
+      const btn = document.getElementById("claimSalaryBtn");
+      const label = document.getElementById("claimBtnLabel");
+      const prevText = label.innerHTML;
+      try {
+        btn.disabled = true;
+        label.textContent = "Processing Claim...";
+        const tx = await writeContract.claimProfit();
+        const receipt = await tx.wait();
+        showTxToast("Salary Claimed Successfully!", `Your monthly <span translate="no">USDT</span> salary has been transferred.`, receipt.hash);
+        await loadContractData();
+      } catch (err) {
+        showTxToast("Claim Notice", err?.reason || err?.shortMessage || "Transaction rejected or cycle not elapsed.", null);
+        btn.disabled = false;
+        label.innerHTML = prevText;
+      }
+    });
+
+    window.handleUpgradeTier = async function(tierIndex, rankDisplay, btnElement) {
+      if (!writeContract) { await initWeb3Auto(true); if (!writeContract) return; }
+      const prevText = btnElement.textContent;
+      try {
+        btnElement.disabled = true;
+        btnElement.textContent = `Upgrading to Leader Level ${rankDisplay}...`;
+        const tx = await writeContract.upgradeToTier(tierIndex);
+        const receipt = await tx.wait();
+        showTxToast(`Upgraded to ${getLeaderLevelText(rankDisplay)}!`, `Your monthly <span translate="no">USDT</span> salary rank has been upgraded.`, receipt.hash);
+        await loadContractData();
+      } catch (err) {
+        showTxToast("Upgrade Notice", err?.reason || err?.shortMessage || "Unable to upgrade right now.", null);
+        btnElement.disabled = false;
+        btnElement.textContent = prevText;
+      }
+    };
+
+    window.addEventListener("DOMContentLoaded", () => {
+      updateWalletStatusUI();
+      syncLoanCalculator();
+      initWeb3Auto(true);
+      setInterval(() => {
+        if (userAddress && readContract) loadContractData();
+      }, 20000);
+    });
+  </script>
+</body>
+</html>
