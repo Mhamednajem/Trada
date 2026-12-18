@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" id="html-root">
+<head>
+    <meta name="google" content="notranslate">
+    <title class="notranslate" translate="no">Explore Web3 Lonay</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="icon-512x512.png">
+    <link rel="shortcut icon" href="favicon-32x32.png" type="image/png">
+    <link rel="apple-touch-icon" sizes="180x180" href="icon-512x512.png">
+    <link rel="apple-touch-icon-precomposed" href="icon-512x512.png">
+    <link rel="manifest" href="manifest.json">
+
+    <meta name="msapplication-TileImage" content="icon-512x512.png">
+    <meta name="msapplication-TileColor" content="#050508">
+    <meta name="theme-color" content="#050508">
+
+    <meta name="application-name" content="Explore Web3 Lonay">
+    <meta name="apple-mobile-web-app-title" content="Explore Web3 Lonay">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://lonay.app">
+    <meta property="og:title" content="Explore Web3 Lonay">
+    <meta property="og:image" content="https://lonay.app/icon-512x512.png">
+    <meta property="og:image:secure_url" content="https://lonay.app/icon-512x512.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="512">
+    <meta property="og:image:height" content="512">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://lonay.app">
+    <meta name="twitter:title" content="Explore Web3 Lonay">
+    <meta name="twitter:image" content="https://lonay.app/icon-512x512.png">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/5.7.2/ethers.umd.min.js"></script>
+
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                autoDisplay: false
+            }, 'google_translate_element');
+        }
+    </script>
+    <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+    <style>
+        :root {
+            --bg-main: #06040a;
+            --bg-card: rgba(16, 10, 26, 0.88);
+            --border-color: rgba(139, 92, 246, 0.28);
+            --border-glow: rgba(0, 255, 136, 0.5);
+            --text-primary: #ffffff;
+            --text-secondary: #c4b5fd;
+            --accent-cyan: #10b981;
+            --accent-blue: #8b5cf6;
+            --accent-purple: #8b5cf6;
+            --accent-green: #00ff88;
+            --accent-dark-green: #00a859;
+            --accent-red: #ff3b5c;
+            --accent-gold: #00ff88;
+            --primary-gradient: linear-gradient(135deg, #00ff88 0%, #a855f7 50%, #8b5cf6 100%);
+            --header-bg: rgba(9, 5, 16, 0.98);
+            --header-h: 54px;
+            --purple-item-bg: rgba(139, 92, 246, 0.14);
+            --purple-item-border: rgba(168, 85, 247, 0.34);
+            --purple-item-hover-bg: linear-gradient(90deg, rgba(139, 92, 246, 0.36), rgba(168, 85, 247, 0.24));
+            --purple-item-hover-border: rgba(192, 132, 252, 0.72);
+            --purple-item-active-bg: linear-gradient(90deg, rgba(139, 92, 246, 0.44), rgba(0, 138, 72, 0.42));
+            --purple-icon-bg: linear-gradient(135deg, rgba(139, 92, 246, 0.36), rgba(168, 85, 247, 0.22));
+            --purple-icon-border: 1px solid rgba(192, 132, 252, 0.42);
+        }
+
+        html, body {
+            top: 0 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            width: 100% !important;
+            height: 100% !important;
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            overflow: hidden !important;
+            position: relative;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', 'Tajawal', sans-serif;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        img { max-width: 100%; height: auto; }
+
+        header {
+            background: linear-gradient(90deg, rgba(19, 9, 38, 0.99) 0%, rgba(6, 33, 22, 0.99) 100%);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(168, 85, 247, 0.42);
+            padding: 4px 14px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            height: var(--header-h);
+            z-index: 1000;
+            box-shadow: 0 6px 28px rgba(139, 92, 246, 0.25), 0 2px 16px rgba(0, 168, 89, 0.2);
+            transform: translateZ(0);
+            direction: ltr !important;
+        }
+
+        header.layout-rtl {
+            background: linear-gradient(270deg, rgba(19, 9, 38, 0.99) 0%, rgba(6, 33, 22, 0.99) 100%);
+            justify-content: flex-start;
+        }
+
+        .logo-box { display: flex; align-items: center; gap: 8px; flex-shrink: 0; direction: ltr; }
+        header.layout-rtl .logo-box { flex-direction: row-reverse; }
+        .logo-box img.logo-icon {
+            width: 31px; height: 31px; border-radius: 50%; object-fit: cover; display: block;
+            border: 1.5px solid #a855f7; box-shadow: 0 0 14px rgba(168, 85, 247, 0.75), 0 0 8px rgba(139, 92, 246, 0.6);
+        }
+        .logo-box span {
+            font-weight: 800; font-size: 17px; letter-spacing: 0.5px;
+            background: linear-gradient(135deg, #c084fc 0%, #34d399 100%);
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+            filter: drop-shadow(0 0 8px rgba(0, 168, 89, 0.35));
+        }
+
+        .top-menu-wrapper {
+            position: fixed !important; top: calc((var(--header-h) - 35px) / 2) !important;
+            left: 14px !important; right: auto !important; z-index: 1010; flex-shrink: 0; direction: ltr !important;
+        }
+        header.layout-rtl .top-menu-wrapper { left: auto !important; right: 14px !important; direction: rtl !important; }
+
+        .top-menu-btn {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.34), rgba(0, 168, 89, 0.28));
+            border: 1px solid rgba(168, 85, 247, 0.65); color: #5cf2a6; height: 35px; padding: 0 12px;
+            border-radius: 11px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+            min-width: 82px; font-size: 12.5px; font-weight: 800; cursor: pointer; flex-shrink: 0;
+        }
+        header.layout-rtl .top-menu-btn { direction: rtl; }
+
+        .top-menu-lines { display: inline-flex; flex-direction: column; justify-content: space-between; width: 15px; height: 11px; flex-shrink: 0; }
+        .top-menu-lines span { display: block; width: 100%; height: 1.9px; border-radius: 2px; background: linear-gradient(90deg, #c084fc, #10b981); }
+        .top-menu-label { display: inline-flex; align-items: center; justify-content: center; line-height: 1.2; color: inherit; white-space: nowrap; min-height: 16px; }
+
+        .top-menu-dropdown {
+            display: none; position: fixed !important; top: calc(var(--header-h) + 8px) !important;
+            left: 14px !important; right: auto !important; width: 326px; max-width: calc(100vw - 20px);
+            max-height: calc(100vh - var(--header-h) - 18px); overflow-y: auto; overscroll-behavior: contain;
+            -webkit-overflow-scrolling: touch;
+            background: linear-gradient(160deg, rgba(24, 12, 46, 0.99) 0%, rgba(7, 36, 24, 0.99) 100%);
+            border: 1px solid rgba(168, 85, 247, 0.55); border-radius: 16px; padding: 10px;
+            box-shadow: 0 18px 46px rgba(0, 0, 0, 0.95); z-index: 1015; flex-direction: column; gap: 6px;
+            direction: ltr !important;
+        }
+        header.layout-rtl .top-menu-dropdown { left: auto !important; right: 14px !important; direction: rtl !important; }
+        .top-menu-dropdown.open { display: flex; }
+
+        .top-menu-lang-row {
+            display: flex; align-items: center; justify-content: space-between; gap: 8px;
+            padding: 6px 8px 9px 8px; border-bottom: 1px solid rgba(168, 85, 247, 0.28); margin-bottom: 2px; position: relative;
+        }
+
+        .globe-icon-btn {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.3), rgba(0, 168, 89, 0.26));
+            border: 1px solid rgba(168, 85, 247, 0.55); color: #5cf2a6; height: 34px; padding: 0 9px;
+            border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer;
+        }
+        .globe-icon-btn img.flag-outer-img { width: 24px; height: 17px; object-fit: cover; border-radius: 3px; display: block; }
+        .globe-icon-btn i.arrow-icon { font-size: 9px; transition: transform 0.12s ease; }
+        .globe-icon-btn.active i.arrow-icon { transform: rotate(180deg); }
+
+        .country-picker-trigger {
+            flex: 1; min-width: 0; height: 34px; padding: 0 10px; border-radius: 10px;
+            border: 1px solid rgba(168, 85, 247, 0.45);
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.24), rgba(0, 168, 89, 0.2));
+            color: #e9d5ff; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; justify-content: space-between; gap: 6px; cursor: pointer;
+        }
+        .country-picker-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; }
+        header.layout-rtl .country-picker-text { text-align: right; }
+
+        .flag-dropdown-panel {
+            display: none; position: fixed !important; top: calc(var(--header-h) + 56px) !important;
+            left: 14px !important; right: auto !important;
+            background: linear-gradient(160deg, rgba(22, 11, 42, 0.99) 0%, rgba(6, 32, 21, 0.99) 100%);
+            border: 1px solid rgba(168, 85, 247, 0.6); border-radius: 16px; padding: 12px; width: 90%; max-width: 330px; max-height: 390px;
+            z-index: 1020; flex-direction: column; gap: 8px; direction: ltr !important;
+        }
+        header.layout-rtl .flag-dropdown-panel { left: auto !important; right: 14px !important; direction: rtl !important; }
+        .flag-dropdown-panel.show { display: flex; }
+
+        .flag-search-input { width: 100%; padding: 8px 12px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(168, 85, 247, 0.45); border-radius: 10px; color: #fff; font-size: 12px; outline: none; }
+        .flag-list-scroll { overflow-y: auto; max-height: 290px; display: flex; flex-direction: column; gap: 5px; }
+        .flag-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 11px; border-radius: 10px; cursor: pointer; font-size: 12px; }
+        .flag-item:hover { background: linear-gradient(90deg, rgba(139, 92, 246, 0.28), rgba(0, 168, 89, 0.28)); color: #6ef7b2; }
+        .flag-item .flag-left-group { display: flex; align-items: center; gap: 9px; }
+        .flag-item .flag-list-img { width: 24px; height: 17px; object-fit: cover; border-radius: 3px; }
+        .flag-item .lang-label { font-weight: 800; color: #5cf2a6; }
+        .flag-item .country-label { font-weight: 600; color: #d8b4fe; font-size: 11px; }
+
+        .top-menu-item, .isolated-extra-item {
+            display: flex; flex-direction: row; align-items: center; gap: 10px; width: 100%; min-height: 42px;
+            padding: 8px 11px; border-radius: 11px; border: 1px solid var(--purple-item-border);
+            background: var(--purple-item-bg); color: #e9d5ff; cursor: pointer; text-align: left; text-decoration: none;
+        }
+        header.layout-rtl .top-menu-item, header.layout-rtl .isolated-extra-item { text-align: right; }
+        .top-menu-item.active, .isolated-extra-item.active { color: #6ef7b2; background: var(--purple-item-active-bg); border-color: #10b981; }
+        .nav-svg-wrap, .isolated-extra-icon {
+            width: 26px; height: 26px; display: inline-flex; align-items: center; justify-content: center;
+            border-radius: 8px; background: var(--purple-icon-bg); border: var(--purple-icon-border); color: #5cf2a6; font-size: 13px; flex-shrink: 0;
+        }
+        .nav-label, .isolated-extra-label { font-size: 12.5px; font-weight: 800; flex: 1; min-width: 0; }
+
+        .telegram-dual-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; margin: 2px 0; }
+        .telegram-social-btn {
+            display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 46px; padding: 7px 8px;
+            border-radius: 12px; border: 1px solid rgba(56, 189, 248, 0.65);
+            background: linear-gradient(135deg, rgba(14, 116, 144, 0.42), rgba(16, 185, 129, 0.26));
+            color: #e0f2fe; text-decoration: none; font-size: 11px; font-weight: 800;
+        }
+        .telegram-social-left { display: flex; align-items: center; gap: 6px; min-width: 0; }
+        .telegram-badge-icon { width: 24px; height: 24px; border-radius: 50%; background: #0284c7; color: #fff; display: inline-flex; align-items: center; justify-content: center; }
+        .isolated-extra-block { margin-top: 6px; padding-top: 8px; border-top: 1px solid var(--purple-item-border); display: flex; flex-direction: column; gap: 6px; }
+        .isolated-arrow-badge { color: #00ff88; font-size: 12px; }
+
+        .page-section {
+            display: none; padding: 0; margin: 0; width: 100%; height: calc(100vh - var(--header-h));
+            position: absolute; top: var(--header-h); left: 0; background-color: var(--bg-main);
+        }
+        .page-section.active { display: block; }
+        .content-frame { width: 100%; height: 100%; border: none; outline: none; display: block; background: transparent; }
+
+        .section-prep-overlay {
+            display: none; position: fixed; top: var(--header-h); left: 0; right: 0; bottom: 0;
+            background: rgba(6, 4, 10, 0.94); backdrop-filter: blur(8px); z-index: 995;
+            align-items: center; justify-content: center; flex-direction: column; gap: 14px;
+        }
+        .section-prep-overlay.show { display: flex; }
+
+        .purple-blocks-stage { position: relative; width: 86px; height: 86px; display: flex; align-items: center; justify-content: center; }
+        .purple-blocks-orbit { width: 64px; height: 64px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; animation: chainBlocksOrbit 1.4s ease-in-out infinite; }
+        .purple-chain-cube { border-radius: 7px; background: linear-gradient(135deg, #c084fc 0%, #8b5cf6 58%, #6d28d9 100%); border: 1px solid rgba(233, 213, 255, 0.72); }
+        @keyframes chainBlocksOrbit { 0% { transform: rotate(0deg) scale(0.94); } 50% { transform: rotate(90deg) scale(1.06); } 100% { transform: rotate(180deg) scale(0.94); } }
+
+        .wallet-popover-backdrop, .web3-guard-modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(4, 2, 10, 0.78); z-index: 1020; align-items: center; justify-content: center; padding: 18px; }
+        .wallet-popover-backdrop.show, .web3-guard-modal-backdrop.show { display: flex; }
+        .wallet-quick-popup {
+            display: none; position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); width: 92%; max-width: 400px;
+            background: rgba(14, 8, 24, 0.99); border: 1px solid var(--border-glow); border-radius: 18px; padding: 14px; z-index: 1025; flex-direction: column; gap: 12px;
+        }
+        .wallet-quick-popup.show { display: flex; }
+        .wallet-popup-header { display: flex; align-items: center; gap: 11px; }
+        .wallet-popup-logo { width: 40px; height: 40px; border-radius: 12px; overflow: hidden; border: 1.5px solid var(--accent-green); }
+        .wallet-popup-logo img { width: 100%; height: 100%; object-fit: cover; }
+        .wallet-popup-title-group { display: flex; flex-direction: column; gap: 2px; }
+        .wallet-popup-brand { font-size: 13px; font-weight: 800; }
+        .wallet-popup-status { font-size: 11px; font-weight: 700; color: var(--accent-green); display: flex; align-items: center; gap: 6px; }
+        .wallet-status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-green); }
+        .wallet-popup-action-row { display: flex; align-items: center; gap: 10px; }
+        .wallet-popup-addr-box { flex: 1; background: rgba(255,255,255,0.05); border: 1px solid var(--border-color); padding: 9px 11px; border-radius: 11px; color: var(--accent-green); font-size: 12px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+        .wallet-popup-copy-btn { background: linear-gradient(135deg, #00ff88, #10b981); border: none; color: #06040a; padding: 9px 14px; border-radius: 11px; font-size: 12px; font-weight: 800; cursor: pointer; }
+
+        .web3-guard-modal-card { width: 100%; max-width: 390px; background: rgba(14, 8, 24, 0.99); border: 1px solid var(--border-glow); border-radius: 20px; padding: 20px 18px; display: flex; flex-direction: column; gap: 14px; text-align: center; }
+        .web3-guard-icon { width: 48px; height: 48px; margin: 0 auto; border-radius: 14px; border: 1.5px solid var(--accent-green); background: rgba(0,255,136,0.1); color: var(--accent-green); display: flex; align-items: center; justify-content: center; font-size: 20px; }
+        .web3-guard-title { font-size: 15px; font-weight: 800; }
+        .web3-guard-message { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+        .web3-guard-close-btn { background: linear-gradient(135deg, #00ff88, #10b981); border: none; color: #06040a; padding: 10px 16px; border-radius: 12px; font-size: 13px; font-weight: 800; cursor: pointer; width: 100%; }
+        .gmail-copy-box { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: rgba(255,255,255,0.06); border: 1px solid rgba(0,255,136,0.38); border-radius: 12px; padding: 10px 12px; direction: ltr; }
+        .gmail-copy-email { font-size: 13px; font-weight: 800; color: #00ff88; }
+        .gmail-copy-action-btn { background: linear-gradient(135deg, #00ff88, #10b981); border: none; color: #06040a; padding: 7px 13px; border-radius: 9px; font-size: 12px; font-weight: 800; cursor: pointer; }
+
+        #ui-status-notifier { display: none; padding: 12px 16px; border-radius: 14px; font-size: 13px; position: fixed; top: 62px; left: 50%; transform: translateX(-50%); z-index: 10000; text-align: center; font-weight: 800; width: 90%; max-width: 420px; }
+        .status-success { background: rgba(0, 230, 118, 0.98) !important; color: #050811 !important; }
+        .status-error { background: rgba(255, 20, 60, 0.98) !important; color: #fff !important; }
+
+        .goog-te-banner-frame, .goog-te-balloon-frame, #goog-gt-tt, #goog-gt-vt, .goog-te-spinner-pos, .goog-te-spinner, .goog-te-gadget-simple {
+            display: none !important; visibility: hidden !important; position: absolute !important; left: -9999px !important;
+        }
+        #google_translate_element { position: fixed !important; left: -9999px !important; top: -9999px !important; opacity: 0.01 !important; pointer-events: none !important; }
+    </style>
+</head>
+<body>
+
+    <div id="google_translate_element"></div>
+
+    <header id="main-header" class="layout-ltr">
+        <div class="logo-box notranslate" translate="no">
+            <img src="icon-512x512.png" alt="Lonay Logo" class="logo-icon notranslate" onerror="this.onerror=null;this.src='/favicon.ico';">
+            <span class="notranslate" translate="no">Lonay</span>
+        </div>
+
+        <div class="top-menu-wrapper" id="top-menu-wrapper">
+            <button type="button" class="top-menu-btn" id="top-menu-btn" onclick="toggleTopMenu(event)" aria-label="Menu">
+                <span class="top-menu-lines notranslate" translate="no"><span></span><span></span><span></span></span>
+                <span class="top-menu-label notranslate" translate="no" id="top-menu-btn-label">Menu</span>
+            </button>
+
+            <div class="top-menu-dropdown" id="top-menu-dropdown" onclick="event.stopPropagation()">
+                <div class="top-menu-lang-row">
+                    <button type="button" class="globe-icon-btn notranslate" translate="no" id="country-flag-btn" onclick="toggleFlagMenu(event)">
+                        <span id="flag-placeholder"><img class="flag-outer-img" src="https://flagcdn.com/w80/us.png" alt="US"></span>
+                        <i class="fa-solid fa-chevron-down arrow-icon"></i>
+                    </button>
+                    <button type="button" class="country-picker-trigger notranslate" translate="no" id="country-picker-trigger" onclick="toggleFlagMenu(event)">
+                        <span class="country-picker-text notranslate" translate="no" id="selected-country-label">United States</span>
+                        <i class="fa-solid fa-chevron-down" style="font-size: 10px;"></i>
+                    </button>
+                </div>
+
+                <div class="flag-dropdown-panel notranslate" translate="no" id="flag-dropdown" onclick="event.stopPropagation()">
+                    <input type="text" class="flag-search-input notranslate" translate="no" id="flag-search" placeholder="Search language or country..." oninput="filterFlags()">
+                    <div class="flag-list-scroll notranslate" translate="no" id="flag-list"></div>
+                </div>
+
+                <button type="button" class="top-menu-item active" id="nav-item-peetx" onclick="switchTab('peetx')">
+                    <span class="nav-svg-wrap"><i class="fa-solid fa-rocket"></i></span>
+                    <span class="nav-label"><span class="nav-text" data-i18n-key="project">About Project</span></span>
+                </button>
+                <button type="button" class="top-menu-item" id="nav-item-invest" onclick="switchTab('invest')">
+                    <span class="nav-svg-wrap"><i class="fa-solid fa-chart-line"></i></span>
+                    <span class="nav-label"><span class="nav-text" data-i18n-key="investment">Investment</span></span>
+                </button>
+                <button type="button" class="top-menu-item" id="nav-item-team" onclick="switchTab('team')">
+                    <span class="nav-svg-wrap"><i class="fa-solid fa-users-gear"></i></span>
+                    <span class="nav-label"><span class="nav-text" data-i18n-key="team">Team</span></span>
+                </button>
+                <button type="button" class="top-menu-item" id="nav-item-salary" onclick="switchTab('salary')">
+                    <span class="nav-svg-wrap"><i class="fa-solid fa-sack-dollar"></i></span>
+                    <span class="nav-label"><span class="nav-text" data-i18n-key="monthlySalary">Monthly Salary</span></span>
+                </button>
+                <button type="button" class="top-menu-item" id="nav-item-referrals" onclick="switchTab('referrals')">
+                    <span class="nav-svg-wrap"><i class="fa-solid fa-hand-holding-dollar"></i></span>
+                    <span class="nav-label"><span class="nav-text" data-i18n-key="financialSharing">Financial Sharing</span></span>
+                </button>
+                <button type="button" class="top-menu-item" id="nav-item-wallet" onclick="openWalletFromMenu()">
+                    <span class="nav-svg-wrap"><i class="fa-solid fa-wallet"></i></span>
+                    <span class="nav-label"><span class="nav-text" data-i18n-key="wallet">Wallet</span></span>
+                </button>
+
+                <div class="telegram-dual-row notranslate" translate="no">
+                    <a href="https://t.me/Lonay31" target="_blank" rel="noopener noreferrer" class="telegram-social-btn" onclick="closeTopMenu()">
+                        <span class="telegram-social-left"><span class="telegram-badge-icon"><i class="fa-brands fa-telegram"></i></span><span class="telegram-social-label" data-telegram-key="projectGroup">Project Group</span></span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                    <a href="https://t.me/Lonay30" target="_blank" rel="noopener noreferrer" class="telegram-social-btn" onclick="closeTopMenu()">
+                        <span class="telegram-social-left"><span class="telegram-badge-icon"><i class="fa-brands fa-telegram"></i></span><span class="telegram-social-label" data-telegram-key="projectChannel">Project Channel</span></span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+
+                <div class="isolated-extra-block notranslate" translate="no">
+                    <button type="button" class="isolated-extra-item" id="nav-item-regestr" onclick="switchTab('regestr')">
+                        <span class="isolated-extra-icon"><i class="fa-solid fa-user-plus"></i></span>
+                        <span class="isolated-extra-label"><span class="extra-i18n-text" data-extra-key="howToRegister">How to Register for the Project</span></span>
+                        <span class="isolated-arrow-badge"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                    </button>
+                    <button type="button" class="isolated-extra-item" id="nav-item-on" onclick="switchTab('on')">
+                        <span class="isolated-extra-icon"><i class="fa-solid fa-link"></i></span>
+                        <span class="isolated-extra-label"><span class="extra-i18n-text" data-extra-key="lonayBlockchainGuide">Lonay and Blockchain Overview</span></span>
+                        <span class="isolated-arrow-badge"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                    </button>
+                    <button type="button" class="isolated-extra-item" id="nav-item-paper" onclick="switchTab('paper')">
+                        <span class="isolated-extra-icon"><i class="fa-solid fa-file-lines"></i></span>
+                        <span class="isolated-extra-label"><span class="extra-i18n-text" data-extra-key="whitePaper">Project White Paper</span></span>
+                        <span class="isolated-arrow-badge"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                    </button>
+                    <button type="button" class="isolated-extra-item" id="nav-item-daily" onclick="switchTab('daily')">
+                        <span class="isolated-extra-icon"><i class="fa-solid fa-coins"></i></span>
+                        <span class="isolated-extra-label"><span class="extra-i18n-text" data-extra-key="profitSources">Project Revenue Sources</span></span>
+                        <span class="isolated-arrow-badge"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                    </button>
+                    <button type="button" class="isolated-extra-item" onclick="openExternalGithub()">
+                        <span class="isolated-extra-icon"><i class="fa-brands fa-github"></i></span>
+                        <span class="isolated-extra-label"><span class="extra-i18n-text" data-extra-key="githubRepo">GitHub Repository</span></span>
+                        <span class="isolated-arrow-badge"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                    </button>
+                    <button type="button" class="isolated-extra-item" onclick="openGmailModal()">
+                        <span class="isolated-extra-icon"><i class="fa-solid fa-envelope"></i></span>
+                        <span class="isolated-extra-label"><span class="extra-i18n-text" data-extra-key="gmailSupport">Technical Support via Gmail</span></span>
+                        <span class="isolated-arrow-badge"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="section-prep-overlay notranslate" translate="no" id="section-prep-overlay">
+        <div class="purple-blocks-stage">
+            <div class="purple-blocks-orbit">
+                <span class="purple-chain-cube"></span><span class="purple-chain-cube"></span>
+                <span class="purple-chain-cube"></span><span class="purple-chain-cube"></span>
+            </div>
+        </div>
+    </div>
+
+    <div id="ui-status-notifier" class="notranslate" translate="no"></div>
+
+    <div class="web3-guard-modal-backdrop notranslate" translate="no" id="web3-guard-modal" onclick="closeWeb3GuardModal()">
+        <div class="web3-guard-modal-card" id="web3-guard-modal-card" onclick="event.stopPropagation()">
+            <div class="web3-guard-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <div class="web3-guard-title" id="web3-guard-title">Web3 Browser Required</div>
+            <div class="web3-guard-message" id="web3-guard-message">Please open the project link only inside Web3 browsers of all decentralized wallets.</div>
+            <button type="button" class="web3-guard-close-btn" id="web3-guard-close-btn" onclick="closeWeb3GuardModal()">OK</button>
+        </div>
+    </div>
+
+    <div class="web3-guard-modal-backdrop notranslate" translate="no" id="gmail-support-modal" onclick="closeGmailModal()">
+        <div class="web3-guard-modal-card" id="gmail-support-modal-card" onclick="event.stopPropagation()">
+            <div class="web3-guard-icon"><i class="fa-solid fa-envelope"></i></div>
+            <div class="web3-guard-title" id="gmail-modal-title">Official Support Account</div>
+            <div class="gmail-copy-box">
+                <span class="gmail-copy-email" id="official-support-email">lonay@gmail.com</span>
+                <button type="button" class="gmail-copy-action-btn" onclick="copySupportEmail()"><i class="fa-regular fa-copy"></i> <span id="gmail-copy-btn-label">Copy</span></button>
+            </div>
+            <div class="web3-guard-message" id="gmail-modal-message">Copy it and contact us anytime directly.</div>
+            <button type="button" class="web3-guard-close-btn" id="gmail-modal-close-btn" onclick="closeGmailModal()">Close</button>
+        </div>
+    </div>
+
+    <section class="page-section active" id="section-peetx"><iframe src="PeetX.html" class="content-frame" id="iframe-peetx" onload="handleIframeLoad(this, 'peetx')"></iframe></section>
+    <section class="page-section" id="section-invest"><iframe src="invest.html" class="content-frame" id="iframe-invest" onload="handleIframeLoad(this, 'invest')"></iframe></section>
+    <section class="page-section" id="section-team"><iframe src="team.html" class="content-frame" id="iframe-team" onload="handleIframeLoad(this, 'team')"></iframe></section>
+    <section class="page-section" id="section-salary"><iframe src="LonayRewardBridge.html" class="content-frame" id="iframe-salary" onload="handleIframeLoad(this, 'salary')"></iframe></section>
+    <section class="page-section" id="section-referrals"><iframe src="go5550.html" class="content-frame" id="iframe-referrals" onload="handleIframeLoad(this, 'referrals')"></iframe></section>
+    <section class="page-section" id="section-daily"><iframe src="Daily.html" class="content-frame" id="iframe-daily" onload="handleIframeLoad(this, 'daily')"></iframe></section>
+    <section class="page-section" id="section-regestr"><iframe src="regestr.html" class="content-frame" id="iframe-regestr" onload="handleIframeLoad(this, 'regestr')"></iframe></section>
+    <section class="page-section" id="section-on"><iframe src="on.html" class="content-frame" id="iframe-on" onload="handleIframeLoad(this, 'on')"></iframe></section>
+    <section class="page-section" id="section-paper"><iframe src="paper.html" class="content-frame" id="iframe-paper" onload="handleIframeLoad(this, 'paper')"></iframe></section>
+
+    <div class="wallet-popover-backdrop" id="wallet-popover-backdrop" onclick="closeWalletPopup()"></div>
+    <div class="wallet-quick-popup" id="wallet-quick-popup">
+        <div class="wallet-popup-header">
+            <div class="wallet-popup-logo"><img src="icon-512x512.png" alt="Lonay Wallet Logo"></div>
+            <div class="wallet-popup-title-group">
+                <span class="wallet-popup-brand">Lonay Web3</span>
+                <span class="wallet-popup-status" id="wallet-popup-status-text"><span class="wallet-status-dot"></span><span id="wallet-popup-status-label">Connect</span></span>
+            </div>
+        </div>
+        <div class="wallet-popup-action-row">
+            <div class="wallet-popup-addr-box"><i class="fa-solid fa-wallet"></i><span id="wallet-popup-addr-value">0x...</span></div>
+            <button type="button" class="wallet-popup-copy-btn" id="wallet-popup-copy-btn" onclick="handleWalletPopupAction()"><i class="fa-solid fa-link" id="wallet-popup-action-icon"></i> <span id="wallet-popup-copy-label">Connect</span></button>
+        </div>
+    </div>
+
+    <script>
+        const SUPPORT_EMAIL_DISPLAY = 'lonay@gmail.com';
+        const SUPPORT_EMAIL_FULL = 'lonay2031@gmail.com';
+        const BNB_CHAIN_ID = '0x38';
+        const RTL_LANGS = new Set(['ar', 'fa', 'ur', 'he', 'ps', 'sd', 'ug', 'dv', 'yi']);
+
+        let sessionState = {
+            walletConnected: false,
+            walletAddress: null,
+            currentLang: 'en',
+            currentCountry: 'US',
+            currentCountryName: 'United States',
+            activeTabId: 'peetx',
+            switchToken: 0
+        };
+
+        // إدارة دورة ترجمة القسم: 6 ثواني تفعيل -> 5 ثواني توقف -> تكرار
+        const sectionTranslateCycle = {
+            timerId: null,
+            pulseId: null,
+            activeTabId: null,
+            isActiveWindow: false
+        };
+
+        const MENU_LOCALIZED_LABELS = {
+            en: { menu: "Menu", project: "About Project", investment: "Investment", team: "Team", monthlySalary: "Monthly Salary", financialSharing: "Financial Sharing", profitSources: "Project Revenue Sources", wallet: "Wallet" },
+            ar: { menu: "القائمة", project: "حول المشروع", investment: "الاستثمار", team: "الفريق", monthlySalary: "راتبي شهري", financialSharing: "المشاركة المالية", profitSources: "مصادر أرباح المشروع", wallet: "المحفظة" }
+        };
+        const TELEGRAM_LABELS = {
+            en: { projectGroup: "Project Group", projectChannel: "Project Channel" },
+            ar: { projectGroup: "مجموعة المشروع", projectChannel: "قناة المشروع" }
+        };
+        const ISOLATED_EXTRA_LABELS = {
+            en: { githubRepo: "GitHub Repository", lonayBlockchainGuide: "Lonay and Blockchain Overview", howToRegister: "How to Register for the Project", whitePaper: "Project White Paper", profitSources: "Project Revenue Sources", gmailSupport: "Technical Support via Gmail" },
+            ar: { githubRepo: "مستودع جيت هاب", lonayBlockchainGuide: "شرح لوناي والبلوكجين", howToRegister: "كيف التسجيل في المشروع", whitePaper: "الورقة البيضاء للمشروع", profitSources: "مصادر أرباح المشروع", gmailSupport: "تواصل عبر Gmail للدعم الفني" }
+        };
+        const MODAL_SUPPORT_I18N = {
+            en: { gmailTitle: "Official Support Account", gmailCopy: "Copy", gmailMessage: "Copy it and contact us anytime directly.", gmailClose: "Close", emailCopied: "Email copied successfully!" },
+            ar: { gmailTitle: "حساب الدعم الرسمي", gmailCopy: "نسخ", gmailMessage: "انسخه وتواصل معنا مباشرة في أي وقت.", gmailClose: "إغلاق", emailCopied: "تم نسخ البريد الإلكتروني بنجاح!" }
+        };
+        const WALLET_I18N_BY_LANG = {
+            en: { connect: "Connect", connected: "Connected", copyAddress: "Copy Address", copiedMsg: "Address copied successfully!", web3RequiredTitle: "Web3 Browser Required", web3RequiredMsg: "Please open the project link only inside Web3 browsers.", okBtn: "OK", networkError: "Please switch to BNB Smart Chain network." },
+            ar: { connect: "اتصال", connected: "متصل", copyAddress: "نسخ العنوان", copiedMsg: "تم نسخ العنوان بنجاح!", web3RequiredTitle: "مطلوب متصفح Web3", web3RequiredMsg: "يرجى فتح رابط المشروع داخل متصفح Web3 فقط.", okBtn: "حسناً", networkError: "يرجى التبديل إلى شبكة BNB Smart Chain." }
+        };
+        const COUNTRIES_LIST = [
+            {code:"US", flagCode:"us", langName:"English", countryName:"United States", lang:"en"},
+            {code:"IQ", flagCode:"iq", langName:"العربية", countryName:"Iraq", lang:"ar"},
+            {code:"SA", flagCode:"sa", langName:"العربية", countryName:"Saudi Arabia", lang:"ar"},
+            {code:"AE", flagCode:"ae", langName:"العربية", countryName:"United Arab Emirates", lang:"ar"},
+            {code:"EG", flagCode:"eg", langName:"العربية", countryName:"Egypt", lang:"ar"},
+            {code:"TR", flagCode:"tr", langName:"Türkçe", countryName:"Turkey", lang:"tr"},
+            {code:"DE", flagCode:"de", langName:"Deutsch", countryName:"Germany", lang:"de"},
+            {code:"FR", flagCode:"fr", langName:"Français", countryName:"France", lang:"fr"},
+            {code:"RU", flagCode:"ru", langName:"Русский", countryName:"Russia", lang:"ru"},
+            {code:"CN", flagCode:"cn", langName:"简体中文", countryName:"China", lang:"zh-CN"}
+        ];
+
+        let notifierTimer = null;
+        let lastMenuInteractionTime = 0;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            captureReferrerFromUrl();
+            buildFlagDropdownList();
+            loadSavedOrInitialLang();
+            bindWeb3Events();
+            silentCheckExistingWallet();
+
+            document.addEventListener('pointerdown', (e) => {
+                if (Date.now() - lastMenuInteractionTime < 350) return;
+                const menuWrapper = document.getElementById('top-menu-wrapper');
+                const flagPanel = document.getElementById('flag-dropdown');
+                if (menuWrapper && menuWrapper.contains(e.target)) return;
+                if (flagPanel && flagPanel.contains(e.target)) return;
+                closeTopMenu();
+            });
+        });
+
+        function getCurrentTargetLang() {
+            return sessionState.currentLang || localStorage.getItem('lonay_saved_lang') || 'en';
+        }
+        function isRtlLanguage(langCode) {
+            return RTL_LANGS.has(String(langCode || '').toLowerCase().split('-')[0]);
+        }
+        function getWalletTexts(lang) {
+            return WALLET_I18N_BY_LANG[lang] || WALLET_I18N_BY_LANG[(lang||'en').split('-')[0]] || WALLET_I18N_BY_LANG.en;
+        }
+        function getSupportModalTexts(lang) {
+            return MODAL_SUPPORT_I18N[lang] || MODAL_SUPPORT_I18N[(lang||'en').split('-')[0]] || MODAL_SUPPORT_I18N.en;
+        }
+
+        function applyDocumentDirection(langCode) {
+            const isRtl = isRtlLanguage(langCode);
+            const dir = isRtl ? 'rtl' : 'ltr';
+            document.documentElement.setAttribute('lang', langCode || 'en');
+            document.documentElement.setAttribute('dir', dir);
+            document.body.setAttribute('dir', dir);
+            const header = document.getElementById('main-header');
+            if (header) {
+                header.classList.toggle('layout-rtl', isRtl);
+                header.classList.toggle('layout-ltr', !isRtl);
+            }
+        }
+
+        function applyMenuAndItemsTranslation(langCode) {
+            const lang = langCode || 'en';
+            applyDocumentDirection(lang);
+            const dict = MENU_LOCALIZED_LABELS[lang] || MENU_LOCALIZED_LABELS.en;
+            const tg = TELEGRAM_LABELS[lang] || TELEGRAM_LABELS.en;
+            const ex = ISOLATED_EXTRA_LABELS[lang] || ISOLATED_EXTRA_LABELS.en;
+            const sup = getSupportModalTexts(lang);
+
+            const menuBtn = document.getElementById('top-menu-btn-label');
+            if (menuBtn) menuBtn.textContent = dict.menu;
+            document.querySelectorAll('.nav-text[data-i18n-key]').forEach(el => {
+                const k = el.getAttribute('data-i18n-key');
+                if (dict[k]) el.textContent = dict[k];
+            });
+            document.querySelectorAll('.telegram-social-label[data-telegram-key]').forEach(el => {
+                const k = el.getAttribute('data-telegram-key');
+                if (tg[k]) el.textContent = tg[k];
+            });
+            document.querySelectorAll('.extra-i18n-text[data-extra-key]').forEach(el => {
+                const k = el.getAttribute('data-extra-key');
+                if (ex[k]) el.textContent = ex[k];
+            });
+            document.getElementById('gmail-modal-title').textContent = sup.gmailTitle;
+            document.getElementById('gmail-copy-btn-label').textContent = sup.gmailCopy;
+            document.getElementById('gmail-modal-message').textContent = sup.gmailMessage;
+            document.getElementById('gmail-modal-close-btn').textContent = sup.gmailClose;
+        }
+
+        function updateGoogleTranslateCookie(langCode) {
+            const target = langCode || 'en';
+            const host = window.location.hostname;
+            if (target === 'en') {
+                document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+                if (host) document.cookie = `googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; domain=${host};`;
+            } else {
+                document.cookie = `googtrans=/en/${target}; path=/;`;
+                if (host) document.cookie = `googtrans=/en/${target}; path=/; domain=${host};`;
+            }
+        }
+
+        function triggerGoogleCombo(doc, langCode) {
+            if (!doc) return false;
+            const combo = doc.querySelector('.goog-te-combo');
+            if (!combo) return false;
+            let val = langCode;
+            if (combo.options && combo.options.length) {
+                const exact = Array.from(combo.options).find(o => o.value === langCode);
+                const prefix = Array.from(combo.options).find(o => o.value && o.value.startsWith(langCode.split('-')[0]));
+                if (exact) val = exact.value;
+                else if (prefix) val = prefix.value;
+            }
+            if (combo.value !== val) combo.value = val;
+            combo.dispatchEvent(new Event('change', { bubbles: true }));
+            return true;
+        }
+
+        function protectUsdt(doc) {
+            if (!doc || !doc.body) return;
+            const walker = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT);
+            let node;
+            while ((node = walker.nextNode())) {
+                if ((node.nodeValue || '').trim() === 'USDT' && node.parentElement) {
+                    node.parentElement.classList.add('notranslate');
+                    node.parentElement.setAttribute('translate', 'no');
+                }
+            }
+        }
+
+        function applyDirectionToIframe(frame, langCode) {
+            if (!frame) return;
+            const dir = isRtlLanguage(langCode) ? 'rtl' : 'ltr';
+            try {
+                const doc = frame.contentDocument || frame.contentWindow.document;
+                if (doc && doc.documentElement) {
+                    doc.documentElement.setAttribute('lang', langCode);
+                    doc.documentElement.setAttribute('dir', dir);
+                    if (doc.body) doc.body.setAttribute('dir', dir);
+                }
+            } catch (e) {}
+        }
+
+        // تمرير وتفعيل ترجمة جوجل على القسم الحالي (يُستدعى فوراً عند الضغط وخلال نافذة الـ 6 ثواني)
+        function runGoogleTranslatePass(tabId, langCode) {
+            if (!langCode || langCode === 'en') return;
+            updateGoogleTranslateCookie(langCode);
+
+            // 1. ترجمة الصفحة الأم
+            triggerGoogleCombo(document, langCode);
+
+            // 2. ترجمة الـ iframe وإرسال إشارة تمرير/تحديث
+            const frame = document.getElementById(`iframe-${tabId}`);
+            if (!frame) return;
+
+            applyDirectionToIframe(frame, langCode);
+
+            if (frame.contentWindow) {
+                frame.contentWindow.postMessage({
+                    type: 'LONAY_TRANSLATE',
+                    lang: langCode,
+                    dir: isRtlLanguage(langCode) ? 'rtl' : 'ltr',
+                    preserveExemptions: ['USDT'],
+                    forcePass: true
+                }, '*');
+            }
+
+            try {
+                const fDoc = frame.contentDocument || frame.contentWindow.document;
+                if (fDoc) {
+                    fDoc.cookie = `googtrans=/en/${langCode}; path=/;`;
+                    protectUsdt(fDoc);
+                    triggerGoogleCombo(fDoc, langCode);
+
+                    // تمرير خفيف ذهاب وإياب لتحفيز محرك ترجمة جوجل على النصوص المتأخرة
+                    const win = frame.contentWindow;
+                    if (win && win.scrollY !== undefined) {
+                        const origY = win.scrollY;
+                        win.scrollTo(0, origY + 1);
+                        setTimeout(() => { try { win.scrollTo(0, origY); } catch (e) {} }, 60);
+                    }
+                }
+            } catch (e) {}
+        }
+
+        function stopSectionTranslateCycle() {
+            if (sectionTranslateCycle.timerId) {
+                clearTimeout(sectionTranslateCycle.timerId);
+                sectionTranslateCycle.timerId = null;
+            }
+            if (sectionTranslateCycle.pulseId) {
+                clearInterval(sectionTranslateCycle.pulseId);
+                sectionTranslateCycle.pulseId = null;
+            }
+            sectionTranslateCycle.isActiveWindow = false;
+            sectionTranslateCycle.activeTabId = null;
+        }
+
+        // دورة 6 ثواني مفعلة -> 5 ثواني متوقفة -> ترجع تشتغل
+        function startSectionTranslateCycle(tabId, langCode) {
+            stopSectionTranslateCycle();
+            if (!langCode || langCode === 'en') return;
+
+            sectionTranslateCycle.activeTabId = tabId;
+
+            const startActive6sWindow = () => {
+                if (sessionState.activeTabId !== tabId || getCurrentTargetLang() !== langCode) {
+                    stopSectionTranslateCycle();
+                    return;
+                }
+                sectionTranslateCycle.isActiveWindow = true;
+                runGoogleTranslatePass(tabId, langCode);
+
+                // نبضات داخل الـ 6 ثواني لضمان التقاط أي نص يتأخر مع النت الضعيف
+                sectionTranslateCycle.pulseId = setInterval(() => {
+                    if (sessionState.activeTabId !== tabId || !sectionTranslateCycle.isActiveWindow) return;
+                    runGoogleTranslatePass(tabId, langCode);
+                }, 1200);
+
+                // بعد 6 ثواني: إيقاف التفعيل لمدة 5 ثواني
+                sectionTranslateCycle.timerId = setTimeout(() => {
+                    if (sectionTranslateCycle.pulseId) {
+                        clearInterval(sectionTranslateCycle.pulseId);
+                        sectionTranslateCycle.pulseId = null;
+                    }
+                    sectionTranslateCycle.isActiveWindow = false;
+
+                    if (sessionState.activeTabId !== tabId) return;
+
+                    // بعد 5 ثواني توقف: إعادة التشغيل
+                    sectionTranslateCycle.timerId = setTimeout(() => {
+                        startActive6sWindow();
+                    }, 5000);
+                }, 6000);
+            };
+
+            startActive6sWindow();
+        }
+
+        function handleIframeLoad(frame, tabId) {
+            const lang = getCurrentTargetLang();
+            applyDirectionToIframe(frame, lang);
+            if (tabId === sessionState.activeTabId && lang !== 'en') {
+                runGoogleTranslatePass(tabId, lang);
+                startSectionTranslateCycle(tabId, lang);
+            }
+        }
+
+        function switchTab(targetTabId) {
+            closeTopMenu();
+            closeWalletPopup();
+            stopSectionTranslateCycle();
+
+            const lang = getCurrentTargetLang();
+            applyMenuAndItemsTranslation(lang);
+
+            document.querySelectorAll('.top-menu-item, .isolated-extra-item').forEach(i => i.classList.remove('active'));
+            const nav = document.getElementById(`nav-item-${targetTabId}`);
+            if (nav) nav.classList.add('active');
+
+            const token = ++sessionState.switchToken;
+            const overlay = document.getElementById('section-prep-overlay');
+            if (overlay) overlay.classList.add('show');
+
+            // 1. كبل تمرير ترجمة جوجل على القسم المستهدف لحظة الضغط
+            const targetFrame = document.getElementById(`iframe-${targetTabId}`);
+            if (targetFrame) applyDirectionToIframe(targetFrame, lang);
+            runGoogleTranslatePass(targetTabId, lang);
+
+            // 2. تأخير ثانية واحدة (1000ms) ثم فتح القسم
+            setTimeout(() => {
+                if (token !== sessionState.switchToken) return;
+
+                document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+                sessionState.activeTabId = targetTabId;
+
+                const sec = document.getElementById(`section-${targetTabId}`);
+                if (sec) sec.classList.add('active');
+                if (overlay) overlay.classList.remove('show');
+
+                // 3. تشغيل دورة: 6 ثواني ترجمة جوجل مفعلة -> 5 ثواني توقف -> إعادة تشغيل
+                runGoogleTranslatePass(targetTabId, lang);
+                startSectionTranslateCycle(targetTabId, lang);
+            }, 1000);
+        }
+
+        function selectCountryLanguage(countryCode, langCode, flagCode, countryName) {
+            closeFlagMenu();
+            sessionState.currentCountry = countryCode;
+            sessionState.currentCountryName = countryName;
+            sessionState.currentLang = langCode;
+
+            localStorage.setItem('lonay_saved_country', countryCode);
+            localStorage.setItem('lonay_saved_country_name', countryName);
+            localStorage.setItem('lonay_saved_lang', langCode);
+            if (flagCode) localStorage.setItem('lonay_saved_flag', flagCode);
+
+            updateCountryFlagUI(flagCode || countryCode);
+            document.getElementById('selected-country-label').textContent = countryName;
+            applyMenuAndItemsTranslation(langCode);
+            syncWalletPopupDisplay();
+            updateGoogleTranslateCookie(langCode);
+
+            runGoogleTranslatePass(sessionState.activeTabId, langCode);
+            startSectionTranslateCycle(sessionState.activeTabId, langCode);
+        }
+
+        function loadSavedOrInitialLang() {
+            const savedCountry = localStorage.getItem('lonay_saved_country') || 'US';
+            const savedCountryName = localStorage.getItem('lonay_saved_country_name') || 'United States';
+            const savedLang = localStorage.getItem('lonay_saved_lang') || 'en';
+            const savedFlag = localStorage.getItem('lonay_saved_flag') || 'us';
+
+            sessionState.currentCountry = savedCountry;
+            sessionState.currentCountryName = savedCountryName;
+            sessionState.currentLang = savedLang;
+
+            updateCountryFlagUI(savedFlag);
+            document.getElementById('selected-country-label').textContent = savedCountryName;
+            applyMenuAndItemsTranslation(savedLang);
+            syncWalletPopupDisplay();
+            updateGoogleTranslateCookie(savedLang);
+            startSectionTranslateCycle(sessionState.activeTabId, savedLang);
+        }
+
+        function buildFlagDropdownList() {
+            const list = document.getElementById('flag-list');
+            if (!list) return;
+            list.innerHTML = '';
+            COUNTRIES_LIST.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'flag-item';
+                div.setAttribute('data-search', `${item.langName} ${item.countryName} ${item.lang}`.toLowerCase());
+                div.onclick = (e) => {
+                    e.stopPropagation();
+                    lastMenuInteractionTime = Date.now();
+                    selectCountryLanguage(item.code, item.lang, item.flagCode, item.countryName);
+                };
+                div.innerHTML = `<span class="flag-left-group"><img class="flag-list-img" src="https://flagcdn.com/w80/${item.flagCode}.png" alt="${item.code}"><span class="lang-label">${item.langName}</span></span><span class="country-label">${item.countryName}</span>`;
+                list.appendChild(div);
+            });
+        }
+        function toggleFlagMenu(e) { e.stopPropagation(); lastMenuInteractionTime = Date.now(); document.getElementById('flag-dropdown').classList.toggle('show'); }
+        function closeFlagMenu() { document.getElementById('flag-dropdown').classList.remove('show'); }
+        function filterFlags() {
+            const q = document.getElementById('flag-search').value.toLowerCase();
+            document.querySelectorAll('.flag-item').forEach(i => i.style.display = i.getAttribute('data-search').includes(q) ? 'flex' : 'none');
+        }
+        function toggleTopMenu(e) { e.stopPropagation(); lastMenuInteractionTime = Date.now(); closeWalletPopup(); document.getElementById('top-menu-dropdown').classList.toggle('open'); }
+        function closeTopMenu() { closeFlagMenu(); document.getElementById('top-menu-dropdown').classList.remove('open'); }
+        function updateCountryFlagUI(code) { document.getElementById('flag-placeholder').innerHTML = `<img class="flag-outer-img" src="https://flagcdn.com/w80/${code.split('-')[0].toLowerCase()}.png" alt="${code}">`; }
+        function openExternalGithub() { closeTopMenu(); window.open('https://github.com/lonay2031/Lonay', '_blank', 'noopener,noreferrer'); }
+        function openGmailModal() { closeTopMenu(); document.getElementById('official-support-email').textContent = SUPPORT_EMAIL_DISPLAY; document.getElementById('gmail-support-modal').classList.add('show'); }
+        function closeGmailModal() { document.getElementById('gmail-support-modal').classList.remove('show'); }
+        function copySupportEmail() { navigator.clipboard?.writeText(SUPPORT_EMAIL_FULL); showInternalNotification(getSupportModalTexts(getCurrentTargetLang()).emailCopied, 'success'); }
+        function openWalletFromMenu() { closeTopMenu(); toggleWalletPopup(); }
+        function toggleWalletPopup() { closeTopMenu(); syncWalletPopupDisplay(); document.getElementById('wallet-quick-popup').classList.toggle('show'); document.getElementById('wallet-popover-backdrop').classList.toggle('show'); }
+        function closeWalletPopup() { document.getElementById('wallet-quick-popup').classList.remove('show'); document.getElementById('wallet-popover-backdrop').classList.remove('show'); }
+        function closeWeb3GuardModal() { document.getElementById('web3-guard-modal').classList.remove('show'); }
+        function showInternalNotification(msg, type = 'error') {
+            const n = document.getElementById('ui-status-notifier');
+            n.textContent = msg; n.className = type === 'success' ? 'status-success notranslate' : 'status-error notranslate'; n.style.display = 'block';
+            clearTimeout(notifierTimer); notifierTimer = setTimeout(() => n.style.display = 'none', 4000);
+        }
+        function captureReferrerFromUrl() {
+            const m = window.location.pathname.match(/\/ref\/(0x[a-fA-F0-9]{40})/);
+            if (m) localStorage.setItem('lonay_referrer', m[1]);
+        }
+        function getStoredReferrer() { return localStorage.getItem('lonay_referrer') || '0x0000000000000000000000000000000000000000'; }
+        function getWeb3Provider() { return window.ethereum || window.trustwallet?.ethereum || window.BinanceChain || null; }
+        function bindWeb3Events() {
+            const p = getWeb3Provider();
+            if (!p?.on) return;
+            p.on('accountsChanged', (a) => a?.length ? updateConnectedWalletState(a[0]) : resetWalletState());
+        }
+        async function silentCheckExistingWallet() {
+            const p = getWeb3Provider();
+            if (!p?.request) return;
+            try {
+                const a = await p.request({ method: 'eth_accounts' });
+                if (a?.length && (await p.request({ method: 'eth_chainId' })) === BNB_CHAIN_ID) updateConnectedWalletState(a[0]);
+            } catch (e) {}
+        }
+        function updateConnectedWalletState(addr) { sessionState.walletConnected = true; sessionState.walletAddress = addr; syncWalletPopupDisplay(); }
+        function resetWalletState() { sessionState.walletConnected = false; sessionState.walletAddress = null; syncWalletPopupDisplay(); }
+        function syncWalletPopupDisplay() {
+            const w = getWalletTexts(getCurrentTargetLang());
+            const addrEl = document.getElementById('wallet-popup-addr-value');
+            const stEl = document.getElementById('wallet-popup-status-label');
+            const btnEl = document.getElementById('wallet-popup-copy-label');
+            if (sessionState.walletConnected && sessionState.walletAddress) {
+                addrEl.textContent = sessionState.walletAddress.slice(0, 6) + '...' + sessionState.walletAddress.slice(-4);
+                stEl.textContent = w.connected; btnEl.textContent = w.copyAddress;
+            } else { addrEl.textContent = '0x...'; stEl.textContent = w.connect; btnEl.textContent = w.connect; }
+        }
+        function handleWalletPopupAction() {
+            if (sessionState.walletConnected) { navigator.clipboard?.writeText(sessionState.walletAddress); showInternalNotification(getWalletTexts(getCurrentTargetLang()).copiedMsg, 'success'); closeWalletPopup(); }
+            else { const p = getWeb3Provider(); if (!p?.request) { document.getElementById('web3-guard-modal').classList.add('show'); return; } p.request({ method: 'eth_requestAccounts' }).then(a => a?.length && updateConnectedWalletState(a[0])).catch(() => {}); }
+        }
+    </script>
+</body>
+</html>
