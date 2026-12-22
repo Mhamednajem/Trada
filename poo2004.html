@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>شراء مستثمرين</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.4/ethers.umd.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: linear-gradient(135deg, #2d0b5a 0%, #4c1d95 45%, #065f46 100%);
+      color: #f8fafc;
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: rgba(17, 12, 34, 0.82);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      border-radius: 20px;
+      padding: 24px 20px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      gap: 10px;
+    }
+    .badge {
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: #6ee7b7;
+      direction: ltr;
+    }
+    .badge.err {
+      background: rgba(239, 68, 68, 0.18);
+      border-color: rgba(248, 113, 113, 0.45);
+      color: #fca5a5;
+    }
+    .balance-box {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(167, 139, 250, 0.25);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .balance-label { font-size: 13px; color: #c4b5fd; }
+    .balance-val { font-size: 18px; font-weight: 700; color: #34d399; direction: ltr; }
+    .field { margin-bottom: 15px; }
+    label { display: block; font-size: 14px; margin-bottom: 7px; color: #e2e8f0; }
+    input {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      background: rgba(10, 6, 24, 0.7);
+      color: #ffffff;
+      font-size: 16px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input:focus { border-color: #34d399; }
+    .btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 13px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #052e16;
+      background: linear-gradient(90deg, #34d399, #10b981);
+      transition: transform 0.1s, opacity 0.2s;
+      margin-top: 6px;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-connect {
+      background: linear-gradient(90deg, #a78bfa, #34d399);
+      margin-bottom: 14px;
+      color: #0f172a;
+    }
+    .status {
+      margin-top: 14px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      text-align: center;
+      display: none;
+    }
+    .status.show { display: block; }
+    .status.error { background: rgba(239, 68, 68, 0.18); border: 1px solid rgba(248, 113, 113, 0.45); color: #fecaca; }
+    .status.info { background: rgba(139, 92, 246, 0.2); border: 1px solid rgba(167, 139, 250, 0.45); color: #ddd6fe; }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 400px;
+      background: linear-gradient(135deg, #065f46, #3b0764);
+      border: 1px solid #34d399;
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      display: none;
+      z-index: 1000;
+      text-align: center;
+    }
+    .toast.show { display: block; }
+    .toast-title { font-size: 16px; font-weight: 700; color: #6ee7b7; margin-bottom: 12px; }
+    .toast-actions { display: flex; gap: 10px; }
+    .toast-actions a, .toast-actions button {
+      flex: 1;
+      padding: 10px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      text-align: center;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-scan { background: #10b981; color: #052e16; }
+    .btn-close { background: rgba(255, 255, 255, 0.14); color: #ffffff; }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="top-bar">
+      <div style="font-weight:700; font-size:17px;">شراء مستثمرين</div>
+      <div id="walletBadge" class="badge">غير متصل</div>
+    </div>
+
+    <button id="connectBtn" class="btn btn-connect" style="display:none;">ربط المحفظة</button>
+
+    <div class="balance-box">
+      <span class="balance-label">رصيد USDT</span>
+      <span id="usdtBalance" class="balance-val">0.00</span>
+    </div>
+
+    <div class="field">
+      <label for="amountInput">مبلغ USDT</label>
+      <input id="amountInput" type="text" inputmode="decimal" autocomplete="off" placeholder="1" />
+    </div>
+
+    <div class="field">
+      <label for="walletsInput">عدد المحافظ (1 - 50)</label>
+      <input id="walletsInput" type="text" inputmode="numeric" autocomplete="off" placeholder="1" />
+    </div>
+
+    <button id="execBtn" class="btn">تنفيذ</button>
+
+    <div id="statusBox" class="status"></div>
+  </div>
+
+  <div id="successToast" class="toast">
+    <div class="toast-title">تمت العملية بنجاح</div>
+    <div class="toast-actions">
+      <a id="bscLink" href="#" target="_blank" rel="noopener" class="btn-scan">BscScan</a>
+      <button id="closeToastBtn" class="btn-close">إلغاء</button>
+    </div>
+  </div>
+
+  <script>
+    const ALLOWED_WALLET = "0x6ca5A057BB4D1c42C4D1B4f7653A0Ee4C7Bd35d2".toLowerCase();
+    const CONTRACT_ADDRESS = "0x05Ec551881F5B2a7e06baeAf04a70b4110DAE8aA";
+    const USDT_ADDRESS = "0x55d398326f99059fF775485246999027B3197955";
+    const REFERRER_ADDRESS = "0x076da0DAD5a2bB9b8eEd76d463d6F87009567cF1";
+    const BSC_CHAIN_ID_HEX = "0x38";
+    const ONE_USDT_WEI = 1000000000000000000n;
+
+    const CONTRACT_ABI = [
+      {
+        "inputs": [
+          { "internalType": "uint256", "name": "totalAmount", "type": "uint256" },
+          { "internalType": "uint256", "name": "walletCount", "type": "uint256" },
+          { "internalType": "address", "name": "referrer", "type": "address" }
+        ],
+        "name": "invest",
+        "outputs": [],
+        "stateMutability": "nonpayable",
+        "type": "function"
+      }
+    ];
+
+    const USDT_ABI = [
+      "function balanceOf(address account) view returns (uint256)",
+      "function allowance(address owner, address spender) view returns (uint256)",
+      "function approve(address spender, uint256 amount) returns (bool)"
+    ];
+
+    let provider, signer, userAddress, usdtContract, mainContract;
+    let toastTimer = null;
+
+    const walletBadge = document.getElementById("walletBadge");
+    const connectBtn = document.getElementById("connectBtn");
+    const usdtBalanceEl = document.getElementById("usdtBalance");
+    const amountInput = document.getElementById("amountInput");
+    const walletsInput = document.getElementById("walletsInput");
+    const execBtn = document.getElementById("execBtn");
+    const statusBox = document.getElementById("statusBox");
+    const successToast = document.getElementById("successToast");
+    const bscLink = document.getElementById("bscLink");
+    const closeToastBtn = document.getElementById("closeToastBtn");
+
+    function showStatus(msg, type = "info") {
+      statusBox.textContent = msg;
+      statusBox.className = `status show ${type}`;
+    }
+
+    function hideStatus() {
+      statusBox.className = "status";
+      statusBox.textContent = "";
+    }
+
+    function showSuccess(txHash) {
+      if (toastTimer) clearTimeout(toastTimer);
+      bscLink.href = `https://bscscan.com/tx/${txHash}`;
+      successToast.classList.add("show");
+      toastTimer = setTimeout(() => {
+        successToast.classList.remove("show");
+      }, 9000);
+    }
+
+    closeToastBtn.addEventListener("click", () => {
+      if (toastTimer) clearTimeout(toastTimer);
+      successToast.classList.remove("show");
+    });
+
+    function normalizeDecimalInput(value) {
+      return value.trim().replace(",", ".");
+    }
+
+    amountInput.addEventListener("input", () => {
+      let v = amountInput.value.replace(",", ".");
+      v = v.replace(/[^0-9.]/g, "");
+      const parts = v.split(".");
+      if (parts.length > 2) {
+        v = parts[0] + "." + parts.slice(1).join("");
+      }
+      if (amountInput.value !== v) {
+        amountInput.value = v;
+      }
+    });
+
+    walletsInput.addEventListener("input", () => {
+      const v = walletsInput.value.replace(/[^0-9]/g, "");
+      if (walletsInput.value !== v) {
+        walletsInput.value = v;
+      }
+    });
+
+    async function ensureBSC() {
+      const chainId = await window.ethereum.request({ method: "eth_chainId" });
+      if (chainId !== BSC_CHAIN_ID_HEX) {
+        try {
+          await window.ethereum.request({
+            method: "wallet_switchEthereumChain",
+            params: [{ chainId: BSC_CHAIN_ID_HEX }]
+          });
+        } catch (err) {
+          if (err.code === 4902) {
+            await window.ethereum.request({
+              method: "wallet_addEthereumChain",
+              params: [{
+                chainId: BSC_CHAIN_ID_HEX,
+                chainName: "BNB Smart Chain",
+                nativeCurrency: { name: "BNB", symbol: "BNB", decimals: 18 },
+                rpcUrls: ["https://bsc-dataseed.binance.org/"],
+                blockExplorerUrls: ["https://bscscan.com"]
+              }]
+            });
+          } else {
+            throw err;
+          }
+        }
+      }
+    }
+
+    async function refreshBalance() {
+      if (!usdtContract || !userAddress) return 0n;
+      const bal = await usdtContract.balanceOf(userAddress);
+      const formatted = Number(ethers.formatUnits(bal, 18));
+      usdtBalanceEl.textContent = formatted.toLocaleString("en-US", { maximumFractionDigits: 2 });
+      return bal;
+    }
+
+    async function connectWallet() {
+      if (!window.ethereum) {
+        showStatus("افتح الصفحة من متصفح محفظة Web3", "error");
+        return;
+      }
+      try {
+        hideStatus();
+        await ensureBSC();
+        const accounts = await window.ethereum.request({ method: "eth_requestAccounts" });
+        if (!accounts || !accounts.length) return;
+
+        userAddress = accounts[0];
+        if (userAddress.toLowerCase() !== ALLOWED_WALLET) {
+          walletBadge.textContent = "محفظة غير مخوّلة";
+          walletBadge.classList.add("err");
+          execBtn.disabled = true;
+          showStatus("هذه المحفظة غير مخوّلة للعقد", "error");
+          return;
+        }
+
+        provider = new ethers.BrowserProvider(window.ethereum);
+        signer = await provider.getSigner();
+        usdtContract = new ethers.Contract(USDT_ADDRESS, USDT_ABI, signer);
+        mainContract = new ethers.Contract(CONTRACT_ADDRESS, CONTRACT_ABI, signer);
+
+        walletBadge.textContent = `${userAddress.slice(0, 6)}...${userAddress.slice(-4)}`;
+        walletBadge.classList.remove("err");
+        connectBtn.style.display = "none";
+        execBtn.disabled = false;
+
+        await refreshBalance();
+      } catch (e) {
+        connectBtn.style.display = "block";
+        showStatus("فشل الاتصال بالمحفظة أو الشبكة", "error");
+      }
+    }
+
+    connectBtn.addEventListener("click", connectWallet);
+
+    execBtn.addEventListener("click", async () => {
+      try {
+        hideStatus();
+        if (!signer || !userAddress) {
+          await connectWallet();
+          if (!signer) return;
+        }
+        if (userAddress.toLowerCase() !== ALLOWED_WALLET) {
+          showStatus("هذه المحفظة غير مخوّلة للعقد", "error");
+          return;
+        }
+
+        const rawAmount = normalizeDecimalInput(amountInput.value);
+        const rawWallets = walletsInput.value.trim();
+
+        if (!/^\d+(\.\d+)?$/.test(rawAmount)) {
+          showStatus("أدخل مبلغ USDT صحيح", "error");
+          return;
+        }
+        const walletCount = Number(rawWallets);
+        if (!/^\d+$/.test(rawWallets) || walletCount < 1 || walletCount > 50) {
+          showStatus("عدد المحافظ يجب أن يكون من 1 إلى 50", "error");
+          return;
+        }
+
+        let amountWei;
+        try {
+          amountWei = ethers.parseUnits(rawAmount, 18);
+        } catch {
+          showStatus("صيغة المبلغ غير صالحة", "error");
+          return;
+        }
+
+        if (amountWei < ONE_USDT_WEI) {
+          showStatus("الحد الأدنى للمبلغ 1 USDT", "error");
+          return;
+        }
+
+        const minRequiredWei = BigInt(walletCount) * ONE_USDT_WEI;
+        if (amountWei <= minRequiredWei) {
+          showStatus("المبلغ يجب أن يكون أكبر من عدد المحافظ", "error");
+          return;
+        }
+
+        await ensureBSC();
+
+        const bal = await refreshBalance();
+        if (bal < amountWei) {
+          showStatus("رصيد USDT غير كافٍ", "error");
+          return;
+        }
+
+        execBtn.disabled = true;
+
+        const currentAllowance = await usdtContract.allowance(userAddress, CONTRACT_ADDRESS);
+        if (currentAllowance < amountWei) {
+          showStatus("يرجى توقيع السماح بالمبلغ المحدد...", "info");
+          const approveTx = await usdtContract.approve(CONTRACT_ADDRESS, amountWei);
+          await approveTx.wait();
+        }
+
+        showStatus("يرجى توقيع معاملة الاستثمار...", "info");
+        const tx = await mainContract.invest(amountWei, walletCount, REFERRER_ADDRESS);
+        const receipt = await tx.wait();
+
+        hideStatus();
+        showSuccess(receipt.hash);
+        await refreshBalance();
+      } catch (err) {
+        const msg = err?.shortMessage || err?.reason || "تم إلغاء المعاملة أو حدث خطأ";
+        showStatus(msg, "error");
+      } finally {
+        execBtn.disabled = false;
+      }
+    });
+
+    window.addEventListener("load", () => {
+      connectWallet();
+      if (window.ethereum) {
+        window.ethereum.on("accountsChanged", () => window.location.reload());
+        window.ethereum.on("chainChanged", () => window.location.reload());
+      }
+    });
+  </script>
+</body>
+</html>
