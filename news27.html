@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lunay News</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #080511;
+            --card: #120d22;
+            --card-2: #18112d;
+            --border: #2c1e52;
+            --purple: #8b5cf6;
+            --purple-hi: #a855f7;
+            --green: #10b981;
+            --green-hi: #34d399;
+            --text: #f5f5f9;
+            --muted: #9ca3af;
+            --danger: #ef4444;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        html, body {
+            width: 100%;
+            min-height: 100dvh;
+            background: var(--bg);
+            background-image:
+                radial-gradient(circle at 12% 10%, rgba(139,92,246,0.22), transparent 42%),
+                radial-gradient(circle at 88% 85%, rgba(16,185,129,0.16), transparent 42%);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        header {
+            position: sticky; top: 0; z-index: 200;
+            width: 100%;
+            background: rgba(12,8,24,0.95); backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border); padding: 10px 14px;
+        }
+        .hdr-wrap {
+            width: 100%;
+            display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        }
+        .hdr-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+        .hdr-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+        .menu-btn, .back-btn {
+            width: 38px; height: 38px; border-radius: 10px;
+            border: 1px solid var(--border); background: var(--card);
+            color: var(--text); font-size: 1.05rem; cursor: pointer;
+            display: inline-flex; align-items: center; justify-content: center;
+            text-decoration: none;
+            transition: 0.2s;
+            flex-shrink: 0;
+        }
+        .menu-btn:hover, .back-btn:hover {
+            border-color: var(--purple-hi);
+            background: var(--card-2);
+        }
+        .back-btn {
+            display: none;
+            color: var(--green-hi);
+            border-color: rgba(52, 211, 153, 0.45);
+        }
+        .back-btn.show {
+            display: inline-flex;
+        }
+
+        .support-btn {
+            width: 38px; height: 38px; border-radius: 10px;
+            border: 1px solid var(--purple-hi);
+            background: linear-gradient(135deg, rgba(139,92,246,0.28), rgba(168,85,247,0.18));
+            color: #d8b4fe; font-size: 1.08rem;
+            display: inline-flex; align-items: center; justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 0 12px rgba(168,85,247,0.35);
+            transition: 0.2s;
+        }
+        .support-btn:hover {
+            background: var(--purple-hi);
+            color: #fff;
+            transform: translateY(-1px);
+            box-shadow: 0 0 16px rgba(168,85,247,0.6);
+        }
+
+        .brand {
+            display: flex; align-items: center; gap: 10px;
+            font-size: 1.24rem; font-weight: 800;
+            background: linear-gradient(90deg, var(--purple-hi), var(--green-hi));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            white-space: nowrap;
+        }
+        .brand img { width: 32px; height: 32px; border-radius: 10px; object-fit: cover; border: 1px solid var(--green); }
+
+        .drawer-backdrop {
+            position: fixed; inset: 0; z-index: 400;
+            background: rgba(0,0,0,0.62); backdrop-filter: blur(4px);
+            display: none;
+        }
+        .drawer-backdrop.open { display: block; }
+        .left-drawer {
+            position: fixed; top: 0; left: 0; bottom: 0; z-index: 500;
+            width: 280px; max-width: 85vw;
+            background: var(--card); border-right: 1px solid var(--border);
+            transform: translateX(-100%); transition: transform 0.24s ease;
+            display: flex; flex-direction: column; padding: 18px 14px; gap: 10px;
+        }
+        .left-drawer.open { transform: translateX(0); }
+        .drawer-head {
+            display: flex; align-items: center; justify-content: space-between;
+            padding-bottom: 12px; border-bottom: 1px solid var(--border);
+        }
+        .drawer-close {
+            background: none; border: none; color: var(--muted); font-size: 1.2rem; cursor: pointer;
+        }
+        .drawer-nav-btn {
+            width: 100%; text-align: left; padding: 12px 14px; border-radius: 12px;
+            border: 1px solid var(--border); background: var(--card-2); color: var(--text);
+            font-weight: 800; font-size: 0.94rem; cursor: pointer;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .drawer-nav-btn.active {
+            background: linear-gradient(90deg, rgba(139,92,246,0.3), rgba(16,185,129,0.22));
+            border-color: var(--green-hi); color: #fff;
+        }
+        .drawer-sync {
+            margin-top: 4px; padding: 12px 14px; border-radius: 12px;
+            background: rgba(0,0,0,0.28); border: 1px solid var(--border);
+            font-size: 0.82rem; color: var(--muted);
+        }
+        .drawer-sync strong { display: block; color: var(--green-hi); font-size: 0.95rem; margin-top: 4px; }
+
+        main { width: 100%; min-height: calc(100dvh - 61px); margin: 0; padding: 0; }
+
+        #news-view { width: 100%; max-width: none; margin: 0; }
+
+        .post-card {
+            width: 100%;
+            background: var(--card); border-bottom: 1px solid var(--border);
+            margin-bottom: 10px; overflow: hidden;
+        }
+        .post-hdr {
+            display: flex; align-items: center; gap: 10px; padding: 12px 16px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .post-hdr img { width: 32px; height: 32px; border-radius: 9px; object-fit: cover; border: 1px solid var(--green); }
+        .post-hdr .brand-name { font-weight: 800; font-size: 0.95rem; }
+
+        .post-media { width: 100%; background: #090614; }
+        .post-media img { width: 100%; height: auto; max-height: 62dvh; object-fit: cover; display: block; }
+
+        .post-actions { padding: 10px 16px 4px; display: flex; align-items: center; gap: 18px; }
+        .act-btn {
+            background: none; border: none; color: var(--text); font-size: 1.15rem;
+            cursor: pointer; display: inline-flex; align-items: center; gap: 7px;
+            transition: transform 0.15s ease;
+        }
+        .act-btn:active { transform: scale(1.12); }
+        .act-btn span { font-size: 0.88rem; color: var(--muted); font-weight: 700; }
+        .act-btn.liked, .act-btn.liked span { color: var(--danger); }
+
+        .post-body { padding: 6px 16px 16px; }
+        .post-title { font-size: 1.08rem; font-weight: 800; line-height: 1.5; margin-bottom: 6px; }
+        .post-excerpt {
+            font-size: 0.92rem; color: var(--muted); line-height: 1.8;
+            display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+        }
+        .post-excerpt.open {
+            display: block; -webkit-line-clamp: unset; overflow: visible;
+            color: var(--text);
+        }
+        .post-excerpt.open p { margin-bottom: 10px; }
+
+        .meta-bar {
+            margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.07);
+            display: flex; align-items: center; justify-content: space-between; gap: 10px;
+        }
+        .more-inline-btn {
+            background: none; border: none;
+            color: var(--green-hi); font-weight: 800; font-size: 0.85rem; cursor: pointer;
+        }
+        .source-inline {
+            display: inline-flex; align-items: center; gap: 7px;
+            font-size: 0.84rem; color: var(--purple-hi); font-weight: 800;
+            text-decoration: none;
+        }
+        .source-inline:hover { color: var(--green-hi); }
+
+        .status-line { text-align: center; padding: 18px; color: var(--green-hi); font-size: 0.86rem; font-weight: 700; }
+
+        #markets-view { display: none; width: 100%; }
+        #markets-view.active { display: block; }
+
+        .coin-stats {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            background: var(--card); border-bottom: 1px solid var(--border);
+        }
+        .stat-box {
+            padding: 12px 16px; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border);
+        }
+        .stat-box small { color: var(--muted); display: block; font-size: 0.74rem; }
+        .stat-box strong { color: var(--green-hi); font-size: 0.98rem; }
+
+        .tv-big {
+            width: 100%; height: 68dvh; min-height: 460px; background: #07050f; border-bottom: 1px solid var(--border);
+        }
+        .tv-big iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+        .ideas-box {
+            background: var(--card-2); border-bottom: 1px solid var(--border); padding: 14px 16px;
+        }
+        .ideas-box h4 { margin-bottom: 10px; color: var(--green-hi); font-size: 0.95rem; }
+        .idea-form { display: flex; gap: 8px; }
+        .idea-input {
+            flex: 1; background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+            border-radius: 10px; padding: 9px 12px; color: #fff; font-size: 0.86rem; outline: none;
+        }
+        .idea-send {
+            background: var(--green); color: #07050f; border: none;
+            padding: 0 18px; border-radius: 10px; font-weight: 800; cursor: pointer;
+        }
+        .idea-status { font-size: 0.84rem; color: var(--green-hi); font-weight: 700; margin-top: 8px; min-height: 22px; }
+        .idea-status.err { color: var(--danger); }
+
+        .picker-box {
+            background: var(--card); padding: 14px 16px; border-bottom: 1px solid var(--border);
+        }
+        .picker-label { display: block; font-weight: 800; margin-bottom: 10px; color: var(--green-hi); }
+        .coin-trigger {
+            width: 100%; display: flex; align-items: center; justify-content: space-between;
+            padding: 12px 14px; border-radius: 14px;
+            background: var(--card-2); border: 1px solid var(--purple);
+            color: #fff; font-weight: 800; font-size: 0.95rem; cursor: pointer;
+        }
+        .coin-trigger-left { display: flex; align-items: center; gap: 10px; }
+        .coin-trigger img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; }
+
+        .coins-grid {
+            display: none; margin-top: 12px;
+            grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px;
+            max-height: 360px; overflow-y: auto;
+        }
+        .coins-grid.open { display: grid; }
+        .coin-tile {
+            display: flex; align-items: center; justify-content: space-between; gap: 8px;
+            padding: 10px 12px; border-radius: 12px;
+            background: var(--card-2); border: 1px solid var(--border);
+            cursor: pointer; transition: 0.15s;
+        }
+        .coin-tile:hover, .coin-tile.active {
+            border-color: var(--green-hi); background: rgba(139,92,246,0.22);
+        }
+        .coin-tile-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+        .coin-tile img { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+        .coin-tile-name { font-size: 0.84rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .coin-tile-sym { font-size: 0.72rem; color: var(--muted); }
+        .up { color: var(--green-hi); font-weight: 700; font-size: 0.78rem; }
+        .down { color: var(--danger); font-weight: 700; font-size: 0.78rem; }
+
+        .toast {
+            position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+            background: var(--purple); color: #fff; padding: 9px 18px; border-radius: 25px;
+            font-size: 0.84rem; font-weight: 700; opacity: 0; transition: 0.3s; z-index: 9999; pointer-events: none;
+        }
+        .toast.show { opacity: 1; bottom: 28px; }
+    </style>
+</head>
+<body>
+
+    <div class="drawer-backdrop" id="drawer-backdrop" onclick="toggleDrawer(false)"></div>
+    <aside class="left-drawer" id="left-drawer">
+        <div class="drawer-head">
+            <div class="brand">
+                <img src="bh20.png" alt="Lunay News" onerror="this.style.display='none'">
+                <span>Lunay News</span>
+            </div>
+            <button class="drawer-close" onclick="toggleDrawer(false)" aria-label="Close menu">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <button class="drawer-nav-btn active" id="nav-news" onclick="switchTab('news'); toggleDrawer(false);">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </button>
+
+        <button class="drawer-nav-btn" id="nav-markets" onclick="switchTab('markets'); toggleDrawer(false);">
+            <i class="fa-solid fa-chart-line"></i>
+            <span>Markets</span>
+        </button>
+
+        <div class="drawer-sync">
+            <span>Last updated</span>
+            <strong id="drawer-sync-time">--</strong>
+            <small id="drawer-sync-date">--</small>
+        </div>
+    </aside>
+
+    <header>
+        <div class="hdr-wrap">
+            <div class="hdr-left">
+                <a class="back-btn" id="header-back-btn" href="index.html" aria-label="Back to Home" title="Back to Home">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </a>
+                <button class="menu-btn" onclick="toggleDrawer(true)" aria-label="Open menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div class="brand">
+                    <img src="bh20.png" alt="Lunay News" onerror="this.style.display='none'">
+                    <span>Lunay News</span>
+                </div>
+            </div>
+            <div class="hdr-right">
+                <a class="support-btn" href="bot.html?view=support" aria-label="Support" title="Support">
+                    <i class="fa-solid fa-headset"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="news-view">
+            <div id="feed-container"></div>
+            <div class="status-line" id="feed-status">Loading live feed...</div>
+        </section>
+
+        <section id="markets-view">
+            <div class="coin-stats">
+                <div class="stat-box"><small>Asset</small><strong id="c-name">Bitcoin (BTC)</strong></div>
+                <div class="stat-box"><small>Price</small><strong id="c-price">--</strong></div>
+                <div class="stat-box"><small>24h Change</small><strong id="c-chg">--</strong></div>
+                <div class="stat-box"><small>24h Volume</small><strong id="c-vol">--</strong></div>
+                <div class="stat-box"><small>Market Cap</small><strong id="c-cap">--</strong></div>
+            </div>
+
+            <div class="tv-big">
+                <iframe id="tv-iframe" src="https://s.tradingview.com/widgetembed/?frameElementId=tv_0&symbol=BINANCE%3ABTCUSDT&interval=60&theme=dark&style=1&timezone=UTC"></iframe>
+            </div>
+
+            <div class="ideas-box">
+                <h4>Trader Notes</h4>
+                <form class="idea-form" onsubmit="sendTraderNote(event)">
+                    <input type="text" id="idea-input" class="idea-input" placeholder="Share a note for the selected asset..." required>
+                    <button class="idea-send" type="submit">Send</button>
+                </form>
+                <div class="idea-status" id="idea-status"></div>
+            </div>
+
+            <div class="picker-box">
+                <span class="picker-label">Select Coin</span>
+                <button type="button" class="coin-trigger" onclick="toggleCoinsGrid()">
+                    <span class="coin-trigger-left">
+                        <img id="sel-logo" src="https://assets.coingecko.com/coins/images/1/large/bitcoin.png" alt="BTC">
+                        <span id="sel-trigger-text">Bitcoin (BTC)</span>
+                    </span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="coins-grid" id="coins-grid"></div>
+            </div>
+        </section>
+    </main>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        const LOGO_URL = 'bh20.png';
+        let allPosts = [];
+        let seenLinks = new Set();
+        let renderedCount = 0;
+        let waveCounter = Date.now() % 1000;
+        let isBusy = false;
+        let coinsData = [];
+        let selectedCoinId = 'bitcoin';
+        let marketsLoaded = false;
+        let lastUpdateDate = new Date(Date.now() - 2 * 60 * 1000);
+
+        const PROFANITY_PATTERNS = [
+            /\b(fuck|shit|bitch|asshole|bastard|dick|pussy|whore|slut|cunt|retard|idiot|moron)\b/i,
+            /\b(merde|putain|salope|connard|encule|batard)\b/i,
+            /\b(puta|cabron|mierda|pendejo|gilipollas|imbecil)\b/i,
+            /\b(orospu|siktir|pic|amk|aq|yarrak|kahpe)\b/i,
+            /\b(scheisse|arschloch|fotze|wichser|hurensohn)\b/i,
+            /\b(сука|блять|хуй|пизда|мудак|долбоеб)\b/i
+        ];
+
+        function hasProfanity(text) {
+            const norm = (text || '')
+                .toLowerCase()
+                .replace(/[._\-*@#0-9]/g, '');
+            return PROFANITY_PATTERNS.some(rx => rx.test(text) || rx.test(norm));
+        }
+
+        function isBlockedOrErrorText(text) {
+            const t = (text || '').toLowerCase();
+            return /error\s*40[1349]|403\s*forbidden|401\s*unauthorized|just a moment|url source|markdown content|performing security verification|protect against malicious bots|enable javascript and cookies|access denied|cloudflare/i.test(t);
+        }
+
+        const SOURCES_100 = [
+            { name: 'Bitcoin Magazine', url: 'https://bitcoinmagazine.com/.rss/full/', prio: 1 },
+            { name: 'Bitcoin News', url: 'https://news.bitcoin.com/feed/', prio: 1 },
+            { name: 'Bitcoinist', url: 'https://bitcoinist.com/feed/', prio: 1 },
+            { name: 'BTC Times', url: 'https://www.btctimes.com/rss', prio: 1 },
+            { name: 'Bitcoin Archive', url: 'https://bitcoinarchive.org/feed', prio: 1 },
+            { name: 'Bitcoin Optech', url: 'https://bitcoinops.org/en/newsletters/feed.xml', prio: 1 },
+            { name: 'Bitcoiner Today', url: 'https://bitcoiner.today/feed/', prio: 1 },
+            { name: 'CoinDesk Bitcoin', url: 'https://www.coindesk.com/arc/outboundfeeds/rss/?tag=bitcoin', prio: 1 },
+            { name: 'Cointelegraph Bitcoin', url: 'https://cointelegraph.com/rss/tag/bitcoin', prio: 1 },
+            { name: 'NewsBTC Bitcoin', url: 'https://www.newsbtc.com/category/bitcoin/feed/', prio: 1 },
+            { name: 'CoinTelegraph', url: 'https://cointelegraph.com/rss', prio: 2 },
+            { name: 'CoinDesk', url: 'https://www.coindesk.com/arc/outboundfeeds/rss/', prio: 2 },
+            { name: 'NewsBTC', url: 'https://www.newsbtc.com/feed/', prio: 2 },
+            { name: 'AMBCrypto', url: 'https://ambcrypto.com/feed/', prio: 2 },
+            { name: 'U.Today', url: 'https://u.today/rss', prio: 2 },
+            { name: 'BeInCrypto', url: 'https://beincrypto.com/feed/', prio: 2 },
+            { name: 'CryptoSlate', url: 'https://cryptoslate.com/feed/', prio: 2 },
+            { name: 'The Block', url: 'https://www.theblock.co/rss.xml', prio: 2 },
+            { name: 'Decrypt', url: 'https://decrypt.co/feed', prio: 2 },
+            { name: 'Bankless', url: 'https://www.bankless.com/feed', prio: 2 },
+            { name: 'The Defiant', url: 'https://thedefiant.io/feed', prio: 2 },
+            { name: 'Blockworks', url: 'https://blockworks.co/feed', prio: 2 },
+            { name: 'DL News', url: 'https://www.dlnews.com/arc/outboundfeeds/rss/', prio: 2 },
+            { name: 'CoinGape', url: 'https://coingape.com/feed/', prio: 2 },
+            { name: 'CryptoPotato', url: 'https://cryptopotato.com/feed/', prio: 2 },
+            { name: 'Watcher Guru', url: 'https://watcher.guru/news/feed', prio: 2 },
+            { name: 'DailyHodl', url: 'https://dailyhodl.com/feed/', prio: 2 },
+            { name: 'ZyCrypto', url: 'https://zycrypto.com/feed/', prio: 2 },
+            { name: 'CryptoNews', url: 'https://cryptonews.com/news/feed/', prio: 2 },
+            { name: 'CryptoBriefing', url: 'https://cryptobriefing.com/feed/', prio: 2 },
+            { name: 'Protos', url: 'https://protos.com/feed/', prio: 2 },
+            { name: 'CoinJournal', url: 'https://coinjournal.net/feed/', prio: 2 },
+            { name: 'CryptoRank News', url: 'https://cryptorank.io/news/feed', prio: 2 },
+            { name: 'Forkast', url: 'https://forkast.news/feed/', prio: 2 },
+            { name: 'Blockonomi', url: 'https://blockonomi.com/feed/', prio: 2 },
+            { name: 'TokenPost', url: 'https://www.tokenpost.com/rss', prio: 2 },
+            { name: 'CoinEdition', url: 'https://coinedition.com/feed/', prio: 2 },
+            { name: 'CryptoTicker', url: 'https://cryptoticker.io/en/feed', prio: 2 },
+            { name: 'CoinMarketCap Blog', url: 'https://coinmarketcap.com/academy/feed', prio: 2 },
+            { name: 'CoinGecko Blog', url: 'https://www.coingecko.com/en/blog/feed', prio: 2 },
+            { name: 'Ethereum Foundation', url: 'https://blog.ethereum.org/feed.xml', prio: 3 },
+            { name: 'Solana News', url: 'https://solana.com/news/rss.xml', prio: 3 },
+            { name: 'Arbitrum Blog', url: 'https://research.arbitrum.io/latest.rss', prio: 3 },
+            { name: 'Optimism Blog', url: 'https://www.optimism.io/blog/rss.xml', prio: 3 },
+            { name: 'Polygon Blog', url: 'https://polygon.technology/blog/rss.xml', prio: 3 },
+            { name: 'Avalanche Blog', url: 'https://www.avax.network/blog/rss.xml', prio: 3 },
+            { name: 'Chainlink Blog', url: 'https://blog.chain.link/rss/', prio: 3 },
+            { name: 'Uniswap Blog', url: 'https://blog.uniswap.org/rss.xml', prio: 3 },
+            { name: 'Aave News', url: 'https://aave.com/blog/rss.xml', prio: 3 },
+            { name: 'MakerDAO Blog', url: 'https://blog.makerdao.com/feed', prio: 3 },
+            { name: 'Cosmos Blog', url: 'https://blog.cosmos.network/feed', prio: 3 },
+            { name: 'Polkadot Blog', url: 'https://polkadot.network/blog/rss.xml', prio: 3 },
+            { name: 'Near Protocol', url: 'https://near.org/blog/rss.xml', prio: 3 },
+            { name: 'Sui Blog', url: 'https://blog.sui.io/rss.xml', prio: 3 },
+            { name: 'Aptos Blog', url: 'https://aptosfoundation.org/currents/rss.xml', prio: 3 },
+            { name: 'Starknet Blog', url: 'https://starknet.io/feed/', prio: 3 },
+            { name: 'zkSync Blog', url: 'https://zksync.io/rss.xml', prio: 3 },
+            { name: 'Base Blog', url: 'https://base.mirror.xyz/feed/atom', prio: 3 },
+            { name: 'Safe Global', url: 'https://safe.global/blog/rss.xml', prio: 3 },
+            { name: 'Gnosis Chain', url: 'https://blog.gnosischain.com/rss.xml', prio: 3 },
+            { name: 'Curve Finance', url: 'https://news.curve.fi/feed', prio: 3 },
+            { name: 'Balancer Blog', url: 'https://medium.com/feed/balancer-protocol', prio: 3 },
+            { name: 'Lido Finance', url: 'https://blog.lido.fi/rss/', prio: 3 },
+            { name: 'EigenLayer Blog', url: 'https://www.eigenlayer.xyz/blog/rss.xml', prio: 3 },
+            { name: 'Celestia Blog', url: 'https://blog.celestia.org/rss/', prio: 3 },
+            { name: 'Stacks Blog', url: 'https://stacks.org/feed', prio: 3 },
+            { name: 'Cardano Blog', url: 'https://www.cardano.org/news/rss.xml', prio: 3 },
+            { name: 'Tezos Blog', url: 'https://tezos.com/news/rss.xml', prio: 3 },
+            { name: 'Filecoin Blog', url: 'https://filecoin.io/blog/rss.xml', prio: 3 },
+            { name: 'Arweave News', url: 'https://arwiki.arweave.dev/feed.xml', prio: 3 },
+            { name: 'Web3 Foundation', url: 'https://medium.com/feed/web3foundation', prio: 3 },
+            { name: 'Messari Research', url: 'https://messari.io/rss', prio: 3 },
+            { name: 'Delphi Digital', url: 'https://members.delphidigital.io/feed', prio: 3 },
+            { name: 'Galaxy Research', url: 'https://www.galaxy.com/insights/rss.xml', prio: 3 },
+            { name: 'a16z Crypto', url: 'https://a16zcrypto.com/feed/', prio: 3 },
+            { name: 'Paradigm Blog', url: 'https://www.paradigm.xyz/feed.xml', prio: 3 },
+            { name: 'Coinbase Blog', url: 'https://www.coinbase.com/blog/rss', prio: 3 },
+            { name: 'Kraken Blog', url: 'https://blog.kraken.com/feed', prio: 3 },
+            { name: 'Binance Research', url: 'https://research.binance.com/en/rss.xml', prio: 3 },
+            { name: 'OKX Insights', url: 'https://www.okx.com/learn/rss', prio: 3 },
+            { name: 'Bitfinex Blog', url: 'https://blog.bitfinex.com/feed/', prio: 3 },
+            { name: 'Gemini Cryptopedia', url: 'https://www.gemini.com/cryptopedia/rss.xml', prio: 3 },
+            { name: 'Ledger Blog', url: 'https://www.ledger.com/blog/rss', prio: 3 },
+            { name: 'Trezor Blog', url: 'https://blog.trezor.io/feed', prio: 3 },
+            { name: 'MetaMask Blog', url: 'https://metamask.io/news/rss.xml', prio: 3 },
+            { name: 'OpenSea Blog', url: 'https://opensea.io/blog/feed', prio: 3 },
+            { name: 'Rarible Blog', url: 'https://rarible.com/blog/feed', prio: 3 },
+            { name: 'DappRadar Blog', url: 'https://dappradar.com/blog/feed', prio: 3 },
+            { name: 'DeFiLlama News', url: 'https://defillama.com/rss', prio: 3 },
+            { name: 'TokenTerminal Blog', url: 'https://tokenterminal.com/resources/rss.xml', prio: 3 },
+            { name: 'Glassnode Insights', url: 'https://insights.glassnode.com/rss/', prio: 3 },
+            { name: 'Chainalysis Blog', url: 'https://www.chainalysis.com/blog/feed/', prio: 3 },
+            { name: 'TRM Labs Blog', url: 'https://www.trmlabs.com/blog/rss.xml', prio: 3 },
+            { name: 'CertiK Blog', url: 'https://www.certik.com/resources/blog/rss.xml', prio: 3 },
+            { name: 'Immunefi Blog', url: 'https://medium.com/feed/immunefi', prio: 3 },
+            { name: 'Rekt News', url: 'https://rekt.news/rss.xml', prio: 3 },
+            { name: 'Investing Crypto', url: 'https://www.investing.com/rss/news_301.rss', prio: 3 },
+            { name: 'Yahoo Finance Crypto', url: 'https://finance.yahoo.com/rss/topic/crypto', prio: 3 },
+            { name: 'Blockchaingaming News', url: 'https://www.blockchain-council.org/feed/', prio: 3 },
+            { name: 'Web3Daily', url: 'https://web3daily.co/feed/', prio: 3 }
+        ];
+
+        const SAFE_IMAGES = [
+            'https://images.unsplash.com/photo-1518546305927-5a555bb7020d?w=900&q=80',
+            'https://images.unsplash.com/photo-1621761191319-c6fb62004040?w=900&q=80',
+            'https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=900&q=80',
+            'https://images.unsplash.com/photo-1642104704074-907c0698cbd9?w=900&q=80'
+        ];
+
+        function syncSupportBackArrow() {
+            const params = new URLSearchParams(window.location.search);
+            const isSupportPage =
+                window.location.pathname.toLowerCase().endsWith('/bot.html') ||
+                params.get('view') === 'support' ||
+                window.location.hash === '#support';
+            document.getElementById('header-back-btn').classList.toggle('show', isSupportPage);
+        }
+
+        function toggleDrawer(open) {
+            document.getElementById('left-drawer').classList.toggle('open', open);
+            document.getElementById('drawer-backdrop').classList.toggle('open', open);
+        }
+
+        function switchTab(tab) {
+            const isNews = tab === 'news';
+            document.getElementById('nav-news').classList.toggle('active', isNews);
+            document.getElementById('nav-markets').classList.toggle('active', !isNews);
+            document.getElementById('news-view').style.display = isNews ? 'block' : 'none';
+            document.getElementById('markets-view').classList.toggle('active', !isNews);
+            syncSupportBackArrow();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (!isNews && !marketsLoaded) loadCoins();
+        }
+
+        function formatEnglishDate(dateObj) {
+            return new Intl.DateTimeFormat('en-US', {
+                month: 'short',
+                day: '2-digit',
+                year: 'numeric'
+            }).format(dateObj);
+        }
+
+        function formatEnglishTime(dateObj) {
+            return new Intl.DateTimeFormat('en-US', {
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: true
+            }).format(dateObj);
+        }
+
+        function updateSmartSync(markNow = false) {
+            const now = new Date();
+            if (markNow) {
+                lastUpdateDate = new Date(now.getTime() - 2 * 60 * 1000);
+            }
+            const timeStr = formatEnglishTime(lastUpdateDate);
+            const dateStr = formatEnglishDate(now);
+            const utcStr = now.toISOString().slice(11, 16) + ' UTC';
+
+            document.getElementById('drawer-sync-time').textContent = timeStr;
+            document.getElementById('drawer-sync-date').textContent = `${dateStr} • ${utcStr}`;
+        }
+
+        function cleanTextOnly(html) {
+            const d = document.createElement('div');
+            d.innerHTML = html || '';
+            d.querySelectorAll('img, video, audio, iframe, script, style, figure').forEach(n => n.remove());
+            const out = (d.textContent || '')
+                .replace(/https?:\/\/\S+/gi, '')
+                .replace(/www\.\S+/gi, '')
+                .replace(/\s+/g, ' ')
+                .trim();
+            return isBlockedOrErrorText(out) ? '' : out;
+        }
+
+        function formatParagraphsHtml(text) {
+            const clean = (text || '')
+                .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+                .replace(/\[[^\]]*\]\([^)]*\)/g, '')
+                .replace(/https?:\/\/\S+/gi, '')
+                .replace(/^#+\s*/gm, '')
+                .trim();
+            const parts = clean
+                .split(/\n{2,}|(?<=[.!?])\s+(?=[A-Z])/)
+                .map(s => s.trim())
+                .filter(s => s.length > 25 && !isBlockedOrErrorText(s));
+            if (!parts.length) return `<p>${clean}</p>`;
+            return parts.slice(0, 12).map(p => `<p>${p}</p>`).join('');
+        }
+
+        function pickImage(item, idx) {
+            const raw = item.enclosure?.link || item.thumbnail || '';
+            if (raw.startsWith('http') && !raw.match(/\.(mp4|webm|mov)/i)) return raw;
+            const m = (item.content || item.description || '').match(/<img[^>]+src="([^">]+)"/i);
+            if (m && m[1] && m[1].startsWith('http')) return m[1];
+            return SAFE_IMAGES[idx % SAFE_IMAGES.length];
+        }
+
+        function shuffleArray(arr) {
+            const a = arr.slice();
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
+        }
+
+        function seededLikesCount(seedStr) {
+            let h = 0;
+            for (let i = 0; i < seedStr.length; i++) {
+                h = (h * 31 + seedStr.charCodeAt(i)) % 9973;
+            }
+            const bucket = h % 5;
+            if (bucket === 0) return 200 + (h % 165);
+            if (bucket === 1) return 180 + (h % 65);
+            if (bucket === 2) return 120 + (h % 80);
+            if (bucket === 3) return 65 + (h % 60);
+            return 240 + (h % 190);
+        }
+
+        async function fetchNewsWave(appendMode = false) {
+            if (isBusy) return;
+            isBusy = true;
+            waveCounter += 1;
+            const batch = [];
+
+            await Promise.all(SOURCES_100.map(async (src, sIdx) => {
+                try {
+                    const bust = Date.now() + '_' + sIdx + '_' + waveCounter;
+                    const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(src.url)}&_=${bust}`);
+                    const data = await res.json();
+                    if (data.status === 'ok' && Array.isArray(data.items)) {
+                        shuffleArray(data.items).slice(0, 3).forEach((item, idx) => {
+                            const title = cleanTextOnly(item.title);
+                            const body = cleanTextOnly(item.content || item.description || '') || title;
+                            const link = item.link || '#';
+                            const dedupeKey = (link !== '#' ? link : title + src.name).toLowerCase();
+                            if (!title || !body) return;
+                            if (!appendMode && seenLinks.has(dedupeKey)) return;
+                            seenLinks.add(dedupeKey);
+                            const id = `w${waveCounter}-${sIdx}-${idx}-${Math.random().toString(36).slice(2, 6)}`;
+                            batch.push({
+                                id,
+                                source: src.name,
+                                prio: src.prio,
+                                title,
+                                body,
+                                fullBody: body,
+                                image: pickImage(item, sIdx + idx + waveCounter),
+                                link,
+                                defaultLikes: seededLikesCount(title + src.name)
+                            });
+                        });
+                    }
+                } catch {}
+            }));
+
+            const ordered = shuffleArray(batch).sort((a, b) => a.prio - b.prio);
+
+            if (!appendMode) {
+                allPosts = ordered;
+                renderedCount = 0;
+                document.getElementById('feed-container').innerHTML = '';
+            } else {
+                allPosts = allPosts.concat(ordered);
+            }
+            updateSmartSync(true);
+            isBusy = false;
+            renderNextChunk(6);
+        }
+
+        function renderNextChunk(size = 6) {
+            if (isBusy) return;
+            isBusy = true;
+
+            if (renderedCount >= allPosts.length) {
+                isBusy = false;
+                fetchNewsWave(true);
+                return;
+            }
+
+            const chunk = allPosts.slice(renderedCount, renderedCount + size);
+            const wrap = document.getElementById('feed-container');
+
+            const html = chunk.map((p, idx) => {
+                const i = renderedCount + idx;
+                const fallback = SAFE_IMAGES[i % SAFE_IMAGES.length];
+                const like = getLikes(p.id, p.defaultLikes);
+                return `
+                <article class="post-card">
+                    <div class="post-hdr">
+                        <img src="${LOGO_URL}" alt="Lunay News" onerror="this.style.display='none'">
+                        <div class="brand-name">Lunay News</div>
+                    </div>
+
+                    <div class="post-media">
+                        <img src="${p.image}" alt="${p.title}" loading="lazy" onerror="this.onerror=null;this.src='${fallback}'">
+                    </div>
+
+                    <div class="post-actions">
+                        <button class="act-btn ${like.liked ? 'liked' : ''}" onclick="toggleLike('${p.id}', ${p.defaultLikes}, this)">
+                            <i class="${like.liked ? 'fa-solid' : 'fa-regular'} fa-heart"></i> <span>${like.count}</span>
+                        </button>
+                    </div>
+
+                    <div class="post-body">
+                        <h3 class="post-title">${p.title}</h3>
+                        <div class="post-excerpt" id="body-${p.id}">${p.body}</div>
+                        <div class="meta-bar">
+                            <button class="more-inline-btn" onclick="expandLongArticle('${p.id}', '${p.link}', this)">Read more</button>
+                            <a class="source-inline" href="${p.link}" target="_blank" rel="noopener">
+                                <span>Source: ${p.source}</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </div>
+                    </div>
+                </article>`;
+            }).join('');
+
+            wrap.insertAdjacentHTML('beforeend', html);
+            renderedCount += chunk.length;
+            document.getElementById('feed-status').textContent = `Showing ${renderedCount} stories — scroll for more`;
+            isBusy = false;
+        }
+
+        async function expandLongArticle(id, link, btn) {
+            const el = document.getElementById('body-' + id);
+            const post = allPosts.find(p => p.id === id);
+            if (!el || !post) return;
+
+            if (el.classList.contains('open')) {
+                el.classList.remove('open');
+                el.innerHTML = post.body;
+                btn.textContent = 'Read more';
+                return;
+            }
+
+            if (!post.longLoaded && link.startsWith('http')) {
+                btn.textContent = 'Loading...';
+                try {
+                    const r = await fetch(`https://r.jina.ai/${link}`);
+                    const raw = await r.text();
+                    if (!isBlockedOrErrorText(raw) && raw.length > post.body.length + 120) {
+                        post.fullBody = raw.slice(0, 6500);
+                        post.longLoaded = true;
+                    }
+                } catch {}
+            }
+
+            el.innerHTML = formatParagraphsHtml(post.fullBody);
+            el.classList.add('open');
+            btn.textContent = 'Show less';
+        }
+
+        function getLikes(id, defaultCount = 195) {
+            const m = JSON.parse(localStorage.getItem('ln_likes') || '{}');
+            return m[id] || { count: defaultCount, liked: false };
+        }
+        function toggleLike(id, defaultCount, btn) {
+            const m = JSON.parse(localStorage.getItem('ln_likes') || '{}');
+            const cur = m[id] || { count: parseInt(btn.querySelector('span').textContent) || defaultCount, liked: false };
+            cur.liked = !cur.liked;
+            cur.count += cur.liked ? 1 : -1;
+            m[id] = cur;
+            localStorage.setItem('ln_likes', JSON.stringify(m));
+            btn.classList.toggle('liked', cur.liked);
+            btn.querySelector('i').className = cur.liked ? 'fa-solid fa-heart' : 'fa-regular fa-heart';
+            btn.querySelector('span').textContent = cur.count;
+        }
+
+        function toggleCoinsGrid() {
+            document.getElementById('coins-grid').classList.toggle('open');
+        }
+
+        async function loadCoins() {
+            const grid = document.getElementById('coins-grid');
+            try {
+                const res = await fetch('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=market_cap_desc&per_page=100&page=1&sparkline=false');
+                coinsData = await res.json();
+                grid.innerHTML = coinsData.map(c => {
+                    const chg = (c.price_change_percentage_24h || 0).toFixed(2);
+                    const cls = chg >= 0 ? 'up' : 'down';
+                    return `
+                        <div class="coin-tile ${c.id === selectedCoinId ? 'active' : ''}" id="tile-${c.id}" onclick="onSelectCoin('${c.id}')">
+                            <div class="coin-tile-left">
+                                <img src="${c.image}" alt="${c.symbol}">
+                                <div>
+                                    <div class="coin-tile-name">${c.name}</div>
+                                    <div class="coin-tile-sym">${c.symbol.toUpperCase()}</div>
+                                </div>
+                            </div>
+                            <span class="${cls}">${chg >= 0 ? '+' : ''}${chg}%</span>
+                        </div>
+                    `;
+                }).join('');
+                marketsLoaded = true;
+                if (coinsData.length) onSelectCoin(selectedCoinId, false);
+            } catch {
+                grid.innerHTML = '<div class="status-line">Failed to load market data.</div>';
+            }
+        }
+
+        function onSelectCoin(coinId, closeGrid = true) {
+            const c = coinsData.find(x => x.id === coinId) || coinsData[0];
+            if (!c) return;
+            selectedCoinId = c.id;
+
+            document.querySelectorAll('.coin-tile').forEach(el => el.classList.remove('active'));
+            const activeTile = document.getElementById('tile-' + c.id);
+            if (activeTile) activeTile.classList.add('active');
+
+            document.getElementById('sel-logo').src = c.image;
+            document.getElementById('sel-trigger-text').textContent = `${c.name} (${c.symbol.toUpperCase()})`;
+
+            const chg = (c.price_change_percentage_24h || 0).toFixed(2);
+            document.getElementById('c-name').textContent = `${c.name} (${c.symbol.toUpperCase()})`;
+            document.getElementById('c-price').textContent = `$${Number(c.current_price).toLocaleString()}`;
+            const chgEl = document.getElementById('c-chg');
+            chgEl.textContent = `${chg >= 0 ? '+' : ''}${chg}%`;
+            chgEl.className = chg >= 0 ? 'up' : 'down';
+            document.getElementById('c-vol').textContent = `$${Number(c.total_volume || 0).toLocaleString()}`;
+            document.getElementById('c-cap').textContent = `$${Number(c.market_cap || 0).toLocaleString()}`;
+
+            const sym = `BINANCE:${c.symbol.toUpperCase()}USDT`;
+            document.getElementById('tv-iframe').src = `https://s.tradingview.com/widgetembed/?frameElementId=tv_0&symbol=${encodeURIComponent(sym)}&interval=60&theme=dark&style=1&timezone=UTC`;
+            document.getElementById('idea-status').textContent = '';
+
+            if (closeGrid) {
+                document.getElementById('coins-grid').classList.remove('open');
+            }
+        }
+
+        function sendTraderNote(e) {
+            e.preventDefault();
+            const inp = document.getElementById('idea-input');
+            const statusEl = document.getElementById('idea-status');
+            const text = inp.value.trim();
+            if (!text) return;
+
+            if (hasProfanity(text)) {
+                statusEl.textContent = 'Unable to send: please use respectful language.';
+                statusEl.className = 'idea-status err';
+                return;
+            }
+
+            const queue = JSON.parse(localStorage.getItem('ln_team_notes_queue') || '[]');
+            queue.push({ coin: selectedCoinId, text, time: new Date().toISOString() });
+            localStorage.setItem('ln_team_notes_queue', JSON.stringify(queue));
+
+            inp.value = '';
+            statusEl.textContent = 'Your note has been sent to our research team.';
+            statusEl.className = 'idea-status';
+        }
+
+        function toast(msg) {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 2100);
+        }
+
+        window.addEventListener('scroll', () => {
+            if (document.getElementById('news-view').style.display !== 'none') {
+                if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 360) {
+                    renderNextChunk(5);
+                }
+            }
+        });
+
+        syncSupportBackArrow();
+        updateSmartSync(true);
+        fetchNewsWave(false);
+        setInterval(() => updateSmartSync(false), 60000);
+        setInterval(() => fetchNewsWave(false), 600000);
+    </script>
+</body>
+</html>
