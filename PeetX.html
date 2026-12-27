@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Lonay | Perpetual Web3 &amp; Real-Yield Protocol</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-void: #070512;
+            --bg-surface: #120d26;
+            --bg-surface-strong: #171130;
+            --border-subtle: rgba(196, 181, 253, 0.14);
+            --border-purple: rgba(168, 85, 247, 0.42);
+            --border-cyan: rgba(56, 189, 248, 0.38);
+            --border-emerald: rgba(16, 185, 129, 0.42);
+
+            --purple-soft: #d8b4fe;
+            --purple-neon: #a855f7;
+            --cyan: #38bdf8;
+            --emerald: #10b981;
+            --emerald-glow: #34d399;
+
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+        }
+
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            width: 100%;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background:
+                radial-gradient(circle at 20% 10%, rgba(124, 58, 237, 0.18), transparent 45%),
+                radial-gradient(circle at 80% 30%, rgba(56, 189, 248, 0.12), transparent 45%),
+                var(--bg-void);
+            color: var(--text-primary);
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            background: rgba(9, 6, 23, 0.96);
+            border-bottom: 1px solid var(--border-purple);
+        }
+
+        .header-inner {
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+        .support-btn-lg {
+            width: 62px;
+            height: 62px;
+            padding: 5px;
+            border-radius: 16px;
+            background: linear-gradient(145deg, #4c1d95, #1e0f3e);
+            border: 1.5px solid rgba(216, 180, 254, 0.7);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            transition: transform 0.2s ease;
+        }
+
+        .support-btn-lg::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            right: 4px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--emerald-glow);
+            border: 2px solid #1b0d33;
+        }
+
+        .support-btn-lg img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 12px;
+        }
+
+        .support-btn-lg:hover {
+            transform: scale(1.04);
+        }
+
+        .container { width: 100%; }
+        .page-section { width: 100%; padding: 26px 0; }
+
+        .hero {
+            text-align: center;
+            padding: 36px 16px 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 5.2vw, 4rem);
+            font-weight: 800;
+            margin: 0 auto 14px;
+            max-width: 900px;
+        }
+
+        .hero h1 .accent-purple {
+            background: linear-gradient(135deg, #f3e8ff 0%, #a855f7 55%, #38bdf8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero h1 .accent-green {
+            background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-sub {
+            max-width: 780px;
+            margin: 0 auto;
+            color: var(--text-secondary);
+            font-size: clamp(0.96rem, 1.3vw, 1.1rem);
+        }
+
+        /* Ultra-Light GPU Spinning Orbit Hub */
+        .chain-hub-box {
+            width: 100%;
+            background:
+                radial-gradient(circle at 50% 50%, rgba(14, 165, 233, 0.22) 0%, rgba(3, 18, 46, 0.96) 65%),
+                #030d21;
+            border-top: 1px solid var(--border-cyan);
+            border-bottom: 1px solid var(--border-emerald);
+            padding: 44px 16px 42px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .orbit-stage {
+            position: relative;
+            width: min(360px, 86vw);
+            aspect-ratio: 1 / 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .orbit-ring-outer {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 1.5px dashed rgba(56, 189, 248, 0.4);
+            animation: spinSlow 28s linear infinite;
+            will-change: transform;
+        }
+
+        .orbit-ring-glow {
+            position: absolute;
+            inset: 10%;
+            border-radius: 50%;
+            background: conic-gradient(
+                from 0deg,
+                rgba(56, 189, 248, 0.95) 0deg,
+                rgba(16, 185, 129, 0.85) 85deg,
+                transparent 150deg,
+                rgba(168, 85, 247, 0.9) 240deg,
+                transparent 310deg,
+                rgba(56, 189, 248, 0.95) 360deg
+            );
+            -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+            mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+            animation: spinSlow 9s linear infinite;
+            will-change: transform;
+        }
+
+        .orbit-nodes {
+            position: absolute;
+            inset: 0;
+            animation: spinSlow 24s linear infinite;
+            will-change: transform;
+        }
+
+        .orbit-node {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 58px;
+            height: 58px;
+            margin: -29px 0 0 -29px;
+            border-radius: 50%;
+            background: linear-gradient(155deg, #131c36, #070d1d);
+            border: 1.5px solid rgba(255, 255, 255, 0.22);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.55);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .orbit-node.orbit-node-square {
+            border-radius: 14px;
+            background: linear-gradient(155deg, #1c192b, #090c18);
+            border-width: 1.8px;
+        }
+
+        .orbit-node span {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.48rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            color: #f8fafc;
+            margin-top: 2px;
+        }
+
+        .orbit-node-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            will-change: transform;
+        }
+
+        .n1 { transform: rotate(0deg) translateY(calc(-1 * min(160px, 38vw))); border-color: #f0b90b; }
+        .n2 { transform: rotate(60deg) translateY(calc(-1 * min(160px, 38vw))); border-color: #26a17b; }
+        .n3 { transform: rotate(120deg) translateY(calc(-1 * min(160px, 38vw))); border-color: #f7931a; }
+        .n4 { transform: rotate(180deg) translateY(calc(-1 * min(160px, 38vw))); border-color: #38bdf8; }
+        .n5 { transform: rotate(240deg) translateY(calc(-1 * min(160px, 38vw))); border-color: #34d399; }
+        .n6 { transform: rotate(300deg) translateY(calc(-1 * min(160px, 38vw))); border-color: #a855f7; }
+
+        .n1 .orbit-node-inner { animation: counterSpin0 24s linear infinite; }
+        .n2 .orbit-node-inner { animation: counterSpin60 24s linear infinite; }
+        .n3 .orbit-node-inner { animation: counterSpin120 24s linear infinite; }
+        .n4 .orbit-node-inner { animation: counterSpin180 24s linear infinite; }
+        .n5 .orbit-node-inner { animation: counterSpin240 24s linear infinite; }
+        .n6 .orbit-node-inner { animation: counterSpin300 24s linear infinite; }
+
+        @keyframes counterSpin0   { from { transform: rotate(0deg); }    to { transform: rotate(-360deg); } }
+        @keyframes counterSpin60  { from { transform: rotate(-60deg); }  to { transform: rotate(-420deg); } }
+        @keyframes counterSpin120 { from { transform: rotate(-120deg); } to { transform: rotate(-480deg); } }
+        @keyframes counterSpin180 { from { transform: rotate(-180deg); } to { transform: rotate(-540deg); } }
+        @keyframes counterSpin240 { from { transform: rotate(-240deg); } to { transform: rotate(-600deg); } }
+        @keyframes counterSpin300 { from { transform: rotate(-300deg); } to { transform: rotate(-660deg); } }
+
+        .center-core {
+            position: relative;
+            z-index: 5;
+            width: 46%;
+            aspect-ratio: 1 / 1;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 30%, rgba(186, 230, 253, 0.35), rgba(14, 165, 233, 0.2) 52%, #041638 100%);
+            border: 3px solid #38bdf8;
+            box-shadow: 0 0 28px rgba(56, 189, 248, 0.45), inset 0 0 20px rgba(14, 165, 233, 0.35);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .center-core::before {
+            content: '';
+            position: absolute;
+            inset: 8%;
+            border-radius: 50%;
+            border: 1.5px dashed rgba(224, 242, 254, 0.55);
+            animation: spinReverse 16s linear infinite;
+            will-change: transform;
+        }
+
+        .center-core-text {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 800;
+            font-size: clamp(1.25rem, 4.5vw, 1.85rem);
+            letter-spacing: 0.2em;
+            text-indent: 0.2em;
+            color: #f8fafc;
+            text-shadow: 0 2px 12px rgba(56, 189, 248, 0.7);
+        }
+
+        .center-core-sub {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.62rem;
+            letter-spacing: 0.14em;
+            color: var(--emerald-glow);
+            margin-top: 2px;
+        }
+
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes spinReverse {
+            from { transform: rotate(360deg); }
+            to { transform: rotate(0deg); }
+        }
+
+        .liquidity-showcase-card {
+            width: 100%;
+            background: linear-gradient(165deg, #211548, #0b1c24);
+            border-bottom: 1.5px solid var(--border-emerald);
+        }
+
+        .liquidity-primary-box {
+            padding: 38px 16px 32px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .stats-kicker {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--purple-soft);
+            margin-bottom: 10px;
+        }
+
+        .stats-big-value {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(1.75rem, 6vw, 3.8rem);
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 18px;
+            line-height: 1.15;
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .stats-meta-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            background: rgba(7, 5, 16, 0.55);
+        }
+
+        .stats-meta-cell {
+            padding: 20px 10px;
+            text-align: center;
+            border-right: 1px solid var(--border-subtle);
+        }
+
+        .stats-meta-cell:last-child { border-right: none; }
+
+        .stats-meta-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .stats-meta-val {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: var(--emerald-glow);
+            margin-top: 4px;
+        }
+
+        .btn-secondary {
+            padding: 11px 20px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-purple);
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            transition: background 0.2s ease;
+        }
+
+        .btn-secondary:hover { background: rgba(168, 85, 247, 0.18); }
+
+        .section-header { text-align: center; margin-bottom: 18px; padding: 0 14px; }
+        .section-title { font-size: clamp(1.7rem, 3.2vw, 2.4rem); font-weight: 800; color: #fff; margin-bottom: 6px; }
+        .section-title span { background: linear-gradient(135deg, #e9d5ff, #38bdf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .section-desc { color: var(--text-secondary); font-size: 0.96rem; }
+
+        .tips-stack { display: flex; flex-direction: column; }
+        .tip-card {
+            background: var(--bg-surface);
+            border-top: 1px solid var(--border-subtle);
+            padding: 22px 18px;
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+        .tip-card:last-child { border-bottom: 1px solid var(--border-subtle); }
+        .tip-icon {
+            width: 48px;
+            height: 48px;
+            min-width: 48px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+        }
+        .tip-card h3 { font-size: 1.12rem; color: #fff; margin-bottom: 4px; }
+        .tip-card p { color: var(--text-secondary); font-size: 0.92rem; }
+
+        .three-col-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            border-top: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        .surface-card {
+            background: var(--bg-surface-strong);
+            border-right: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 24px 18px;
+        }
+        .surface-card:last-child { border-right: none; }
+        .surface-card.featured {
+            background: linear-gradient(165deg, #1b133a, #0a2e27);
+        }
+        .badge-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(192, 132, 252, 0.14);
+            border: 1px solid rgba(192, 132, 252, 0.36);
+            color: var(--purple-soft);
+        }
+        .surface-card h3 { font-size: 1.1rem; color: #fff; margin: 12px 0 8px; }
+        .surface-card p { color: var(--text-secondary); font-size: 0.9rem; }
+
+        .contracts-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            border-top: 1px solid var(--border-subtle);
+        }
+        .contract-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+        .contract-name { display: flex; align-items: center; gap: 8px; font-weight: 700; color: #fff; }
+        .contract-name i { color: var(--purple-soft); }
+        .contract-symbol { background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.4); color: #a7f3d0; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 6px; }
+        .contract-addr-box { background: #07050e; border: 1px solid var(--border-subtle); border-radius: 8px; padding: 11px 12px; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--purple-soft); word-break: break-all; margin-bottom: 12px; }
+        .contract-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .btn-contract { padding: 9px 12px; border-radius: 8px; font-size: 0.82rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; text-decoration: none; font-family: inherit; }
+        .btn-copy { background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.4); color: #a7f3d0; }
+        .btn-bsc { background: rgba(192, 132, 252, 0.14); border: 1px solid rgba(192, 132, 252, 0.36); color: #f3e8ff; }
+
+        .security-verify-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        .verify-card-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 16px 18px;
+            border-right: 1px solid var(--border-subtle);
+            background: #100c22;
+            text-decoration: none;
+            color: #fff;
+        }
+        .verify-card-item:last-child { border-right: none; }
+        .certik-badge { display: inline-flex; align-items: center; gap: 5px; background: #07050e; border: 1px solid rgba(16, 185, 129, 0.4); padding: 4px 8px; border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; font-weight: 700; color: var(--purple-soft); }
+
+        .deployer-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 12px; border-top: 1px solid var(--border-subtle); }
+        .deployer-box { background: #090616; border-right: 1px solid var(--border-subtle); padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+        .deployer-box:last-child { border-right: none; }
+        .mono-chip { font-family: 'JetBrains Mono', monospace; font-size: 0.76rem; word-break: break-all; color: #a7f3d0; background: #120d26; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--border-subtle); }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            border-top: 1px solid var(--border-subtle);
+        }
+        .num-pill { width: 34px; height: 34px; border-radius: 8px; background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.4); color: #6ee7b7; font-family: 'Space Grotesk', sans-serif; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 10px; }
+
+        .channels-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            border-top: 1px solid var(--border-subtle);
+        }
+        .channel-card {
+            background: var(--bg-surface);
+            border-right: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 16px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-decoration: none;
+            color: #e2e8f0;
+            cursor: pointer;
+        }
+
+        .partners-grid {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        .partner-tile {
+            background: #100c22;
+            border-right: 1px solid var(--border-subtle);
+            padding: 18px 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: #fff;
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+        .partner-tile:last-child { border-right: none; }
+        .wallet-icon-box {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .bottom-dock {
+            background: linear-gradient(160deg, #1a1236, #0a1f22);
+            border-top: 1px solid var(--border-emerald);
+            border-bottom: 1px solid var(--border-emerald);
+            padding: 34px 16px;
+            text-align: center;
+        }
+        .dock-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 18px;
+        }
+        .btn-swap-lg {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+            border: 1px solid rgba(216, 180, 254, 0.45);
+            color: #fff;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 0.94rem;
+            cursor: pointer;
+        }
+        .btn-telegram-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 26px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #3b82f6, #6366f1);
+            color: #fff;
+            text-decoration: none;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 0.92rem;
+        }
+
+        footer {
+            padding: 24px 12px 34px;
+            text-align: center;
+            background: #05040a;
+        }
+        .footer-domain-banner {
+            display: inline-flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            padding: 10px 18px;
+            border-radius: 12px;
+            font-size: 0.88rem;
+            color: #e2e8f0;
+        }
+
+        .app-modal-overlay { position: fixed; inset: 0; background: #05040a; z-index: 200; display: none; flex-direction: column; }
+        .app-modal-header { background: #120d21; border-bottom: 1px solid var(--border-emerald); padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; }
+        .app-modal-back-btn { background: #10b981; color: #fff; border: none; padding: 8px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+        .app-modal-title { font-weight: 700; color: var(--purple-soft); }
+        .app-modal-iframe { flex: 1; width: 100%; border: none; background: #0a0715; }
+
+        .toast-popup { position: fixed; bottom: 20px; right: 16px; background: #120d21; border: 1px solid var(--emerald); color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 0.84rem; font-weight: 600; display: flex; align-items: center; gap: 8px; z-index: 300; opacity: 0; pointer-events: none; transition: opacity 0.2s ease; }
+        .toast-popup.show { opacity: 1; }
+
+        @media (max-width: 900px) {
+            .three-col-grid, .security-verify-grid { grid-template-columns: 1fr; }
+            .features-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .partners-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        }
+
+        @media (max-width: 600px) {
+            .contracts-grid, .deployer-grid, .channels-grid, .stats-meta-grid { grid-template-columns: 1fr; }
+            .stats-meta-cell { border-right: none; border-bottom: 1px solid var(--border-subtle); }
+            .stats-meta-cell:last-child { border-bottom: none; }
+            .features-grid, .partners-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .orbit-ring-outer, .orbit-ring-glow, .orbit-nodes, .orbit-node-inner, .center-core::before {
+                animation: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-inner">
+            <button class="support-btn-lg" onclick="openRepoPage('bot.html', 'Help')" title="Support" aria-label="Support">
+                <img
+                    src="./Support.png"
+                    data-repo-raw="https://raw.githubusercontent.com/lonay2031/Lonay/main/Support.png"
+                    alt="Support"
+                    onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src=this.dataset.repoRaw;}else{this.style.display='none';this.parentElement.innerHTML='<i class=\'fa-solid fa-headset\' style=\'font-size:1.45rem;color:#e9d5ff;\'></i>';}"
+                >
+            </button>
+        </div>
+    </header>
+
+    <main class="container" id="top">
+
+        <section class="page-section hero">
+            <h1>
+                <span class="accent-purple">Perpetual Web3</span><br>
+                <span class="accent-green">Real Yield</span> Yours
+            </h1>
+            <p class="hero-sub">
+                An immutable decentralized protocol on BNB Smart Chain powered by USDT &amp; BTC liquidity pool fees (0.05 to 0.6), pool lending, single-transaction flash liquidity, and automated financial sharing.
+            </p>
+        </section>
+
+        <section class="chain-hub-box" aria-label="Lonay Network Core">
+            <div class="orbit-stage">
+                <div class="orbit-ring-outer"></div>
+                <div class="orbit-ring-glow"></div>
+
+                <div class="orbit-nodes" translate="no">
+                    <!-- Blockchain Square Node (Replaced BNB Circle) -->
+                    <div class="orbit-node orbit-node-square n1 notranslate" translate="no">
+                        <div class="orbit-node-inner">
+                            <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true">
+                                <rect x="4" y="4" width="8.5" height="8.5" rx="1.8" fill="#F0B90B"/>
+                                <rect x="19.5" y="4" width="8.5" height="8.5" rx="1.8" fill="#38BDF8"/>
+                                <rect x="4" y="19.5" width="8.5" height="8.5" rx="1.8" fill="#34D399"/>
+                                <rect x="19.5" y="19.5" width="8.5" height="8.5" rx="1.8" fill="#F0B90B"/>
+                                <path d="M12.5 8.25h7M8.25 12.5v7M23.75 12.5v7M12.5 23.75h7" stroke="#E2E8F0" stroke-width="1.8" stroke-linecap="round"/>
+                                <rect x="13.5" y="13.5" width="5" height="5" rx="1" fill="#F8FAFC"/>
+                            </svg>
+                            <span class="notranslate" translate="no">CHAIN</span>
+                        </div>
+                    </div>
+
+                    <!-- USDT -->
+                    <div class="orbit-node n2 notranslate" translate="no">
+                        <div class="orbit-node-inner">
+                            <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true">
+                                <circle cx="16" cy="16" r="15" fill="#26A17B"/>
+                                <path d="M17.9 16.9v-.03c-.1.01-.66.04-1.92.04-1.01 0-1.72-.03-1.97-.04v.04c-3.85-.17-6.72-.84-6.72-1.65 0-.81 2.87-1.48 6.72-1.65v2.63c.26.02.98.06 1.99.06 1.2 0 1.79-.04 1.88-.06v-2.63c3.84.17 6.7.84 6.7 1.65 0 .81-2.86 1.48-6.7 1.65zm0-3.56v-2.35h5.35V7.2H8.75v3.58h5.35v2.35c-4.35.2-7.62 1.06-7.62 2.1 0 1.04 3.27 1.9 7.62 2.1v7.52h3.8v-7.52c4.34-.2 7.6-1.06 7.6-2.1 0-1.04-3.26-1.9-7.6-2.1z" fill="#FFFFFF"/>
+                            </svg>
+                            <span class="notranslate" translate="no">USDT</span>
+                        </div>
+                    </div>
+
+                    <!-- BTC -->
+                    <div class="orbit-node n3 notranslate" translate="no">
+                        <div class="orbit-node-inner">
+                            <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true">
+                                <circle cx="16" cy="16" r="15" fill="#F7931A"/>
+                                <path d="M22.3 13.8c.3-2-1.2-3.1-3.3-3.8l.7-2.7-1.7-.4-.7 2.6c-.4-.1-.9-.2-1.3-.3l.7-2.6-1.7-.4-.7 2.7c-.4-.1-.7-.2-1.1-.3l-2.3-.6-.4 1.8s1.2.3 1.2.3c.7.2.8.6.8 1l-.8 3.2c0 0 .1 0 .2.1h-.2l-1.1 4.5c-.1.2-.3.5-.8.4 0 0-1.2-.3-1.2-.3l-.8 2 2.2.5c.4.1.8.2 1.2.3l-.7 2.7 1.7.4.7-2.7c.5.1.9.2 1.4.3l-.7 2.7 1.7.4.7-2.7c2.9.5 5.1.3 6-2.3.7-2.1-.1-3.3-1.6-4.1.9-.2 1.6-.9 1.8-2.2zm-3.2 4.5c-.5 2.1-4.1 1-5.2.7l.9-3.7c1.2.3 4.8.9 4.3 3zm.5-4.6c-.5 1.9-3.4.9-4.4.7l.8-3.4c1 .2 4.1.7 3.6 2.7z" fill="#FFFFFF"/>
+                            </svg>
+                            <span class="notranslate" translate="no">BTC</span>
+                        </div>
+                    </div>
+
+                    <!-- Security / Safe -->
+                    <div class="orbit-node n4 notranslate" translate="no">
+                        <div class="orbit-node-inner">
+                            <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true">
+                                <defs>
+                                    <linearGradient id="shieldGrad" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#38BDF8"/>
+                                        <stop offset="100%" stop-color="#0284C7"/>
+                                    </linearGradient>
+                                </defs>
+                                <path d="M16 2.5L5.5 7v8.2c0 6.8 4.4 12.7 10.5 14.3 6.1-1.6 10.5-7.5 10.5-14.3V7L16 2.5z" fill="url(#shieldGrad)"/>
+                                <path d="M16 5.2L8 8.6v6.5c0 5.3 3.4 9.9 8 11.3 4.6-1.4 8-6 8-11.3V8.6L16 5.2z" fill="#0C4A6E" fill-opacity="0.4"/>
+                                <path d="M14.1 20.6l-4-4 1.6-1.6 2.4 2.4 5.7-5.7 1.6 1.6-7.3 7.3z" fill="#FFFFFF"/>
+                            </svg>
+                            <span class="notranslate" translate="no">SAFE</span>
+                        </div>
+                    </div>
+
+                    <!-- Liquidity Pool -->
+                    <div class="orbit-node n5 notranslate" translate="no">
+                        <div class="orbit-node-inner">
+                            <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true">
+                                <ellipse cx="16" cy="23.2" rx="10.5" ry="3.8" fill="#059669"/>
+                                <path d="M5.5 18.2v5c0 2.1 4.7 3.8 10.5 3.8s10.5-1.7 10.5-3.8v-5c-2.2 1.8-6.1 2.7-10.5 2.7s-8.3-.9-10.5-2.7z" fill="#10B981"/>
+                                <ellipse cx="16" cy="17.2" rx="10.5" ry="3.8" fill="#34D399"/>
+                                <path d="M5.5 12.2v5c0 2.1 4.7 3.8 10.5 3.8s10.5-1.7 10.5-3.8v-5c-2.2 1.8-6.1 2.7-10.5 2.7s-8.3-.9-10.5-2.7z" fill="#059669"/>
+                                <ellipse cx="16" cy="11.2" rx="10.5" ry="3.8" fill="#6EE7B7"/>
+                                <ellipse cx="16" cy="11.2" rx="7.2" ry="2.2" fill="none" stroke="#047857" stroke-width="1"/>
+                            </svg>
+                            <span class="notranslate" translate="no">POOL</span>
+                        </div>
+                    </div>
+
+                    <!-- Wallet (Replaced Vault) -->
+                    <div class="orbit-node n6 notranslate" translate="no">
+                        <div class="orbit-node-inner">
+                            <svg width="24" height="24" viewBox="0 0 32 32" aria-hidden="true">
+                                <defs>
+                                    <linearGradient id="walletGrad" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#A855F7"/>
+                                        <stop offset="100%" stop-color="#6D28D9"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect x="4" y="8.5" width="23" height="16.5" rx="3.5" fill="url(#walletGrad)"/>
+                                <path d="M7.5 8.5l14-3.2c1.1-.2 2.2.5 2.4 1.6l.3 1.6H7.5z" fill="#C084FC"/>
+                                <path d="M21 14h6.5a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5H21a3 3 0 0 1 0-6z" fill="#4C1D95" stroke="#E9D5FF" stroke-width="1"/>
+                                <circle cx="21.5" cy="17" r="1.4" fill="#FDE047"/>
+                            </svg>
+                            <span class="notranslate" translate="no">WALLET</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="center-core notranslate" translate="no">
+                    <span class="center-core-text notranslate" translate="no">LONAY</span>
+                    <span class="center-core-sub notranslate" translate="no">BSC LIVE</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-section" style="padding-top: 0;">
+            <div class="liquidity-showcase-card">
+                <div class="liquidity-primary-box">
+                    <div class="stats-kicker">Investment &amp; Trading Pool Liquidity</div>
+                    <div class="stats-big-value" id="poolLiquidityUsd">Loading...</div>
+                    <a href="https://bscscan.com/address/0x46Cf1cF8c69595804ba91dFdd8d6b960c9B0a7C4" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i> Track Pool on BscScan
+                    </a>
+                </div>
+                <div class="stats-meta-grid">
+                    <div class="stats-meta-cell">
+                        <div class="stats-meta-label">Monthly Target</div>
+                        <div class="stats-meta-val">~25%</div>
+                    </div>
+                    <div class="stats-meta-cell">
+                        <div class="stats-meta-label">Pool Fee Range</div>
+                        <div class="stats-meta-val">0.05 – 0.6</div>
+                    </div>
+                    <div class="stats-meta-cell">
+                        <div class="stats-meta-label">Compiler</div>
+                        <div class="stats-meta-val">Solidity 0.8.20</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-section" id="strategy">
+            <div class="section-header">
+                <h2 class="section-title">How <span>Lonay</span> Operates</h2>
+                <p class="section-desc">Practical rules and background mechanics behind steady on-chain participation.</p>
+            </div>
+            <div class="tips-stack">
+                <div class="tip-card">
+                    <div class="tip-icon" style="color: #6ee7b7;"><i class="fa-solid fa-rocket"></i></div>
+                    <div>
+                        <h3>Calibrated Entry &amp; Growth</h3>
+                        <p>Test your interaction flow with a modest position first, inspect on-chain settlement on BscScan, and scale only when comfortable with variable DeFi volume.</p>
+                    </div>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon" style="color: #7dd3fc;"><i class="fa-solid fa-shield-halved"></i></div>
+                    <div>
+                        <h3>Principal-Steady Background Strategy</h3>
+                        <p>Designed to keep your capital structure clear while smart contracts execute pool lending, USDT &amp; BTC fee capture, and financial sharing without owner intervention.</p>
+                    </div>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon" style="color: #e9d5ff;"><i class="fa-solid fa-chart-line"></i></div>
+                    <div>
+                        <h3>Adaptive Re-Entry &amp; Payout Rhythm</h3>
+                        <p>Daily pool fee rates fluctuate with market demand rather than staying fixed; consistent active member flow targets ~25% monthly yield on principal.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-section" id="yield">
+            <div class="section-header">
+                <h2 class="section-title">Real <span>Revenue Sources</span></h2>
+                <p class="section-desc">Three verifiable on-chain engines supporting perpetual Web3 activity.</p>
+            </div>
+            <div class="three-col-grid">
+                <div class="surface-card featured">
+                    <span class="badge-tag"><i class="fa-solid fa-coins"></i> Source 01</span>
+                    <h3>USDT &amp; BTC Pool Fees (0.05–0.6)</h3>
+                    <p>Captures decentralized liquidity fee flow across USDT and BTC pools on BNB Smart Chain backed by real trading volume.</p>
+                </div>
+                <div class="surface-card">
+                    <span class="badge-tag"><i class="fa-solid fa-layer-group"></i> Source 02</span>
+                    <h3>Pool Loans &amp; Flash Liquidity</h3>
+                    <p>Executes backed pool loans, bridge routing, and single-transaction flash liquidity atomically inside immutable contract logic.</p>
+                </div>
+                <div class="surface-card">
+                    <span class="badge-tag"><i class="fa-solid fa-share-nodes"></i> Source 03</span>
+                    <h3>Financial Sharing Engine</h3>
+                    <p>Distributes shared value transparently on-chain across active pool participation with zero central custody.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-section" id="contracts">
+            <div class="section-header">
+                <h2 class="section-title">Contracts, <span>Audits &amp; Proof</span></h2>
+                <p class="section-desc">Verify official BSC contracts, independent security scans, and renounced deployment proof.</p>
+            </div>
+
+            <div class="contracts-grid">
+                <div class="surface-card">
+                    <div class="contract-top">
+                        <div class="contract-name"><i class="fa-solid fa-vault"></i><span>Invest Contract</span></div>
+                        <span class="contract-symbol notranslate" translate="no">LNY-INV</span>
+                    </div>
+                    <div class="contract-addr-box notranslate" translate="no">0x076da0DAD5a2bB9b8eEd76d463d6F87009567cF1</div>
+                    <div class="contract-actions">
+                        <button class="btn-contract btn-copy" onclick="copyTextValue('0x076da0DAD5a2bB9b8eEd76d463d6F87009567cF1', this)"><i class="fa-regular fa-copy"></i> Copy</button>
+                        <a href="https://bscscan.com/address/0x076da0DAD5a2bB9b8eEd76d463d6F87009567cF1" target="_blank" rel="noopener noreferrer" class="btn-contract btn-bsc"><i class="fa-solid fa-arrow-up-right-from-square"></i> BscScan</a>
+                    </div>
+                </div>
+
+                <div class="surface-card">
+                    <div class="contract-top">
+                        <div class="contract-name"><i class="fa-solid fa-share-nodes"></i><span>Financial Sharing Contract</span></div>
+                        <span class="contract-symbol notranslate" translate="no">LNY-SHR</span>
+                    </div>
+                    <div class="contract-addr-box notranslate" translate="no">0x73Ccc934EB7aDCB2E8562608a9A7174c4122b03d</div>
+                    <div class="contract-actions">
+                        <button class="btn-contract btn-copy" onclick="copyTextValue('0x73Ccc934EB7aDCB2E8562608a9A7174c4122b03d', this)"><i class="fa-regular fa-copy"></i> Copy</button>
+                        <a href="https://bscscan.com/address/0x73Ccc934EB7aDCB2E8562608a9A7174c4122b03d" target="_blank" rel="noopener noreferrer" class="btn-contract btn-bsc"><i class="fa-solid fa-arrow-up-right-from-square"></i> BscScan</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="security-verify-grid">
+                <a href="https://skynet.certik.com/tools/token-scan/bsc/0x076da0DAD5a2bB9b8eEd76d463d6F87009567cF1" target="_blank" rel="noopener noreferrer" class="verify-card-item">
+                    <div>
+                        <div style="font-weight: 700; font-size: 0.9rem;">Invest Contract Audit</div>
+                        <div style="font-size: 0.72rem; color: var(--text-muted);">CertiK Token Scan</div>
+                    </div>
+                    <span class="certik-badge notranslate" translate="no"><i class="fa-solid fa-shield-halved"></i> CERTIK</span>
+                </a>
+                <a href="https://www.scamadviser.com/check-website/lonay.app" target="_blank" rel="noopener noreferrer" class="verify-card-item">
+                    <div>
+                        <div style="font-weight: 700; font-size: 0.9rem;">Interface Safety Check</div>
+                        <div style="font-size: 0.72rem; color: var(--text-muted);">lonay.app &bull; ScamAdviser</div>
+                    </div>
+                    <span class="certik-badge notranslate" translate="no"><i class="fa-solid fa-globe"></i> VERIFY</span>
+                </a>
+                <a href="https://www.oklink.com/bsc/address/0x076da0dad5a2bb9b8eed76d463d6f87009567cf1" target="_blank" rel="noopener noreferrer" class="verify-card-item">
+                    <div>
+                        <div style="font-weight: 700; font-size: 0.9rem;">Live TX Explorer</div>
+                        <div style="font-size: 0.72rem; color: var(--text-muted);">OKLink BSC</div>
+                    </div>
+                    <span class="certik-badge notranslate" translate="no"><i class="fa-solid fa-magnifying-glass-chart"></i> OKLINK</span>
+                </a>
+            </div>
+
+            <div class="surface-card" style="padding: 18px 0 0; border-right: none;">
+                <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 0 18px;">
+                    <div style="font-weight: 700; color: var(--purple-soft);"><i class="fa-solid fa-user-check"></i> Renounced Control &amp; Public Deployer Proof</div>
+                    <a href="https://github.com/lonay2031/Lonay.git" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding: 7px 12px; font-size: 0.8rem;"><i class="fa-brands fa-github"></i> GitHub Source</a>
+                </div>
+                <div class="deployer-grid">
+                    <div class="deployer-box">
+                        <div style="font-weight: 700; font-size: 0.86rem; color: var(--emerald-glow);">Deployer Wallet</div>
+                        <div class="mono-chip notranslate" translate="no">0xB909738B9EfCf3582A395a6094Cd76843F73D4be</div>
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                            <a href="https://bscscan.com/address/0xB909738B9EfCf3582A395a6094Cd76843F73D4be" target="_blank" rel="noopener noreferrer" class="btn-contract btn-copy"><i class="fa-solid fa-eye"></i> View</a>
+                            <button class="btn-contract btn-bsc" onclick="copyTextValue('0xB909738B9EfCf3582A395a6094Cd76843F73D4be', this)"><i class="fa-regular fa-copy"></i> Copy</button>
+                        </div>
+                    </div>
+                    <div class="deployer-box">
+                        <div style="font-weight: 700; font-size: 0.86rem; color: var(--purple-soft);">Public Deployer Key</div>
+                        <div class="mono-chip notranslate" translate="no" style="color: var(--purple-soft);">0x13a4634c26ec1bad4dc12cbec390502a090b6389e2014937239ae02fc9312699</div>
+                        <div>
+                            <button class="btn-contract btn-copy" onclick="copyTextValue('0x13a4634c26ec1bad4dc12cbec390502a090b6389e2014937239ae02fc9312699', this)"><i class="fa-regular fa-copy"></i> Copy Key</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="page-section" id="features">
+            <div class="section-header">
+                <h2 class="section-title">Lonay <span>Features</span></h2>
+            </div>
+            <div class="features-grid">
+                <div class="surface-card"><div class="num-pill">01</div><p style="font-size: 0.88rem;">Ownerless smart contracts on BSC with open-source code and zero admin control.</p></div>
+                <div class="surface-card"><div class="num-pill">02</div><p style="font-size: 0.88rem;">USDT &amp; BTC pool fees (0.05–0.6), pool lending, and atomic flash liquidity.</p></div>
+                <div class="surface-card"><div class="num-pill">03</div><p style="font-size: 0.88rem;">Automated financial sharing with direct wallet-to-pool swap integration.</p></div>
+                <div class="surface-card"><div class="num-pill">04</div><p style="font-size: 0.88rem;">Solidity 0.8.20 math safety built for long-term multi-generation clarity.</p></div>
+            </div>
+        </section>
+
+        <section class="page-section" id="community">
+            <div class="section-header">
+                <h2 class="section-title">Community &amp; <span>Partners</span></h2>
+            </div>
+
+            <div class="channels-grid">
+                <a href="https://t.me/Lonay30" target="_blank" rel="noopener noreferrer" class="channel-card">
+                    <div><div style="font-weight: 700;">Telegram Channel</div><div style="font-size: 0.76rem; color: var(--text-muted);" class="notranslate" translate="no">t.me/Lonay30</div></div>
+                    <i class="fa-brands fa-telegram" style="color: #29b6f6; font-size: 1.4rem;"></i>
+                </a>
+                <div class="channel-card" onclick="showToast('Official X account updates will be posted soon.')">
+                    <div><div style="font-weight: 700;">X Social Feed</div><div style="font-size: 0.76rem; color: var(--text-muted);">Announcements</div></div>
+                    <i class="fa-brands fa-x-twitter" style="color: #f8fafc; font-size: 1.3rem;"></i>
+                </div>
+                <div class="channel-card" onclick="showToast('Official YouTube guides will be posted soon.')">
+                    <div><div style="font-weight: 700;">YouTube Guides</div><div style="font-size: 0.76rem; color: var(--text-muted);">Walkthroughs</div></div>
+                    <i class="fa-brands fa-youtube" style="color: #ff0000; font-size: 1.4rem;"></i>
+                </div>
+                <div class="channel-card" onclick="showToast('Official Facebook page updates will be posted soon.')">
+                    <div><div style="font-weight: 700;">Facebook Community</div><div style="font-size: 0.76rem; color: var(--text-muted);">Notes &amp; Updates</div></div>
+                    <i class="fa-brands fa-facebook" style="color: #1877f2; font-size: 1.35rem;"></i>
+                </div>
+            </div>
+
+            <div class="partners-grid">
+                <a href="https://metamask.io/" target="_blank" rel="noopener noreferrer" class="partner-tile">
+                    <span class="wallet-icon-box"><i class="fa-solid fa-wallet" style="color:#E27625;"></i></span>
+                    <span class="notranslate" translate="no">MetaMask</span>
+                </a>
+                <a href="https://www.tokenpocket.pro/" target="_blank" rel="noopener noreferrer" class="partner-tile">
+                    <span class="wallet-icon-box" style="background:#2980FE;"><strong style="color:#fff;font-size:0.9rem;">TP</strong></span>
+                    <span class="notranslate" translate="no">TokenPocket</span>
+                </a>
+                <a href="https://www.coinbase.com/wallet" target="_blank" rel="noopener noreferrer" class="partner-tile">
+                    <span class="wallet-icon-box" style="background:#0052FF;border-radius:50%;"><strong style="color:#fff;font-size:0.9rem;">CB</strong></span>
+                    <span class="notranslate" translate="no">Coinbase Wallet</span>
+                </a>
+                <a href="https://trustwallet.com/" target="_blank" rel="noopener noreferrer" class="partner-tile">
+                    <span class="wallet-icon-box" style="background:#0500FF;"><i class="fa-solid fa-shield" style="color:#fff;"></i></span>
+                    <span class="notranslate" translate="no">Trust Wallet</span>
+                </a>
+                <a href="https://www.safepal.com/" target="_blank" rel="noopener noreferrer" class="partner-tile">
+                    <span class="wallet-icon-box" style="background:#4A21EF;"><strong style="color:#fff;font-size:0.9rem;">SP</strong></span>
+                    <span class="notranslate" translate="no">SafePal</span>
+                </a>
+            </div>
+        </section>
+
+        <section class="bottom-dock" id="bottom-swap-dock">
+            <div class="badge-tag"><i class="fa-solid fa-repeat"></i> Direct Execution</div>
+            <h2 style="font-size: clamp(1.55rem, 3vw, 2.1rem); color: #fff; margin-top: 10px;">Swap Instantly &amp; Join Official Channel</h2>
+            <p style="color: var(--text-secondary); max-width: 600px; margin: 8px auto 0; font-size: 0.92rem;">
+                Execute decentralized swaps from your Web3 wallet or follow official announcements on Telegram.
+            </p>
+            <div class="dock-buttons">
+                <button class="btn-swap-lg" onclick="openRepoPage('swap.html', 'Swap Exchange')">
+                    <i class="fa-solid fa-repeat"></i>
+                    <span>SWAP EXCHANGE</span>
+                </button>
+                <a href="https://t.me/Lonay30" target="_blank" rel="noopener noreferrer" class="btn-telegram-pill">
+                    <i class="fa-brands fa-telegram"></i>
+                    <span>JOIN TELEGRAM</span>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="footer-domain-banner">
+            <i class="fa-solid fa-shield-check" style="color: var(--emerald-glow);"></i>
+            <span>Official Domain: <strong class="notranslate" translate="no" style="color: var(--purple-soft); font-family: 'JetBrains Mono', monospace;">lonay.app</strong> &bull; No other website belongs to this project</span>
+        </div>
+    </footer>
+
+    <div class="app-modal-overlay" id="appModalOverlay">
+        <div class="app-modal-header">
+            <button class="app-modal-back-btn" onclick="closeAppModal()"><i class="fa-solid fa-arrow-left"></i> Back</button>
+            <div class="app-modal-title" id="appModalTitle">App</div>
+        </div>
+        <iframe class="app-modal-iframe" id="appModalIframe" src="about:blank"></iframe>
+    </div>
+
+    <div class="toast-popup" id="toastPopup">
+        <i class="fa-solid fa-circle-check" style="color: var(--emerald-glow);"></i>
+        <span id="toastText">Copied</span>
+    </div>
+
+    <script>
+        function openRepoPage(fileName, title) {
+            document.getElementById('appModalTitle').innerText = title;
+            document.getElementById('appModalIframe').src = fileName;
+            document.getElementById('appModalOverlay').style.display = 'flex';
+        }
+
+        function closeAppModal() {
+            document.getElementById('appModalOverlay').style.display = 'none';
+            document.getElementById('appModalIframe').src = 'about:blank';
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeAppModal();
+        });
+
+        function fallbackCopy(text) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.left = '-9999px';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (err) {}
+            document.body.removeChild(ta);
+        }
+
+        function copyTextValue(text, btn) {
+            const onCopied = () => {
+                if (btn) {
+                    const orig = btn.innerHTML;
+                    btn.innerHTML = '<i class="fa-solid fa-check"></i> Copied';
+                    btn.style.background = '#059669';
+                    btn.style.color = '#fff';
+                    setTimeout(() => { btn.innerHTML = orig; btn.style.background = ''; btn.style.color = ''; }, 1600);
+                }
+                showToast('Copied to clipboard');
+            };
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).then(onCopied).catch(() => { fallbackCopy(text); onCopied(); });
+            } else { fallbackCopy(text); onCopied(); }
+        }
+
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toastPopup');
+            document.getElementById('toastText').innerText = msg;
+            toast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.remove('show'), 2500);
+        }
+
+        async function fetchPoolLiquidity() {
+            const poolAddress = "0x46Cf1cF8c69595804ba91dFdd8d6b960c9B0a7C4";
+            const el = document.getElementById('poolLiquidityUsd');
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 5000);
+            try {
+                const res = await fetch(`https://api.dexscreener.com/latest/dex/pairs/bsc/${poolAddress}`, { signal: controller.signal });
+                const data = await res.json();
+                const pair = data.pair || (data.pairs && data.pairs[0]);
+                if (pair && pair.liquidity && pair.liquidity.usd !== undefined) {
+                    el.innerText = `$${Number(pair.liquidity.usd).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+                } else {
+                    const searchRes = await fetch(`https://api.dexscreener.com/latest/dex/search?q=${poolAddress}`, { signal: controller.signal });
+                    const searchData = await searchRes.json();
+                    const found = searchData.pairs && searchData.pairs[0];
+                    el.innerText = (found && found.liquidity && found.liquidity.usd !== undefined)
+                        ? `$${Number(found.liquidity.usd).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+                        : "$0.00";
+                }
+            } catch (e) {
+                el.innerText = "$0.00";
+            } finally {
+                clearTimeout(timeoutId);
+            }
+        }
+
+        setTimeout(fetchPoolLiquidity, 200);
+        setInterval(fetchPoolLiquidity, 30000);
+    </script>
+</body>
+</html>
