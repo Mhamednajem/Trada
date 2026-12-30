@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Lonay Coin (LON)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+  <style>
+    :root {
+      --bg: #07070c;
+      --card: #10111a;
+      --card-2: #151725;
+      --border: rgba(255, 255, 255, 0.08);
+      --gold: #f5b942;
+      --gold-soft: rgba(245, 185, 66, 0.16);
+      --purple: #8b5cf6;
+      --purple-soft: rgba(139, 92, 246, 0.18);
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.16);
+      --cyan: #22d3ee;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --danger: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Cairo', system-ui, sans-serif;
+      background: radial-gradient(circle at top right, rgba(139, 92, 246, 0.16), transparent 36%),
+                  radial-gradient(circle at top left, rgba(245, 185, 66, 0.12), transparent 32%),
+                  var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 92px;
+      overflow-x: hidden;
+    }
+
+    .app { max-width: 480px; margin: 0 auto; padding: 12px 12px 24px; }
+
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 4px 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand img {
+      width: 38px; height: 38px; border-radius: 50%;
+      border: 2px solid var(--gold); object-fit: cover;
+      background: #1a1a2e; box-shadow: 0 0 14px rgba(245, 185, 66, 0.35);
+    }
+    .brand-title {
+      font-size: 16px; font-weight: 900;
+      background: linear-gradient(90deg, var(--gold), #fff, var(--cyan));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .brand-sub { font-size: 11px; color: var(--muted); }
+
+    .wallet-chip {
+      display: flex; align-items: center; gap: 6px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      border-radius: 999px; padding: 6px 10px;
+      font-size: 11px; font-weight: 800; color: var(--green);
+    }
+    .wallet-chip button {
+      background: rgba(255,255,255,0.08); border: none; color: #fff;
+      border-radius: 999px; padding: 2px 8px; font-size: 10px; font-weight: 800;
+      cursor: pointer; font-family: inherit;
+    }
+
+    .hero-card {
+      background: linear-gradient(145deg, #141522 0%, #0d0e17 60%, #171226 100%);
+      border: 1px solid rgba(245, 185, 66, 0.24);
+      border-radius: 22px; padding: 16px; position: relative; overflow: hidden;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+    .hero-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .user-chip { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--gold); }
+    .net-pill {
+      font-size: 10px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+      background: var(--green-soft); color: var(--green); border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+    .balance-row { display: flex; align-items: baseline; gap: 8px; justify-content: flex-start; }
+    .balance-main { font-size: 32px; font-weight: 900; color: var(--gold); line-height: 1.1; }
+    .balance-sym { font-size: 15px; font-weight: 800; color: #fff; }
+    .hero-metrics { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; font-size: 12px; }
+    .usd-pill { background: var(--green-soft); color: var(--green); padding: 2px 8px; border-radius: 999px; font-weight: 700; font-size: 11px; }
+    .hero-split {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 12px;
+    }
+    .split-box {
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(255,255,255,0.03); padding: 7px 10px; border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    .split-box span { color: var(--muted); font-size: 11px; }
+    .split-box b { font-size: 12px; color: #fff; }
+
+    .quick-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 14px 0; }
+    .quick-item {
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      cursor: pointer; background: transparent; border: none; color: var(--text); font-family: inherit;
+    }
+    .quick-circle {
+      width: 54px; height: 54px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #1f2035, #10111a);
+      border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center;
+      position: relative; font-size: 20px; box-shadow: 0 6px 14px rgba(0,0,0,0.4);
+    }
+    .quick-item.active .quick-circle { border-color: var(--gold); box-shadow: 0 0 16px rgba(245, 185, 66, 0.3); }
+    .q-badge {
+      position: absolute; top: -6px; left: 50%; transform: translateX(-50%);
+      font-size: 9px; font-weight: 800; padding: 1px 6px; border-radius: 999px; white-space: nowrap;
+    }
+    .q-badge.green { background: #0f3a2e; color: var(--green); border: 1px solid rgba(16,185,129,0.4); }
+    .q-badge.purple { background: #261b47; color: #c4b5fd; border: 1px solid rgba(139,92,246,0.45); }
+    .q-badge.gold { background: #3b2b0d; color: var(--gold); border: 1px solid rgba(245,185,66,0.45); }
+    .q-label { font-size: 11px; font-weight: 700; color: #e2e8f0; text-align: center; }
+
+    .slider-wrap {
+      width: 100%; aspect-ratio: 1080 / 530; border-radius: 18px; overflow: hidden;
+      position: relative; border: 1px solid rgba(245, 185, 66, 0.25); background: #0d0e17; margin-bottom: 14px;
+    }
+    .slider-track { display: flex; width: 300%; height: 100%; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+    .slider-track img { width: 33.3333%; height: 100%; object-fit: cover; display: block; }
+    .slider-dots {
+      position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+      display: flex; gap: 6px; background: rgba(0,0,0,0.45); padding: 4px 8px; border-radius: 999px;
+    }
+    .s-dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,0.4); transition: all 0.25s ease; }
+    .s-dot.active { width: 18px; border-radius: 99px; background: var(--gold); }
+
+    .section { display: none; animation: fadeIn 0.22s ease; }
+    .section.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 15px; margin-bottom: 12px;
+    }
+    .card-title { display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 800; margin-bottom: 12px; }
+    .card-title .tag { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: var(--purple-soft); color: #c4b5fd; }
+
+    .token-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .token-box {
+      background: var(--card-2); border: 1.5px solid var(--border); border-radius: 14px;
+      padding: 10px; display: flex; align-items: center; justify-content: center; gap: 8px;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .token-box.active { border-color: var(--gold); background: rgba(245, 185, 66, 0.12); }
+    .token-box img { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; }
+    .token-box .sym { font-weight: 900; font-size: 13px; }
+    .token-box .bal { font-size: 11px; color: var(--gold); font-weight: 800; }
+
+    .plans-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .plan-box {
+      background: var(--card-2); border: 1.5px solid var(--border); border-radius: 16px;
+      padding: 12px; cursor: pointer; text-align: center; transition: all 0.2s;
+    }
+    .plan-box.active { border-color: var(--gold); background: linear-gradient(160deg, rgba(245, 185, 66, 0.14), rgba(16, 17, 26, 1)); }
+    .plan-days { font-size: 15px; font-weight: 900; color: #fff; }
+    .plan-roi { font-size: 20px; font-weight: 900; color: var(--green); margin: 2px 0; }
+    .plan-sub { font-size: 11px; color: var(--muted); }
+
+    .input-wrap {
+      background: #0a0b12; border: 1px solid var(--border); border-radius: 14px;
+      padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px;
+    }
+    .input-wrap input, .input-wrap select {
+      background: transparent; border: none; color: #fff; font-size: 16px; font-weight: 800;
+      width: 100%; outline: none; font-family: inherit;
+    }
+    .input-wrap select option { background: #10111a; color: #fff; }
+    .max-btn {
+      background: var(--purple-soft); color: #c4b5fd; border: 1px solid rgba(139, 92, 246, 0.35);
+      border-radius: 8px; padding: 4px 10px; font-size: 11px; font-weight: 800; cursor: pointer;
+    }
+
+    .err-msg { color: var(--danger); font-size: 12px; font-weight: 800; margin-bottom: 8px; min-height: 18px; }
+    .pending-msg { color: var(--gold); font-size: 12px; font-weight: 800; text-align: center; margin-top: 8px; }
+
+    .calc-box {
+      background: rgba(16, 185, 129, 0.06); border: 1px dashed rgba(16, 185, 129, 0.35);
+      border-radius: 14px; padding: 10px 12px; font-size: 12px; margin-bottom: 12px;
+    }
+    .calc-row { display: flex; justify-content: space-between; padding: 3px 0; }
+    .calc-row span { color: var(--muted); }
+    .calc-row b { color: var(--green); }
+
+    .btn-primary {
+      width: 100%; padding: 13px; border: none; border-radius: 14px;
+      font-family: inherit; font-size: 14px; font-weight: 900; cursor: pointer;
+      color: #09090d; background: linear-gradient(135deg, var(--gold), #e89b1c);
+      box-shadow: 0 6px 20px rgba(245, 185, 66, 0.25);
+    }
+    .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .btn-claim {
+      width: 100%; padding: 10px; border: none; border-radius: 12px;
+      font-family: inherit; font-size: 13px; font-weight: 800; margin-top: 8px;
+    }
+    .btn-claim.ready { background: linear-gradient(135deg, var(--green), #059669); color: #fff; cursor: pointer; }
+    .btn-claim.locked { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.35); cursor: not-allowed; }
+
+    .plan-item, .burn-item { background: var(--card-2); border: 1px solid var(--border); border-radius: 14px; padding: 11px 12px; margin-bottom: 8px; font-size: 12px; }
+    .plan-item-head, .burn-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .timer-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 8px 0; }
+    .t-cell { background: #0a0b12; border: 1px solid rgba(245, 185, 66, 0.2); border-radius: 10px; padding: 6px 4px; text-align: center; }
+    .t-cell b { display: block; font-size: 15px; color: var(--gold); }
+    .t-cell small { font-size: 9px; color: var(--muted); }
+
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .stat-box { background: var(--card-2); border: 1px solid var(--border); border-radius: 14px; padding: 10px; }
+    .stat-box span { display: block; font-size: 11px; color: var(--muted); }
+    .stat-box b { display: block; font-size: 14px; color: #fff; margin-top: 2px; text-align: left; }
+
+    .burn-type { font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px; }
+    .burn-type.auto { background: var(--purple-soft); color: #c4b5fd; }
+    .burn-type.manual { background: var(--gold-soft); color: var(--gold); }
+
+    details.acc {
+      background: var(--card-2); border: 1px solid var(--border); border-radius: 14px;
+      padding: 10px 12px; margin-bottom: 8px; font-size: 12px;
+    }
+    details.acc summary { font-weight: 800; color: var(--gold); cursor: pointer; list-style: none; }
+    details.acc p { color: var(--muted); margin-top: 6px; line-height: 1.7; }
+
+    .contract-bar {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 10px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; font-size: 12px;
+    }
+    .c-addr { font-weight: 800; color: var(--cyan); }
+    .c-actions { display: flex; gap: 6px; align-items: center; }
+    .icon-btn {
+      background: rgba(255,255,255,0.06); border: 1px solid var(--border); color: #fff;
+      border-radius: 10px; padding: 6px 10px; font-size: 11px; font-weight: 700; text-decoration: none; cursor: pointer; font-family: inherit;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .tg-btn {
+      background: rgba(34, 211, 238, 0.14); border: 1px solid rgba(34, 211, 238, 0.35); color: var(--cyan);
+      border-radius: 10px; padding: 6px 10px; font-size: 11px; font-weight: 800; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px;
+      background: rgba(12, 13, 21, 0.94); backdrop-filter: blur(14px); border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(5, 1fr); padding: 8px 6px 12px; z-index: 40;
+    }
+    .nav-btn {
+      background: transparent; border: none; color: var(--muted); font-family: inherit;
+      font-size: 10px; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer;
+    }
+    .nav-btn .ico { font-size: 18px; }
+    .nav-btn.active { color: var(--gold); }
+    .nav-center { margin-top: -22px; }
+    .nav-center .ico {
+      width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, #fff, var(--gold));
+      color: #09090d; display: flex; align-items: center; justify-content: center; font-size: 22px; border: 3px solid var(--bg);
+    }
+
+    .toast {
+      position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%); width: calc(100% - 24px); max-width: 456px;
+      background: #141726; border: 1px solid rgba(16, 185, 129, 0.45); border-radius: 16px; padding: 12px; z-index: 100; display: none;
+    }
+    .toast.show { display: block; }
+    .toast-msg { font-size: 13px; font-weight: 800; color: #fff; margin-bottom: 8px; }
+    .toast-actions { display: flex; gap: 8px; }
+    .toast-actions a, .toast-actions button {
+      flex: 1; text-align: center; padding: 8px; border-radius: 10px; font-size: 12px; font-weight: 800; text-decoration: none; border: none; cursor: pointer; font-family: inherit;
+    }
+    .toast-actions a { background: var(--green); color: #051b13; }
+    .toast-actions button { background: rgba(255,255,255,0.08); color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <img src="coin.png" alt="Lonay Coin" onerror="this.src='Lon.png'">
+        <div>
+          <div class="brand-title">Lonay Coin</div>
+          <div class="brand-sub">BNB Smart Chain • LON</div>
+        </div>
+      </div>
+      <div class="wallet-chip">
+        <span id="topAddr">0x0000...0000</span>
+        <button id="topCopyBtn" onclick="copyWallet()">Copy</button>
+      </div>
+    </header>
+
+    <section class="hero-card">
+      <div class="hero-top">
+        <div class="user-chip"><span>●</span><span id="userAddrLabel">---</span></div>
+        <span class="net-pill">BSC • BEP20</span>
+      </div>
+      <div class="balance-row">
+        <span class="balance-main" id="heroLonBal">0.0000</span>
+        <span class="balance-sym">LON</span>
+      </div>
+      <div class="hero-metrics">
+        <span id="heroUsdVal">≈ $0.00</span>
+        <span class="usd-pill" id="heroPrice">1 LON ≈ $0.00</span>
+      </div>
+      <div class="hero-split">
+        <div class="split-box"><span>USDT</span><b id="heroUsdtBal">0.00</b></div>
+        <div class="split-box"><span>BNB</span><b id="heroBnbBal">0.0000</b></div>
+      </div>
+    </section>
+
+    <div class="quick-row">
+      <button class="quick-item" onclick="switchTab('burn')">
+        <div class="quick-circle"><span class="q-badge gold" id="burnBadge">0</span>🔥</div>
+        <span class="q-label">Burn</span>
+      </button>
+      <button class="quick-item active" onclick="switchTab('invest')">
+        <div class="quick-circle"><span class="q-badge green">+8%</span>📈</div>
+        <span class="q-label">Invest</span>
+      </button>
+      <button class="quick-item" onclick="switchTab('swap')">
+        <div class="quick-circle"><span class="q-badge purple">V3</span>⇄</div>
+        <span class="q-label">Swap</span>
+      </button>
+      <button class="quick-item" onclick="switchTab('mine')">
+        <div class="quick-circle"><span class="q-badge green">500K</span>⛏️</div>
+        <span class="q-label">Mine</span>
+      </button>
+    </div>
+
+    <div class="slider-wrap">
+      <div class="slider-track" id="sliderTrack">
+        <img src="kl55.png" alt="Lonay Coin 1">
+        <img src="kl56.png" alt="Lonay Coin 2">
+        <img src="kl57.png" alt="Lonay Coin 3">
+      </div>
+      <div class="slider-dots">
+        <span class="s-dot active"></span><span class="s-dot"></span><span class="s-dot"></span>
+      </div>
+    </div>
+
+    <!-- INVEST -->
+    <section id="sec-invest" class="section active">
+      <div class="card">
+        <div class="card-title"><span>Invest</span><span class="tag">7d / 30d</span></div>
+
+        <div class="token-bar">
+          <div class="token-box active" id="modeUsdtBtn" onclick="setInvestMode('USDT')">
+            <img src="usdt.png" alt="USDT">
+            <div><div class="sym">USDT</div><div class="bal" id="boxUsdtBal">0.00</div></div>
+          </div>
+          <div class="token-box" id="modeLonBtn" onclick="setInvestMode('LON')">
+            <img src="Lon.png" alt="LON">
+            <div><div class="sym">LON</div><div class="bal" id="boxLonBal">0.0000</div></div>
+          </div>
+        </div>
+
+        <div class="plans-grid">
+          <div class="plan-box active" id="plan7" onclick="selectPlan(7)">
+            <div class="plan-days">Weekly</div><div class="plan-roi">+2%</div><div class="plan-sub">7 Days</div>
+          </div>
+          <div class="plan-box" id="plan30" onclick="selectPlan(30)">
+            <div class="plan-days">Monthly</div><div class="plan-roi">+8%</div><div class="plan-sub">30 Days</div>
+          </div>
+        </div>
+
+        <div class="input-wrap">
+          <input type="text" inputmode="decimal" id="investAmount" placeholder="1.00" oninput="sanitizeDecimal(this); updateCalc();">
+          <button class="max-btn" onclick="setMaxInvest()">MAX</button>
+        </div>
+        <div class="err-msg" id="investErr"></div>
+
+        <div class="calc-box">
+          <div class="calc-row"><span>Principal</span><b id="calcPrincipal">0.00</b></div>
+          <div class="calc-row"><span>Estimated Profit</span><b id="calcProfit">0.0000</b></div>
+          <div class="calc-row"><span>Total Payout</span><b id="calcTotal">0.0000</b></div>
+        </div>
+
+        <button class="btn-primary" id="investActionBtn" onclick="startInvestFlow()">Invest</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Active Plans</span><span class="tag" id="activePlansCount">0</span></div>
+        <div id="plansList"><div style="text-align:center;color:var(--muted);font-size:12px;padding:12px;">---</div></div>
+      </div>
+
+      <div class="contract-bar">
+        <div>
+          <div style="font-size:10px;color:var(--muted);">Contract</div>
+          <div class="c-addr">0x5353...E46b</div>
+        </div>
+        <div class="c-actions">
+          <button class="icon-btn" id="copyBtn" onclick="copyContract()">Copy</button>
+          <a class="tg-btn" href="https://t.me/Lonaycoin" target="_blank" rel="noopener noreferrer">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l16.01-6.16c.73-.3 1.4.2 1.15 1.28l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+            Channel
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- MINING -->
+    <section id="sec-mine" class="section">
+      <div class="card">
+        <div class="card-title"><span>Mining</span><span class="tag">500,000 LON</span></div>
+        <div class="stat-grid">
+          <div class="stat-box"><span>Balance</span><b id="mineBal">0.0000 LON</b></div>
+          <div class="stat-box"><span>Claimed</span><b id="mineClaimed">0.0000 LON</b></div>
+          <div class="stat-box"><span>Remaining</span><b id="mineRemCap">0 LON</b></div>
+          <div class="stat-box"><span>Cooldown</span><b id="mineCooldown">--</b></div>
+        </div>
+        <div class="calc-box">
+          <div class="calc-row"><span>Lock Period</span><b>210d</b></div>
+          <div class="calc-row"><span>Remaining</span><b id="mineLockRem">--</b></div>
+        </div>
+        <button class="btn-primary" onclick="doMine()">Mine</button>
+        <button class="btn-claim locked" id="claimMineBtn" disabled onclick="doClaimMining()">Claim Rewards</button>
+      </div>
+    </section>
+
+    <!-- SWAP -->
+    <section id="sec-swap" class="section">
+      <div class="card">
+        <div class="card-title"><span>Swap</span><span class="tag">V3</span></div>
+        <div class="input-wrap">
+          <select id="swapInToken" onchange="updateSwapQuote()">
+            <option value="USDT">USDT</option>
+            <option value="USDC">USDC</option>
+            <option value="BNB">BNB</option>
+            <option value="LON">LON</option>
+          </select>
+          <input type="text" inputmode="decimal" id="swapAmount" placeholder="0.00" oninput="sanitizeDecimal(this); updateSwapQuote();">
+        </div>
+        <div style="text-align:center;color:var(--gold);margin:4px 0 8px;font-size:16px;">⇅</div>
+        <div class="input-wrap">
+          <select id="swapOutToken" onchange="updateSwapQuote()">
+            <option value="LON">LON</option>
+            <option value="USDT">USDT</option>
+            <option value="USDC">USDC</option>
+            <option value="BNB">BNB</option>
+          </select>
+          <input type="text" id="swapQuoteOut" placeholder="0.00" readonly>
+        </div>
+        <div class="calc-box">
+          <div class="calc-row"><span>Rate</span><b id="swapLivePrice">--</b></div>
+          <div class="calc-row"><span>Contract</span><b style="font-size:10px;">0x5353...E46b</b></div>
+        </div>
+        <button class="btn-primary" onclick="executeSwap()">Swap</button>
+      </div>
+    </section>
+
+    <!-- BURN -->
+    <section id="sec-burn" class="section">
+      <div class="card">
+        <div class="card-title"><span>Burn</span><span class="tag" id="burnIntervalTag">10d</span></div>
+        <div class="stat-grid">
+          <div class="stat-box"><span>Total Burned</span><b id="totalBurned">0 LON</b></div>
+          <div class="stat-box"><span>Last Burn</span><b id="lastBurnAmt">0 LON</b></div>
+        </div>
+        <div class="timer-strip">
+          <div class="t-cell"><b id="bDays">00</b><small>D</small></div>
+          <div class="t-cell"><b id="bHours">00</b><small>H</small></div>
+          <div class="t-cell"><b id="bMins">00</b><small>M</small></div>
+          <div class="t-cell"><b id="bSecs">00</b><small>S</small></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">
+          <span>History</span>
+          <a href="https://bscscan.com/token/0x5353e56499C01d91de9D2806e7008B1800B2E46b?a=0x000000000000000000000000000000000000dEaD" target="_blank" class="tag" style="text-decoration:none;">BscScan ↗</a>
+        </div>
+        <div id="burnList"><div style="text-align:center;color:var(--muted);font-size:12px;padding:10px;">---</div></div>
+      </div>
+    </section>
+
+    <!-- LOANS + WHITEPAPER AT BOTTOM -->
+    <section id="sec-loans" class="section">
+      <div class="card">
+        <div class="card-title"><span>Loans</span><span class="tag">1.2x Collateral</span></div>
+        <div class="input-wrap">
+          <input type="text" inputmode="decimal" id="loanColLon" placeholder="LON collateral" oninput="sanitizeDecimal(this); calcLoan();">
+          <select id="loanOutAsset" onchange="calcLoan()">
+            <option value="USDT">USDT</option>
+            <option value="USDC">USDC</option>
+            <option value="BNB">BNB</option>
+          </select>
+        </div>
+        <div class="input-wrap">
+          <select id="loanMonths" onchange="calcLoan()">
+            <option value="1">1 Month</option>
+            <option value="3">3 Months</option>
+            <option value="6">6 Months</option>
+            <option value="12">12 Months</option>
+            <option value="24">24 Months</option>
+            <option value="36">36 Months (Max)</option>
+          </select>
+        </div>
+        <div class="calc-box">
+          <div class="calc-row"><span>Collateral Value</span><b id="loanColUsd">$0.00</b></div>
+          <div class="calc-row"><span>Loan Amount (÷ 1.2)</span><b id="loanBorrowAmt">0.00</b></div>
+          <div class="calc-row"><span>Monthly Payment</span><b id="loanMonthly">0.00</b></div>
+        </div>
+        <div class="pending-msg">Pending</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>Whitepaper</span><span class="tag">LON</span></div>
+        <details class="acc" open>
+          <summary>Ecosystem Overview</summary>
+          <p>Decentralized BNB Smart Chain asset designed for collateralized loans, staking, swap-driven yield, liquidity provision, and continuous supply burns.</p>
+        </details>
+        <details class="acc">
+          <summary>Yield &amp; Liquidity</summary>
+          <p>Rewards are generated from swaps, peer-to-peer transfers, and liquidity pool participation.</p>
+        </details>
+        <details class="acc">
+          <summary>Loans &amp; Burn Mechanics</summary>
+          <p>1.2x collateral ratio with repayment terms up to 3 years, paired with scheduled and manual burns.</p>
+        </details>
+      </div>
+    </section>
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" id="nav-invest" onclick="switchTab('invest')"><span class="ico">📈</span><span>Invest</span></button>
+    <button class="nav-btn" id="nav-swap" onclick="switchTab('swap')"><span class="ico">⇄</span><span>Swap</span></button>
+    <button class="nav-btn nav-center" id="nav-mine" onclick="switchTab('mine')"><span class="ico">⛏️</span><span>Mine</span></button>
+    <button class="nav-btn" id="nav-burn" onclick="switchTab('burn')"><span class="ico">🔥</span><span>Burn</span></button>
+    <button class="nav-btn" id="nav-loans" onclick="switchTab('loans')"><span class="ico">🏦</span><span>Loans</span></button>
+  </nav>
+
+  <div id="txToast" class="toast">
+    <div class="toast-msg" id="toastMsg"></div>
+    <div class="toast-actions">
+      <a id="toastLink" href="https://bscscan.com" target="_blank">BscScan</a>
+      <button onclick="hideToast()">Dismiss</button>
+    </div>
+  </div>
+
+  <script>
+    const CONTRACT_ADDRESS = "0x5353e56499C01d91de9D2806e7008B1800B2E46b";
+    const USDT_ADDRESS = "0x55d398326f99059fF775485246999027B3197955";
+    const USDC_ADDRESS = "0x8AC76a51cc950d9822D68b83fE1Ad97B32Cd580d";
+    const WBNB_ADDRESS = "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c";
+    const QUOTER_ADDRESS = "0xB048Bbc1Ee6b733FFfCFb9e9CeF7375518e25997";
+
+    const LON_ABI = [
+      "function balanceOf(address) view returns (uint256)",
+      "function allowance(address,address) view returns (uint256)",
+      "function approve(address,uint256) returns (bool)",
+      "function buy(uint256 usdAmount, uint8 planDays)",
+      "function claim(uint256 planId)",
+      "function investToken(uint256 tokenAmount, uint8 planDays)",
+      "function claimTokenStake(uint256 stakeId)",
+      "function mine()",
+      "function claimMining()",
+      "function getMiningInfo(address user) view returns (uint256 minedBalance, uint256 claimedTotal, uint256 totalMinedGlobal, uint256 remainingMiningCap, uint256 mineCooldownRemaining, uint256 claimLockRemaining, bool canClaimMining)",
+      "function getUserPlans(address user) view returns (tuple(uint256 planId, uint256 usdAmount, uint256 tokenBought, uint256 startTime, uint256 unlockTime, uint256 remainingSeconds, uint256 rewardBps, uint8 planDays, bool claimed, bool canClaim)[])",
+      "function getUserTokenStakes(address user) view returns (tuple(uint256 stakeId, uint256 tokenAmount, uint256 rewardAmount, uint256 payoutAmount, uint256 startTime, uint256 unlockTime, uint256 remainingSeconds, uint256 rewardBps, uint8 planDays, bool claimed, bool canClaim)[])",
+      "function getBurnInfo() view returns (tuple(address burnAddress, uint256 totalBurned, uint256 lastBurnTime, uint256 nextBurnTime, uint256 remainingSeconds, uint256 daysRemaining, uint256 hoursRemaining, uint256 minutesRemaining, uint256 secondsRemaining, uint256 autoBurnAmount, uint256 burnInterval, bool dueNow, uint256 recordsCount))",
+      "function getRecentBurns() view returns (tuple(uint256 id, address caller, uint256 amount, uint256 valueUsd, uint256 timestamp, bool automatic)[])"
+    ];
+    const ERC20_ABI = ["function balanceOf(address) view returns (uint256)", "function allowance(address,address) view returns (uint256)", "function approve(address,uint256) returns (bool)"];
+    const QUOTER_ABI = ["function quoteExactInputSingle(tuple(address tokenIn, address tokenOut, uint256 amountIn, uint24 fee, uint160 sqrtPriceLimitX96)) returns (uint256 amountOut, uint160, uint32, uint256)"];
+
+    let walletAddress = null, web3Provider = null, signer = null, lonContract = null, usdtContract = null;
+    let investMode = "USDT", selectedPlan = 7, userLonBal = 0n, userUsdtBal = 0n, lonPriceUsd = 0, bnbPriceUsd = 0, burnRemaining = 0, toastTimer = null;
+    let cachedPlans = [], cachedStakes = [];
+
+    function getEth() {
+      if (window.ethereum) return window.ethereum;
+      try { if (window.parent && window.parent.ethereum) return window.parent.ethereum; } catch (_) {}
+      try { if (window.top && window.top.ethereum) return window.top.ethereum; } catch (_) {}
+      return null;
+    }
+
+    function sanitizeDecimal(input) {
+      input.value = input.value.replace(/[^0-9.]/g, "").replace(/(\..*)\./g, "$1");
+    }
+
+    async function connectAuto(prompt = false) {
+      const eth = getEth();
+      if (!eth) return;
+      try {
+        const accounts = await eth.request({ method: prompt ? "eth_requestAccounts" : "eth_accounts" });
+        if (!accounts || !accounts.length) return;
+        walletAddress = accounts[0];
+        web3Provider = new ethers.BrowserProvider(eth);
+        signer = await web3Provider.getSigner();
+        lonContract = new ethers.Contract(CONTRACT_ADDRESS, LON_ABI, signer);
+        usdtContract = new ethers.Contract(USDT_ADDRESS, ERC20_ABI, signer);
+
+        const shortAddr = walletAddress.slice(0, 6) + "..." + walletAddress.slice(-4);
+        document.getElementById("topAddr").textContent = shortAddr;
+        document.getElementById("userAddrLabel").textContent = shortAddr;
+        await refreshAll();
+      } catch (e) { console.error(e); }
+    }
+
+    function bindEvents() {
+      const eth = getEth();
+      if (!eth || !eth.on) return;
+      eth.on("accountsChanged", (accs) => { if (accs && accs.length) connectAuto(false); });
+      eth.on("chainChanged", () => window.location.reload());
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      bindEvents();
+      connectAuto(false);
+      startSlider();
+      loadPublicData();
+      setInterval(tickTimers, 1000);
+    });
+
+    function startSlider() {
+      let idx = 0;
+      const track = document.getElementById("sliderTrack");
+      const dots = document.querySelectorAll(".s-dot");
+      setInterval(() => {
+        idx = (idx + 1) % 3;
+        track.style.transform = `translateX(-${idx * 33.3333}%)`;
+        dots.forEach((d, i) => d.classList.toggle("active", i === idx));
+      }, 3000);
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      document.getElementById("sec-" + tab).classList.add("active");
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      const nav = document.getElementById("nav-" + tab);
+      if (nav) nav.classList.add("active");
+      document.querySelectorAll(".quick-item").forEach(q => q.classList.remove("active"));
+    }
+
+    function setInvestMode(mode) {
+      investMode = mode;
+      document.getElementById("modeUsdtBtn").classList.toggle("active", mode === "USDT");
+      document.getElementById("modeLonBtn").classList.toggle("active", mode === "LON");
+      document.getElementById("investErr").textContent = "";
+      updateCalc();
+    }
+
+    function selectPlan(days) {
+      selectedPlan = days;
+      document.getElementById("plan7").classList.toggle("active", days === 7);
+      document.getElementById("plan30").classList.toggle("active", days === 30);
+      updateCalc();
+    }
+
+    function updateCalc() {
+      const val = parseFloat(document.getElementById("investAmount").value) || 0;
+      const rate = selectedPlan === 7 ? 0.02 : 0.08;
+      const sym = investMode === "USDT" ? "USDT" : "LON";
+      document.getElementById("calcPrincipal").textContent = `${val.toFixed(2)} ${sym}`;
+      document.getElementById("calcProfit").textContent = `${(val * rate).toFixed(4)} ${sym}`;
+      document.getElementById("calcTotal").textContent = `${(val * (1 + rate)).toFixed(4)} ${sym}`;
+    }
+
+    function setMaxInvest() {
+      const bal = investMode === "USDT" ? userUsdtBal : userLonBal;
+      document.getElementById("investAmount").value = ethers.formatUnits(bal, 18);
+      updateCalc();
+    }
+
+    function showToast(msg, txHash) {
+      const toast = document.getElementById("txToast");
+      document.getElementById("toastMsg").textContent = msg;
+      document.getElementById("toastLink").href = txHash ? `https://bscscan.com/tx/${txHash}` : `https://bscscan.com/address/${CONTRACT_ADDRESS}`;
+      toast.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(hideToast, 9000);
+    }
+
+    function hideToast() {
+      document.getElementById("txToast").classList.remove("show");
+      if (toastTimer) clearTimeout(toastTimer);
+    }
+
+    async function loadPublicData() {
+      try {
+        const rpc = new ethers.JsonRpcProvider("https://bsc-dataseed.binance.org/");
+        const pubLon = new ethers.Contract(CONTRACT_ADDRESS, LON_ABI, rpc);
+        const burn = await pubLon.getBurnInfo();
+        document.getElementById("totalBurned").textContent = `${Number(ethers.formatUnits(burn.totalBurned, 18)).toLocaleString()} LON`;
+        document.getElementById("burnIntervalTag").textContent = `${Math.round(Number(burn.burnInterval) / 86400)}d`;
+        burnRemaining = Number(burn.remainingSeconds);
+
+        const records = await pubLon.getRecentBurns();
+        if (records && records.length) {
+          const lastAmt = Number(ethers.formatUnits(records[0].amount, 18)).toLocaleString();
+          document.getElementById("lastBurnAmt").textContent = `${lastAmt} LON`;
+          document.getElementById("burnBadge").textContent = lastAmt;
+        } else {
+          const autoAmt = Number(ethers.formatUnits(burn.autoBurnAmount, 18)).toLocaleString();
+          document.getElementById("lastBurnAmt").textContent = `${autoAmt} LON`;
+          document.getElementById("burnBadge").textContent = autoAmt;
+        }
+        renderBurns(records);
+
+        const quoter = new ethers.Contract(QUOTER_ADDRESS, QUOTER_ABI, rpc);
+        try {
+          const q = await quoter.quoteExactInputSingle.staticCall({
+            tokenIn: CONTRACT_ADDRESS, tokenOut: USDT_ADDRESS, amountIn: ethers.parseUnits("1", 18), fee: 500, sqrtPriceLimitX96: 0
+          });
+          lonPriceUsd = Number(ethers.formatUnits(q[0], 18));
+          document.getElementById("heroPrice").textContent = `1 LON ≈ $${lonPriceUsd.toFixed(6)}`;
+          document.getElementById("swapLivePrice").textContent = `1 LON ≈ $${lonPriceUsd.toFixed(6)}`;
+        } catch (_) {}
+        try {
+          const qb = await quoter.quoteExactInputSingle.staticCall({
+            tokenIn: WBNB_ADDRESS, tokenOut: USDT_ADDRESS, amountIn: ethers.parseUnits("1", 18), fee: 500, sqrtPriceLimitX96: 0
+          });
+          bnbPriceUsd = Number(ethers.formatUnits(qb[0], 18));
+        } catch (_) {}
+      } catch (e) { console.error(e); }
+    }
+
+    async function refreshAll() {
+      if (!walletAddress || !lonContract) return;
+      try {
+        const [lonB, usdtB, bnbB] = await Promise.all([
+          lonContract.balanceOf(walletAddress), usdtContract.balanceOf(walletAddress), web3Provider.getBalance(walletAddress)
+        ]);
+        userLonBal = lonB; userUsdtBal = usdtB;
+        const lonNum = Number(ethers.formatUnits(lonB, 18));
+        const usdtNum = Number(ethers.formatUnits(usdtB, 18));
+        document.getElementById("heroLonBal").textContent = lonNum.toFixed(4);
+        document.getElementById("boxLonBal").textContent = lonNum.toFixed(4);
+        document.getElementById("heroUsdtBal").textContent = usdtNum.toFixed(2);
+        document.getElementById("boxUsdtBal").textContent = usdtNum.toFixed(2);
+        document.getElementById("heroBnbBal").textContent = Number(ethers.formatUnits(bnbB, 18)).toFixed(4);
+        if (lonPriceUsd > 0) document.getElementById("heroUsdVal").textContent = `≈ $${(lonNum * lonPriceUsd).toFixed(2)}`;
+
+        const [mInfo, plans, stakes] = await Promise.all([
+          lonContract.getMiningInfo(walletAddress), lonContract.getUserPlans(walletAddress), lonContract.getUserTokenStakes(walletAddress)
+        ]);
+        document.getElementById("mineBal").textContent = `${Number(ethers.formatUnits(mInfo.minedBalance, 18)).toFixed(4)} LON`;
+        document.getElementById("mineClaimed").textContent = `${Number(ethers.formatUnits(mInfo.claimedTotal, 18)).toFixed(4)} LON`;
+        document.getElementById("mineRemCap").textContent = `${Number(ethers.formatUnits(mInfo.remainingMiningCap, 18)).toLocaleString()} LON`;
+        document.getElementById("mineCooldown").textContent = Number(mInfo.mineCooldownRemaining) === 0 ? "Ready" : formatDuration(Number(mInfo.mineCooldownRemaining));
+        document.getElementById("mineLockRem").textContent = Number(mInfo.claimLockRemaining) === 0 ? (mInfo.canClaimMining ? "Ready" : "--") : formatDuration(Number(mInfo.claimLockRemaining));
+        const cmBtn = document.getElementById("claimMineBtn");
+        cmBtn.disabled = !mInfo.canClaimMining;
+        cmBtn.className = mInfo.canClaimMining ? "btn-claim ready" : "btn-claim locked";
+
+        cachedPlans = plans.map(p => ({ ...p, rem: Number(p.remainingSeconds) }));
+        cachedStakes = stakes.map(s => ({ ...s, rem: Number(s.remainingSeconds) }));
+        renderPlans();
+      } catch (e) { console.error(e); }
+    }
+
+    function renderPlans() {
+      const container = document.getElementById("plansList");
+      const activeUsd = cachedPlans.filter(p => !p.claimed);
+      const activeLon = cachedStakes.filter(s => !s.claimed);
+      document.getElementById("activePlansCount").textContent = `${activeUsd.length + activeLon.length}`;
+      if (!activeUsd.length && !activeLon.length) {
+        container.innerHTML = `<div style="text-align:center;color:var(--muted);font-size:12px;padding:12px;">---</div>`;
+        return;
+      }
+      let html = "";
+      activeUsd.forEach(p => {
+        const ready = p.canClaim || p.rem <= 0;
+        html += `<div class="plan-item"><div class="plan-item-head"><b>USDT (${p.planDays}d)</b><span>${Number(ethers.formatUnits(p.usdAmount, 18)).toFixed(2)}</span></div><div class="timer-strip" data-rem="${p.rem}">${timerCells(p.rem)}</div><button class="btn-claim ${ready ? 'ready' : 'locked'}" ${ready ? '' : 'disabled'} onclick="claimUsdPlan(${p.planId})">Claim Rewards</button></div>`;
+      });
+      activeLon.forEach(s => {
+        const ready = s.canClaim || s.rem <= 0;
+        html += `<div class="plan-item"><div class="plan-item-head"><b>LON (${s.planDays}d)</b><span>${Number(ethers.formatUnits(s.tokenAmount, 18)).toFixed(2)}</span></div><div class="timer-strip" data-rem="${s.rem}">${timerCells(s.rem)}</div><button class="btn-claim ${ready ? 'ready' : 'locked'}" ${ready ? '' : 'disabled'} onclick="claimLonStake(${s.stakeId})">Claim Rewards</button></div>`;
+      });
+      container.innerHTML = html;
+    }
+
+    function renderBurns(records) {
+      const box = document.getElementById("burnList");
+      if (!records || !records.length) {
+        box.innerHTML = `<div style="text-align:center;color:var(--muted);font-size:12px;padding:10px;">---</div>`;
+        return;
+      }
+      box.innerHTML = records.map(r => {
+        const dt = new Date(Number(r.timestamp) * 1000).toLocaleString("en-US");
+        return `<div class="burn-item"><div class="burn-top"><b style="color:var(--gold);">${Number(ethers.formatUnits(r.amount, 18)).toLocaleString()} LON ($${Number(ethers.formatUnits(r.valueUsd, 18)).toFixed(2)})</b><span class="burn-type ${r.automatic ? 'auto' : 'manual'}">${r.automatic ? 'Auto' : 'Manual'}</span></div><div style="font-size:11px;color:var(--muted);">${dt}</div></div>`;
+      }).join("");
+    }
+
+    function timerCells(sec) {
+      const s = Math.max(0, sec);
+      const pad = n => String(n).padStart(2, "0");
+      return `<div class="t-cell"><b>${pad(Math.floor(s / 86400))}</b><small>D</small></div><div class="t-cell"><b>${pad(Math.floor((s % 86400) / 3600))}</b><small>H</small></div><div class="t-cell"><b>${pad(Math.floor((s % 3600) / 60))}</b><small>M</small></div><div class="t-cell"><b>${pad(s % 60)}</b><small>S</small></div>`;
+    }
+
+    function tickTimers() {
+      if (burnRemaining > 0) {
+        burnRemaining--;
+        const pad = n => String(n).padStart(2, "0");
+        document.getElementById("bDays").textContent = pad(Math.floor(burnRemaining / 86400));
+        document.getElementById("bHours").textContent = pad(Math.floor((burnRemaining % 86400) / 3600));
+        document.getElementById("bMins").textContent = pad(Math.floor((burnRemaining % 3600) / 60));
+        document.getElementById("bSecs").textContent = pad(burnRemaining % 60);
+      }
+      document.querySelectorAll(".timer-strip[data-rem]").forEach(el => {
+        let r = parseInt(el.getAttribute("data-rem"), 10);
+        if (r > 0) { r--; el.setAttribute("data-rem", r); el.innerHTML = timerCells(r); }
+      });
+    }
+
+    function formatDuration(s) { return `${Math.floor(s / 86400)}d ${Math.floor((s % 86400) / 3600)}h`; }
+
+    async function startInvestFlow() {
+      const err = document.getElementById("investErr");
+      err.textContent = "";
+      if (!walletAddress) return connectAuto(true);
+      const rawVal = document.getElementById("investAmount").value.trim();
+      const num = Number(rawVal);
+      if (!rawVal || isNaN(num) || num < 1) {
+        err.textContent = "Minimum amount is 1";
+        return;
+      }
+      const amount = ethers.parseUnits(rawVal, 18);
+      try {
+        if (investMode === "USDT") {
+          const allow = await usdtContract.allowance(walletAddress, CONTRACT_ADDRESS);
+          if (allow < amount) { const txA = await usdtContract.approve(CONTRACT_ADDRESS, amount); await txA.wait(); }
+          const tx = await lonContract.buy(amount, selectedPlan);
+          const rec = await tx.wait();
+          showToast("Investment confirmed", rec.hash);
+        } else {
+          const tx = await lonContract.investToken(amount, selectedPlan);
+          const rec = await tx.wait();
+          showToast("Investment confirmed", rec.hash);
+        }
+        await refreshAll();
+      } catch (e) { console.error(e); }
+    }
+
+    async function claimUsdPlan(id) { try { const tx = await lonContract.claim(id); const r = await tx.wait(); showToast("Claimed", r.hash); await refreshAll(); } catch (e) {} }
+    async function claimLonStake(id) { try { const tx = await lonContract.claimTokenStake(id); const r = await tx.wait(); showToast("Claimed", r.hash); await refreshAll(); } catch (e) {} }
+    async function doMine() { if (!walletAddress) return connectAuto(true); try { const tx = await lonContract.mine(); const r = await tx.wait(); showToast("Mined", r.hash); await refreshAll(); } catch (e) {} }
+    async function doClaimMining() { try { const tx = await lonContract.claimMining(); const r = await tx.wait(); showToast("Claimed", r.hash); await refreshAll(); } catch (e) {} }
+
+    function updateSwapQuote() {
+      const amt = parseFloat(document.getElementById("swapAmount").value) || 0;
+      const inT = document.getElementById("swapInToken").value, outT = document.getElementById("swapOutToken").value;
+      if (amt <= 0 || inT === outT) { document.getElementById("swapQuoteOut").value = ""; return; }
+      if (lonPriceUsd > 0 && inT === "USDT" && outT === "LON") document.getElementById("swapQuoteOut").value = (amt / lonPriceUsd).toFixed(4);
+      else if (lonPriceUsd > 0 && inT === "LON" && outT === "USDT") document.getElementById("swapQuoteOut").value = (amt * lonPriceUsd).toFixed(4);
+    }
+
+    function executeSwap() {
+      const map = { USDT: USDT_ADDRESS, USDC: USDC_ADDRESS, BNB: WBNB_ADDRESS, LON: CONTRACT_ADDRESS };
+      window.open(`https://pancakeswap.finance/swap?inputCurrency=${map[document.getElementById("swapInToken").value]}&outputCurrency=${map[document.getElementById("swapOutToken").value]}`, "_blank");
+    }
+
+    function calcLoan() {
+      const lon = parseFloat(document.getElementById("loanColLon").value) || 0;
+      const asset = document.getElementById("loanOutAsset").value;
+      const months = parseInt(document.getElementById("loanMonths").value, 10) || 1;
+      const colUsd = lon * lonPriceUsd;
+      const borrowUsd = colUsd / 1.2;
+      let outVal = borrowUsd;
+      if (asset === "BNB" && bnbPriceUsd > 0) outVal = borrowUsd / bnbPriceUsd;
+      document.getElementById("loanColUsd").textContent = `$${colUsd.toFixed(2)}`;
+      document.getElementById("loanBorrowAmt").textContent = `${outVal.toFixed(4)} ${asset}`;
+      document.getElementById("loanMonthly").textContent = `${(outVal / months).toFixed(4)} ${asset}`;
+    }
+
+    function copyWallet() {
+      if (!walletAddress) return;
+      navigator.clipboard.writeText(walletAddress).then(() => {
+        const b = document.getElementById("topCopyBtn"); b.textContent = "✓"; setTimeout(() => b.textContent = "Copy", 1800);
+      });
+    }
+
+    function copyContract() {
+      navigator.clipboard.writeText(CONTRACT_ADDRESS).then(() => {
+        const b = document.getElementById("copyBtn"); b.textContent = "✓"; setTimeout(() => b.textContent = "Copy", 1800);
+      });
+    }
+  </script>
+</body>
+</html>
